@@ -1296,7 +1296,7 @@
   },
   "qushui": {
     "height": 19.959999084472656,
-    "triangles": 17592,
+    "triangles": 12758,
     "degenerate": 0
   },
   "zhenzhu": {
@@ -1436,17 +1436,17 @@
   },
   "henglong": {
     "height": 44.999996185302734,
-    "triangles": 8144,
+    "triangles": 7488,
     "degenerate": 0
   },
   "guihe": {
     "height": 60,
-    "triangles": 9852,
+    "triangles": 9194,
     "degenerate": 0
   },
   "shimao": {
     "height": 74,
-    "triangles": 13454,
+    "triangles": 12942,
     "degenerate": 0
   },
   "kuanhou": {
@@ -1456,7 +1456,7 @@
   },
   "furong": {
     "height": 8.199999809265137,
-    "triangles": 4946,
+    "triangles": 3592,
     "degenerate": 0
   }
 }

@@ -247,24 +247,44 @@ body.immersive #sourceKey{display:none}
 /* The active park shares the city rail, including keyboard focus and scroll. */
 #parks.active,#parks .lucide,#routeProgress{color:var(--gold)}
 #routeProgress{font-size:12px;letter-spacing:1px;font-variant-numeric:tabular-nums}
-#routes{width:min(92%,632px)}
-#routeList{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 24px}
-#routeList button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;aspect-ratio:1.64;isolation:isolate;overflow:hidden;border-radius:13px;padding:16px;gap:5px;text-shadow:0 1px 5px #04181599}
-#routeList button:after,#routeList img{content:'';position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;transition:transform .32s ease}
-#routeList button:after{background:linear-gradient(180deg,#10252d0d 16%,#0d1e24ee 100%)}
-#routeList button:is(:hover,:focus-visible) img{transform:scale(1.06)}
-#routeList button[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:1px}
-#routeList strong{font:700 24px var(--serif);letter-spacing:3px}
-#routeList small{font-size:13px;font-weight:400}
-#routeList b{position:absolute;top:11px;right:11px;padding:4px 8px;background:#10282bc4;letter-spacing:1px;font-size:12px;font-weight:500;border-radius:22px}
+#routes{width:min(94%,866px);max-height:90dvh;scroll-padding-top:74px}
+#routes h3{margin:4px 24px 5px;color:var(--gold);font-weight:500;font-size:13px;letter-spacing:2px}
+#routes h3:not(:first-of-type){margin-top:17px}
+@media (min-width:761px){
+ #streetList{grid-template-columns:repeat(6,1fr)}
+ #streetList button{grid-column:span 2;aspect-ratio:1.93}
+ #streetList button:nth-child(-n+2){grid-column:span 3;aspect-ratio:2.76}
+ #routeList{grid-template-columns:repeat(4,1fr)}
+ #routeList button{aspect-ratio:1.28;padding:11px;gap:2px}
+ #routeList small{font-size:11px}
+}
+@media (max-width:760px){
+ #routes h3{margin-left:15px}
+ #streetList button:first-child{grid-column:span 2;aspect-ratio:3.05}
+}
+.routeGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 24px}
+.routeGrid button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;aspect-ratio:1.64;isolation:isolate;overflow:hidden;border-radius:13px;padding:16px;gap:5px;text-shadow:0 1px 5px #04181599}
+.routeGrid button:after,.routeGrid img{content:'';position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;transition:transform .32s ease}
+.routeGrid button:after{background:linear-gradient(180deg,#10252d0d 16%,#0d1e24ee 100%)}
+.routeGrid button:is(:hover,:focus-visible) img{transform:scale(1.06)}
+.routeGrid button[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:1px}
+.routeGrid strong{font:700 24px var(--serif);letter-spacing:3px}
+.routeGrid small{font-size:13px;font-weight:400}
+.routeGrid b{position:absolute;top:11px;right:11px;padding:4px 8px;background:#10282bc4;letter-spacing:1px;font-size:12px;font-weight:500;border-radius:22px}
 #townTour{margin:11px auto 16px;display:flex;height:36px;color:var(--gold);font-size:14px}
 @media (max-width:880px) and (min-width:761px){nav>button{padding:0 10px}#parks span{display:none}}
 @media (max-width:540px){
- #routeList{padding:4px 14px;gap:9px}
- #routeList button{aspect-ratio:1/1.14;padding:11px;gap:4px}
- #routeList small{font-size:11px}
- #routeList strong{font-size:20px}
+ .routeGrid{padding:4px 14px;gap:9px}
+ .routeGrid button{aspect-ratio:1/1.14;padding:11px;gap:4px}
+ .routeGrid small{font-size:11px}
+ .routeGrid strong{font-size:20px}
  #routeProgress{font-size:10px;letter-spacing:0}
 }
 @media (max-width:390px){#home small{display:none}#home{gap:5px;font-size:17px;letter-spacing:1px}nav{gap:2px}nav>button,.pair button{width:32px}}
 @media (max-width:340px){#home span{display:none}}
+#rail span{white-space:nowrap;overflow:hidden;max-width:calc(100% - 10px);text-overflow:ellipsis}
+@media(max-width:640px){
+ .kicker{max-width:calc(100vw - 2 * var(--edge))}
+ #district{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ #routeProgress,#basis,.kicker>svg{flex:none}
+}

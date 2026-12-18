@@ -156,8 +156,9 @@ export function paintMall(cell,ctx,night){
     for(let i=0;i<512;i+=32)rect(i,0,3,512,color('#37302c','#110d0a'))
     ctx.strokeStyle=color('#cdb897','#e0a56b')
     ctx.lineWidth=3
-    for(let i=0;i<4;i++)for(let j=0;j<4;j++){
-      ctx.beginPath();ctx.arc(62+i*128,63+j*128,44+18*sin(3*i+j),0,PI*2);ctx.stroke()
+    for(let i=0;i<8;i++)for(let j=0;j<6;j++){
+      const r=18+12*(1+sin(i*2+j*4))
+      ctx.beginPath();ctx.ellipse(28+i*66,46+j*84,r,r*1.38,0,0,PI*2);ctx.stroke()
     }
   }
   ctx.restore()
@@ -367,8 +368,9 @@ function henglong(g){
       for(let y=9;y<=24;y+=5)g.box(0,y,sign*7.54,w,.21,.45,SILVER)
     }
   })
-  for(const [a,b] of [[[-197,816.4],[-114.3,815.7]],[[14.4,626.8],[-53,639.1]],
-    [[-122,652.1],[-176,661.7]]]){
+  // The two north facades are modelled separately in quancheng-walk.js.
+  {
+    const a=[-197,816.4],b=[-114.3,815.7]
     along(g,a,b,w=>{
       const ad=w*.64,sign=w*.28
       g.box(0,17.15,0,w,15.6,.62,0x757776)
@@ -393,8 +395,8 @@ function henglong(g){
     g.panel(0,2.02,.12,w,3.25,WHITE,STORE)
     g.panel(0,3.78,1.15,w,.13,WHITE,LED)
   })
-  // Cover the varying outer profiles with a continuous street-level canopy.
-  for(const [x,z] of [[-92,821],[-61,817],[-175,822],[4,816],[-148,643],[-38,625]]){
+  // Pavement planters on the south side. The north beds flank the forecourt.
+  for(const [x,z] of [[-92,821],[-61,817],[-175,822],[4,816]]){
     g.box(x,.29,z,10,.58,2.6,SILVER)
     garden(g,x,z,.58,9.3,2.14)
   }
@@ -426,7 +428,6 @@ function guihe(g){
   screen([56.2,804.6],[74.7,804.23],13.8,11.3,1.64,0xf4e7dc,STONE)
   screen([87.4,805],[119,804.5],19.35,11.2,1.4,0x6a665d,9)
   screen([56.6,804.5],[80.5,804.1],31.1,11.7,1.83,0x504d48,10)
-  screen([91.4,606.1],[45.4,616.6],18.9,13,1.7,0x696257,9)
   screen([118.7,802.9],[113.6,750],19.4,11.3,1.4,0x716f66,13)
   screen([114.3,755.7],[109.5,708],14.82,11.25,2.2,0xede3d8,STONE)
   screen([109.5,708],[104,651],19.2,11.2,1.53,0x6c665f,13)
@@ -439,7 +440,7 @@ function guihe(g){
       g.panel(0,8.45,1.03,w,.13,WHITE,LED)
     })
   }
-  for(const [a,b] of [[[78.4,804],[95.8,803.7]],[[78.3,608.9],[61,612.8]],[[112,732],[110,710]]])canopy(g,a,b,6.3,4)
+  canopy(g,[112,732],[110,710],6.3,4)
   for(const [p,q] of [[south[1],south[2]],[south[2],south[3]],[south[0],south[1]],
     [north[3],north[4]],[north[4],north[0]],[north[2],north[3]],[north[0],north[1]]]){
     const roof=p[1]>=799||q[1]>=799?49.4:54.8
@@ -509,7 +510,7 @@ function shimao(g){
       for(const y of [9.2,23.4])g.panel(0,y,5.44,w,.1,WHITE,LED)
     })
   })
-  board(g,[413.5,579],[413.2,556],16,16,15)
+  board(g,[413.5,555],[413.9,580.8],16.55,18.49,15)
   board(g,[428.6,551.8],[414.8,553.6],20.9,5.6,11)
   board(g,[368,585.4],[339,585],16.6,16.6,14)
   board(g,[387.4,655.5],[389.4,613.5],16.8,17.65,DISPLAY,.58)
@@ -517,7 +518,8 @@ function shimao(g){
   board(g,[635.7,682.36],[697,683.68],18,13,14)
   for(const [x,z] of [[359,626],[359,667],[359,692],[682,558],[673,596],[668,640],[668,663]])
     rooftop(g,x,z,26.6,25,12)
-  for(const [a,b] of [[[521.8,541.08],[487.2,545.45]],[[612.8,529.61],[580,533.8]]]){
+  {
+    const a=[612.8,529.61],b=[580,533.8]
     board(g,a,b,14,13,DISPLAY,.62)
     board(g,mix(a,b,.14),mix(a,b,.86),23.5,5.3,11,.57)
     canopy(g,mix(a,b,.19),mix(a,b,.81),5.6,3.8)
@@ -550,8 +552,8 @@ function shimao(g){
       g.box(X,height+2.94,back-10,17.4,.12,10.4,SILVER)
     }
     board(g,[x+54.35,z-7.54],[x+54.95,back-.6],62,4.17,11,.94)
-    canopy(g,[x+42,z-6.4],[x+12,z-2.52],5.5,3.7)
-    for(let k=0;k<5;k++)g.box(x+4+11.4*k,3.25,z-1.44*k,1.05,6.5,1.05,0x58524c)
+    if(x!==522.9)canopy(g,[x+42,z-6.4],[x+12,z-2.52],5.5,3.7)
+    // The close-up entrance assembly supplies the columns and glazing.
   }
   for(const [a,b] of [[[419,588],[485,588]],[[520,580.7],[608,581.4]]]){
     board(g,mix(a,b,.1),mix(a,b,.9),16.7,14.4,DISPLAY)

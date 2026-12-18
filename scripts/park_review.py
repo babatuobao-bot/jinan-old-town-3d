@@ -1,4 +1,4 @@
-"""Exercise the built, offline tour controls and capture park views."""
+"""Exercise the built, offline tour controls and capture the park and street routes."""
 import json, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -6,6 +6,10 @@ from playwright.sync_api import sync_playwright
 entry=Path('dist/index.html').resolve().as_uri()
 spec=json.loads(Path('audit/itineraries.json').read_text())
 routes=spec['routes']
+walks=['quancheng','kuanhou','furong','qushui','baihua']
+def basis(key):
+ if key in walks:return ('waterfront' if key in ['qushui','baihua'] else key)+'-walk.md'
+ return key+'-park.md'
 problems=[]
 summary=dict(errors=problems,viewports=[],links=[],loop_checks=[])
 def capture(p,name):
@@ -53,8 +57,15 @@ with sync_playwright() as pw:
        return b.left>=-0.5&&b.right<=innerWidth+.5&&b.top>=0&&b.bottom<=innerHeight+.5}
       return ['#name','#basis','#play','#parks','nav'].every(s=>inFrame(document.querySelector(s)))
      }"""),(key,name,w)
+    if key in walks and int(btn.get_attribute('data-scene'))>=66:
+     press('#basis')
+     assert p.inner_text('#spot')==name
+     assert p.locator('#citations a').first.inner_text().startswith('本视角参考资料')
+     assert p.locator('#citations a').last.get_attribute('href').endswith(basis(key))
+     if not mobile and name=='教育图书社旧址':capture(p,'street-evidence')
+     press('#evidence [data-close]')
     if not mobile and i==0:capture(p,'route-'+key)
-    if mobile and name in ('名士轩','龙潭观鱼','泺源堂','黑虎泉'):capture(p,'route-phone-'+key)
+    if mobile and (key in walks and i==1 or name in ('名士轩','龙潭观鱼','泺源堂','黑虎泉')):capture(p,'route-phone-'+key)
     count+=1
    press('#play')
    assert p.inner_text('#name')==stops[0] and p.get_attribute('#play','aria-pressed')=='true'
@@ -62,22 +73,26 @@ with sync_playwright() as pw:
    assert p.get_attribute('#play','aria-pressed')=='false'
    summary['loop_checks'].append([key,w])
    press('#basis')
-   assert p.locator('#citations a').last.get_attribute('href').endswith(key+'-park.md')
+   assert p.locator('#citations a').last.get_attribute('href').endswith(basis(key))
    press('#evidence [data-close]')
   press('#parks');press('#townTour')
   assert p.locator('#rail button').count()==36 and p.is_hidden('#routeProgress')
-  for query in ['名士轩','李清照纪念堂','月牙飞瀑','黑虎泉兽首']:
+  for query in ['名士轩','李清照纪念堂','月牙飞瀑','黑虎泉兽首','贵和北门','金宅内院','会仙楼饭庄','薄荷绿檐','茶铺花窗']:
    press('#explore')
    p.fill('#query',query);p.press('#query','Enter')
    assert p.inner_text('#name')==query and p.is_visible('#routeProgress')
    press('#home')
    assert p.inner_text('#name')=='超然楼' and p.locator('#rail button').count()==36
+  for query,title in [('阡陌书店','百花书院'),('玉谦旗袍','泉畔旗袍店'),('沪上阿姨','南口茶铺'),('SEPHORA','丝芙兰转角')]:
+   press('#explore')
+   p.fill('#query',query);p.press('#query','Enter')
+   assert p.inner_text('#name')==title,(query,p.inner_text('#name'))
   summary['viewports'].append(dict(width=w,height=h,stops=count))
   print(w,h,count,flush=True)
   p.close()
  p=make(b,1440,900)
  for key,names in routes.items():
-  q=f'?park={key}&stop=2'
+  q=('?street=' if key in walks else '?park=')+key+'&stop=2'
   loaded(p,q)
   assert p.inner_text('#name')==names[1]
   summary['links'].append(q)
@@ -94,6 +109,21 @@ with sync_playwright() as pw:
   html.write_text('<body style="margin:0;background:#172b30;display:grid;gap:8px;grid-template-columns:800px 800px">'+''.join(f'<img width="800" height="500" src="{img}">' for img in items))
   q.goto(html.as_uri())
   capture(q,'four-parks')
+  q.close()
+ # Unretouched frames from the same viewer in three lighting modes.
+ with tempfile.TemporaryDirectory() as tmp:
+  items=[]
+  for key,stop,mode in [('quancheng',8,2),('kuanhou',5,1),('furong',1,0),('furong',6,1),('qushui',1,0),('baihua',1,1)]:
+   loaded(p,f'?street={key}&stop={stop}&clean&m={mode}')
+   assert p.text_content('#name')==routes[key][stop-1]
+   name=f'walk-{key}-{stop}'
+   capture(p,name)
+   items.append(Path('audit/'+name+'.jpg').resolve().as_uri())
+  q=b.new_page(viewport=dict(width=1608,height=1516))
+  html=Path(tmp,'streets.html')
+  html.write_text('<body style="margin:0;background:#172b30;display:grid;gap:8px;grid-template-columns:800px 800px">'+''.join(f'<img width="800" height="500" src="{img}">' for img in items))
+  q.goto(html.as_uri())
+  capture(q,'five-walks')
   q.close()
  p.close()
  b.close()

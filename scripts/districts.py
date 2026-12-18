@@ -216,7 +216,18 @@ def fieldwork(city,osm,local,sites,blocks,lake,land,parts,polygons):
     style=4 if b[1]>14 or b[2]>1 and not re.search('亭|祠|阁|殿|堂|轩|居|榭|斋|庙|坊',n) else 3
     enrich_block(i,style)
     obj['block']=i
-    asset(obj,'轮廓建模',('使用原街区屋顶、檐口与商铺门面。' if b[6] else '按建筑底面设置立面分格、窗框和底层入口。')+'高度与立面细部仍需现场核对。')
+    feature={
+     '金家大院':'以独立院落替换通用体块，补青砖楼、拱券和木廊。',
+     '浙闽会馆':'以独立院落替换通用体块，南面门楼、格窗和蓝底金字匾参考 2025 年重新开馆照片。',
+     '舜帝庙':'按照片改为开敞四合院，设南门和门前石狮。',
+     '大戏台':'台口向北，增设高台、台口檐瓦和后台。',
+     '秋风鱼酒':'保留底图地块名称，模型采用 2022 年蔚来中心三坡屋顶展厅旧景。'
+    }.get(n)
+    if b[6]=='kuanhou' and feature:
+     obj['sources']=['https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/kuanhou-walk.md']
+    else:
+     feature='依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。' if b[6] else '按建筑底面设置立面分格、窗框和底层入口。'
+    asset(obj,'轮廓建模',feature+'高度与立面细部仍需现场核对。')
     obj['view']=[x,z,round(b[1]*.41,2),round(max(17,2.26*g.area**.5,b[1]*2.54),1),31,14]
     continue
   if n in ['大明湖','百花洲','五龙潭'] or p.get('natural')=='water' or p.get('waterway') or c=='园林' and g.area:

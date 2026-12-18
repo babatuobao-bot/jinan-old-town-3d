@@ -1,3 +1,7 @@
+import {quanchengViews} from './quancheng-views.js'
+import {kuanhouViews} from './kuanhou-views.js'
+import {qushuiViews,baihuaViews} from './waterfront-views.js'
+import {furongViews} from './furong-views.js'
 // The first 36 camera numbers belong to the city-wide tour. Keep them stable
 // for existing links and the independent comparison photographs.
 export const parkViews=[
@@ -38,6 +42,30 @@ export const routes={
  wulong:{name:'五龙潭',image:46,sub:'沿潭西岸探泉寻瀑',stops:[49,9,47,60,22,46,64,59,50,48]},
  moat:{name:'护城河',image:10,sub:'循南岸访黑虎泉群',stops:[10,62,51,57,11,29,65,4,53,52,54,58,55,56]}
 }
+// Walking viewpoints have explicit eye and target coordinates. Use the
+// same orbit controller as the city tour without backing into a shop wall.
+const walks=[
+ ['quancheng','泉城路','恒隆、贵和与世茂沿街橱窗',quanchengViews,[],[21],3],
+ ['kuanhou','宽厚里','金家大院与舜庙戏台',kuanhouViews,[],[23],4],
+ ['furong','芙蓉街','从南口牌楼走到关帝庙',furongViews,[18],[],1],
+ ['qushui','曲水亭街','柳下茶座与沿河人家',qushuiViews,[],[24],1],
+ ['baihua','百花洲','从茶舫到书香胡同',baihuaViews,[],[3],0],
+]
+export const streetStart=36+parkViews.length
+for(const [key,name,sub,poses,before,after,cover] of walks){
+ const stops=[...before]
+ const first=36+parkViews.length
+ for(const [title,label,[X,Y,Z],[x,y,z]] of poses){
+  const r=Math.hypot(X-x,Y-y,Z-z)
+  const pitch=Math.atan2(Y-y,Math.hypot(X-x,Z-z))*180/Math.PI
+  const azimuth=Math.atan2(X-x,Z-z)*180/Math.PI
+  stops.push(36+parkViews.length)
+  parkViews.push([title,x,z,y,r,pitch,azimuth,label.includes(' · ')?label:name+' · '+label,''])
+ }
+ stops.push(...after)
+ routes[key]={name,sub,stops,image:first+cover,street:true,record:['baihua','qushui'].includes(key)?'waterfront':key}
+}
+export const streetView=i=>i>=streetStart&&i<36+parkViews.length
 export const parkFor=i=>Object.keys(routes).find(k=>routes[k].stops.includes(i))
 
 export function parkSelector(files,events){
@@ -53,13 +81,16 @@ export function parkSelector(files,events){
  for(const [key,{name,stops,image,sub}] of Object.entries(routes)){
   const btn=document.createElement('button')
   btn.dataset.park=key
+  if(routes[key].street)btn.dataset.street=key
   btn.innerHTML='<img alt=""><strong>'+name+'</strong><small>'+sub+'</small><b>'+stops.length+' 景</b>'
   btn.querySelector('img').src=scenes.get(image).querySelector('img').src
   btn.onclick=()=>{menu.close();events.route(key)}
-  $('routeList').append(btn)
+  $(routes[key].street?'streetList':'routeList').append(btn)
  }
  $('parks').onclick=()=>{
   events.stop();events.close();menu.showModal()
+  menu.scrollTop=0
+  menu.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
  }
  $('townTour').onclick=()=>{menu.close();events.route('')}
  let active
@@ -69,9 +100,9 @@ export function parkSelector(files,events){
    active=key
    rail.replaceChildren(...(route?route.stops.map(n=>scenes.get(n)):all))
    rail.scrollLeft=0;rail.dispatchEvent(new Event('scroll'))
-   for(const b of $('routeList').children)b.setAttribute('aria-pressed',String(b.dataset.park===key))
+   for(const b of menu.querySelectorAll('[data-park]'))b.setAttribute('aria-pressed',String(b.dataset.park===key))
    $('parks').classList.toggle('active',!!route)
-   $('parks').querySelector('span').textContent=route?.name||'四园导览'
+   $('parks').querySelector('span').textContent=route?.name||'分区导览'
   }
   const step=route?.stops.indexOf(i)??-1
   $('routeProgress').hidden=step<0

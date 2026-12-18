@@ -7,18 +7,18 @@
     "type heights": 2883,
     "osm heights": 49,
     "estate heights": 9,
-    "district heights": 75,
-    "overture polygons": 2193,
-    "cmab polygons": 500
+    "district heights": 71,
+    "overture polygons": 2191,
+    "cmab polygons": 498
   },
   "omissions": {
-    "clipped": 81,
+    "clipped": 86,
     "landmark": 429,
-    "small height outlier": 90,
-    "duplicate": 4944
+    "small height outlier": 88,
+    "duplicate": 4943
   },
   "area_water_m2": 670584,
-  "trees": 18336,
+  "trees": 18334,
   "roads": 2146,
   "osm_date": "2026-12-17T21:20:51Z"
 }

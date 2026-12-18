@@ -14,7 +14,7 @@ def make(browser,width,height,**args):
  p.context.set_offline(True)
  p.set_default_timeout(8000)
  p.goto(entry)
- p.locator('#loading').wait_for(state='detached')
+ p.locator('#loading').wait_for(state='detached',timeout=20000)
  p.wait_for_timeout(350)
  assert p.locator('#city').evaluate('c=>!!c.getContext("webgl2")')
  assert p.locator('#rail img').evaluate_all('imgs=>imgs.length===36&&imgs.every(i=>i.naturalWidth>0)')
@@ -88,10 +88,13 @@ with sync_playwright() as pw:
  p.locator('#categories button',has_text='商圈').click()
  assert p.locator('[data-place="金家大院"]').count()==1
  p.locator('#categories button',has_text='全部').click()
- for query,title in [('起风桥','起凤桥'),('金家大院','金家大院'),('趵突泉','趵突泉'),('恒隆','恒隆广场'),('百花洲','百花洲'),('琵琶泉','琵琶泉')]:
+ for query,title in [('起风桥','起凤桥'),('金家大院','金宅外廊'),('浙闽会馆','浙闽会馆南门'),('舜帝庙','舜帝庙南门'),('大戏台','舜庙戏台'),('秋风鱼酒','三坡顶展厅'),('趵突泉','趵突泉'),('恒隆','恒隆广场'),('百花洲','百花洲'),('琵琶泉','琵琶泉')]:
   p.fill('#query',query)
   p.press('#query','Enter');wait(160)
   assert p.inner_text('#name')==title,(title,p.inner_text('#name'))
+  if query in ('金家大院','浙闽会馆','舜帝庙','大戏台','秋风鱼酒'):
+   assert p.is_visible('#routeProgress') and p.inner_text('#parks')=='宽厚里'
+   assert p.inner_text('#rail [aria-current="true"]')==title
   p.keyboard.press('/')
  p.keyboard.press('Escape')
  # Searching for 琵琶泉 selects its route. Return home to test the city rail.

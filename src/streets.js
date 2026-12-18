@@ -1,8 +1,6 @@
 // The two gates share painted beams but have different bays and finishes.
 // The Kuanhouli gate follows way/1490270631. The Furong gate is estimated
 // along way/40190304. The facade rhythm and shop signs are illustrative.
-import {ringArea} from './geometry.js'
-import {shopEave} from './architecture.js'
 const {PI,cos,sin}=Math
 const red=0x9f3527,gold=0xd7a455,gray=0x716e69,pale=0xc8c2b3,wood=0x4f2922,blue=0x235875
 export const streets={
@@ -10,10 +8,38 @@ export const streets={
  furong:{label:'芙蓉街',x:-131.75,z:594,angle:.066,regions:[[-3,-1,3,1]],height:8.2,description:'泉城路北侧，芙蓉街南口。坊额、柱头彩绘和灰瓦屋面参照现场照片重建，位置沿街道轴线估算。',build:g=>gate(g,false)}
 }
 
-export function paintSigns(c,night){
- for(const [i,name] of ['寬 厚 里','街 蓉 芙','茶　社','糕　点','鲁　菜','泉城小吃'].entries()){
+// Only the two polychrome beams and three-character plaque are sampled.
+// Rectify the slant of the four photographed edges at the atlas resolution.
+// Source: Vitsuha, 濟南芙蓉街.jpg, CC0 (in data/photos/credits.json).
+let gatePhoto
+export async function prepareGate(source){
+ gatePhoto=new Image()
+ gatePhoto.src='data:image/jpeg;base64,'+source
+ await gatePhoto.decode()
+}
+function beam(c,id,x1,x2,a,b,d,e){
+ const x=id%4*512,y=Math.floor(id/4)*512
+ for(let i=0;i<512;i++){
+  const f=i/512,top=a+(b-a)*f,bottom=d+(e-d)*f
+  c.drawImage(gatePhoto,x1+(x2-x1)*f,top,(x2-x1)/512,bottom-top,x+i,y,1,512)
+ }
+}
+export function paintSigns(c,night,arch){
+ for(const [i,name] of ['寬 厚 里','芙 蓉 街','茶　社','糕　点','鲁　菜','泉城小吃'].entries()){
   const id=i===5?15:i+8
   c.save();c.translate(id%4*512,Math.floor(id/4)*512)
+  if(i===1){
+   c.fillStyle=night?'#391809':'#947869';c.fillRect(0,0,512,512)
+   c.scale(1,3.98)
+   for(let j=0;j<3;j++){
+    const center=72+j*184
+    c.fillStyle=night?'#231205':'#513a34';c.fillRect(center-58,5,116,119)
+    c.strokeStyle='#b59266';c.strokeRect(center-56,7,112,115)
+    c.fillStyle=night?'#ffcf71':'#ffd881';c.textAlign='center';c.textBaseline='middle'
+    c.font='bold 98px "Kaiti SC",STKaiti,KaiTi,serif';c.fillText(name[j*2],center,68,105)
+   }
+   c.restore();continue
+  }
   c.fillStyle=night?'#230e04':['#283970','#543931','#573326','#873620','#183c38','#1f363a'][i];c.fillRect(0,0,512,512)
   c.scale(1,3.4)
   c.lineWidth=3;c.strokeStyle=night?'#dc7820':'#d99c47'
@@ -38,6 +64,11 @@ export function paintSigns(c,night){
   c.fillStyle='#efbe64';c.beginPath();c.arc(0,0,7,0,6.3);c.fill();c.restore()
  }
  c.restore()
+ if(arch&&!night&&gatePhoto){
+  beam(c,4,349,893,683,650,732,708)
+  beam(c,10,340,899,783,757,827,805)
+  beam(c,9,460,766,733,716,780,764)
+ }
 }
 
 function lantern(g,x,y,z,r=.25){
@@ -51,14 +82,31 @@ function lantern(g,x,y,z,r=.25){
 
 function gate(g,k){
  const a=k?2.84:2.18,h=k?9.2:8.2,y=h-2.23
- g.box(0,.027,0,2*a+2,.054,4.3,pale,7)
+ g.box(0,k?.027:.062,0,2*a+2,k?.054:.124,4.3,pale,7)
  for(const sign of [-1,1]){
   const x=sign*a
   g.box(x,.24,0,.78,.48,.89,gray,2,.67,.8)
   g.box(x,.66,0,.59,.44,.72,pale,2)
   for(const v of [.17,.81,.93])g.box(x,v,0,.69,.106,.88,0xb1a696)
-  g.pillar(x,0,.93,h-1.02,.23,red,.194,20)
-  for(let i=0;i<14;i++)g.pillar(x,0,h-.1-i*.098,.099,.204,[gold,blue,red,blue][i%4],.204,20)
+  const plinth=k?.93:1.51
+  if(!k){
+   g.box(x,1.17,0,.78,.68,.79,0xc2b097)
+   for(let i=-4;i<=4;i++)g.box(x+i*.074,1.26,.398,.018,.306,.025,0x786957)
+   for(const y of [.96,1.48])g.box(x,y,0,.82,.079,.81,0xd1c1ad)
+  }
+  g.pillar(x,0,plinth,h-plinth-.09,.23,red,.194,20)
+  for(let i=0;i<(k?14:2);i++)g.pillar(x,0,h-.1-i*.098,.099,.204,[gold,blue,red,blue][i%4],.204,20)
+  if(!k){
+   for(let i=0;i<3;i++){
+    const y=h-.46-.29*i
+    g.pillar(x,0,y,.046,.204,i===0?0x2c9d98:blue,.204,20)
+    for(let j=0;j<24;j++){
+     const point=t=>[x+.204*sin(t*PI/12),y-.121+.055*sin(t*PI/3),.204*cos(t*PI/12)]
+     const up=t=>{const p=point(t);p[1]+=.023;return p}
+     g.quad(point(j),point(j+1),up(j+1),up(j),0xf9deae)
+    }
+   }
+  }
   for(let j=0;j<4;j++){
    g.local(x,0,j*PI/2,()=>{
     for(let i=0;i<6;i++){
@@ -71,7 +119,7 @@ function gate(g,k){
   for(let j=0;j<4;j++)g.box(sign*(a-.22-.1*j),y-2.24+j*.13,0,.42+j*.21,.16,.27,blue,4)
  }
  for(const v of [y-1.6,y-.58]){
-  g.box(0,v,0,a*2,.46,.31,0xffffff,4)
+  g.box(0,v,0,a*2,.46,.31,0xffffff,!k&&v<y-1?10:4)
   for(const s of [-1,1])g.box(0,v+s*.233,0,a*2,.047,.34,0x224844)
  }
  for(let i=-4;i<=4;i++){
@@ -81,7 +129,7 @@ function gate(g,k){
  }
  g.box(0,y+.03,0,2*a-.28,.14,1.6,wood,5)
  for(const s of [0,PI])g.local(0,0,s,()=>{
-  g.plaque(k?8:9,.226,y-1.11,k?3.16:2.3,.71)
+  g.plaque(k?8:9,.226,y-1.11,k?3.16:2.24,k?.71:.585)
   const w=a-.12
   const pt=(t,f)=>[t*w,y+.01+.42*f**1.45+.28*t**6,.94*(1-f)]
   for(let i=-14;i<14;i++){
@@ -98,72 +146,4 @@ function gate(g,k){
  })
  g.box(0,y+.49,0,a*2-.31,.18,.21,gray)
  for(const s of [-1,1])for(let i=0;i<5;i++)g.box(s*(a-.52+i*.076),y+.55+.02*i*i,0,.12,.2,.19,gray)
- if(!k){
-  // Fronts flanking the arch, between the first two mapped shop rows.
-  for(const s of [-1,1])g.local(s*5.63,-5.62,0,()=>{
-   g.box(0,3.33,0,6.55,6.66,11.18,s===1?0xb0a495:0xb68e7e,2)
-   g.local(0,5.62,0,()=>front(g,6.55,6.59,3+s,false))
-   g.local(-s*3.31,0,-s*PI/2,()=>front(g,11.18,6.59,3-s,false))
-   g.triangle([-3.28,6.66,5.59],[3.28,6.66,5.59],[0,8.0,5.59],0xb9ae9c,2)
-   for(const f of [-1,1])g.quad([3.5*f,6.62,5.75],[3.5*f,6.62,-5.76],[0,8.02,-5.76],[0,8.02,5.75],gray,1)
-   g.box(0,8.08,0,.19,.18,11.56,gray)
-  })
- }
-}
-
-function front(g,w,h,seed,court){
- const wood=[0x573223,0x843927,0x473227,0x69412e][seed%4],trim=0x847563
- const n=Math.max(1,Math.round(w/4.5)),span=w/n
- const floor=h>7.8?3:h>5.5?2:1,step=h/floor
- const ledge=(y,d)=>{
-  g.box(0,y-.07,d*.49,w,.14,d,wood,5)
-  const count=Math.ceil(w/7)
-  for(let i=0;i<count;i++){
-   const a=w*(i/count-.5),b=a+w/count
-   g.quad([a,y,d],[b,y,d],[b,y+.31,.01],[a,y+.31,.01],0x6c7071,1,0,0,1,.2)
-  }
- }
- g.box(0,.12,.19,w,.24,.46,trim,7)
- for(let k=0;k<floor;k++){
-  const y=k*step
-  ledge(y+step-.23,k===0?.74:.48)
-  if(k>0)g.box(0,y+.17,.14,w,.15,.32,wood)
-  for(let i=0;i<n;i++){
-   const x=(i+.5)*span-w/2
-   const top=y+step-(k===0?1.07:.52)
-   const bot=y+(k===0?.24:.54)
-   g.panel(x,(top+bot)/2,.046,span-.08,top-bot,0xfaf3e6,k===0?3:6)
-   g.box(x-span*.5+.08,y+step*.49,.106,.18,step*.96,.214,wood)
-   if(!k){
-    g.box(x,top+.33,.148,span-.06,.64,.28,wood)
-    if(!court){
-     g.panel(x,top+.33,.296,Math.min(2.36,span*.83),.54,0xffffff,[10,11,12,15][(seed+i)%4])
-     if((i+seed)%2===0)lantern(g,x-span*.39,top-.07,.6,.189)
-     if((i+seed)%3===1){
-      const a=x-span*.27,b=x+span*.27
-      g.quad([a,top-.26,.85],[b,top-.26,.85],[b,top,.2],[a,top,.2],seed%2?0xb84c37:0xbc9c69)
-     }
-    }
-   }else{
-    for(const j of [-1,1])g.box(x+j*span*.265,y+step*.5,.094,.084,step*.78,.13,wood)
-    g.box(x,y+.63,.28,span-.1,.11,.09,wood)
-   }
-  }
- }
- g.box(w*.5-.08,h*.5,.12,.16,h,.21,wood)
-}
-export function decorateStreets(g,city){
- for(const [i,[poly,h,,,,,district]] of city.buildings.entries()){
-  if(!district)continue
-  for(const [k,r] of poly.entries()){
-   const flip=(ringArea(r)>0)!==(k>0)
-   for(let j=0;j<r.length;j+=2){
-    const next=(j+2)%r.length,a=flip?next:j,b=flip?j:next
-    const x=(r[a]+r[b])/2,z=(r[a+1]+r[b+1])/2
-    const dx=r[b]-r[a],dz=r[b+1]-r[a+1],w=Math.hypot(dx,dz)
-    if(w<2.24||district==='furong'&&Math.abs(x+131-.065*(z-606))>11)continue
-    g.local(x,z,-Math.atan2(dz,dx),()=>front(g,w,shopEave(h),i+j,k>0))
-   }
-  }
- }
 }

@@ -5,15 +5,15 @@
     "cmab": 282,
     "type": 971,
     "estate": 9,
-    "district": 75
+    "district": 71
   },
   "footprint": {
     "sheet": 6,
     "osm": 518,
-    "overture": 627,
-    "cmab": 192
+    "overture": 625,
+    "cmab": 190
   },
-  "total": 1343,
-  "trees": 8527,
+  "total": 1339,
+  "trees": 8525,
   "springs": 140
 }

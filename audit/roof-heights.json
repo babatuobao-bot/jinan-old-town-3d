@@ -1,7 +1,14 @@
 {
   "scope": "including background",
-  "buildings": 4878,
-  "triangles": 350161,
+  "buildings": 4874,
+  "custom": [
+    "浙闽会馆",
+    "大戏台",
+    "舜帝庙",
+    "金家大院",
+    "秋风鱼酒"
+  ],
+  "triangles": 348502,
   "maxHeightError_m": 0.0000018310546892053026,
-  "grounded": 4878
+  "grounded": 4869
 }

@@ -9052,7 +9052,7 @@
         "original": "way/602653365",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 352,
         "shiftMetres": 0.0
       },
@@ -9167,7 +9167,7 @@
         "original": "way/617207508",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 357,
         "shiftMetres": 0.0
       },
@@ -9304,8 +9304,10 @@
         "method": "轮廓建模",
         "original": "way/599669743",
         "photoReferences": [],
-        "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "references": [
+          "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/kuanhou-walk.md"
+        ],
+        "limitations": "以独立院落替换通用体块，南面门楼、格窗和蓝底金字匾参考 2025 年重新开馆照片。高度与立面细部仍需现场核对。",
         "frame": 363,
         "shiftMetres": 0.0
       },
@@ -9420,7 +9422,7 @@
         "original": "way/617207503",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 368,
         "shiftMetres": 0.0
       },
@@ -9627,7 +9629,7 @@
         "original": "way/617207500",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 377,
         "shiftMetres": 0.0
       },
@@ -9650,7 +9652,7 @@
         "original": "way/617207509",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 378,
         "shiftMetres": 0.0
       },
@@ -9742,7 +9744,7 @@
         "original": "way/617207496",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 382,
         "shiftMetres": 0.0
       },
@@ -9765,7 +9767,7 @@
         "original": "way/617207505",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 383,
         "shiftMetres": 0.0
       },
@@ -10018,7 +10020,7 @@
         "original": "way/617207513",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 394,
         "shiftMetres": 0.0
       },
@@ -10041,7 +10043,7 @@
         "original": "way/617207502",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 395,
         "shiftMetres": 0.0
       },
@@ -10110,7 +10112,7 @@
         "original": "way/617207504",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 398,
         "shiftMetres": 0.0
       },
@@ -10204,7 +10206,7 @@
         "original": "way/617207498",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 402,
         "shiftMetres": 0.0
       },
@@ -10296,7 +10298,7 @@
         "original": "way/617207512",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 406,
         "shiftMetres": 0.0
       },
@@ -10387,8 +10389,10 @@
         "method": "轮廓建模",
         "original": "way/602653366",
         "photoReferences": [],
-        "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "references": [
+          "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/kuanhou-walk.md"
+        ],
+        "limitations": "以独立院落替换通用体块，补青砖楼、拱券和木廊。高度与立面细部仍需现场核对。",
         "frame": 410,
         "shiftMetres": 0.0
       },
@@ -10457,7 +10461,7 @@
         "original": "way/617207501",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 413,
         "shiftMetres": 0.0
       },
@@ -10480,7 +10484,7 @@
         "original": "way/617207499",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 414,
         "shiftMetres": 0.0
       },
@@ -10526,7 +10530,7 @@
         "original": "way/617207511",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 416,
         "shiftMetres": 0.0
       },
@@ -10594,8 +10598,10 @@
         "method": "轮廓建模",
         "original": "way/602653362",
         "photoReferences": [],
-        "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "references": [
+          "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/kuanhou-walk.md"
+        ],
+        "limitations": "按照片改为开敞四合院，设南门和门前石狮。高度与立面细部仍需现场核对。",
         "frame": 419,
         "shiftMetres": 0.0
       },
@@ -10734,8 +10740,10 @@
         "method": "轮廓建模",
         "original": "way/617207495",
         "photoReferences": [],
-        "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "references": [
+          "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/kuanhou-walk.md"
+        ],
+        "limitations": "保留底图地块名称，模型采用 2022 年蔚来中心三坡屋顶展厅旧景。高度与立面细部仍需现场核对。",
         "frame": 425,
         "shiftMetres": 0.0
       },
@@ -10852,7 +10860,7 @@
         "original": "way/617207506",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 430,
         "shiftMetres": 0.0
       },
@@ -11063,7 +11071,7 @@
         "original": "way/600736328",
         "photoReferences": [],
         "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "limitations": "依轮廓分段制作瓦顶、木格窗、柱廊和沿街门面。高度与立面细部仍需现场核对。",
         "frame": 439,
         "shiftMetres": 0.0
       },
@@ -11436,8 +11444,10 @@
         "method": "轮廓建模",
         "original": "way/602653361",
         "photoReferences": [],
-        "references": [],
-        "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
+        "references": [
+          "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/kuanhou-walk.md"
+        ],
+        "limitations": "台口向北，增设高台、台口檐瓦和后台。高度与立面细部仍需现场核对。",
         "frame": 455,
         "shiftMetres": 0.0
       },

@@ -1,4 +1,5 @@
-import {routes,parkViews,parkFor} from './park-routes.js'
+import {streetLight} from './street-light.js'
+import {routes,parkViews,parkFor,streetView} from './park-routes.js'
 import {indexPlaces} from './catalogue.js'
 import * as T from 'three'
 import {photoAngle} from "./comparison.js"
@@ -12,6 +13,7 @@ const clamp=T.MathUtils.clamp
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 export function controls(ctx){
  const {renderer,scene,camera,air,lake,landmarks,blocks,trees}=ctx
+ const renderStreet=streetLight(renderer)
  const target=new T.Vector3(),canvas=renderer.domElement
  const url=new URLSearchParams(location.search)
  const bare=url.has('clean')
@@ -19,7 +21,8 @@ export function controls(ctx){
  $('licenses').textContent=ctx.files.licenses
  ctx.places=indexPlaces(ctx.city)
  ctx.boundary=makeBoundary(ctx.city.navigationRing)
- const {inside,restrict}=ctx.boundary
+ const {inside}=ctx.boundary
+ const restrict=p=>ctx.boundary.restrict(p,streetView(current))
  const inspect=inspector(ctx,new T.Raycaster())
  const pointer=new Map(),marks=[]
  const nav=navigation(ctx,go)
@@ -27,11 +30,13 @@ export function controls(ctx){
  const named=ctx.places.find(r=>r.name===targetName)
  const detail=parkViews.findIndex(v=>v[0]===targetName)
  const town=[...$('rail').children].map(b=>Number(b.dataset.scene))
- let route=Object.hasOwn(routes,url.get('park'))?url.get('park'):''
+ const requested=url.get('street')||url.get('park')
+ let route=Object.hasOwn(routes,requested)?requested:''
  const itinerary=()=>routes[route]?.stops||town
  const initialStop=clamp((parseInt(url.get('stop'))||1)-1,0,itinerary().length-1)
+ if(!route&&named?.id>=36)route=parkFor(named.id)||''
  if(detail>=0&&!route)route=parkFor(detail+36)
- const tightCourt=i=>[2,37,38,41,45,48,49,55,56,61].includes(i)
+ const tightCourt=i=>streetView(i)||[2,37,38,41,45,48,49,55,56,61].includes(i)
  let current=named?.id??(detail>=0?detail+36:route?itinerary()[initialStop]:clamp(parseInt(url.get('s'))||0,0,views.length-1)),p=preset(current)
  let animation,playing=false,nextStop=0,dirty=true,measuring=false,frame=0,down,activeTime=0
  function preset(i){
@@ -243,7 +248,7 @@ export function controls(ctx){
   target.set(x,y,z)
   camera.position.set(Math.sin(h)*Math.cos(v),Math.sin(v),Math.cos(h)*Math.cos(v)).multiplyScalar(r).add(target)
   // Keep short courtyard cameras in front of the eaves on portrait screens.
-  camera.fov=camera.aspect<.95&&tightCourt(current)?55:42
+  camera.fov=streetView(current)?(camera.aspect<.95?70:52):camera.aspect<.95&&tightCourt(current)?55:42
   camera.near=Math.max(.12,r*.013);camera.updateProjectionMatrix();camera.lookAt(target);camera.updateMatrixWorld()
   scene.fog.density=.97/Math.max(1180,r*2.15)
   lake.uniforms.fogDensity.value=scene.fog.density
@@ -263,13 +268,14 @@ export function controls(ctx){
    restrict(p)
    if(t===1)animation=null
    dirty=true
-  }else if(playing&&!reduce.matches){
+  }else if(playing&&!reduce.matches&&!streetView(current)){
    p[5]+=Math.min(60,time-frame)*.0017;dirty=true
   }
   if(dirty||(!reduce.matches&&!bare&&time-frame>62&&!document.querySelector('dialog[open]'))){
    lake.uniforms.time.value=bare?0:time/1000
    if(dirty)draw()
-   renderer.render(scene,camera)
+   if(routes[route]?.street||streetView(current))renderStreet(scene,camera)
+   else renderer.render(scene,camera)
    dirty=false;frame=time
   }
   requestAnimationFrame(tick)

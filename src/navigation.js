@@ -164,10 +164,13 @@ export function makeBoundary(rim){
   return hit||best<1e-10?null:out
  }
  const inside=(x,z)=>!nearest(x,z)
- function restrict(p){
+ function restrict(p,street=false){
   const q=nearest(p[0],p[1])
   if(q){p[0]=q[0];p[1]=q[1]}
-  p[3]=clamp(p[3],5,Math.max(4400,3690*innerHeight/innerWidth));p[4]=clamp(p[4],5.5,89.98)
+  p[3]=clamp(p[3],street?1.6:5,Math.max(4400,3690*innerHeight/innerWidth));// Keep low street cameras at least eye height above the ground when
+  // zooming out or switching to a nearly horizontal shot.
+  const lower=street?Math.max(-35,Math.asin(clamp((.68-p[2])/p[3],-1,1))*180/Math.PI):5.5
+  p[4]=clamp(p[4],lower,89.98)
   return p
  }
  return {inside,restrict}

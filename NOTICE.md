@@ -6,5 +6,5 @@
 - 部分建筑轮廓与高度采用 [CMAB v7](https://doi.org/10.6084/m9.figshare.27992417.v7)，Yecheng Zhang、Huimin Zhao、Ying Long，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本项目裁剪、平移、匹配并筛选了原数据。
 - Contains modified Copernicus Sentinel data 2026. Meta and WRI, 2026, [CHMv2](https://registry.opendata.aws/dataforgood-fb-forestsv2/), CC BY 4.0. Source imagery for CHM © 2016 Vantor. Accessed 18 December 2026. 影像裁剪、重投影与处理见[遥感记录](audit/imagery.md)。
 - 背景高程取自 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)，含 SRTM，详见 [Tilezen 数据说明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。天空取自 Greg Zaal 和 Jarod Guest 的 [Poly Haven](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) 环境光素材，CC0。
-- 网页内置的 20 张现场照片取自 Wikimedia Commons，各图的标题、作者、原作链接和许可版本详见[照片清单](data/photos/credits.json)。网页使用分辨率适合浏览的版本。照片各自保留原许可。[核对表](audit/coverage.csv)中的其他实拍资料只附原始链接，未将外部网页照片作为贴图或离线资产分发。
+- 网页内置的 20 张现场照片取自 Wikimedia Commons，各图的标题、作者、原作链接和许可版本详见[照片清单](data/photos/credits.json)。网页使用分辨率适合浏览的版本。照片各自保留原许可。芙蓉街牌楼的匾额和横梁采用 Vitsuha 的[芙蓉街照片](https://commons.wikimedia.org/wiki/File:濟南芙蓉街.jpg)局部，经透视校正后用于纹理，原图采用 CC0。[核对表](audit/coverage.csv)中的其他实拍资料只附原始链接，未将外部网页照片作为贴图或离线资产分发。
 - Three.js、Lucide 许可全文内置在独立网页的数据说明中。工程使用 esbuild 打包。其余建模资料与重建局限见[审核记录](审核记录.md)。

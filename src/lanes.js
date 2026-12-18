@@ -3,6 +3,7 @@
 import * as T from 'three'
 import {Batch,paint,texture,rand,setSeed,strip,ringArea} from './geometry.js'
 import {Timber} from './landmarks.js'
+import {hasWaterfrontFront} from './waterfront-walk.js'
 import {shopEave} from './architecture.js'
 const {sin,cos,PI,hypot}=Math
 function coursing(road){
@@ -121,6 +122,7 @@ export function elevations(city){
  const g=new Timber()
  for(const [index,j,style] of city.fronts){
   const [poly,height]=city.buildings[index],p=poly[0],k=(j+2)%p.length
+  if(hasWaterfrontFront(p,j))continue
   const x=(p[j]+p[k])/2,z=(p[j+1]+p[k+1])/2
   const dx=p[k]-p[j],dz=p[k+1]-p[j+1],w=hypot(dx,dz)
   const a=-Math.atan2(dz,dx)+(ringArea(p)>0?PI:0)

@@ -4,19 +4,24 @@
     {
       "width": 1320,
       "height": 824,
-      "stops": 44
+      "stops": 92
     },
     {
       "width": 390,
       "height": 844,
-      "stops": 44
+      "stops": 92
     }
   ],
   "links": [
     "?park=baotu&stop=2",
     "?park=lake&stop=2",
     "?park=wulong&stop=2",
-    "?park=moat&stop=2"
+    "?park=moat&stop=2",
+    "?street=quancheng&stop=2",
+    "?street=kuanhou&stop=2",
+    "?street=furong&stop=2",
+    "?street=qushui&stop=2",
+    "?street=baihua&stop=2"
   ],
   "loop_checks": [
     [
@@ -36,6 +41,26 @@
       1320
     ],
     [
+      "quancheng",
+      1320
+    ],
+    [
+      "kuanhou",
+      1320
+    ],
+    [
+      "furong",
+      1320
+    ],
+    [
+      "qushui",
+      1320
+    ],
+    [
+      "baihua",
+      1320
+    ],
+    [
       "baotu",
       390
     ],
@@ -49,6 +74,26 @@
     ],
     [
       "moat",
+      390
+    ],
+    [
+      "quancheng",
+      390
+    ],
+    [
+      "kuanhou",
+      390
+    ],
+    [
+      "furong",
+      390
+    ],
+    [
+      "qushui",
+      390
+    ],
+    [
+      "baihua",
       390
     ]
   ]

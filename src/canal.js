@@ -18,7 +18,7 @@ const oak=0x523729, brass=0xc2914e, brick=0xb37960, glass=0x3e5355
 const floor=1.16, signs=[-1,1]
 const cliff=[0xb6aa96,0xb2a38f,0xc1b49e,0x9f9788,0xae9b86,0xc8baa4]
 const paving=[0xa9a69f,0xb3afa5,0xb1a99b,0xaaa8a4,0x9f9a94,0xb4b2aa]
-function bank(s,z){
+export function bank(s,z){
   const line=s<0?west:east
   for(let i=1;i<line.length;i++){
     const [a,b]=line[i-1],[c,d]=line[i]
@@ -126,25 +126,43 @@ function bridge(g,x,z,X,Z,d,span){
 }
 
 // +Z faces the water in the local frame of each frontage.
-function houses(g,s,pick){
-  const eastHomes=[
+const eastHomes=[
     [8,14.1,3.14,'shop'],[14.1,21.2,3.33,'home'],[21.2,27.3,3.18,'home'],
     [27.3,34.1,3.05,'green'],[34.1,40.5,3.25,'home'],[40.5,45.7,3.51,'gate'],
     [45.7,50.4,2.92,'green'],[50.4,55.7,3.14,'home'],[55.7,64.67,3.19,'green'],
     [69.35,75.7,3.38,'shop'],[75.7,84,3.12,'green'],[84,89,3.76,'gate'],
     [89,95.4,3.17,'shop'],[95.4,101,3.46,'home'],[101,107.6,3.06,'green']]
-  const westShops=[
+const westShops=[
     [8,13,3.51,'home'],[13,21.1,3.5,'shop'],[21.1,29,3.2,'shop'],
     [29,34.4,3.73,'gate'],[34.4,42.2,3.12,'shop'],[42.2,48.4,3.55,'home'],
     [48.4,57.2,3.24,'shop'],[57.2,64.2,3.39,'shop'],[64.2,71.4,3.26,'green'],
     [71.4,77.1,3.45,'gate'],[77.1,83.7,3.57,'shop'],[83.7,91,3.2,'shop'],
     [91,99,3.52,'green'],[99,107.3,3.36,'shop']]
+
+// The close-up fronts reuse the same bend, depth, random sequence and windows.
+// The north-west entrance of no. 15 is cut through into the actual courtyard.
+export function forEachCanalFront(dress){
+  for(const s of signs)for(const [a,b,h,style] of s>0?eastHomes:westShops){
+    const x1=bank(s,a),x2=bank(s,b)
+    const x=(x1+x2)/2+s*(s>0?2.91:6.36)
+    dress(s,a,h,style,x,(a+b)/2,-s*PI/2+atan((x2-x1)/(b-a)),hypot(x2-x1,b-a))
+  }
+}
+export function customShop(s,a){
+  return s<0?[13,21.1,34.4,42.2,48.4,57.2,77.1,83.7,99].includes(a):[69.35,75.7,89].includes(a)
+}
+function houses(g,s,pick){
   for(const [a,b,height,style] of s>0?eastHomes:westShops){
     const x1=bank(s,a),x2=bank(s,b),m=(x2-x1)/(b-a)
     const width=hypot(x2-x1,b-a),depth=pick([4.81,5.46,5.16])
     const x=(x1+x2)/2+s*(s>0?2.91:6.36),z=(a+b)/2
     const tone=pick([0xf2eadd,0xded8c9,0xf0eadc,0xf6f0e4,0xe9dfce])
     const eave=floor+height,skirt=pick([.81,.95,1.03]),shop=style==='shop'
+    if(customShop(s,a)){
+      // Preserve the deterministic sequence used by the other houses.
+      pick([0])
+      continue
+    }
     g.local(x,z,-s*PI/2+atan(m),()=>{
       g.box(0,eave/2,-depth/2-.01,width+.06,eave,depth,style==='gate'?0x96999b:tone,style==='gate'?2:0)
       g.box(0,(floor+skirt)/2,-depth/2,width+.065,floor+skirt,depth+.044,shop?0x77716a:0x777777,2)
@@ -228,10 +246,17 @@ function lantern(g,x,y,z){
 }
 
 function treeLine(side){
-  const trees=side===1?[14,21.5,30,37,43.8,48.8,53.7,72.7,80,90,101]:[11.9,19.9,25.4,32.1,39,45.2,51.7,57.3,61.8,75,85,95.7,102.4]
+  const trees=side===1?[14,21.5,30,37,43.8,48.8,53.7,70.1,78.4,90,101]:[11.9,19.9,25.4,32.1,39,45.2,51.7,57.3,61.8,75,85,95.7,102.4]
   return trees.map(z=>[bank(side,z)+side*(side>0?1.88:.95),z,.81+.09*cos(z),floor+(side>0?.24:0)])
 }
-export const canalWillows=signs.flatMap(treeLine)
+// Further along the same watercourse, willows shade the east and north quays.
+export const canalWillows=[
+  [10.27,-115.6,.93],[10.48,-107.6,1.02],[10.89,-97,.97],
+  [11.03,-86.9,.87],[11.32,-74.47,1.03],[11.41,-67.42,.91],
+  [-40,-144.8,1.27],[-35,-144.56,.97],[-28.25,-144.63,1.18],
+  [-19.29,-144.7,1.26],[-9.51,-144.48,1.2],[2.67,-144.4,1.1],
+  ...signs.flatMap(treeLine)
+]
 function gardens(g){
   for(const side of signs){
     for(const [x,z] of treeLine(side)){

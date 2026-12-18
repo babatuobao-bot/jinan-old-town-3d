@@ -1,4 +1,5 @@
-import {parkViews,parkFor} from './park-routes.js'
+import {streetEvidence} from './street-evidence.js'
+import {parkViews,parkFor,streetView} from './park-routes.js'
 import {sites} from './sites.js'
 import {views} from './navigation.js'
 const $=id=>document.getElementById(id)
@@ -9,6 +10,11 @@ const normalize=n=>n.toLowerCase().replace(/[\s·（）()，、。]/g,'').replac
 export function indexPlaces(city){
  const byName=new Map(views.map(([n],i)=>[n,i]))
  const redirect={'济南恒隆广场':14,'泉标':17,'五龙喷泉':9,'五龙潭':22,'泉城路商圈':21,'济南府学文庙':6,'鲁能贵和洲际酒店':16}
+ // Jump from the original footprint name to the corresponding entrance.
+ // The map feature and its source remain unchanged in the inventory.
+ for(const [place,view] of Object.entries({'金家大院':'金宅外廊','浙闽会馆':'浙闽会馆南门','舜帝庙':'舜帝庙南门','大戏台':'舜庙戏台','秋风鱼酒':'三坡顶展厅'})){
+  redirect[place]=byName.get(view)
+ }
  const data=[]
  // Views checked against the surrounding blocks and canopy.
  const poses={
@@ -58,11 +64,18 @@ export function catalogue(data,events){
  // The old place register is stable. Include supplemental close-ups only
  // when the visitor searches by name, and distinguish them from new POIs.
  const extra=parkViews.map(([name],i)=>({
-  id:i+36,name,route:parkFor(i+36),match:normalize(name),type:'园内视角',category:'导览',record:{}
+  id:i+36,name,route:parkFor(i+36),match:normalize(name+' '+(streetEvidence[name]?.[2]||'')),type:streetView(i+36)?'街区视角':'园内视角',category:'导览',record:{}
  })).filter(item=>!data.some(r=>r.name===item.name))
  function update(){
   const q=normalize(field.value)
-  const score=r=>(q?(normalize(r.name)===q?200:normalize(r.name).startsWith(q)?85:normalize(r.name).includes(q)?45:0):0)+(r.img?20:0)+(r.model?8:0)+(r.record.photos?.length?4:0)
+  // Score the city tour's short display title too. A search for 恒隆 should
+  // still find 济南恒隆广场 before its north entrance and the Apple shop.
+  const rank=name=>{
+   if(!q)return 0
+   const key=normalize(name)
+   return key===q?200:key.startsWith(q)?85:key.includes(q)?45:0
+  }
+  const score=r=>Math.max(rank(r.name),r.id<36?rank(views[r.id][0]):0)+(r.img?20:0)+(r.model?8:0)+(r.record.photos?.length?4:0)
   const rows=q&&category==='全部'&&!filterBy.value&&!photos.checked?data.concat(extra):data
   shown=rows.filter(r=>(category==='全部'||(category==='地标'?r.model:r.category===category))&&(!filterBy.value||r.type===filterBy.value)&&(!photos.checked||r.record.photos?.length)&&r.match.includes(q)).sort((a,b)=>score(b)-score(a)||a.id-b.id)
   $('total').textContent=shown.length+' 处'

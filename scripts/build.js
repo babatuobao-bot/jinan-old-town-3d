@@ -6,7 +6,10 @@ const read=(f)=>fs.readFileSync(f,'utf8')
 const base=f=>fs.readFileSync(f).toString('base64')
 const js=await build({entryPoints:['src/main.js'],bundle:true,format:'iife',write:false,target:'es2022',minify:true,legalComments:'inline'})
 const files={sky:base('data/sky.hdr'),hill:base('data/horizon.bin'),rgb:base('data/imagery-rgb.png'),scene:gzipSync(fs.readFileSync('data/scene.json'),{level:9}).toString('base64')}
-files.parkThumbs=parkViews.map((_,j)=>base('data/thumb'+(j+36)+'.jpg'))
+files.parkThumbs=parkViews.map((_,j)=>{
+ const path='data/thumb'+(j+36)+'.jpg'
+ return base(process.argv.includes('--preview')&&!fs.existsSync(path)?'data/thumb0.jpg':path)
+})
 files.outline=JSON.parse(read('data/old-town.geojson'))
 files.licenses=['three','lucide'].map(id=>id+'\n'+read('node_modules/'+id+'/LICENSE')).join('\n')
 files.photos=JSON.parse(read('data/photos/credits.json'))

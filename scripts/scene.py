@@ -142,6 +142,11 @@ for u,v,w,d,h in [(8.4,-11,4.8,14,4.3),(-5.2,-7.6,10.9,6.4,4.5),(-4.2,-13.5,13,2
 cm=[b for b in build if b[4]=='cmab']
 cmTree=s.STRtree([b[0] for b in cm])
 axes=s.STRtree(streetAxes)
+# The new shop rows follow way 40190304. Leave 3 m either side of the
+# centre line plus space behind the counters. The older massing sources
+# sometimes protrude as far as the middle of the pedestrian paving.
+shop_strip=furong.buffer(4.25,cap_style='flat')
+s.prepare(shop_strip)
 # Keep a single footprint wherever the sources overlap. Heights stay traceable.
 accepted=[];cover={};counts=Counter();skips=Counter()
 def keys(g):
@@ -159,6 +164,7 @@ for g,h,c,name,src in build:
  if land.intersects(g):cut.append(land)
  if scene_water.intersects(g):cut.append(scene_water)
  if courtyards.intersects(g):cut.append(courtyards)
+ if shop_strip.intersects(g):cut.append(shop_strip)
  if src!='osm':
   for i in axes.query(g,predicate='intersects'):cut.append(streetAxes[i])
  overlaps={i for k in keys(g) for i in cover.get(k,[])}
@@ -183,6 +189,10 @@ for g,h,c,name,src in build:
  x,z=center.coords[0]
  old=(-435<x<240 and -205<z<495) or (-150<x<690 and 490<z<815)
  trad=natural.contains(center) or (old and g.area<450 and c not in ('apartments','commercial','hotel')) or bool(name and re.search('亭$|寺$|文庙|祠$|殿$|阁$|汇波楼',name))
+ if ht=='type' and src=='osm' and g.contains(Point(-124,543)):
+  # The broad unlabelled extrusion behind the shops had inherited the
+  # 21 m commercial default. Use a low roof profile along the lane.
+  h=8.6;ht='district';trad=True
  if ht=='cmab' and trad and (g.area<110 and h>11 or g.area<270 and h>18):
   h=None;skips['small height outlier']+=1
  if not h:
@@ -240,6 +250,8 @@ points=s.points(tx,tz)
 valid=~s.contains_xy(land.buffer(1.7),tx,tz)&~s.contains_xy(scene_water,tx,tz)
 for group,dist in [(accepted,.88),(streets,.12)]:
  tr=s.STRtree(group);a,b=tr.query(points,predicate='dwithin',distance=dist); valid[a]=False
+# No tree trunks through the new counters, including unobserved infills.
+valid &= ~s.contains_xy(furong.buffer(6.25,cap_style='flat'),tx,tz)
 used=set()
 for i in np.argsort(-field[iy,ix]):
  if not valid[i]:continue

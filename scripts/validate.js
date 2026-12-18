@@ -64,7 +64,7 @@ writeFileSync('audit/core.json',JSON.stringify(stats,null,2))
 // Reuse the production batches and the picking ranges, including roof trim.
 // Heights refer to the rendered maximum above the common ground plane.
 import {buildingBatches} from '../src/architecture.js'
-const {walls,roof,trim,segments}=buildingBatches(city)
+const {walls,roof,trim,segments,custom}=buildingBatches(city)
 const count=city.buildings.length
 const tops=new Float64Array(count).fill(-Infinity), bottoms=new Float64Array(count).fill(Infinity)
 let triangles=0
@@ -84,16 +84,16 @@ for(const [k,batch] of [...walls,roof,trim].entries()){
  assert.equal(start*3,xyz.count)
  triangles+=start
 }
-const maxError=Math.max(...city.buildings.map((b,i)=>Math.abs(tops[i]-b[1])))
+assert.equal(custom.length,5)
+const maxError=Math.max(...city.buildings.map((b,i)=>custom.includes(i)?0:Math.abs(tops[i]-b[1])))
 assert(maxError<.00002)
-assert(bottoms.every(v=>v===0))
-const check={scope:'including background',buildings:count,triangles,maxHeightError_m:maxError,grounded:bottoms.filter(v=>v===0).length}
+assert(bottoms.every((v,i)=>custom.includes(i)?v===Infinity:v===0))
+const check={scope:'including background',buildings:count,custom:custom.map(i=>city.buildings[i][5]),triangles,maxHeightError_m:maxError,grounded:bottoms.filter(v=>v===0).length}
 console.log(check)
 writeFileSync('audit/roof-heights.json',JSON.stringify(check,null,2))
 
 // Verify every searchable destination in the same order the app registers it.
 import {indexPlaces} from '../src/catalogue.js'
-import {decorateStreets} from '../src/streets.js'
 import {streetscape} from '../src/paving.js'
 import {Timber} from '../src/landmarks.js'
 import {elevations} from '../src/lanes.js'
@@ -120,6 +120,10 @@ for(const [i,item] of city.features.entries()){
 }
 
 const review={views:points.length,modeled:0,frontageTriangles:f.index.count/3,parkGeometry:{},streetGeometry:{}}
+// At street level the target may be above the eye, e.g. a high shop sign.
+function validStreetPose(y,r,pitch){
+ return pitch>=-35&&pitch<89&&r>=1.6&&y+r*Math.sin(pitch*Math.PI/180)>.67
+}
 for(const place of points){
  const [,x,z,y,r,pitch,theta]=views[place.id]
  // Identically named features can occur in different parks. Do not let an
@@ -130,11 +134,11 @@ for(const place of points){
  }
  assert([x,z,y,r,pitch,theta].every(Number.isFinite))
  assert(inside(x,z),place.name)
- assert(r>=5&&pitch>0&&pitch<=90,place.name)
+ assert(streetView(place.id)?validStreetPose(y,r,pitch):r>=5&&pitch>0&&pitch<=90,place.name)
  if(place.model)review.modeled++
 }
 assert.equal(review.modeled,Object.keys(city.landmarks).length)
-for(const [name,make] of Object.entries({...ensembles,market:nightMarket,buildings:decorateStreets,square:streetscape})){
+for(const [name,make] of Object.entries({...ensembles,market:nightMarket,square:streetscape})){
  const part=new Timber()
  make(part,city)
  assert(part.vertices.every(Number.isFinite)&&part.uv.every(Number.isFinite))
@@ -148,12 +152,13 @@ for(const [name,make] of Object.entries({...ensembles,market:nightMarket,buildin
   if(b.sub(a).cross(c.sub(a)).length()<=2e-8)zeros++
  }
  assert.equal(zeros,0)
- const results=ensembles[name]?review.parkGeometry:review.streetGeometry
+ const results=name.endsWith("Park")?review.parkGeometry:review.streetGeometry
  results[name]={triangles:part.index.length/3,degenerate:zeros}
 }
 writeFileSync('audit/scene-checks.json',JSON.stringify(review,null,2)+'\n')
 
-import {routes,parkViews} from '../src/park-routes.js'
+import {routes,parkViews,streetView} from '../src/park-routes.js'
+import {streetEvidence} from '../src/street-evidence.js'
 import {moatFish} from '../src/shoal.js'
 const supplement=new Set()
 const school=new Timber()
@@ -163,11 +168,19 @@ for(const [key,{name,stops,image}] of Object.entries(routes)){
  for(const i of stops){
   assert(i>=0&&i<36+parkViews.length)
   const [n,x,z,y,d,pitch,b]=views[i]
-  assert(inside(x,z)&&[y,d,pitch,b].every(Number.isFinite)&&pitch>=5&&d>=5,n)
+  assert(inside(x,z)&&[y,d,pitch,b].every(Number.isFinite)&&(streetView(i)?validStreetPose(y,d,pitch):pitch>=5&&d>=5),n)
+  if(streetView(i)){
+   const ref=streetEvidence[n]
+   assert(ref&&new URL(ref[0]).protocol==='https:'&&ref[1].length>16,n)
+   const pose=views[i].slice(1,7)
+   assert.deepEqual(restrict([...pose],true),pose,n)
+  }
   if(i>=36)supplement.add(i)
  }
 }
 assert.equal(supplement.size,parkViews.length)
+assert.equal(Object.keys(streetEvidence).length,[...supplement].filter(streetView).length)
+writeFileSync('audit/street-sources.json',JSON.stringify(streetEvidence,null,2)+'\n')
 const pond=new Timber()
 pond.school=school
 ensembles.wulongPark(pond)
@@ -176,6 +189,7 @@ assert(school.motion.length===school.vertices.length/3*4)
 assert(school.motion.every(Number.isFinite)&&school.vertices.every(Number.isFinite))
 assert(school.index.every(i=>i<school.vertices.length/3))
 const routesAudit={routes:Object.fromEntries(Object.entries(routes).map(([k,r])=>[k,r.stops.map(i=>views[i][0])])),
- distinct_cameras:36+parkViews.length,park_stops:Object.values(routes).reduce((n,r)=>n+r.stops.length,0),
+ distinct_cameras:36+parkViews.length,street_stops:Object.values(routes).filter(r=>r.street).reduce((n,r)=>n+r.stops.length,0),
+ park_stops:Object.values(routes).filter(r=>!r.street).reduce((n,r)=>n+r.stops.length,0),
  fish_triangles:school.index.length/3,school_vertices:school.motion.length/4}
 writeFileSync('audit/itineraries.json',JSON.stringify(routesAudit,null,2)+'\n')

@@ -25,6 +25,12 @@ with sync_playwright() as pw:
  p.click('#rail [data-scene="58"]')
  p.wait_for_timeout(1570)
  assert p.inner_text('#name')=='五莲轩'
+ for route,expected in [('quancheng','恒隆北广场'),('kuanhou','宽厚里东坊'),('furong','芙蓉街'),('qushui','柳下茶座'),('baihua','百花洲茶舫')]:
+  p.click('#parks')
+  p.click(f'[data-street="{route}"]')
+  p.wait_for_timeout(1600)
+  assert p.inner_text('#name')==expected,(route,p.inner_text('#name'))
+  assert p.locator('#city').evaluate('c=>!c.getContext("webgl2").isContextLost()')
  print('WebKit',b.version,issues)
  assert not issues
  Path('audit/webkit.json').write_text(json.dumps({'engine':b.version,'issues':issues}))

@@ -1,4 +1,5 @@
-import {parkSelector,parkFor} from './park-routes.js'
+import {streetEvidence} from './street-evidence.js'
+import {parkSelector,parkFor,routes} from './park-routes.js'
 import {catalogue} from './catalogue.js'
 import {sites} from './sites.js'
 import {createIcons, Search, Route, ChevronLeft, ChevronRight, Sun, Sunset, Moon, Image, MapPin, ChevronDown, Layers, Info, Maximize, Minimize, Plus, Minus, Box, LocateFixed, Ruler, Trees, Building2, Droplets, Play, Pause, Mouse, X} from 'lucide'
@@ -106,16 +107,17 @@ export function initUI({places,city,files,renderer,scene,camera},events){
   showRoute(route,i)
   const rows=places.filter(p=>p.id===i)
   const row=i===26?places.find(p=>p.name==='宽厚里'):rows.find(p=>p.name===view?.[0])||rows.find(p=>p.model)||rows[0]
-  const park=parkFor(i)
+  const park=parkFor(i),walk=routes[park]?.record
+  const source=walk&&streetEvidence[view?.[0]]
   $('basis').hidden=!row&&!park
   $('basis').onclick=()=>{
    if(!row&&!park)return
    events.stop();close()
-   const {record:r,name,category}=row||{record:{kind:'共用场景',detail:'见园内建模记录。建筑外观据公开影像和文字资料推定，尺寸、花木和陈设未经现场测绘。'},name:view[0],category:view[7].split(' · ')[0]}
+   const {record:r,name,category}=row||{record:{kind:'共用场景',detail:walk?'沿街立面按实拍与街道走向重建。部分店招沿用照片拍摄时的样貌，铺位、开间、绿化与陈设含估算。':'见园内建模记录。建筑外观据公开影像和文字资料推定，尺寸、花木和陈设未经现场测绘。'},name:view[0],category:view[7].split(' · ')[0]}
    const links=$('citations')
-   $('spot').textContent=name
+   $('spot').textContent=source?view[0]:name
    $('method').textContent=category+'　·　'+r.kind
-   $('evidenceText').textContent=r.detail+(r.offset?' 模型锚点与原索引相差约 '+r.offset+' 米。':'')
+   $('evidenceText').textContent=(source?.[1]||r.detail)+(r.offset?' 模型锚点与原索引相差约 '+r.offset+' 米。':'')
    links.replaceChildren()
    const add=(text,url)=>{
     if(!/^https?:\/\//.test(url))return
@@ -123,10 +125,12 @@ export function initUI({places,city,files,renderer,scene,camera},events){
     a.href=url;a.textContent=text+'　↗';a.target='_blank';a.rel='noopener noreferrer'
     links.append(a)
    }
+   if(source)add('本视角参考资料',source[0])
    for(const [j,url] of (r.photos||[]).entries())add('实拍参考 '+(j+1)+(r.plate==null?'':' · 原图集序号 '+(r.plate+1)),url)
-   for(const [j,url] of (r.sources||[]).entries())add('资料 '+(j+1),url)
+   for(const [j,url] of (r.sources||[]).entries())if(!walk||!url.endsWith(walk+'-walk.md'))add('资料 '+(j+1),url)
    if(r.original&&!r.original.startsWith('model/'))add('OpenStreetMap','https://www.openstreetmap.org/'+r.original)
-   if(park)add('园内建模记录','https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/'+park+'-park.md')
+   if(walk)add('街区实拍与建模记录','https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/'+walk+'-walk.md')
+   else if(park)add('园内建模记录','https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/'+park+'-park.md')
    if(!links.children.length)add('项目核对记录','https://github.com/babatuobao-bot/jinan-old-town-3d/tree/main/audit')
    $('evidence').showModal()
   }

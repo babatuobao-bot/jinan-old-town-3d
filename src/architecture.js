@@ -78,6 +78,9 @@ function tiledRoof(roof,mesh,tint,eave,h){
  }
 }
 export const shopEave=h=>h-Math.min(h*.25,2.2)
+// These footprints are retained in the public inventory and minimap.
+// The street mesh supplies the actual elevations and open courtyards.
+const customKuanhou=new Set(['大戏台','舜帝庙','秋风鱼酒','金家大院','浙闽会馆'])
 export function buildingBatches(city){
  setSeed(2913)
  const walls=[0,1,2,3].map(()=>new Batch()),roof=new Batch(),trim=new Batch()
@@ -86,9 +89,12 @@ export function buildingBatches(city){
  const gray=['#53595d','#606366','#6a7172','#545f62','#747574','#50575b']
  const modern=['#c0bcb1','#a9a9a2','#d3cec5','#9c9fa0','#d0c2bb','#bebdb7']
  const facade=['#dfd9ca','#f5ede2','#dbcbbb','#f5f1df','#e7d7c1','#c6c2bb','#dbcdc7']
- const segments=[]
+ const segments=[],custom=[]
  for(let index=0;index<city.buildings.length;index++){
   const [poly,h,t,source]=city.buildings[index],r=poly[0]
+  if(city.buildings[index][6]==='kuanhou'&&customKuanhou.has(city.buildings[index][5])){
+   custom.push(index);continue
+  }
   const annex=source==='sheet',flat=annex&&(h===5.5||h===4.3||h===4.5)
   const area=Math.abs(ringArea(r)),[w,d,p]=frame(r)
   const square=area/(w*d)>.84&&poly.length===1
@@ -133,7 +139,7 @@ export function buildingBatches(city){
   }
   segments.push([4,roof.p.length/9,index],[5,trim.p.length/9,index])
  }
- return {walls,roof,trim,segments}
+ return {walls,roof,trim,segments,custom}
 }
 export function architecture(city,scene){
  setSeed(2913)
