@@ -1,0 +1,14 @@
+{
+  "views": 605,
+  "modeled": 38,
+  "streetGeometry": {
+    "buildings": {
+      "triangles": 125776,
+      "degenerate": 0
+    },
+    "square": {
+      "triangles": 96753,
+      "degenerate": 0
+    }
+  }
+}

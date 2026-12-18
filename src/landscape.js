@@ -1,3 +1,5 @@
+import {willows} from './willow.js'
+import {sites} from './sites.js'
 import * as T from 'three'
 import {Batch,setSeed,rand,paint,texture,strip} from './geometry.js'
 
@@ -35,6 +37,10 @@ function ground(city,satellite,scene){
     for(let i=2;i<r.length;i+=2){
      const x=r[i-2],z=r[i-1],a=r[i],b=r[i+1],k=strip(x,z,a,b,width)
      bridge.solid(k,0,.74,'#827769',bridgeCol[t])
+     if(['jiuqu','yuexia'].some(key=>{
+      const p=sites[key]
+      return Math.hypot((a+x)/2-p.x,(z+b)/2-p.z)<3.5
+     }))continue
      for(const j of [0,4]){
       const l=strip(...k.slice(j,j+4),.2)
       bridge.solid(l,1.33,1.5,'#b7ad97')
@@ -104,6 +110,12 @@ function ground(city,satellite,scene){
  return ground
 }
 function shoreline(city,scene){
+ const pools=['qushui','baotu','wulong','heihu','baishi','qifeng'].map(key=>sites[key])
+ const bank=(x,z)=>pools.some(p=>{
+  const dx=x-p.x,dz=z-p.z,c=Math.cos(p.angle),s=Math.sin(p.angle)
+  const u=dx*c-dz*s,v=dx*s+dz*c
+  return p.regions.some(([a,b,r,t])=>u>=a&&u<=r&&v>=b&&v<=t)
+ })
  const rim=new Batch()
  for(const [r,height,fence] of city.walls){
   for(let j=2;j<r.length;j+=2){
@@ -128,6 +140,7 @@ function shoreline(city,scene){
  }
  for(const area of city.water)for(const r of area)for(let i=0;i<r.length;i+=2){
   const j=(i+2)%r.length
+  if(bank((r[i]+r[j])/2,(r[i+1]+r[j+1])/2))continue
   const v=strip(r[i],r[i+1],r[j],r[j+1],.85)
   rim.solid(v,.01,.46,'#7e7667','#aba08b')
  }
@@ -150,26 +163,26 @@ function treetops(city,scene){
   ctx.fillStyle='#574735';ctx.beginPath();ctx.moveTo(122,257);ctx.lineTo(126,107);ctx.lineTo(133,256);ctx.fill()
   for(let i=0;i<7;i++)branch(128,204,-Math.PI*.5+(rand()-.5)*1.7,4.8,3)
   const hue=[91,79,99,112,88,89,98,84][n]
-  for(let i=0;i<83;i++){
+  for(let i=0;i<102;i++){
    const t=rand()*Math.PI*2,f=Math.sqrt(rand()),x=128+Math.sin(t)*f*width,y=110+Math.cos(t)*f*(tall?85:74)
-   const R=12+rand()*21,l=21+rand()*16+(110-y)*.105-(x-128)*.034
+   const R=8+rand()*17,l=23+rand()*17+(110-y)*.105-(x-128)*.034
    if(willow)for(let k=0;k<6;k++){
     const length=(.54+rand()*.48)*(234-y),a=x+rand()*20-10
     ctx.fillStyle='hsla('+hue+',48%,'+l+'%,.75)'
     for(let j=0;j<length;j+=3)ctx.fillRect(a+Math.sin(.03*j)*4+rand()*3,y+j,1.6,5)
    }
-   for(let k=0;k<360;k++){
+   for(let k=0;k<252;k++){
     const angle=rand()*6.283,dist=Math.sqrt(rand())*R,dy=Math.sin(angle)*dist
     const light=l+rand()*14-8-dy*.36
     ctx.fillStyle='hsl('+hue+','+(27+rand()*19)+'%,'+light+'%)'
-    const radius=.6+rand()*2.55
+    const radius=.37+rand()*2.04
     ctx.beginPath();ctx.arc(x+Math.cos(angle)*dist,y+dy,radius,0,6.29);ctx.fill()
    }
   }
   ctx.restore()
  }
  const tex=texture(ctx)
- tex.anisotropy=1
+ tex.anisotropy=2
  const leaf=new T.MeshLambertMaterial({map:tex,alphaTest:.36,side:T.DoubleSide,vertexColors:true})
  const batch=new Batch()
  // Two trunk planes and three smaller, upward tilted canopy lobes.
@@ -191,9 +204,20 @@ function treetops(city,scene){
   }
  }
  const mesh=batch.mesh(leaf)
+ const attr=new Float32Array(mesh.geometry.attributes.position.count*3)
+ city.trees.forEach(([x,z,h],i)=>{
+  for(let k=i*90;k<i*90+90;k+=3){attr[k]=x;attr[k+1]=z;attr[k+2]=h}
+ })
+ mesh.geometry.setAttribute('stem',new T.BufferAttribute(attr,3))
  const norm=mesh.geometry.attributes.normal
  for(let i=0;i<norm.count;i++)norm.setXYZ(i,0,1,0)
- leaf.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal *= faceDirection;')}
+ leaf.onBeforeCompile=s=>{
+ s.vertexShader='attribute vec3 stem;\n'+s.vertexShader.replace('#include <project_vertex>',`
+  #include <project_vertex>
+  float nearTree=length(stem.xy-cameraPosition.xz);
+  if(nearTree<stem.z*.48 && cameraPosition.y<stem.z*1.06)gl_Position=vec4(2.,2.,2.,1.);
+ `)
+ s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal *= faceDirection;')}
  mesh.receiveShadow=false
  scene.add(mesh)
  return mesh
@@ -202,6 +226,9 @@ export function landscape(city,satellite,scene){
  const base=ground(city,satellite,scene)
  shoreline(city,scene)
  setSeed(31018)
- const trees=treetops(city,scene)
+ const trees=new T.Group()
+ treetops(city,trees)
+ willows(trees)
+ scene.add(trees)
  return {base,trees}
 }

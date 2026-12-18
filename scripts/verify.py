@@ -17,7 +17,7 @@ def make(browser,width,height,**args):
  p.locator('#loading').wait_for(state='detached')
  p.wait_for_timeout(350)
  assert p.locator('#city').evaluate('c=>!!c.getContext("webgl2")')
- assert p.locator('#rail img').evaluate_all('imgs=>imgs.length===8&&imgs.every(i=>i.naturalWidth>0)')
+ assert p.locator('#rail img').evaluate_all('imgs=>imgs.length===26&&imgs.every(i=>i.naturalWidth>0)')
  return p
 with sync_playwright() as pw:
  b=pw.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader'])
@@ -34,7 +34,7 @@ with sync_playwright() as pw:
  snap(p,'details')
  p.keyboard.press('Escape')
  assert p.is_hidden('#details')
- for i in range(8):
+ for i in range(26):
   click(f'[data-scene="{i}"]');wait(300)
   title=p.inner_text('#name')
   print(i,title,flush=True)
@@ -45,7 +45,8 @@ with sync_playwright() as pw:
    p.mouse.click(720,450);wait(140)
    assert p.is_visible('#details') and ('13.86' if i==6 else '11.5') in p.inner_text('#details')
    p.keyboard.press('Escape')
-  if i not in (5,6):
+  if i in (8,9,10,11,12,13,14,15,16,17,18,19,23,24,25):snap(p,'site'+str(i))
+  if i in (0,1,2,3,4,7,8,9,10,11,13,14,16,17,18,19,21,22,24,25):
    click('#photo')
    p.wait_for_function('()=>document.getElementById("reference").naturalWidth>600&&document.getElementById("render").naturalWidth>600')
    assert len(p.locator('#credit a').all())==2
@@ -59,6 +60,22 @@ with sync_playwright() as pw:
   else:
    assert not p.is_visible('#photo')
    if i==5:snap(p,'all')
+ click('#explore')
+ n=p.locator('#places button').count()
+ assert n==len(json.load(open('data/scene.json'))['places'])
+ report['catalogue']=n
+ snap(p,'catalogue')
+ p.locator('#categories button',has_text='地标').click()
+ assert p.locator('#places button').count()==len(json.load(open('data/scene.json'))['landmarks'])
+ p.locator('#categories button',has_text='商圈').click()
+ assert p.locator('[data-place="金家大院"]').count()==1
+ p.locator('#categories button',has_text='全部').click()
+ for query,title in [('起风桥','起凤桥'),('金家大院','金家大院'),('趵突泉','趵突泉'),('恒隆','恒隆广场'),('百花洲','百花洲'),('琵琶泉','琵琶泉')]:
+  p.fill('#query',query)
+  p.press('#query','Enter');wait(160)
+  assert p.inner_text('#name')==title,(title,p.inner_text('#name'))
+  p.keyboard.press('/')
+ p.keyboard.press('Escape')
  click('[data-scene="5"]');wait(250)
  click('#layers')
  for name in ['green','building','labels','springs']:
@@ -82,7 +99,7 @@ with sync_playwright() as pw:
  assert '水平距离' in t
  import math
  focal=450/math.tan(math.radians(21))
- expected=93*2820/(focal-36/math.tan(math.radians(75)))
+ expected=93*4080/(focal-36/math.tan(math.radians(85)))
  value=float(re.search(r'[0-9.]+',t)[0])
  assert abs(value-expected)<.11,(value,expected)
  report['measurement']={'display_m':value,'perspective_check_m':round(expected,4)}
@@ -137,14 +154,19 @@ with sync_playwright() as pw:
  p.close()
  p=make(b,390,844,has_touch=True,is_mobile=True,reduced_motion='reduce')
  snap(p,'mobile')
+ p.tap('#explore')
+ p.fill('#query','起风桥')
+ p.tap('[data-place="起凤桥"]')
+ assert p.inner_text('#name')=='起凤桥'
+ p.tap('#home');p.wait_for_timeout(200)
  p.tap('#lighting');p.tap('[data-time="2"]')
  p.tap('#photo');p.wait_for_timeout(200);snap(p,'mobile-photo')
  p.tap('#compare [data-close]')
- for i in [4,5,6,7,0]:
+ for i in [4,5,6,7,8,10,12,13,0]:
   p.tap(f'[data-scene="{i}"]');p.wait_for_timeout(180)
   assert p.inner_text('#name')==report['views'][i]
   if i==5:snap(p,'mobile-full')
-  if i in (6,7):snap(p,'mobile-'+str(i))
+  if i in (6,7,8,10,12,13):snap(p,'mobile-'+str(i))
  p.tap('#layers');p.tap('#springs');p.tap('#layers')
  session=p.context.new_cdp_session(p)
  def touch(kind,points):

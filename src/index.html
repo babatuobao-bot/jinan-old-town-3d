@@ -10,6 +10,7 @@
 </head>
 <body>
 <canvas id="city" aria-label="济南古城三维场景"></canvas>
+<svg id="coverage" hidden aria-hidden="true" width="100%" height="100%"><path id="perimeter" fill-rule="evenodd"/></svg>
 <div id="shade"></div>
 <div id="pins"></div>
 <header>
@@ -21,6 +22,7 @@
  <span>济南古城<small>JINAN OLD TOWN</small></span>
 </button>
 <nav aria-label="场景选项">
+ <button id="explore" class="glass" title="景点索引  /" aria-label="搜索景点" aria-haspopup="dialog"><i data-lucide="search"></i><span>景点索引</span></button>
  <button id="lighting" class="glass" aria-expanded="false" aria-controls="times"><i data-lucide="sun"></i><span>日间</span><i data-lucide="chevron-down"></i></button>
  <button id="layers" class="glass" aria-controls="choices" aria-expanded="false"><i data-lucide="layers"></i><span>图层</span></button>
  <div class="glass pair">
@@ -78,16 +80,36 @@
   </div>
  </div>
  <div class="destinations">
+ <button id="back" class="turn" title="上一组景点" aria-label="上一组景点"><i data-lucide="chevron-left"></i></button>
  <div id="rail" aria-label="选择景点">
   <button data-scene="0"><img alt="" src="@thumb0"><span>超然楼</span></button>
   <button data-scene="1"><img alt="" src="@thumb1"><span>大明湖</span></button>
   <button data-scene="2"><img alt="" src="@thumb2"><span>历下亭</span></button>
+  <button data-scene="8"><img alt="" src="@thumb8"><span>趵突泉</span></button>
+  <button data-scene="9"><img alt="" src="@thumb9"><span>五龙潭</span></button>
+  <button data-scene="10"><img alt="" src="@thumb10"><span>黑虎泉</span></button>
+  <button data-scene="11"><img alt="" src="@thumb11"><span>白石泉</span></button>
+  <button data-scene="4"><img alt="" src="@thumb4"><span>解放阁</span></button>
+  <button data-scene="13"><img alt="" src="@thumb13"><span>宽厚里</span></button>
+  <button data-scene="23"><img alt="" src="@thumb23"><span>宽厚所街</span></button>
+  <button data-scene="15"><img alt="" src="@thumb15"><span>世茂国际广场</span></button>
+  <button data-scene="21"><img alt="" src="@thumb21"><span>泉城路</span></button>
+  <button data-scene="16"><img alt="" src="@thumb16"><span>贵和购物中心</span></button>
+  <button data-scene="14"><img alt="" src="@thumb14"><span>恒隆广场</span></button>
+  <button data-scene="17"><img alt="" src="@thumb17"><span>泉城广场</span></button>
+  <button data-scene="19"><img alt="" src="@thumb19"><span>荷花喷泉</span></button>
+  <button data-scene="20"><img alt="" src="@thumb20"><span>文化长廊</span></button>
+  <button data-scene="18"><img alt="" src="@thumb18"><span>芙蓉街</span></button>
+  <button data-scene="12"><img alt="" src="@thumb12"><span>起凤桥</span></button>
+  <button data-scene="7"><img alt="" src="@thumb7"><span>王府池子</span></button>
+  <button data-scene="25"><img alt="" src="@thumb25"><span>珍珠泉</span></button>
+  <button data-scene="24"><img alt="" src="@thumb24"><span>曲水亭街</span></button>
   <button data-scene="3"><img alt="" src="@thumb3"><span>百花洲</span></button>
   <button data-scene="6"><img alt="" src="@thumb6"><span>大成殿</span></button>
-  <button data-scene="7"><img alt="" src="@thumb7"><span>王府池子</span></button>
-  <button data-scene="4"><img alt="" src="@thumb4"><span>解放阁</span></button>
+  <button data-scene="22"><img alt="" src="@thumb22"><span>五龙潭水面</span></button>
   <button data-scene="5"><img alt="" src="@thumb5"><span>古城全景</span></button>
  </div>
+ <button id="next" class="turn" title="下一组景点" aria-label="下一组景点"><i data-lucide="chevron-right"></i></button>
  <button id="play" title="自动巡游" aria-label="自动巡游" aria-pressed="false"><span><i data-lucide="play"></i></span><small>自动巡游</small></button>
  </div>
 </main>
@@ -99,15 +121,22 @@
  <span id="hint"><i data-lucide="mouse"></i>拖动旋转　右键平移　滚轮缩放　点选建筑查看高度</span>
  <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span> · Overture Maps</span>
 </footer>
+<dialog id="guidebook" aria-labelledby="indexTitle">
+ <div class="dialogTitle"><h2 id="indexTitle">景点索引</h2><span id="total" aria-live="polite"></span><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>
+ <label class="find"><i data-lucide="search"></i><input type="search" autofocus id="query" placeholder="搜索泉池、街巷、古迹或商圈" aria-label="搜索地点" autocomplete="off"></label>
+ <div id="categories" aria-label="地点分类"></div>
+ <div id="places"></div><p id="empty" hidden>没有找到匹配地点，请换个关键词或选择「全部」。</p>
+ <div class="indexNote">地图定位按公开坐标取景。地标模型可点选查看建模说明。</div>
+</dialog>
 <dialog id="guide">
  <div class="dialogTitle"><h2>漫游说明</h2><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>
  <div class="contents">
  <h3>浏览济南古城</h3>
- <p>游览范围沿明府城护城河、环城公园和明湖北路划定，约 3.20 平方公里。外围街区与远山仅作背景。下方可切换八个视角，其中六处可点击实景对照查看同一地点的现场照片。</p>
+ <p>游览范围覆盖明府城、护城河与大明湖，并纳入趵突泉、五龙潭和泉城广场，约 3.50 平方公里。外围街区与远山仅作背景。点击「景点索引」或按 / 键搜索，回车前往首个匹配地点。下方可横向滑动选择视角。带「实景对照」的地点可查看现场照片。</p>
  <p>拖动旋转，按右键或 Shift 拖动平移，滚轮缩放，双击地面定位。手机单指旋转，双指平移或缩放。方向键移动，空格控制巡游，Esc 退出当前工具。</p>
  <p>点选建筑可查看建模高度与数据来源。打开图层中的「楼高来源」可按来源给普通建筑着色，各颜色均不代表实测精度。点击图例可退出。点击直尺后，依次点选两个位置，显示地平面距离。画面右下方的比例尺取视野中心的水平比例。</p>
  <h3>尺度与精度</h3>
- <p>按 WGS84 坐标投影到本地平面，场景 1 单位对应 1 米，未夸大高度。地标参照公开尺寸和照片重建。普通建筑的高度含楼层换算、模型估算及类型推定。王府池子西岸老楼的面宽和进深取自保护图则，高度由照片估算。街区地面简化为平面，屋顶、立面、路宽、树木与日照均有近似，局部可能缺失或与现状不符。请勿将该模型用于测绘或工程量算。</p>
+ <p>按 WGS84 坐标投影到本地平面，场景 1 单位对应 1 米，未夸大高度。地标参照公开尺寸和照片重建。地标的位置、形状与尺寸存在估算，普通建筑高度含楼层换算、模型估算及类型推定。部分传统街巷内院及店招为示意。索引收录地图上可定位的地点，部分仅能查看附近街景。王府池子西岸老楼的面宽和进深取自保护图则，高度由照片估算。街区地面简化为平面，屋顶、立面、路宽、树木与日照均有近似，局部可能缺失或与现状不符。请勿将该模型用于测绘或工程量算。</p>
  <h3>数据来源</h3>
  <p>街道、水系及建筑轮廓来自 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> 与 <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a>，按 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> 提供。<br><button id="download">下载场景数据</button>　<button id="extent">下载游览范围 GeoJSON</button></p>
  <p>建筑轮廓及估算高度采用 Zhang, Zhao &amp; Long 的 <a href="https://doi.org/10.6084/m9.figshare.27992417.v7">CMAB v7</a>，经裁剪、配准、简化与融合，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</p>

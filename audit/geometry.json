@@ -11,12 +11,12 @@
   "max_height": 259.0,
   "sources": {
     "sheet": 6,
-    "cmab": 1925,
-    "type": 3039,
-    "osm": 51,
+    "cmab": 1896,
+    "type": 2982,
+    "osm": 49,
     "estate": 9,
     "reported": 2,
-    "district": 41
+    "district": 84
   },
   "distances_m": {
     "chaoran_jiefang": [

@@ -62,11 +62,11 @@ export function sky(scene,raw,elev){
  key.castShadow=true
  const n=innerWidth<760?2048:4096
  key.shadow.mapSize.set(n,n)
- key.shadow.bias=-.00009;key.shadow.normalBias=.12;key.shadow.radius=2
+ key.shadow.bias=-.00009;key.shadow.normalBias=.056;key.shadow.radius=2
  scene.add(key,key.target,ambient)
  let last,shadowCenter=new V(35000,0,0),size=0
  function updateShadows(center,distance){
-  const r=distance<270?226:distance<620?490:distance<1180?945:1830
+  const r=distance<56?51:distance<131?112:distance<270?226:distance<620?490:distance<1180?945:1830
   if(size===r&&center.distanceTo(shadowCenter)<r*.3)return false
   size=r;shadowCenter.copy(center)
   key.position.copy(uniforms.direction.value).multiplyScalar(2600).add(center)
@@ -78,7 +78,7 @@ export function sky(scene,raw,elev){
  function light(mode){
   last=mode
   const [fog,tint,solar,power,fill,intensity,x,y,z]=[
-   ['#c4dfe6','#fffdf8','#ffe6bd',3.0,'#d0eaff',1.48,.18,.72,.95],
+   ['#c4dfe6','#fffdf8','#ffedcc',3.18,'#d0eaff',1.63,.18,.72,.95],
    ['#f5c89c','#d89993','#ffab60',2.8,'#ccb8c8',1.56,-.9,.31,.5],
    ['#304664','#22345a','#9cb9ed',.65,'#829bcc',.72,.5,.68,.3]
   ][mode]
@@ -121,10 +121,10 @@ export function water(city,scene,renderer,base,sky){
     vec2 diff=waves*vec2(.006,.021)*clamp(220./dist,.28,1.);
     vec3 reflected=texture2D(reflection,clamp(coord+diff,.001,.999)).rgb;
     vec3 n=normalize(vec3(waves.x*.18,1.,waves.y*.18));
-    float spec=pow(max(0.,dot(n,normalize(v+sunDir))),370.);
+    float spec=pow(max(0.,dot(n,normalize(v+sunDir))),510.);
     float f=.15+.65*pow(1.-abs(dot(n,v)),3.);
     float shade=.87+.14*waves.x+.13*waves.y+.19*texture2D(noise,uv*.00014).x;
-    vec3 c=mix(base*shade,reflected,clamp(f+.08,.18,.94))+sunCol*spec*2.4;
+    vec3 c=mix(base*shade,reflected,clamp(f+.08,.18,.94))+sunCol*spec*1.2;
     vec2 edge=min(world.xz-vec2(-1750.,-1425.),vec2(1340.,1750.)-world.xz);
     c=mix(fogColor,c,exp(-pow(dist*fogDensity,2.))*smoothstep(0.,325.,min(edge.x,edge.y)));
     gl_FragColor=vec4(c,1.);
@@ -159,6 +159,8 @@ export function featherContext(scene){
   m.customProgramCacheKey=()=>key+'-edge'
   m.onBeforeCompile=(shader,renderer)=>{
    compile(shader,renderer)
+   // Instanced greenery only occurs inside the fully opaque central district.
+   if(obj.isInstancedMesh)return
    shader.vertexShader='varying vec2 localGround;\n'+shader.vertexShader.replace('#include <worldpos_vertex>',`
      #include <worldpos_vertex>
      localGround=(modelMatrix*vec4(transformed,1.)).xz;
@@ -166,8 +168,9 @@ export function featherContext(scene){
    shader.fragmentShader='varying vec2 localGround;\n'+shader.fragmentShader.replace('#include <fog_fragment>',`
      #include <fog_fragment>
      vec2 border=min(localGround-vec2(-1750.,-1425.),vec2(1340.,1750.)-localGround);
-     float coverage=smoothstep(0.,325.,min(border.x,border.y));
-     gl_FragColor.rgb=mix(fogColor,gl_FragColor.rgb,coverage);
+     float coverage=smoothstep(0.,355.,min(border.x,border.y));
+     vec3 skyBorder=fogColor;
+     gl_FragColor.rgb=mix(skyBorder,gl_FragColor.rgb,coverage);
    `)
   }
  })

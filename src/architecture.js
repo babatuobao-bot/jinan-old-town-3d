@@ -49,6 +49,24 @@ function frame(r){
  }
  return [Math.max(w,d),Math.min(w,d),at]
 }
+// A small triangle fan at each hip produces a continuous sloping roof
+// through re-entrant corners, including both inner court perimeters.
+function tiledRoof(roof,mesh,tint,eave,h){
+ const [p,idx]=mesh
+ const top=i=>[p[i*3],eave+(h-eave)*p[i*3+2],p[i*3+1]]
+ for(let i=0;i<idx.length;i+=3){
+  const a=top(idx[i]),b=top(idx[i+1]),c=top(idx[i+2])
+  const dx=(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1])
+  const dz=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+  const angle=Math.round(Math.atan2(dx,dz)*10)/10,s=Math.sin(angle),k=Math.cos(angle)
+  const col=new T.Color(tint)
+  for(const [x,y,z] of [a,c,b]){
+   roof.p.push(x,y,z);roof.c.push(col.r,col.g,col.b)
+   roof.uv.push((x*k-z*s)/4,(x*s+z*k)/5)
+  }
+ }
+}
+export const shopEave=h=>h-Math.min(h*.25,2.2)
 export function buildingBatches(city){
  setSeed(2913)
  const walls=[0,1,2,3].map(()=>new Batch()),roof=new Batch(),trim=new Batch()
@@ -66,10 +84,14 @@ export function buildingBatches(city){
   const peaked=square&&t<2&&d>3&&d<26&&!flat
   const wall=annex?(flat?'#ada9a2':'#c48e75'):t===1?'#fff9ec':t===3?'#eef4f7':pick(facade)
   const tile=annex?(flat?'#998e83':'#9c6049'):t===1?pick(gray):t===0?pick([...gray,'#984f3c','#847874']):pick(modern)
-  const eave=peaked?h-Math.min(d*.245,h*.3):h-.36
+  const shop=city.roofs?.[index]
+  const eave=shop?shopEave(h):peaked?h-Math.min(d*.245,h*.3):h-.36
   walls[t].walls(poly,0,eave,wall,t===3?2.35:3.28)
   segments.push([t,walls[t].p.length/9,index])
-  if(peaked){
+  if(shop){
+   tiledRoof(roof,shop,tile,eave,h)
+   trim.walls(poly,eave-.27,eave+.025,'#513428')
+  }else if(peaked){
    const x=w*.5+.47,z=d*.5+.47,l=x-z*.72
    const a=p(-x,-z,eave),b=p(x,-z,eave),c=p(x,z,eave),v=p(-x,z,eave)
    const m=p(-l,0,h-.16),n=p(l,0,h-.16)
@@ -81,6 +103,20 @@ export function buildingBatches(city){
    trim.walls([[a[0],a[2],b[0],b[2],c[0],c[2],v[0],v[2]]],eave-.29,eave,'#433c36')
   }else{
    roof.cap(poly,h,tile)
+   // Inset roof and a light parapet with a darker drip edge.
+   if(t>1&&area>130){
+    trim.walls(poly,eave-.12,eave,'#716e64')
+    for(let i=0;i<r.length;i+=2){
+     const j=(i+2)%r.length
+     if(Math.hypot(r[j]-r[i],r[j+1]-r[i+1])<.9)continue
+     trim.solid(strip(r[i],r[i+1],r[j],r[j+1],.34),h-.17,h,'#aaa599','#ede7db')
+    }
+    if(square&&w>13&&d>9){
+     const a=Math.min(5,w*.15),b=Math.min(4,d*.14)
+     const deck=[p(-a,-b,0),p(a,-b,0),p(a,b,0),p(-a,b,0)].flatMap(q=>[q[0],q[2]])
+     trim.solid(deck,h-.11,h,'#847d6e','#999588')
+    }
+   }
    trim.walls(poly,eave,h,t<=1?'#514b45':'#d1cabc')
 
   }

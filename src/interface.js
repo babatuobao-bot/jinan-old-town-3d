@@ -1,11 +1,13 @@
-import {createIcons, Sun, Sunset, Moon, Image, MapPin, ChevronDown, Layers, Info, Maximize, Minimize, Plus, Minus, Box, LocateFixed, Ruler, Trees, Building2, Droplets, Play, Pause, Mouse, X} from 'lucide'
+import {catalogue} from './catalogue.js'
+import {sites} from './sites.js'
+import {createIcons, Search, ChevronLeft, ChevronRight, Sun, Sunset, Moon, Image, MapPin, ChevronDown, Layers, Info, Maximize, Minimize, Plus, Minus, Box, LocateFixed, Ruler, Trees, Building2, Droplets, Play, Pause, Mouse, X} from 'lucide'
 const $=id=>document.getElementById(id)
-const icons={Sun,Sunset,Moon,Image,MapPin,ChevronDown,Layers,Info,Maximize,Minimize,Plus,Minus,Box,LocateFixed,Ruler,Trees,Building2,Droplets,Play,Pause,Mouse,X}
+const icons={Search,ChevronLeft,ChevronRight,Sun,Sunset,Moon,Image,MapPin,ChevronDown,Layers,Info,Maximize,Minimize,Plus,Minus,Box,LocateFixed,Ruler,Trees,Building2,Droplets,Play,Pause,Mouse,X}
 function icon(el,name){
  el.innerHTML='<i data-lucide="'+name+'"></i>'
  createIcons({icons,root:el})
 }
-export function initUI({city,files,renderer,scene,camera},events){
+export function initUI({places,city,files,renderer,scene,camera},events){
  createIcons({icons})
  const close=()=>{
   $('times').hidden=$('choices').hidden=true
@@ -20,6 +22,7 @@ export function initUI({city,files,renderer,scene,camera},events){
   }
  }
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('header'))close()})
+ catalogue(places,{...events,close})
  const setTime=mode=>{
   close()
   const btn=$('lighting')
@@ -98,6 +101,7 @@ export function initUI({city,files,renderer,scene,camera},events){
   const text=value?'暂停巡游':'自动巡游'
   player.title=text;player.setAttribute('aria-label',text);player.querySelector('small').textContent=text
  },select(i,view){
+  $('name').classList.toggle('long',(view?.[0]?.length||0)>6)
   $('name').textContent=view?.[0]||'自由漫游'
   $('district').textContent=view?.[7]||'济南 · 明府城'
   $('photo').hidden=!view?.[8]
@@ -120,7 +124,8 @@ export function inspector({city,blocks,landmarks,camera,boundary},ray){
    lixia:['历下亭',9,'山东地方志 · 基座边长 4 米'],
    jiefang:['解放阁',30,'山东地方志 · 含 10 米台基，另有 34.1 米记载']
  }
- const heights={estate:'按小区五至六层估算',district:'按历史街区低层民居估算',reported:'公开报道尺寸',sheet:'据图则鸟瞰图估算',type:'按建筑类型估算',osm:'OSM 高度或楼层换算',cmab:'CMAB 模型估算',overture:'Overture 高度或楼层换算'}
+ for(const [id,s] of Object.entries(sites))info[id]=[s.label,s.height,s.description]
+ const heights={estate:'按小区五至六层估算',district:'按街区建筑尺度估算',reported:'公开报道尺寸',sheet:'据图则鸟瞰图估算',type:'按建筑类型估算',osm:'OSM 高度或楼层换算',cmab:'CMAB 模型估算',overture:'Overture 高度或楼层换算'}
  const sources={sheet:'保护图则推定',osm:'OpenStreetMap',cmab:'CMAB',overture:'Overture'}
  card.onclick=()=>{card.hidden=true}
  return function inspect(x,y){
@@ -133,7 +138,7 @@ export function inspector({city,blocks,landmarks,camera,boundary},ray){
   const [name,height,desc]=info[hit.object.parent.name]||[]
   if(name){
    card.firstElementChild.textContent=name
-   card.children[1].textContent=hit.object.parent.name==='wangfu'?'估算总高约 11.5 米':'建模高度 '+height+' 米'
+   card.children[1].textContent=hit.object.parent.name==='lotus'?'演示水柱高约 '+height+' 米':hit.object.parent.name==='wangfu'?'估算总高约 11.5 米':'建模高度 '+height+' 米'
    card.lastElementChild.textContent=desc
   }else{
    const entry=hit.object.userData.indexes.find(([t,end])=>end>hit.faceIndex)

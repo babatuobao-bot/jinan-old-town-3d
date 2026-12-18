@@ -19,7 +19,7 @@ assets=json.loads(re.search('<script[^>]+id="files"[^>]*>(.*?)</script>', html,r
 assert assets['outline']==json.loads(Path('data/old-town.geojson').read_text())
 assert gzip.decompress(base64.b64decode(assets['scene']))==Path('data/scene.json').read_bytes()
 assert all(base64.b64decode(photo['source'])==Path('data/photos',key+'.jpg').read_bytes() for key,photo in assets['photos'].items())
-assert len(assets['photos'])==6 and len(re.findall('data-scene="',html))>=8 and '@thumb' not in html
+assert len(assets['photos'])==len(list(Path('data/photos').glob('*.jpg'))) and len(re.findall('data-scene="',html))>=26 and '@thumb' not in html
 counts=json.loads(Path('audit/core.json').read_text())
 geometry=json.loads(Path('audit/geometry.json').read_text())
 assert sum(counts['height'].values())==sum(counts['footprint'].values())==counts['total']

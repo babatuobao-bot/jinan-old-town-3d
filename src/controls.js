@@ -1,3 +1,4 @@
+import {indexPlaces} from './catalogue.js'
 import * as T from 'three'
 import {photoAngle} from "./comparison.js"
 import {views,navigation,makeBoundary} from './navigation.js'
@@ -15,6 +16,7 @@ export function controls(ctx){
  const bare=url.has('clean')
  document.body.classList.toggle('clean',bare)
  $('licenses').textContent=ctx.files.licenses
+ ctx.places=indexPlaces(ctx.city)
  ctx.boundary=makeBoundary(ctx.city.navigationRing)
  const {inside,restrict}=ctx.boundary
  const inspect=inspector(ctx,new T.Raycaster())
@@ -25,8 +27,11 @@ export function controls(ctx){
  function preset(i){
   const a=views[i].slice(1,7)
   if(innerWidth/innerHeight<.95){
+   if(i===24)return [-30.34,50,2.78,22.35,5.5,-7.75]
+   if(i===8)return [-837.8,1048,1.82,13.95,11,82]
+   if(i===12)return [-96.4,231.8,1.78,9.6,13,175]
    if(i===0)return [631,-531,14,216,13,71]
-   if(i===5)return [50,175,0,Math.min(5550,2590*innerHeight/innerWidth),82,0]
+   if(i===5)return [116,236,0,Math.max(4080,3600*innerHeight/innerWidth),85,0]
    if(i===6)return [-155,-58,5.4,Math.max(74,64*innerHeight/innerWidth),19,14]
    if(i===7)return [-101,300,4,Math.max(31,33*innerHeight/innerWidth),19,53]
    a[3]*=1.38
@@ -56,6 +61,7 @@ export function controls(ctx){
   blocks.group.visible=$('building').checked
   if(!blocks.group.visible)$('sourceLayer').checked=false
   $('sourceKey').hidden=!$('sourceLayer').checked
+  blocks.shops.visible=blocks.group.visible&&!$('sourceLayer').checked
   blocks.sources($('sourceLayer').checked)
   renderer.shadowMap.needsUpdate=true
   dirty=true
@@ -84,7 +90,11 @@ export function controls(ctx){
   animation={from:p.slice(),to,start,ms,lift:Math.min(670,length*.52)}
   nextStop=start+ms+5400
  }
- function go(i,other,auto=false){
+ function go(i,other,auto=false,name){
+  if(i===-1&&name){
+   const row=ctx.places.find(r=>r.name===name)
+   if(row)i=row.id
+  }
   if(measuring)measure(false)
   select(i)
   move(i<0?other:preset(i),auto?2600:1400,auto)
@@ -215,7 +225,7 @@ export function controls(ctx){
   const v=pitch*RAD,h=theta*RAD
   target.set(x,y,z)
   camera.position.set(Math.sin(h)*Math.cos(v),Math.sin(v),Math.cos(h)*Math.cos(v)).multiplyScalar(r).add(target)
-  camera.near=Math.max(.55,r*.029);camera.updateProjectionMatrix();camera.lookAt(target);camera.updateMatrixWorld()
+  camera.near=Math.max(.12,r*.013);camera.updateProjectionMatrix();camera.lookAt(target);camera.updateMatrixWorld()
   scene.fog.density=.97/Math.max(1180,r*2.15)
   lake.uniforms.fogDensity.value=scene.fog.density
   if(air.updateShadows(target,r))renderer.shadowMap.needsUpdate=true

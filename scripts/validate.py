@@ -60,7 +60,7 @@ area,perimeter=geod.geometry_area_perimeter(graphic)
 assert abs(area-ring.area)<1 and abs(perimeter-ring.length)<.1
 refs={f['id']:f for f in json.load(open('data/osm.geojson'))['features']}
 omitted={}
-for osm_id in ['relation/11872584','relation/2616968','relation/5294364','relation/6159584','way/602807996','way/537049271','way/571558524','way/571558525','way/571558526','way/571558527']:
+for osm_id in ['way/40190301','way/40190302','way/591478174','way/443816415','relation/11872584','relation/2616968','relation/5294364','relation/6159584','way/602807996','way/537049271','way/571558524','way/571558525','way/571558526','way/571558527']:
  original=project(s.geometry.shape(refs[osm_id]['geometry']))
  omitted[osm_id]=round(original.difference(ring).area,3)
  assert ring.covers(original),osm_id
@@ -78,3 +78,28 @@ assert len(buildings)>1000 and np.all((h>0)&(h<310)) and len(d['roads'])>100
 assert not check['overlap_above_1m2'] and check['water_footprint_area_m2']<.01
 assert not check['trunks_in_building'] and not check['trunks_in_water']
 Path('audit/geometry.json').write_text(json.dumps(check,indent=2))
+
+# Check the published gazetteer and the independent roof triangulation, not
+# just their source polygons. These tolerances concern serialization only.
+features=json.load(open('data/places.geojson'))['features']
+assert len(features)==len(d['places'])
+points=s.points(np.array([item['geometry']['coordinates'] for item in features]))
+in_model=project(s.MultiPoint(points))
+err=np.linalg.norm(s.get_coordinates(in_model)-np.array([item[1:3] for item in d['places']]),axis=1)
+assert np.max(err)<.001
+for item,q in zip(features,d['places']):
+ assert item['properties']['name']==q[0] and item['properties']['source']==q[4]
+ assert q[4] in refs or q[4].split('/')[-1] in d['landmarks']
+ assert 5<=q[6]<=450
+errors=[]
+for k,(pos,idx) in d['roofs'].items():
+ p=np.reshape(pos,(-1,3));tri=np.reshape(idx,(-1,3))
+ assert np.isfinite(p).all() and np.all((p[:,2]>=0)&(p[:,2]<=1))
+ surfaces=s.polygons(p[tri,:2])
+ assert np.all(s.area(surfaces)>0)
+ errors.append(float(buildings[int(k)].symmetric_difference(s.union_all(surfaces)).area))
+assert max(errors)<.05,max(errors)
+Path('audit/index-checks.json').write_text(json.dumps({
+ 'positions':len(features),'max_roundtrip_error_m':round(float(err.max()),7),
+ 'pitched_roofs':len(errors),'max_roof_outline_difference_m2':round(max(errors),6)
+},indent=2)+'\n')

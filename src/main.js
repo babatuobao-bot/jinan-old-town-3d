@@ -1,6 +1,9 @@
+import {streetscape,streetTrees} from './paving.js'
+import {springs} from './springs.js'
 import * as T from 'three'
 import {architecture} from './architecture.js'
-import {makeLandmark} from './landmarks.js'
+import {decorateStreets} from './streets.js'
+import {Timber,makeLandmark} from './landmarks.js'
 import {landscape} from './landscape.js'
 import {sky,water,featherContext} from './atmosphere.js'
 import {controls} from './controls.js'
@@ -27,8 +30,15 @@ async function main(){
  const scene=new T.Scene()
  const camera=new T.PerspectiveCamera(42,1,1,20000)
  const air=sky(scene,bytes(files.sky).buffer,new Int16Array(bytes(files.hill).buffer))
- const {base,trees}=landscape(city,rgb,scene)
+ const garden={...city,trees:city.trees.slice()}
+ streetTrees(garden)
+ const {base,trees}=landscape(garden,rgb,scene)
+ const paving=new Timber()
+ streetscape(paving,city)
+ const boulevard=paving.build('boulevard')
+ scene.add(boulevard)
  const blocks=architecture(city,scene)
+ blocks.materials.push(boulevard.children[0].material)
  featherContext(scene)
  const landmarks={}
  for(const [id,[x,z,angle]] of Object.entries(city.landmarks)){
@@ -36,7 +46,13 @@ async function main(){
    group.position.set(x,.02,z);group.rotation.y=angle
    landmarks[id]=group;scene.add(group)
  }
+ const shops=new Timber()
+ decorateStreets(shops,city)
+ blocks.shops=shops.build('fronts')
+ blocks.materials.push(blocks.shops.children[0].material)
+ scene.add(blocks.shops)
  const lake=water(city,scene,renderer,base,air)
+ springs(scene,lake)
  delete files.sky;delete files.hill;delete files.scene;delete files.rgb
  const ctx={files,renderer,scene,camera,city,air,base,trees,blocks,landmarks,lake}
  controls(ctx)

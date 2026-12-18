@@ -2,24 +2,24 @@
   "counts": {
     "sheet polygons": 6,
     "sheet heights": 6,
-    "osm polygons": 2294,
-    "cmab heights": 1925,
-    "type heights": 3039,
-    "osm heights": 51,
+    "osm polygons": 2273,
+    "cmab heights": 1896,
+    "type heights": 2982,
+    "osm heights": 49,
     "estate heights": 9,
     "reported heights": 2,
-    "overture polygons": 2233,
-    "district heights": 41,
-    "cmab polygons": 540
+    "district heights": 84,
+    "overture polygons": 2228,
+    "cmab polygons": 521
   },
   "omissions": {
     "clipped": 90,
-    "landmark": 19,
-    "small height outlier": 113,
-    "duplicate": 5197
+    "landmark": 90,
+    "small height outlier": 103,
+    "duplicate": 5152
   },
-  "area_water_m2": 669284,
-  "trees": 18465,
-  "roads": 2151,
+  "area_water_m2": 669592,
+  "trees": 18435,
+  "roads": 2147,
   "osm_date": "2026-12-17T21:20:51Z"
 }

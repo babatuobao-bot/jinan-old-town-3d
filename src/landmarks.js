@@ -2,6 +2,7 @@
 // colour/texture atlas and are indexed into one draw call per landmark.
 import * as THREE from 'three'
 import {dacheng,wangfu,heritageAtlas} from './heritage.js'
+import {sites,siteMaps} from './sites.js'
 let heritageDay,heritageNight
 
 const pi = Math.PI
@@ -179,7 +180,7 @@ function getAtlas() {
   return atlas
 }
 
-class Timber {
+export class Timber {
   constructor(){
     this.vertices=[]
     this.colors=[]
@@ -416,9 +417,10 @@ class Timber {
       heritageDay=heritageAtlas(day,false)
       heritageNight=heritageAtlas(illumination,true)
     }
+    const [map,emissiveMap]=siteMaps(name,day,illumination)
     const mat=new THREE.MeshStandardMaterial({
-      vertexColors:true,map:historic?heritageDay||null:day,roughness:.8,side:THREE.DoubleSide,
-      emissiveMap:(historic?heritageNight:illumination)||null,emissive:WHITE,emissiveIntensity:0
+      vertexColors:true,map:historic?heritageDay||null:map,roughness:.8,side:THREE.DoubleSide,
+      emissiveMap:(historic?heritageNight:emissiveMap)||null,emissive:WHITE,emissiveIntensity:0
     })
     const mesh=new THREE.Mesh(geo,mat)
     mesh.castShadow=mesh.receiveShadow=true
@@ -664,7 +666,7 @@ function lixia(g){
 }
 
 export function makeLandmark(id){
-  const build={chaoran,jiefang,lixia,wangfu,dacheng}[id]
+  const build={chaoran,jiefang,lixia,wangfu,dacheng}[id]||sites[id]?.build
   if(!build)throw new Error('Unknown landmark '+id)
   const g=new Timber()
   build(g)

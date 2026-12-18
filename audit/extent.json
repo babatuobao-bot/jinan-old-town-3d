@@ -1,10 +1,14 @@
 {
-  "points": 152,
-  "area_m2": 3198792.788,
-  "geodesic_area_m2": 3198792.9,
-  "perimeter_m": 7226.231,
+  "points": 178,
+  "area_m2": 3501058.153,
+  "geodesic_area_m2": 3501058.082,
+  "perimeter_m": 8865.14,
   "roundtrip_max_m": 0.000672,
   "outside_m2": {
+    "way/40190301": 0.0,
+    "way/40190302": 0.0,
+    "way/591478174": 0.0,
+    "way/443816415": 0.0,
     "relation/11872584": 0.0,
     "relation/2616968": 0.0,
     "relation/5294364": 0.0,
@@ -17,8 +21,8 @@
     "way/571558527": 0.0
   },
   "counts": {
-    "total": 1429,
-    "trees": 7268,
-    "springs": 94
+    "total": 1492,
+    "trees": 8626,
+    "springs": 140
   }
 }

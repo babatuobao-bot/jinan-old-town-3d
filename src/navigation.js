@@ -8,17 +8,35 @@ export const views=[
  ['历下亭',131.2,-466,4.2,41,17,13,'大明湖景区 · 历下亭岛','lixia'],
  ['百花洲',-25,-95,4,215,35,209,'明府城 · 曲水亭街','baihua'],
  ['解放阁',798,805,12,115,18,-51,'护城河 · 东南角','jiefang'],
- ['古城全景',30,214,0,2820,75,0,'山东 · 济南',''],
+ ['古城全景',-18,315,0,4080,85,0,'山东 · 济南',''],
  ['大成殿',-158,-60,6.6,54,10,15.6,'明府城 · 济南府学文庙',''],
- ['王府池子',-102.3,299,4.45,26,8.5,70,'明府城 · 濯缨泉','wangfu']
+ ['王府池子',-102.3,299,4.45,26,8.5,70,'明府城 · 濯缨泉','wangfu'],
+ ['趵突泉',-837.6,1046.4,1.4,14,14,76,'趵突泉公园 · 三股泉眼','baotu'],
+ ['五龙潭',-846,426.51,2.5,23,8,73,'五龙潭公园 · 五龙迎客','wulong'],
+ ['黑虎泉',751.4,875.2,3.6,23,10,194,'南护城河 · 黑虎啸月','heihu'],
+ ['白石泉',808,844.9,1.2,15,27,16,'南护城河 · 解放阁南','baishi'],
+ ['起凤桥',-96.4,231.8,1.75,8.6,13,175,'明府城 · 起凤桥街',''],
+ ['宽厚里',731.2,757.2,4,21,12,57,'宽厚所街 · 东入口','kuanhou'],
+ ['恒隆广场',-90,744,18,305,20,-8,'泉城路商圈 · 恒隆广场','parc66'],
+ ['世茂国际广场',505,567,30,335,17,-151,'泉城路商圈 · 东段',''],
+ ['贵和购物中心',82,773,24,166,15,26,'泉城路商圈 · 天地坛街','guihe'],
+ ['泉城广场',-306.8,983.1,17,76,9,-83,'泉城广场 · 泉标','plaza'],
+ ['芙蓉街',-131.75,594,3.65,15,7,4,'明府城 · 芙蓉街南口','furong'],
+ ['荷花喷泉',18.9,942.9,5,95,22,-76,'泉城广场 · 东广场','lotus'],
+ ['文化长廊',70,944,4,127,17,-84,'泉城广场 · 东广场',''],
+ ['泉城路',-54,596,14,248,18,-101,'泉城路商圈 · 中段','quanlu'],
+ ['五龙潭水面',-912,540,2,140,39,32,'五龙潭公园 · 潭西精舍','wulonglake'],
+ ['宽厚所街',564,750,5,156,33,69,'宽厚里 · 金家大院与浙闽会馆',''],
+ ['曲水亭街',-30.34,50,2.78,22.35,5.5,-7.75,'明府城 · 曲水亭街','qushui'],
+ ['珍珠泉',9,325,2.15,26,16,176,'珍珠泉群 · 珍珠泉大院','zhenzhu']
 ]
 const clamp=T.MathUtils.clamp
 export function navigation({city,camera,boundary},go){
  const rim=city.navigationRing,{inside}=boundary
  const ctx=$('mini').getContext('2d')
  const basemap=paint(384,256)
- const mapScale=.128
- const cx=192,cz=128
+ const mapScale=.108
+ const cx=192,cz=110
  basemap.fillStyle='#1d2d2e';basemap.fillRect(0,0,384,256)
  basemap.translate(cx,cz);basemap.scale(mapScale,mapScale)
  function line(a){
@@ -46,30 +64,57 @@ export function navigation({city,camera,boundary},go){
   const b=document.createElement('button')
   b.className='pin'+(spring?' spring':'');b.textContent=text.split(';')[0]
   b.hidden=true
-  b.onclick=()=>go(idx,[x,z,0,110,45,0])
+  b.onclick=()=>go(idx,[x,z,0,95,62,0],false,text.split(';')[0])
   $('pins').append(b)
   markers.push({pos:new T.Vector3(x,y,z),b,idx,spring})
  }
  add('超然楼',635,-534,51.7,0);add('历下亭',131,-466,9,2)
  add('大明湖',-195,-587,1,1);add('百花洲',-25,-100,1,3);add('解放阁',798,805,30,4)
  add('大成殿',-159.56,-64.79,13.86,6);add('王府池子',-104.6,299.62,11.54,7)
+ for(const i of [8,9,10,13,17,18,14,15,16,11,12,19,20,21,24,25]){
+  const [name,x,z,y]=views[i]
+  add(name,x,z,Math.max(3,y*1.9),i)
+ }
  for(const [name,x,z] of city.springs){
   if(!inside(x,z))continue
   add(name,x,z,1,-1,true)
  }
+ const focus=document.createElement('div')
+ focus.className='focusPoint';focus.hidden=true;$('pins').append(focus)
  const v=new T.Vector3()
  return (p,current)=>{
   const [x,z,y,r,a,b]=p
   const theta=b*Math.PI/180
-  const bottom=innerHeight-(innerHeight<540?114:innerWidth<760?185:220)
+  const overview=current===5&&r>2060
+  $('coverage').toggleAttribute('hidden',!overview)
+  document.body.classList.toggle('overview',overview)
+  if(overview){
+   const path=['M-4,-4H'+(innerWidth+4)+'V'+(innerHeight+4)+'H-4Z']
+   for(let i=0;i<rim.length;i+=2){
+    v.set(rim[i],.5,rim[i+1]).project(camera)
+    path.push((i?'L':'M')+((v.x+1)*innerWidth*.5).toFixed(1)+','+((1-v.y)*innerHeight*.5).toFixed(1))
+   }
+   $('perimeter').setAttribute('d',path.join('')+'Z')
+  }
+  const bottom=overview?innerHeight-(innerWidth<760?115:143):innerHeight-(innerHeight<540?114:innerWidth<760?185:220)
   const drawn=[]
+  const selected=views[current]?.[9]
+  focus.hidden=true
+  if(selected&&$('labels').checked){
+   v.set(selected[0],.5,selected[1]).project(camera)
+   if(v.z>0&&v.z<1){
+    const a=(v.x+1)*innerWidth*.5,c=(1-v.y)*innerHeight*.5
+    focus.style.left=a+'px';focus.style.top=c+'px';focus.hidden=false
+    drawn.push([a,c-35])
+   }
+  }
   for(const {pos,b:button,idx,spring} of markers){
    if((spring?!$('springs').checked:(!$('labels').checked||idx===current))||r<64&&!spring){
     button.hidden=true;continue
    }
    v.copy(pos).project(camera)
    const px=(v.x+1)*innerWidth*.5,py=(1-v.y)*innerHeight*.5-24
-   const hide=v.z<0||v.z>1||py<(innerWidth<760?88:111)||py>(px>innerWidth*.62?innerHeight-116:bottom)||px<55||px>innerWidth-100||
+   const hide=v.z<0||v.z>1||py<(overview?48:innerWidth<760?88:111)||py>(px>innerWidth*.62?innerHeight-116:bottom)||px<48||px>innerWidth-87||
        drawn.some(([sx,sy])=>Math.abs(px-sx)<110&&Math.abs(py-sy)<64)
    button.hidden=hide
    if(!hide){button.style.left=px+'px';button.style.top=py+'px';drawn.push([px,py])}
@@ -110,7 +155,7 @@ export function makeBoundary(rim){
  function restrict(p){
   const q=nearest(p[0],p[1])
   if(q){p[0]=q[0];p[1]=q[1]}
-  p[3]=clamp(p[3],23,Math.max(2890,2660*innerHeight/innerWidth));p[4]=clamp(p[4],5.5,89.98)
+  p[3]=clamp(p[3],5,Math.max(4400,3690*innerHeight/innerWidth));p[4]=clamp(p[4],5.5,89.98)
   return p
  }
  return {inside,restrict}

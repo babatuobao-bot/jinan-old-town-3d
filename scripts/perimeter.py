@@ -10,7 +10,7 @@ from shapely.geometry.polygon import orient
 MOAT = [-580886007,-1135328917,-1135328918,-31781499,-193052945,580886008]
 NORTH = [-1135328929,-683692541,-217853195,-566266159,-566266149,
          -658496145,-658496142,-582958327,-217853196]
-AREAS = ['relation/11872584','relation/5294364','way/537049271',
+AREAS = ['way/40190301','way/40190302','way/591478174','relation/11872584','relation/5294364','way/537049271',
          'way/571558524','way/571558525','way/571558526','way/571558527']
 
 def boundary(osm,local,projection):
@@ -42,7 +42,7 @@ def boundary(osm,local,projection):
  geographic=orient(s.Polygon(np.round(np.column_stack([lon,lat]),8)),sign=1)
  assert geographic.is_valid
  feature=dict(type='Feature',geometry=s.geometry.mapping(geographic),
-   properties=dict(name='济南明府城与护城河游览范围',purpose='导航与覆盖核查，非法定界线',
+   properties=dict(name='济南明府城、护城河、趵突泉、五龙潭及泉城广场游览范围',purpose='导航与覆盖核查，非法定界线',
     area_m2=round(outline.area,2),perimeter_m=round(outline.length,2),
     source='© OpenStreetMap contributors',license='https://opendatacommons.org/licenses/odbl/1-0/',
     osm_timestamp=osm['timestamp']))

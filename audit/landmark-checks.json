@@ -23,5 +23,170 @@
     "height": 11.539999961853027,
     "triangles": 7700,
     "degenerate": 0
+  },
+  "qushui": {
+    "height": 19.959999084472656,
+    "triangles": 17592,
+    "degenerate": 0
+  },
+  "zhenzhu": {
+    "height": 7.400000095367432,
+    "triangles": 9336,
+    "degenerate": 0
+  },
+  "wusan": {
+    "height": 8.213000297546387,
+    "triangles": 2568,
+    "degenerate": 0
+  },
+  "huanbo": {
+    "height": 10.949999809265137,
+    "triangles": 4196,
+    "degenerate": 0
+  },
+  "tianxin": {
+    "height": 7.840000152587891,
+    "triangles": 3072,
+    "degenerate": 0
+  },
+  "jiuqu": {
+    "height": 8.520000457763672,
+    "triangles": 3072,
+    "degenerate": 0
+  },
+  "canglang": {
+    "height": 6.849999904632568,
+    "triangles": 4988,
+    "degenerate": 0
+  },
+  "yuexia": {
+    "height": 7.21999979019165,
+    "triangles": 2556,
+    "degenerate": 0
+  },
+  "yigan": {
+    "height": 5.440000057220459,
+    "triangles": 2496,
+    "degenerate": 0
+  },
+  "jiunv": {
+    "height": 8.079000473022461,
+    "triangles": 3286,
+    "degenerate": 0
+  },
+  "tingxian": {
+    "height": 6.264999866485596,
+    "triangles": 2684,
+    "degenerate": 0
+  },
+  "yuanyang": {
+    "height": 7.269999980926514,
+    "triangles": 7652,
+    "degenerate": 0
+  },
+  "huibo": {
+    "height": 13.600000381469727,
+    "triangles": 11048,
+    "degenerate": 0
+  },
+  "mingchang": {
+    "height": 12.01904010772705,
+    "triangles": 8068,
+    "degenerate": 0
+  },
+  "shuixiang": {
+    "height": 5.329999923706055,
+    "triangles": 2520,
+    "degenerate": 0
+  },
+  "huishan": {
+    "height": 8.652999877929688,
+    "triangles": 2688,
+    "degenerate": 0
+  },
+  "youran": {
+    "height": 6.64300012588501,
+    "triangles": 3140,
+    "degenerate": 0
+  },
+  "haoran": {
+    "height": 6.26200008392334,
+    "triangles": 2872,
+    "degenerate": 0
+  },
+  "jiulong": {
+    "height": 9.260000228881836,
+    "triangles": 7314,
+    "degenerate": 0
+  },
+  "yuhan": {
+    "height": 5.63100004196167,
+    "triangles": 2132,
+    "degenerate": 0
+  },
+  "quanbiao": {
+    "height": 38.11000061035156,
+    "triangles": 12622,
+    "degenerate": 0
+  },
+  "lotus": {
+    "height": 8.5,
+    "triangles": 17784,
+    "degenerate": 0
+  },
+  "gallery": {
+    "height": 16,
+    "triangles": 22540,
+    "degenerate": 0
+  },
+  "baotu": {
+    "height": 12.350000381469727,
+    "triangles": 26538,
+    "degenerate": 0
+  },
+  "wulong": {
+    "height": 6.119999885559082,
+    "triangles": 11070,
+    "degenerate": 0
+  },
+  "heihu": {
+    "height": 11.260000228881836,
+    "triangles": 24402,
+    "degenerate": 0
+  },
+  "baishi": {
+    "height": 2.200000047683716,
+    "triangles": 8417,
+    "degenerate": 0
+  },
+  "qifeng": {
+    "height": 5.099999904632568,
+    "triangles": 16014,
+    "degenerate": 0
+  },
+  "henglong": {
+    "height": 44.999996185302734,
+    "triangles": 8144,
+    "degenerate": 0
+  },
+  "guihe": {
+    "height": 60,
+    "triangles": 9852,
+    "degenerate": 0
+  },
+  "shimao": {
+    "height": 74,
+    "triangles": 13454,
+    "degenerate": 0
+  },
+  "kuanhou": {
+    "height": 9.199999809265137,
+    "triangles": 4152,
+    "degenerate": 0
+  },
+  "furong": {
+    "height": 8.199999809265137,
+    "triangles": 4946,
+    "degenerate": 0
   }
 }

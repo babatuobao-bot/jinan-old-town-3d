@@ -1,9 +1,10 @@
+import {sites} from '../src/sites.js'
 import {makeLandmark} from '../src/landmarks.js'
 import * as T from 'three'
 import {writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const data={}
-for(const [id,height] of Object.entries({chaoran:51.7,lixia:9,jiefang:30,dacheng:13.86,wangfu:11.54})){
+for(const [id,height] of Object.entries({chaoran:51.7,lixia:9,jiefang:30,dacheng:13.86,wangfu:11.54,...Object.fromEntries(Object.entries(sites).map(([k,v])=>[k,v.height]))})){
  const group=makeLandmark(id)
  const g=group.children[0].geometry
  for(const a of Object.values(g.attributes))assert(a.array.every(Number.isFinite))
@@ -18,6 +19,7 @@ for(const [id,height] of Object.entries({chaoran:51.7,lixia:9,jiefang:30,dacheng
  }
  const bounds=new T.Box3().setFromObject(group)
  data[id]={height:bounds.max.y-bounds.min.y,triangles:idx.length/3,degenerate}
+ if(degenerate)console.error(id,degenerate)
  assert.equal(degenerate,0)
  assert(Math.abs(bounds.min.y)<1e-5&&Math.abs(bounds.max.y-height)<1e-5)
 }
@@ -29,7 +31,8 @@ import {makeBoundary,views} from '../src/navigation.js'
 import {readFileSync} from 'node:fs'
 const city=JSON.parse(readFileSync('data/scene.json','utf8'))
 const {inside,restrict}=makeBoundary(city.navigationRing)
-for(const [,x,z] of views)assert(inside(x,z))
+for(const [name,x,z] of [...views,...city.places])assert(inside(x,z),name)
+for(const name of ['趵突泉','五龙潭','白石泉','黑虎泉','起凤桥','泉城路','宽厚里','济南恒隆广场','贵和购物中心','世茂国际广场','金家大院','浙闽会馆','曲水亭街','芙蓉街','珍珠泉'])assert(city.places.some(p=>p[0]===name),name)
 for(const [x,z] of Object.values(city.landmarks))assert(inside(x,z))
 globalThis.innerWidth=1440
 globalThis.innerHeight=900
@@ -87,3 +90,36 @@ assert(bottoms.every(v=>v===0))
 const check={scope:'including background',buildings:count,triangles,maxHeightError_m:maxError,grounded:bottoms.filter(v=>v===0).length}
 console.log(check)
 writeFileSync('audit/roof-heights.json',JSON.stringify(check,null,2))
+
+// Verify every searchable destination in the same order the app registers it.
+import {indexPlaces} from '../src/catalogue.js'
+import {decorateStreets} from '../src/streets.js'
+import {streetscape} from '../src/paving.js'
+import {Timber} from '../src/landmarks.js'
+const points=indexPlaces(city)
+const review={views:points.length,modeled:0,streetGeometry:{}}
+for(const place of points){
+ const [,x,z,y,r,pitch,theta]=views[place.id]
+ assert([x,z,y,r,pitch,theta].every(Number.isFinite))
+ assert(inside(x,z),place.name)
+ assert(r>=5&&pitch>0&&pitch<=90,place.name)
+ if(place.model)review.modeled++
+}
+assert.equal(review.modeled,Object.keys(city.landmarks).length)
+for(const [name,make] of Object.entries({buildings:decorateStreets,square:streetscape})){
+ const part=new Timber()
+ make(part,city)
+ assert(part.vertices.every(Number.isFinite)&&part.uv.every(Number.isFinite))
+ assert(part.index.every(i=>i<part.vertices.length/3))
+ const [a,b,c]=[0,1,2].map(()=>new T.Vector3())
+ let zeros=0
+ for(let i=0;i<part.index.length;i+=3){
+  a.fromArray(part.vertices,part.index[i]*3)
+  b.fromArray(part.vertices,part.index[i+1]*3)
+  c.fromArray(part.vertices,part.index[i+2]*3)
+  if(b.sub(a).cross(c.sub(a)).length()<=2e-8)zeros++
+ }
+ assert.equal(zeros,0)
+ review.streetGeometry[name]={triangles:part.index.length/3,degenerate:zeros}
+}
+writeFileSync('audit/scene-checks.json',JSON.stringify(review,null,2)+'\n')

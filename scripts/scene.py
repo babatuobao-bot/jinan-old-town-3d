@@ -1,4 +1,5 @@
 """Generate local metric geometry. All polygon rings retain their holes."""
+import subprocess
 import json,math,random,re
 from perimeter import boundary
 from heritage import lowrise,historic_heights
@@ -45,13 +46,29 @@ for id,lon,lat,angle,regions in [
  city['landmarks'][id]=[x,z,angle]
  for region in regions:
   landmarks.append(s.affinity.translate(s.affinity.rotate(box(*region),-angle,origin=(0,0),use_radians=True),x,z))
+sites=json.loads(subprocess.check_output(['node','--input-type=module','-e',
+ "import {sites} from './src/sites.js';console.log(JSON.stringify(sites))"]))
+replace={'way/558231760','way/931219706','way/603453278'}
+ponds=[]
+for key,site in sites.items():
+ x,z,angle=(site[k] for k in ('x','z','angle'))
+ city['landmarks'][key]=[x,z,angle]
+ def world(g):return s.affinity.translate(s.affinity.rotate(g,-angle,origin=(0,0),use_radians=True),x,z)
+ landmarks.extend(world(box(*r)) for r in site['regions'])
+ if 'water' in site:ponds.append(world(s.Polygon(site['water'])))
+ replace.update('way/'+str(i) for i in site.get('remove',[]))
 land=s.union_all(landmarks)
 dormitory=None
-water=[];river=[];streets=[];streetAxes=[];build=[];parks=[]
+water=ponds;river=[];streets=[];streetAxes=[];build=[];parks=[]
 widths=dict(footway=1.85,path=1.5,steps=2.5,pedestrian=4.2,service=3.6,residential=5.4,living_street=3,cycleway=2.2,unclassified=5,tertiary=10,primary=18,secondary=13,trunk=20,trunk_link=6,primary_link=6,secondary_link=6)
 for f in osm['features']:
  p=f['properties'];g=local(shape(f['geometry']))
  if g.is_empty or not bounds.intersects(g):continue
+ if f['id'] in replace:continue
+ if f['id']=='way/443816415':kuanhou=g
+ if f['id']=='way/40190304':furong=g
+ if f['id']=='way/591478174':city['paving'].extend(polygons(g))
+ if p.get('location')=='underground' or (p.get('building') and str(p.get('layer','')).startswith('-')):continue
  if f.get('id')=='way/571698833':dormitory=g
  if p.get('natural')=='spring' and g.geom_type=='Point' and p.get('name'):
   city['springs'].append([p['name'],round(g.x,2),round(g.y,2)])
@@ -164,13 +181,30 @@ for g,h,c,name,src in build:
   if h>9:
    h=(4.8 if g.area<110 else 7.2);ht='district'
   trad=True
+ # An Overture outline joins multiple courts behind the canal. At 21 m
+ # this default extrusion obscures the historic church in the 2011 view.
+ if src=='overture' and ht=='type' and g.contains(Point(-12,32)):
+  h=5.8;ht='district';trad=True
  if name=='汇波楼':h=16;ht='type'
  if c=='apartments' or h>25 or g.area>2000:trad=False
  style=1 if trad else 3 if h>70 or c in ('commercial','hotel','Business','retail','office') else 2 if h>11 else 0
+ district=''
+ if kuanhou.contains(center) and src=='osm' and (name or g.area<2200):
+  style=1;district='kuanhou'
+  if ht!='osm':
+   h={'浙闽会馆':9.4,'大戏台':10.5,'舜帝庙':7.2,'金家大院':6.2}.get(name,11.8 if g.area>1000 else 9.2)
+   ht='district'
+ elif g.distance(furong)<5 and g.area<1000 and z<597:
+  style=1;district='furong'
+  if ht in ('type','cmab','district'):h=8.6 if g.area>140 else 5.4;ht='district'
+ # Approximate the open courts, preserving the recorded outer perimeter.
+ if district=='kuanhou' and name in ('金家大院','浙闽会馆'):
+  court=g.buffer(-min(8,5.1 if name=='金家大院' else 8),join_style=2)
+  if court.area>30:g=g.difference(court)
  if h<2:h=3;ht='type'
  for k in keys(g):cover.setdefault(k,[]).append(len(accepted))
  accepted.append(g)
- city['buildings'].append([poly(g),round(h,2),style,src,ht,name or ''])
+ city['buildings'].append([poly(g),round(h,2),style,src,ht,name or '',district])
  counts[src+' polygons']+=1;counts[ht+' heights']+=1
 print(counts,skips,flush=True)
 # Tree positions from canopy maxima, masked against open lanes, buildings, and water.
@@ -193,6 +227,9 @@ for i in np.argsort(-field[iy,ix]):
  city['trees'].append([round(x,1),round(z,1),int(chm[iy[i],ix[i]])])
 print('trees',len(city['trees']))
 report=dict(counts=counts,omissions=skips,area_water_m2=round(lake.area),trees=len(city['trees']),roads=len(city['roads']),osm_date=osm['timestamp'])
+from places import catalogue,roofs
+roofs(city)
+catalogue(osm,local,city,sites,project)
 Path('data/scene.json').write_text(json.dumps(city,ensure_ascii=False,separators=(',',':')))
 Path('audit/data.json').write_text(json.dumps(report,indent=2))
 print(report)
