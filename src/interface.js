@@ -101,6 +101,30 @@ export function initUI({places,city,files,renderer,scene,camera},events){
   const text=value?'暂停巡游':'自动巡游'
   player.title=text;player.setAttribute('aria-label',text);player.querySelector('small').textContent=text
  },select(i,view){
+  const rows=places.filter(p=>p.id===i)
+  const row=i===26?places.find(p=>p.name==='宽厚里'):rows.find(p=>p.name===view?.[0])||rows.find(p=>p.model)||rows[0]
+  $('basis').hidden=!row
+  $('basis').onclick=()=>{
+   if(!row)return
+   events.stop();close()
+   const {record:r,origin,name,category}=row
+   const links=$('citations')
+   $('spot').textContent=name
+   $('method').textContent=category+'　·　'+r.kind
+   $('evidenceText').textContent=r.detail+(r.offset?' 模型锚点与原索引相差约 '+r.offset+' 米。':'')
+   links.replaceChildren()
+   const add=(text,url)=>{
+    if(!/^https?:\/\//.test(url))return
+    const a=document.createElement('a')
+    a.href=url;a.textContent=text+'　↗';a.target='_blank';a.rel='noopener noreferrer'
+    links.append(a)
+   }
+   for(const [j,url] of (r.photos||[]).entries())add('实拍参考 '+(j+1)+(r.plate==null?'':' · 原图集序号 '+(r.plate+1)),url)
+   for(const [j,url] of (r.sources||[]).entries())add('资料 '+(j+1),url)
+   if(r.original&&!r.original.startsWith('model/'))add('OpenStreetMap','https://www.openstreetmap.org/'+r.original)
+   if(!links.children.length)add('项目核对记录','https://github.com/babatuobao-bot/jinan-old-town-3d/tree/main/audit')
+   $('evidence').showModal()
+  }
   $('name').classList.toggle('long',(view?.[0]?.length||0)>6)
   $('name').textContent=view?.[0]||'自由漫游'
   $('district').textContent=view?.[7]||'济南 · 明府城'
@@ -124,7 +148,7 @@ export function inspector({city,blocks,landmarks,camera,boundary},ray){
    lixia:['历下亭',9,'山东地方志 · 基座边长 4 米'],
    jiefang:['解放阁',30,'山东地方志 · 含 10 米台基，另有 34.1 米记载']
  }
- for(const [id,s] of Object.entries(sites))info[id]=[s.label,s.height,s.description]
+ for(const [id,s] of Object.entries(sites))info[id]=[s.label,Number(s.height.toFixed(2)),s.description]
  const heights={estate:'按小区五至六层估算',district:'按街区建筑尺度估算',reported:'公开报道尺寸',sheet:'据图则鸟瞰图估算',type:'按建筑类型估算',osm:'OSM 高度或楼层换算',cmab:'CMAB 模型估算',overture:'Overture 高度或楼层换算'}
  const sources={sheet:'保护图则推定',osm:'OpenStreetMap',cmab:'CMAB',overture:'Overture'}
  card.onclick=()=>{card.hidden=true}

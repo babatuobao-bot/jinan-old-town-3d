@@ -73,7 +73,7 @@
 <button id="details" class="glass" title="关闭建筑信息" hidden><strong></strong><span></span><small></small></button>
 <main>
  <div class="caption">
-  <div class="kicker"><i data-lucide="map-pin"></i><span id="district"></span></div>
+  <div class="kicker"><i data-lucide="map-pin"></i><span id="district"></span><button id="basis" aria-haspopup="dialog" title="查看模型依据与照片来源" hidden><i data-lucide="info"></i>建模依据</button></div>
   <div class="headline">
    <h1 id="name">超然楼</h1>
    <button id="photo" class="glass"><i data-lucide="image"></i>实景对照</button>
@@ -107,6 +107,16 @@
   <button data-scene="3"><img alt="" src="@thumb3"><span>百花洲</span></button>
   <button data-scene="6"><img alt="" src="@thumb6"><span>大成殿</span></button>
   <button data-scene="22"><img alt="" src="@thumb22"><span>五龙潭水面</span></button>
+  <button data-scene="26"><img alt="" src="@thumb26"><span>宽厚里内街</span></button>
+  <button data-scene="27"><img alt="" src="@thumb27"><span>陈冕状元府</span></button>
+  <button data-scene="28"><img alt="" src="@thumb28"><span>尊经阁</span></button>
+  <button data-scene="29"><img alt="" src="@thumb29"><span>白石桥</span></button>
+  <button data-scene="30"><img alt="" src="@thumb30"><span>北极阁</span></button>
+  <button data-scene="31"><img alt="" src="@thumb31"><span>张家大院</span></button>
+  <button data-scene="32"><img alt="" src="@thumb32"><span>湖畔雨荷</span></button>
+  <button data-scene="33"><img alt="" src="@thumb33"><span>爱荷泉</span></button>
+  <button data-scene="34"><img alt="" src="@thumb34"><span>观澜亭</span></button>
+  <button data-scene="35"><img alt="" src="@thumb35"><span>金菊巷</span></button>
   <button data-scene="5"><img alt="" src="@thumb5"><span>古城全景</span></button>
  </div>
  <button id="next" class="turn" title="下一组景点" aria-label="下一组景点"><i data-lucide="chevron-right"></i></button>
@@ -121,12 +131,20 @@
  <span id="hint"><i data-lucide="mouse"></i>拖动旋转　右键平移　滚轮缩放　点选建筑查看高度</span>
  <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span> · Overture Maps</span>
 </footer>
+<dialog id="evidence" aria-labelledby="spot">
+ <div class="dialogTitle"><h2 id="spot"></h2><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>
+ <div class="contents"><span id="method"></span><p id="evidenceText"></p>
+ <div id="citations"></div>
+ <p class="fine">场景按米建模。实拍参考可能是局部、同院、周边或历史照片。细部和植物含估计。查看外部原始资料需要联网。</p></div>
+</dialog>
 <dialog id="guidebook" aria-labelledby="indexTitle">
  <div class="dialogTitle"><h2 id="indexTitle">景点索引</h2><span id="total" aria-live="polite"></span><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>
  <label class="find"><i data-lucide="search"></i><input type="search" autofocus id="query" placeholder="搜索泉池、街巷、古迹或商圈" aria-label="搜索地点" autocomplete="off"></label>
  <div id="categories" aria-label="地点分类"></div>
+ <div class="filters"><select id="work" aria-label="建模方式"><option value="">全部建模方式</option></select>
+ <label><input type="checkbox" id="verified"> 有实拍资料</label></div>
  <div id="places"></div><p id="empty" hidden>没有找到匹配地点，请换个关键词或选择「全部」。</p>
- <div class="indexNote">地图定位按公开坐标取景。地标模型可点选查看建模说明。</div>
+ <div class="indexNote">选中地点后，点击「建模依据」可查看细节说明和原始资料。</div>
 </dialog>
 <dialog id="guide">
  <div class="dialogTitle"><h2>漫游说明</h2><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>

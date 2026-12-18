@@ -46,18 +46,23 @@ for id,lon,lat,angle,regions in [
  city['landmarks'][id]=[x,z,angle]
  for region in regions:
   landmarks.append(s.affinity.translate(s.affinity.rotate(box(*region),-angle,origin=(0,0),use_radians=True),x,z))
+from paths import export_crossings
+export_crossings(osm,local)
 sites=json.loads(subprocess.check_output(['node','--input-type=module','-e',
  "import {sites} from './src/sites.js';console.log(JSON.stringify(sites))"]))
 replace={'way/558231760','way/931219706','way/603453278'}
-ponds=[]
+customBridges={i for site in sites.values() for i in site.get('axis',[])}
+ponds=[];inner_wells=[]
 for key,site in sites.items():
  x,z,angle=(site[k] for k in ('x','z','angle'))
  city['landmarks'][key]=[x,z,angle]
  def world(g):return s.affinity.translate(s.affinity.rotate(g,-angle,origin=(0,0),use_radians=True),x,z)
  landmarks.extend(world(box(*r)) for r in site['regions'])
+ if site.get('court'):inner_wells.append(s.Point(x,z).buffer(2.65,quad_segs=1).envelope)
  if 'water' in site:ponds.append(world(s.Polygon(site['water'])))
  replace.update('way/'+str(i) for i in site.get('remove',[]))
 land=s.union_all(landmarks)
+courtyards=s.union_all(inner_wells)
 dormitory=None
 water=ponds;river=[];streets=[];streetAxes=[];build=[];parks=[]
 widths=dict(footway=1.85,path=1.5,steps=2.5,pedestrian=4.2,service=3.6,residential=5.4,living_street=3,cycleway=2.2,unclassified=5,tertiary=10,primary=18,secondary=13,trunk=20,trunk_link=6,primary_link=6,secondary_link=6)
@@ -92,14 +97,18 @@ for f in osm['features']:
  if road not in widths or p.get('tunnel') or str(p.get('layer','')).startswith('-'):continue
  if g.area>0:city['paving'].extend(polygons(g));continue
  w=min(35,number(p,'width',number(p,'lanes',0)*3.35 or (widths[road]*(.57 if p.get('oneway')=='yes' and widths[road]>10 else 1))))
+ if p.get('name')=='金菊巷':w=1.8 # Tourism Commission mean width, audit/districts.md
  typ=0 if road in ('path','footway','steps','cycleway') else 1 if road in ('pedestrian','living_street') else (3 if w>8 else 2)
  for line in parts(g,'LineString'):
   if line.length<0.5:continue
-  city['roads'].append([typ,round(w,2),int(p.get('bridge')=='yes'),flat(line)])
+  city['roads'].append([typ,round(w,2),int(p.get('bridge')=='yes' and p['osm_id'] not in customBridges),flat(line),p['osm_id']])
   streets.append(line.buffer(w*.48,quad_segs=2))
   if w>2:streetAxes.append(line.buffer(w*.24,quad_segs=2))
-lake=s.union_all(water+river,grid_size=.025).simplify(.17)
-city['water']=polygons(lake)
+# Preserve sub-metre well openings. Applying the lake simplification and
+# filtering to these rings used to remove even the entire water surface.
+wet=s.union_all(water+river,grid_size=.01)
+lake=s.MultiPolygon([p if p.area<40 else p.simplify(.17) for p in parts(wet)])
+city['water']=[poly(p) for p in parts(lake) if p.area>.012]
 scene_water=lake.buffer(.22,quad_segs=1)
 natural=s.union_all(parks)
 for shape_ in [lake,scene_water,natural,land]:s.prepare(shape_)
@@ -136,6 +145,7 @@ for g,h,c,name,src in build:
  cut=[]
  if land.intersects(g):cut.append(land)
  if scene_water.intersects(g):cut.append(scene_water)
+ if courtyards.intersects(g):cut.append(courtyards)
  if src!='osm':
   for i in axes.query(g,predicate='intersects'):cut.append(streetAxes[i])
  overlaps={i for k in keys(g) for i in cover.get(k,[])}
@@ -230,6 +240,12 @@ report=dict(counts=counts,omissions=skips,area_water_m2=round(lake.area),trees=l
 from places import catalogue,roofs
 roofs(city)
 catalogue(osm,local,city,sites,project)
+from districts import fieldwork
+fieldwork(city,osm,local,sites,accepted,lake,land,parts,polygons)
+from cameras import frame
+frame(city,accepted,sites)
+from ledger import report as write_report
+write_report(city)
 Path('data/scene.json').write_text(json.dumps(city,ensure_ascii=False,separators=(',',':')))
 Path('audit/data.json').write_text(json.dumps(report,indent=2))
 print(report)

@@ -9,6 +9,9 @@ import {sky,water,featherContext} from './atmosphere.js'
 import {controls} from './controls.js'
 
 const $=id=>document.getElementById(id)
+import {paving as pavedRoutes,greenery,elevations,lamps} from './lanes.js'
+import {surfaces} from './surfaces.js'
+import {nightMarket} from './bazaar.js'
 async function main(){
  const files=JSON.parse($('files').textContent)
  $('files').remove()
@@ -33,6 +36,8 @@ async function main(){
  const garden={...city,trees:city.trees.slice()}
  streetTrees(garden)
  const {base,trees}=landscape(garden,rgb,scene)
+ pavedRoutes(city,scene)
+ greenery(city,trees)
  const paving=new Timber()
  streetscape(paving,city)
  const boulevard=paving.build('boulevard')
@@ -50,7 +55,17 @@ async function main(){
  decorateStreets(shops,city)
  blocks.shops=shops.build('fronts')
  blocks.materials.push(blocks.shops.children[0].material)
+ const market=new Timber()
+ nightMarket(market)
+ const booths=market.build('bazaar')
+ blocks.materials.push(booths.children[0].material)
+ blocks.shops.add(booths)
+ const facades=elevations(city)
+ blocks.shops.add(facades)
+ blocks.materials.push(facades.children[0].material)
  scene.add(blocks.shops)
+ lamps(city,scene,blocks.materials)
+ surfaces(scene,city)
  const lake=water(city,scene,renderer,base,air)
  springs(scene,lake)
  delete files.sky;delete files.hill;delete files.scene;delete files.rgb

@@ -2,19 +2,18 @@
   "scope": "inside navigation boundary, footprint outer-ring centroids",
   "height": {
     "sheet": 6,
-    "cmab": 321,
-    "type": 1070,
+    "cmab": 283,
+    "type": 981,
     "estate": 9,
-    "reported": 2,
-    "district": 84
+    "district": 75
   },
   "footprint": {
     "sheet": 6,
-    "osm": 611,
-    "overture": 662,
-    "cmab": 213
+    "osm": 526,
+    "overture": 629,
+    "cmab": 193
   },
-  "total": 1492,
-  "trees": 8626,
+  "total": 1354,
+  "trees": 8527,
   "springs": 140
 }

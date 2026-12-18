@@ -1,7 +1,7 @@
 {
   "scope": "including background",
-  "buildings": 5028,
-  "triangles": 356327,
+  "buildings": 4889,
+  "triangles": 351101,
   "maxHeightError_m": 0.0000018310546892053026,
-  "grounded": 5028
+  "grounded": 4889
 }

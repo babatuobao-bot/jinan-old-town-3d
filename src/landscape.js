@@ -111,9 +111,11 @@ function ground(city,satellite,scene){
 }
 function shoreline(city,scene){
  const pools=['qushui','baotu','wulong','heihu','baishi','qifeng'].map(key=>sites[key])
+ for(const site of Object.values(sites))if(site.water&&!pools.includes(site))pools.push(site)
  const bank=(x,z)=>pools.some(p=>{
   const dx=x-p.x,dz=z-p.z,c=Math.cos(p.angle),s=Math.sin(p.angle)
   const u=dx*c-dz*s,v=dx*s+dz*c
+  if(p.water&&!p.regions.length&&p.water.some(([a,b])=>Math.hypot(a-u,b-v)<1.8))return true
   return p.regions.some(([a,b,r,t])=>u>=a&&u<=r&&v>=b&&v<=t)
  })
  const rim=new Batch()
@@ -143,6 +145,15 @@ function shoreline(city,scene){
   if(bank((r[i]+r[j])/2,(r[i+1]+r[j+1])/2))continue
   const v=strip(r[i],r[i+1],r[j],r[j+1],.85)
   rim.solid(v,.01,.46,'#7e7667','#aba08b')
+ }
+ // At the Beixi inlet lay individual coping blocks along the mapped bends.
+ for(const [x,z,a,b] of [[7.25,-136.8,15.3,-136.91],[7.35,-134.68,15.2,-134.78],
+  [7.25,-136.8,7.55,-138.9],[7.55,-138.9,9.07,-139.82],[7.35,-134.68,7.49,-131.22]]){
+  const dx=a-x,dz=b-z,n=Math.ceil(Math.hypot(dx,dz)/.9)
+  for(let i=0;i<n;i++){
+   const k=i/n,t=(i+.983)/n
+   rim.solid(strip(x+dx*k,z+dz*k,x+dx*t,z+dz*t,.927),.434,.575+.012*Math.cos(i),'#817666',i%3?'#b4a889':'#c6bbac')
+  }
  }
  scene.add(rim.mesh())
 }
@@ -227,6 +238,10 @@ export function landscape(city,satellite,scene){
  shoreline(city,scene)
  setSeed(31018)
  const trees=new T.Group()
+ for(const s of Object.values(sites))for(const [x,z,h] of s.plants||[]){
+  const a=Math.cos(s.angle),b=Math.sin(s.angle)
+  city.trees.push([s.x+x*a+z*b,s.z+z*a-x*b,h])
+ }
  treetops(city,trees)
  willows(trees)
  scene.add(trees)

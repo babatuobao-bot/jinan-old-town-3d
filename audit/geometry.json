@@ -2,6 +2,8 @@
   "scope": "including background",
   "invalid_buildings": 0,
   "invalid_water": 0,
+  "custom_basins": 81,
+  "minimum_basin_coverage": 0.975529,
   "overlap_max_m2": 0.1191,
   "overlap_above_1m2": 0,
   "water_footprint_area_m2": 0.0,
@@ -11,12 +13,11 @@
   "max_height": 259.0,
   "sources": {
     "sheet": 6,
-    "cmab": 1896,
-    "type": 2982,
+    "cmab": 1857,
+    "type": 2893,
     "osm": 49,
     "estate": 9,
-    "reported": 2,
-    "district": 84
+    "district": 75
   },
   "distances_m": {
     "chaoran_jiefang": [
@@ -62,12 +63,12 @@
   },
   "wangfu": {
     "area_m2": 112.7,
-    "shore_m": 0.553,
+    "shore_m": 0.555,
     "overlap_m2": 0.0
   },
   "dacheng": {
     "area_m2": 665.789,
-    "shore_m": 65.312,
+    "shore_m": 65.322,
     "overlap_m2": 0.0
   }
 }

@@ -78,7 +78,7 @@ export function sky(scene,raw,elev){
  function light(mode){
   last=mode
   const [fog,tint,solar,power,fill,intensity,x,y,z]=[
-   ['#c4dfe6','#fffdf8','#ffedcc',3.18,'#d0eaff',1.63,.18,.72,.95],
+   ['#c4dfe6','#fffdf8','#ffefda',3.48,'#d2e8ff',1.45,.447,.82,.86],
    ['#f5c89c','#d89993','#ffab60',2.8,'#ccb8c8',1.56,-.9,.31,.5],
    ['#304664','#22345a','#9cb9ed',.65,'#829bcc',.72,.5,.68,.3]
   ][mode]
@@ -122,9 +122,12 @@ export function water(city,scene,renderer,base,sky){
     vec3 reflected=texture2D(reflection,clamp(coord+diff,.001,.999)).rgb;
     vec3 n=normalize(vec3(waves.x*.18,1.,waves.y*.18));
     float spec=pow(max(0.,dot(n,normalize(v+sunDir))),510.);
-    float f=.15+.65*pow(1.-abs(dot(n,v)),3.);
+    float f=.172+.72*pow(1.-abs(dot(n,v)),3.);
     float shade=.87+.14*waves.x+.13*waves.y+.19*texture2D(noise,uv*.00014).x;
-    vec3 c=mix(base*shade,reflected,clamp(f+.08,.18,.94))+sunCol*spec*1.2;
+    vec2 flow=uv*.0023+t*.015;
+    float shallows=texture2D(noise,flow).r*.29+texture2D(noise,uv*.00034).b*.65;
+    vec3 dye=mix(vec3(.51,.74,.83),vec3(1.34,1.27,1.10),shallows);
+    vec3 c=mix(base*dye*shade,reflected,clamp(f+.08,.18,.94))+sunCol*spec*1.2;
     vec2 edge=min(world.xz-vec2(-1750.,-1425.),vec2(1340.,1750.)-world.xz);
     c=mix(fogColor,c,exp(-pow(dist*fogDensity,2.))*smoothstep(0.,325.,min(edge.x,edge.y)));
     gl_FragColor=vec4(c,1.);

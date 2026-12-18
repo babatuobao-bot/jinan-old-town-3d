@@ -55,13 +55,13 @@ def catalogue(osm,local,city,sites,projection):
   dist=min(410,max(82 if cat in ['名泉','桥渡'] else 108,4*g.area**.5,190 if cat=='商圈' else 0))
   if n=='泉城路' and src!='way/189023843':continue
   add(n,x,z,cat,src,alias,dist,h,3e5 if p.get('natural')=='spring' else g.area+g.length)
- aliases={'起凤桥':'起风桥 起鳳橋 起风桥街','黑虎泉':'黑虎啸月 黑虎嘯月','济南恒隆广场':'恒隆广场 恒隆商场 Parc 66','五龙喷泉':'五龙潭公园 五龙迎客','宽厚里':'宽厚里坊 世茂宽厚里 世贸宽厚里 宽厚所街','世茂国际广场':'世贸国际广场 世贸 世茂广场','贵和购物中心':'贵和商厦 鲁能贵和洲际酒店','王府池子':'濯缨泉 濯缨池','大成殿':'济南府学文庙 孔庙','泉标':'泉城广场泉标 泉字雕塑'}
+ aliases={'爱荷泉':'泉亭池 爱荷亭','天镜泉':'天净泉','济南韩美林艺术馆':'济南剧院 一馆一院','起凤桥':'起风桥 起鳳橋 起风桥街','黑虎泉':'黑虎啸月 黑虎嘯月','济南恒隆广场':'恒隆广场 恒隆商场 Parc 66','五龙喷泉':'五龙潭公园 五龙迎客','宽厚里':'宽厚里坊 世茂宽厚里 世贸宽厚里 宽厚所街','世茂国际广场':'世贸国际广场 世贸 世茂广场','贵和购物中心':'贵和商厦 鲁能贵和洲际酒店','王府池子':'濯缨泉 濯缨池','大成殿':'济南府学文庙 孔庙','泉标':'泉城广场泉标 泉字雕塑'}
  for key,(x,z,angle) in city['landmarks'].items():
   st=sites.get(key,{})
   n=st.get('label') or dict(chaoran='超然楼',lixia='历下亭',jiefang='解放阁',wangfu='王府池子',dacheng='大成殿')[key]
   n={'lotus':'荷花喷泉','kuanhou':'宽厚里','furong':'芙蓉街','quanbiao':'泉标'}.get(key,n)
-  cat=dict(heihu='名泉',baotu='名泉',baishi='名泉',wangfu='名泉',wulong='胜迹',kuanhou='商圈',furong='街巷',qifeng='桥渡',henglong='商圈',guihe='商圈',shimao='商圈',quanbiao='园林',lotus='园林',gallery='园林').get(key)
-  old=next((k for k in seen if k[0]==n),None)
+  cat=dict(jiefang='胜迹',heihu='名泉',baotu='名泉',baishi='名泉',wangfu='名泉',wulong='胜迹',kuanhou='商圈',furong='街巷',qifeng='桥渡',henglong='商圈',guihe='商圈',shimao='商圈',quanbiao='园林',lotus='园林',gallery='园林').get(key)
+  old=max((k for k in seen if k[0]==n),key=lambda k:seen[k][-1],default=None)
   cat=cat or (old[1] if old else '胜迹')
   alias=aliases.get(n,'')
   for match in list(seen):

@@ -17,7 +17,7 @@ def make(browser,width,height,**args):
  p.locator('#loading').wait_for(state='detached')
  p.wait_for_timeout(350)
  assert p.locator('#city').evaluate('c=>!!c.getContext("webgl2")')
- assert p.locator('#rail img').evaluate_all('imgs=>imgs.length===26&&imgs.every(i=>i.naturalWidth>0)')
+ assert p.locator('#rail img').evaluate_all('imgs=>imgs.length===36&&imgs.every(i=>i.naturalWidth>0)')
  return p
 with sync_playwright() as pw:
  b=pw.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader'])
@@ -34,7 +34,7 @@ with sync_playwright() as pw:
  snap(p,'details')
  p.keyboard.press('Escape')
  assert p.is_hidden('#details')
- for i in range(26):
+ for i in range(36):
   click(f'[data-scene="{i}"]');wait(300)
   title=p.inner_text('#name')
   print(i,title,flush=True)
@@ -45,7 +45,7 @@ with sync_playwright() as pw:
    p.mouse.click(720,450);wait(140)
    assert p.is_visible('#details') and ('13.86' if i==6 else '11.5') in p.inner_text('#details')
    p.keyboard.press('Escape')
-  if i in (8,9,10,11,12,13,14,15,16,17,18,19,23,24,25):snap(p,'site'+str(i))
+  if i>=26 or i in (8,9,10,11,12,13,14,15,16,17,18,19,23,24,25):snap(p,'site'+str(i))
   if i in (0,1,2,3,4,7,8,9,10,11,13,14,16,17,18,19,21,22,24,25):
    click('#photo')
    p.wait_for_function('()=>document.getElementById("reference").naturalWidth>600&&document.getElementById("render").naturalWidth>600')
@@ -65,6 +65,24 @@ with sync_playwright() as pw:
  assert n==len(json.load(open('data/scene.json'))['places'])
  report['catalogue']=n
  snap(p,'catalogue')
+ totals=json.load(open('audit/places.json'))
+ p.check('#verified')
+ assert p.locator('#places button').count()==totals['with_photo_references']
+ p.uncheck('#verified')
+ for method,count in totals['methods'].items():
+  p.select_option('#work',method)
+  assert p.locator('#places button').count()==count
+ p.select_option('#work','')
+ p.fill('#query','玉带桥')
+ p.press('#query','Enter');wait(250)
+ assert p.is_hidden('#guidebook') and p.inner_text('#name')=='玉带桥'
+ click('#basis')
+ assert '玉带桥' in p.inner_text('#spot') and '独立模型' in p.inner_text('#method')
+ assert p.locator('#citations a').count()>=1
+ snap(p,'evidence')
+ p.keyboard.press('Escape')
+ click('#explore')
+ report['filters_and_references']=True
  p.locator('#categories button',has_text='地标').click()
  assert p.locator('#places button').count()==len(json.load(open('data/scene.json'))['landmarks'])
  p.locator('#categories button',has_text='商圈').click()
@@ -162,11 +180,11 @@ with sync_playwright() as pw:
  p.tap('#lighting');p.tap('[data-time="2"]')
  p.tap('#photo');p.wait_for_timeout(200);snap(p,'mobile-photo')
  p.tap('#compare [data-close]')
- for i in [4,5,6,7,8,10,12,13,0]:
+ for i in [4,5,6,7,8,10,12,13,26,32,33,34,35,0]:
   p.tap(f'[data-scene="{i}"]');p.wait_for_timeout(180)
   assert p.inner_text('#name')==report['views'][i]
   if i==5:snap(p,'mobile-full')
-  if i in (6,7,8,10,12,13):snap(p,'mobile-'+str(i))
+  if i in (6,7,8,10,12,13,26,32,33,34,35):snap(p,'mobile-'+str(i))
  p.tap('#layers');p.tap('#springs');p.tap('#layers')
  session=p.context.new_cdp_session(p)
  def touch(kind,points):

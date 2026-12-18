@@ -1,0 +1,196 @@
+// Additional streets share three ground batches. All dimensions here are metres.
+// Curbs, windows and plants remain separate from the source footprint polygons.
+import * as T from 'three'
+import {Batch,paint,texture,rand,setSeed,strip,ringArea} from './geometry.js'
+import {Timber} from './landmarks.js'
+import {shopEave} from './architecture.js'
+const {sin,cos,PI,hypot}=Math
+function coursing(road){
+ const c=paint(512)
+ c.fillStyle=road?'#787774':'#837e76';c.fillRect(0,0,512,512)
+ if(!road)for(let j=0;j<8;j++)for(let i=-1;i<4;i++){
+  const v=190+rand()*32,x=128*i+(j%2)*64
+  c.fillStyle='rgb('+v+','+v+','+(v-4)+')'
+  c.fillRect(x+1,j*64+1,126,62)
+  c.fillStyle='#f2efe9';c.fillRect(x+2,j*64+1,124,1)
+  c.fillStyle='#a9a59d';c.fillRect(x+1,j*64+3,1,58)
+ }
+ const p=c.getImageData(0,0,512,512)
+ for(let j=0;j<p.data.length;j+=4){
+  const v=(rand()-.5)*(road?62:31)
+  for(let i=0;i<3;i++)p.data[i+j]+=v
+ }
+ c.putImageData(p,0,0)
+ const map=texture(c,true)
+ return new T.MeshStandardMaterial({map,bumpMap:map,bumpScale:road?.019:.024,roughness:road?.86:.69,side:T.DoubleSide,vertexColors:true})
+}
+export function paving(city,scene){
+ setSeed(574)
+ const stone=new Batch(),asphalt=new Batch(),edge=new Batch()
+ for(const area of city.courts){
+  stone.cap(area,.055,0xe8ded1,3.2)
+  for(const p of area)for(let i=0;i<p.length;i+=2){
+   const j=(i+2)%p.length
+   if(hypot(p[j]-p[i],p[j+1]-p[i+1])>.4)edge.solid(strip(p[i],p[i+1],p[j],p[j+1],.31),.016,.089,0x9c968b,0xbab4a3)
+  }
+ }
+ for(const [minor,w,s,p] of city.lanes){
+  const road=minor?stone:asphalt
+  for(let i=2;i<p.length;i+=2){
+   const x=p[i-2],z=p[i-1],dx=p[i]-x,dz=p[i+1]-z,l=hypot(dx,dz)
+   if(l<.06)continue
+   const point=(u,v,h)=>[x+(u*dx-v*dz)/l,h,z+(u*dz+v*dx)/l]
+   const paint=(mesh,a,b,c,d,y,col,scale=4)=>{
+    mesh.quad(point(a,c,y),point(a,d,y),point(b,d,y),point(b,c,y),col,(d-c)/scale,(b-a)/scale)
+   }
+   const y=minor?.067:.043,r=w/2
+   paint(road,-.037,l+.036,-r,r,y,minor?[0xc9c3ba,0xe2d7c2,0xc2bfbc][s]:0xe7eaed,minor?3.6:4.9)
+   if(l<.65)continue
+   for(const side of [-1,1]){
+    const a=point(0,side*(r+.07),0),b=point(l,side*(r+.07),0)
+    edge.solid(strip(a[0],a[2],b[0],b[2],minor?.155:.26),.007,minor?.113:.156,0x837b6b,minor?0xb4afa6:0xcac5b8)
+    if(!minor){
+     const d1=side*(r+.11),d2=side*(r+1.42)
+     paint(stone,0,l,Math.min(d1,d2),Math.max(d1,d2),.121,0xc9beb0)
+     if(w>=8)paint(edge,0,l,r*side-side*.32-.06,r*side-side*.32+.06,.063,0xe6e3d5)
+    }else if(l>3){
+     for(let a=3;a<l-.55;a+=11){
+      const pos=side*(r-.22)
+      paint(edge,a,a+.46,pos-.116,pos+.116,.084,0x59544c)
+      for(let k=0;k<6;k++)paint(edge,a+.072*k,a+.072*k+.027,pos-.108,pos+.108,.094,0x9d9789)
+     }
+    }
+   }
+   if(!minor&&w>6)for(let a=.19;a<l-.3;a+=5.85)paint(edge,a,Math.min(a+2.8,l),-.075,.075,.073,0xf3e4ac)
+  }
+ }
+ scene.add(stone.mesh(coursing(false),false),asphalt.mesh(coursing(true),false),edge.mesh(undefined,false))
+}
+function wall(g,w,h,style,seed){
+ const shop=style===1,publicHall=style===3,brick=style===2
+ const oak=publicHall?0x7d3825:shop?0x664332:0x564039,light=0xded4bf,slate=0x66635e
+ const n=Math.max(1,Math.min(11,Math.round(w/(shop?3.3:4.05))))
+ const b=w/n,lo=Math.min(h*.32,.76),step=Math.min(h,3.86)
+ const door=seed%n
+ g.box(0,lo/2,.064,w,lo,.136,0x8d887d,2)
+ g.box(0,lo,.107,w,.086,.235,slate)
+ g.box(0,h-.145,.147,w,.24,.39,oak)
+ g.quad([-w/2,h-.164,.53],[w/2,h-.164,.53],[w/2,h+.09,.02],[-w/2,h+.09,.02],0x797a79,1,0,0,1,.22)
+ for(let i=0;i<n;i++){
+  const a=b*(i+.5)-w*.5
+  // Recess on a masonry field, a projecting jamb and a narrow stone sill.
+  const entrance=i===door||shop,top=step-(shop?.97:.54)
+  const bottom=entrance?.18:lo+.31
+  const span=Math.min(b-.34,shop?3.6:publicHall?2.9:entrance?1.8:1.59)
+  g.panel(a,(h+lo)*.5,.04,b+.009,h-lo,brick?0x968d83:publicHall?0xe2d9cc:0xece7de,brick?2:0)
+  g.box(a,(top+bottom)*.5,.087,span+.17,top-bottom+.18,.134,oak)
+  g.panel(a,(top+bottom)*.5,.163,span,top-bottom,0xfff6e9,entrance?3:6)
+  g.box(a,bottom-.065,.191,span+.31,.135,entrance?.52:.23,light)
+  if(entrance){
+   g.box(a,top+.187,.253,span+.37,.211,.61,oak)
+   if(shop){
+    g.box(a,top+.422,.159,span-.05,.61,.32,oak)
+    g.panel(a,top+.424,.325,span*.83,.497,0xfff2e0,[10,11,12,15][(i+seed)%4])
+    const u=a-b*.39
+    if(i%2===0){
+     g.pillar(u,.41,top-.435,.61,.181,0xc1381d,.181,8,14)
+     g.pillar(u,.41,top-.474,.07,.12,0xdeb355)
+    }
+   }else if(!publicHall){
+    g.box(a,top+.391,.235,span+.7,.38,.856,0x56585a,1,span+.64,.18)
+    for(const sign of [-1,1])g.box(a+sign*(span/2+.14),top/2+.06,.193,.129,top-.11,.136,brick?oak:0x85352c)
+   }
+  }
+  if(h>4.85){
+   g.panel(a,(step+h)*.5,.067,b*.75,h-step-.55,0xfaf2e6,6)
+   g.box(a,step+.204,.136,b*.8,.121,.29,oak)
+  }
+  if(shop||publicHall)g.box(a-b*.5,h*.5,.135,.145,h,.21,oak)
+ }
+}
+export function elevations(city){
+ const g=new Timber()
+ for(const [index,j,style] of city.fronts){
+  const [poly,height]=city.buildings[index],p=poly[0],k=(j+2)%p.length
+  const x=(p[j]+p[k])/2,z=(p[j+1]+p[k+1])/2
+  const dx=p[k]-p[j],dz=p[k+1]-p[j+1],w=hypot(dx,dz)
+  const a=-Math.atan2(dz,dx)+(ringArea(p)>0?PI:0)
+  const h=city.roofs[index]?shopEave(height):Math.min(height-.42,height*.834)
+  if(h<2.28)continue
+  g.local(x,z,a,()=>{
+   if(style===4){
+    const span=Math.min(3.94,w*.73),head=Math.min(3.64,h*.66)
+    g.box(0,.223,0,w,.446,.29,0x8b8175,2)
+    g.box(0,head,.44,span+1.24,.27,1.16,0xb3ac9f)
+    g.box(0,head/2,.19,span,head,.21,0x364849)
+    for(let j=0;j<4;j++){
+     const u=(j-1.5)*span/4
+     g.box(u,head/2,.332,span/4-.064,head-.24,.055,0x67818b)
+    }
+    if(w>9)for(let k=0;k<Math.ceil(w/6);k++)g.box((k+.5)*w/Math.ceil(w/6)-w/2,h*.5,.068,.117,h,.25,0xc2bbad)
+   }else wall(g,w,h,style,index+j)
+  })
+ }
+ return g.build('fronts')
+}
+function replicate(group,model,poses,materials,cast=true){
+ if(!poses.length)return
+ const base=model.build('avenue').children[0]
+ const mesh=new T.InstancedMesh(base.geometry,base.material,poses.length)
+ const mat=new T.Matrix4()
+ poses.forEach(([x,z,a=0,s=1],i)=>mesh.setMatrixAt(i,mat.makeRotationY(a).scale(new T.Vector3(s,s,s)).setPosition(x,0,z)))
+ mesh.castShadow=cast;mesh.receiveShadow=true
+ mesh.computeBoundingSphere()
+ group.add(mesh)
+ if(materials)materials.push(base.material)
+}
+export function lamps(city,scene,materials){
+ for(const kind of [0,1]){
+  const g=new Timber(),h=kind?3.2:6.36,iron=0x484239
+  g.pillar(0,0,0,.592,.155,iron,.126,6)
+  g.pillar(0,0,.57,h-.57,.087,iron,.057,6)
+  if(kind){
+   g.box(0,h,0,.424,.096,.424,iron)
+   g.box(0,h+.286,0,.31,.516,.31,0xffe6b7,13)
+   for(let i=0;i<4;i++)g.box(.154*(i%2?1:-1),h+.284,.154*(i>1?1:-1),.032,.51,.032,iron)
+   g.box(0,h+.68,0,.593,.27,.593,iron,0,.121,.121)
+   g.pillar(0,0,h+.815,.13,.043,0xab874e)
+  }else{
+   g.box(.592,h,0,1.26,.108,.121,iron)
+   g.box(1.19,h-.071,0,.55,.123,.3,0xffedd1,13)
+  }
+  replicate(scene,g,city.fixtures.filter(v=>v[3]===kind).map(([x,z,a])=>[x,z,a]),materials)
+ }
+}
+export function greenery(city,group){
+ setSeed(877)
+ const shrub=new Timber()
+ // Branching clumps along actual garden polygons.
+ for(let k=0;k<23;k++){
+  const a=2.4*k,x=.177*Math.sqrt(k)*cos(a),z=.177*Math.sqrt(k)*sin(a)
+  const r=.18+rand()*.31,h=(1.34-.028*k)*(.84+rand()*.29)
+  const col=[0x637637,0x79823f,0x63803d,0x8b9647,0x738a41][k%5]
+  shrub.pillar(x,z,.02,h*.73,.119,col,r,6)
+  shrub.pillar(x,z,h*.73,h*.28,r,col,.06,6)
+ }
+ replicate(group,shrub,city.shrubs.map(([x,z])=>[x,z,rand()*6.28,rand()*.49+.59]))
+ const lush=new Batch()
+ for(const [x,z] of city.lotusBeds){
+  const r=.147+rand()*.234,a=rand()*PI*2,y=.203+rand()*.08
+  const f=(u,d)=>[x+r*d*cos(a+u),y+.036*d*(.28+cos(u)),z+r*d*sin(a+u)]
+  const c=new T.Color().setHSL(.205+rand()*.056,.39+rand()*.15,.32+rand()*.13,T.SRGBColorSpace)
+  for(let i=0;i<6;i++){
+   const u=i*.972
+   lush.quad(f(0,.005),f(u,1),f(u+.486,1),f(u+.972,1),c,1,1,.71)
+  }
+  if(rand()<.093){
+   const h=.485+rand()*.23
+   lush.solid(strip(x-.012,z,x+.012,z,.019),.18,h,0x7b893e)
+   for(let i=0;i<9;i++){
+    const u=i*.698,pt=(a,b,d)=>[x+d*cos(a),h+b,z+d*sin(a)]
+    lush.quad(pt(u-.31,.041,.052),pt(u,0,.017),pt(u+.31,.041,.052),pt(u,.149,.137),i%2?0xeb9ca0:0xfae5e1)
+   }
+  }
+ }
+ group.add(lush.mesh(undefined,false))
+}

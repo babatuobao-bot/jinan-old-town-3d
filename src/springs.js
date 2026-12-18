@@ -39,24 +39,29 @@ export function springs(scene,water){
     #include <colorspace_fragment>
    }`
  })
- for(const id of ['baotu','baishi','wulong','heihu','zhenzhu']){
-  const loc=sites[id],position=[],motion=[],grain=[]
+ // Springs within other water bodies retain their own location and viewpoint.
+ const outlets={nanPearl:{x:595.54,z:874.74,angle:0,jets:[
+  {x:-.19,z:.1,height:.026,radius:.127},{x:.3,z:-.21,height:.02,radius:.091},
+  {x:.62,z:.17,height:.024,radius:.117},{x:-.68,z:-.4,height:.019,radius:.068}]},
+  huiWell:{x:-98.52,z:298.6,angle:0,jets:[{x:0,z:0,height:.068,radius:.292}]}}
+ for(const id of [...Object.keys(outlets),'baishi','wulong','heihu','zhenzhu',...Object.keys(sites).filter(id=>sites[id].jets)]){
+  const loc=outlets[id]||sites[id],position=[],motion=[],grain=[]
   function emit(x,y,z,dx,dy,dz,t,size,a,phase=rand()){
    position.push(x,y,z);motion.push(dx,dy,dz,t);grain.push(phase,size,a)
   }
   function bubble(x,z,h,r){
-   for(let i=0;i<1150;i++){
+   for(let i=0;i<(h<.16&&r<.32?165:1150);i++){
     const f=Math.sqrt(rand()),a=rand()*Math.PI*2,R=f*r*(.55+rand()*.6)
     const rise=h*(.9+rand()*.48)*(1-f*.74)
-    emit(x+R*.51*Math.cos(a),.202,z+R*.51*Math.sin(a),R*Math.cos(a),-.017,R*Math.sin(a),2*Math.sqrt(rise/4.905),.022+.06*rand(),.3+rand()*.26)
+    emit(x+R*.51*Math.cos(a),.202,z+R*.51*Math.sin(a),R*Math.cos(a),-.017,R*Math.sin(a),2*Math.sqrt(rise/4.905),(.022+.06*rand())*(id==='nanPearl'?.33:1),.3+rand()*.26)
    }
    for(let j=0;j<4;j++)for(let i=0;i<190;i++){
     const a=rand()*Math.PI*2,L=r*(1.2+rand()*.1),u=Math.sin(a)*L,v=Math.cos(a)*L
-    emit(x+u*.55,.208,z+v*.55,u*1.57,0,v*1.57,2.75,.034+rand()*.061,-1,j*.25+.02*rand())
+    emit(x+u*.55,.208,z+v*.55,u*1.57,0,v*1.57,2.75,(.034+rand()*.061)*(id==='nanPearl'?.24:1),-1,j*.25+.02*rand())
    }
   }
   if(id==='zhenzhu')for(let i=0;i<7;i++)bubble(rand()*7,rand()*5-2,.018,.08+rand()*.08)
-  if(id==='baotu')for(const v of loc.jets)bubble(v.x,v.z,v.height,v.radius)
+  if(loc.jets)for(const v of loc.jets)bubble(v.x,v.z,v.height,v.radius)
   if(id==='baishi'){bubble(1.3,1.55,.053,.36);bubble(-2.4,-.45,.07,.25)}
   if(id==='wulong'||id==='heihu'){
    const dragon=id==='wulong'

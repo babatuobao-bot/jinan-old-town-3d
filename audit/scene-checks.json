@@ -1,9 +1,14 @@
 {
   "views": 605,
-  "modeled": 38,
+  "modeled": 288,
+  "frontageTriangles": 193338,
   "streetGeometry": {
+    "market": {
+      "triangles": 35256,
+      "degenerate": 0
+    },
     "buildings": {
-      "triangles": 125776,
+      "triangles": 122726,
       "degenerate": 0
     },
     "square": {

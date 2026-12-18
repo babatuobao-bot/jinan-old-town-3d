@@ -1,8 +1,9 @@
+import {sites} from './sites.js'
 import {views} from './navigation.js'
 const $=id=>document.getElementById(id)
 const normalize=n=>n.toLowerCase().replace(/[\s·（）()，、。]/g,'').replaceAll('起风','起凤').replace('恒隆购物中心','恒隆广场')
 
-// Keep the extended viewpoints separate from the 26-stop guided tour.
+// Keep the extended viewpoints separate from the 36-stop guided tour.
 // The dictionary is generated from the same clipped geometry as the minimap.
 export function indexPlaces(city){
  const byName=new Map(views.map(([n],i)=>[n,i]))
@@ -21,31 +22,37 @@ export function indexPlaces(city){
   yuhan:[-486.86,-323.16,2.53,17,15,-24.3],tianxin:[250.6,-479.63,3.53,20,15,95.7]
  }
  for(const [name,x,z,category,origin,alt,distance,y] of city.places){
+  const record=city.features[data.length]
   const model=origin.startsWith('model/')
   let id=redirect[name]??byName.get(name)
-  let type='地图定位'
+  let type=record.kind
   if(id===undefined){
    const pitch=model?18:category==='名泉'?66:category==='商圈'?50:57
    const a=city.landmarks[origin.slice(6)]
    const angle=model?a[2]*180/Math.PI+14:-17
    id=views.length
-   views.push([name,...(poses[origin.slice(6)]||[x,z,y,distance,pitch,angle]),category+' · '+(model?'地标模型':'地图定位'),''])
-  }else type='精选视角'
-  if(model)type='地标模型'
+   views.push([name,...(record.view||sites[origin.slice(6)]?.view||poses[origin.slice(6)]||[x,z,y,distance,pitch,angle]),category+' · '+type,''])
+   views[id][4]=Math.max(5,views[id][4])
+  }
   if(type==='地图定位')views[id][9]=[x,z]
-  data.push({name,category,model,id,type,match:normalize(name+' '+alt),img:views[id][8]})
+  data.push({record,origin,name,category,model,id,type,match:normalize(name+' '+alt),img:views[id][8]})
  }
  return data
 }
 
 export function catalogue(data,events){
  const menu=$('guidebook'),field=$('query'),rail=$('rail'),results=$('places')
+ const filterBy=$('work'),photos=$('verified')
+ for(const level of ['独立模型','轮廓建模','街巷建模','水岸园林','共用场景','地图定位']){
+  const count=data.filter(p=>p.type===level).length
+  if(count)filterBy.add(new Option(level+'  ·  '+count,level))
+ }
  let category='全部',shown=[]
  const choose=row=>{menu.close();events.go(row.id)}
  function update(){
   const q=normalize(field.value)
-  const score=r=>(q?(normalize(r.name)===q?200:normalize(r.name).startsWith(q)?85:normalize(r.name).includes(q)?45:0):0)+(r.img?20:0)+(r.model?8:0)+(r.type==='精选视角'?4:0)
-  shown=data.filter(r=>(category==='全部'||(category==='地标'?r.model:r.category===category))&&r.match.includes(q)).sort((a,b)=>score(b)-score(a)||a.id-b.id)
+  const score=r=>(q?(normalize(r.name)===q?200:normalize(r.name).startsWith(q)?85:normalize(r.name).includes(q)?45:0):0)+(r.img?20:0)+(r.model?8:0)+(r.record.photos?.length?4:0)
+  shown=data.filter(r=>(category==='全部'||(category==='地标'?r.model:r.category===category))&&(!filterBy.value||r.type===filterBy.value)&&(!photos.checked||r.record.photos?.length)&&r.match.includes(q)).sort((a,b)=>score(b)-score(a)||a.id-b.id)
   $('total').textContent=shown.length+' 处'
   $('empty').hidden=!!shown.length
   results.replaceChildren()
@@ -55,7 +62,7 @@ export function catalogue(data,events){
    b.type='button';b.dataset.place=r.name
    kind.textContent=r.category
    title.textContent=r.name
-   tag.textContent=r.type+(r.img?' · 实拍':'')
+   tag.textContent=r.type+(r.img?' · 对照':r.record.photos?.length?' · 有图':'')
    if(r.model)b.className='model'
    b.append(kind,title,tag)
    b.onclick=()=>choose(r)
@@ -73,14 +80,14 @@ export function catalogue(data,events){
  }
  $('explore').onclick=()=>{
   events.stop();events.close()
-  field.value='';filter('全部')
+  field.value=filterBy.value='';photos.checked=false;filter('全部')
   menu.showModal();field.focus()
  }
- field.oninput=update
+ filterBy.onchange=photos.onchange=field.oninput=update
  field.onkeydown=e=>{
   if(e.isComposing)return
   if(e.key==='Escape'){e.preventDefault();menu.close();return}
-  if(e.key==='Enter'&&shown[0])choose(shown[0])
+  if(e.key==='Enter'&&shown[0]){e.preventDefault();choose(shown[0])}
   if(e.key==='ArrowDown'){e.preventDefault();results.firstChild?.focus()}
  }
  results.onkeydown=e=>{

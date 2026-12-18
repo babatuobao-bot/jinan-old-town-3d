@@ -96,8 +96,30 @@ import {indexPlaces} from '../src/catalogue.js'
 import {decorateStreets} from '../src/streets.js'
 import {streetscape} from '../src/paving.js'
 import {Timber} from '../src/landmarks.js'
+import {elevations} from '../src/lanes.js'
+import {nightMarket} from '../src/bazaar.js'
 const points=indexPlaces(city)
-const review={views:points.length,modeled:0,streetGeometry:{}}
+assert.equal(points.length,605)
+assert.equal(city.features.length,points.length)
+const f=elevations(city).children[0].geometry
+for(const a of Object.values(f.attributes))assert(a.array.every(Number.isFinite))
+for(const i of f.index.array)assert(i<f.attributes.position.count)
+const va=new T.Vector3(),vb=new T.Vector3(),vc=new T.Vector3()
+for(let i=0;i<f.index.count;i+=3){
+ va.fromBufferAttribute(f.attributes.position,f.index.getX(i))
+ vb.fromBufferAttribute(f.attributes.position,f.index.getX(i+1))
+ vc.fromBufferAttribute(f.attributes.position,f.index.getX(i+2))
+ assert(vb.sub(va).cross(vc.sub(va)).length()>2e-8)
+}
+for(const [i,j] of city.fronts)assert(city.buildings[i][0][0].length>j+1)
+for(const [i,item] of city.features.entries()){
+ assert(item.kind===points[i].type && item.original)
+ assert(item.detail.length)
+ if(item.kind==='独立模型')assert(city.landmarks[points[i].origin.slice(6)])
+ if(item.related)assert(points.some(p=>p.name===item.related),item.related)
+}
+
+const review={views:points.length,modeled:0,frontageTriangles:f.index.count/3,streetGeometry:{}}
 for(const place of points){
  const [,x,z,y,r,pitch,theta]=views[place.id]
  assert([x,z,y,r,pitch,theta].every(Number.isFinite))
@@ -106,7 +128,7 @@ for(const place of points){
  if(place.model)review.modeled++
 }
 assert.equal(review.modeled,Object.keys(city.landmarks).length)
-for(const [name,make] of Object.entries({buildings:decorateStreets,square:streetscape})){
+for(const [name,make] of Object.entries({market:nightMarket,buildings:decorateStreets,square:streetscape})){
  const part=new Timber()
  make(part,city)
  assert(part.vertices.every(Number.isFinite)&&part.uv.every(Number.isFinite))

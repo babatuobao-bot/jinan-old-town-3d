@@ -22,7 +22,8 @@ export function controls(ctx){
  const inspect=inspector(ctx,new T.Raycaster())
  const pointer=new Map(),marks=[]
  const nav=navigation(ctx,go)
- let current=clamp(parseInt(url.get('s'))||0,0,views.length-1),p=preset(current)
+ const named=ctx.places.find(r=>r.name===url.get('place'))
+ let current=named?.id??clamp(parseInt(url.get('s'))||0,0,views.length-1),p=preset(current)
  let animation,playing=false,nextStop=0,dirty=true,measuring=false,frame=0,down,activeTime=0
  function preset(i){
   const a=views[i].slice(1,7)
@@ -34,6 +35,7 @@ export function controls(ctx){
    if(i===5)return [116,236,0,Math.max(4080,3600*innerHeight/innerWidth),85,0]
    if(i===6)return [-155,-58,5.4,Math.max(74,64*innerHeight/innerWidth),19,14]
    if(i===7)return [-101,300,4,Math.max(31,33*innerHeight/innerWidth),19,53]
+   if(i===27||i===31||i===26||i===33||i===35)return a
    a[3]*=1.38
   }
   return a

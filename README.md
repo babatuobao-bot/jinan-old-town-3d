@@ -1,14 +1,37 @@
 # 济南古城三维漫游
 
-[下载离线网页](https://github.com/babatuobao-bot/jinan-old-town-3d/releases/latest/download/jinan-old-town-3d.html)　·　[完整项目与校验值](https://github.com/babatuobao-bot/jinan-old-town-3d/releases/latest)　·　[建模与审核记录](审核记录.md)　·　[数据许可](NOTICE.md)
+[在线漫游](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/)　·　[下载离线网页](https://github.com/babatuobao-bot/jinan-old-town-3d/releases/latest/download/jinan-old-town-3d.html)　·　[完整项目与校验值](https://github.com/babatuobao-bot/jinan-old-town-3d/releases/latest)　·　[建模与审核记录](审核记录.md)　·　[数据许可](NOTICE.md)
 
 ![从大明湖东岸看超然楼](audit/home.jpg)
 
-从大明湖穿过明府城的街巷，沿护城河游览泉群，再到泉城路与泉城广场。网页提供 **26 个游览视角、20 组实景对照、38 组独立建模的地标与建筑群**。可在 605 条地点记录中搜索泉池、街巷、园林、古迹、桥梁和商业建筑。
+从大明湖穿过明府城的街巷，沿护城河游览泉群，再到泉城路与泉城广场。网页提供 **36 个巡游视角、20 组离线实景对照、288 组独立模型**。可在 605 条地点记录中搜索泉池、街巷、园林、古迹、桥梁和商业建筑。
 
-下载后用开启硬件加速的 Chrome 或 Safari 打开 HTML。已下载完整工程时，请打开 [dist/index.html](dist/index.html)。网页内置引擎、模型、贴图与照片，使用系统中文字体，支持离线浏览，无需安装或注册。
+在线版首次访问需加载约 21 MB，建议开启浏览器硬件加速。下载后用 Chrome 或 Safari 打开 HTML。已下载完整工程时，请打开 [dist/index.html](dist/index.html)。网页内置引擎、模型、贴图与照片，使用系统中文字体，支持离线浏览，无需安装或注册。
 
 场景采用米制坐标，游览范围约 3.50 平方公里。公开资料只能支撑部分位置和尺寸的核对。楼高、内院、店招、树木与材质包含估算，市区地面简化为平面。这个版本适合游览展示，无法证明全区逐栋一比一实景精度，不能用于工程量算。
+
+## 这版能看到什么
+
+保留了上一版的全部 605 条索引，独立模型从 38 组增加至 288 组。这里按地点的主要建模方式计数，每条只计一次。各处的模型精度不同。
+
+| 建模方式 | 条目 | 场景内容 |
+| --- | ---: | --- |
+| 独立模型 | 288 | 单独制作的地标、院落、泉井、桥梁、商场和灯组等 |
+| 轮廓建模 | 74 | 按建筑或院落底面增加屋顶、门窗、檐口等细节 |
+| 街巷建模 | 131 | 分段铺装、沿街立面及广场边界等 |
+| 水岸园林 | 40 | 水域、驳岸、园地、岛屿或河内涌泡 |
+| 共用场景 | 55 | 同一建筑群、共池的泉眼、片区和单体共用模型 |
+| 地图定位 | 17 | 只显示附近环境，均为井泉 |
+
+[逐项核对表](audit/coverage.csv)列出地点、原图元、建模方式、锚点调整、限制和参考资料。218 条附实拍参考，共 164 个不同链接。其中包含历史照片、局部、同院或邻近环境，不能据此认定已逐栋、逐店或逐株实拍匹配。外部参考页面需要联网。
+
+| [宽厚里内街](audit/site26.jpg) | [夜间灯市](audit/market-night.jpg) |
+| --- | --- |
+| ![内街](audit/site26.jpg) | ![内街夜景](audit/market-night.jpg) |
+| [陈冕状元府](audit/site27.jpg) | [白石桥](audit/site29.jpg) |
+| ![陈冕状元府主院](audit/site27.jpg) | ![白石桥](audit/site29.jpg) |
+| [爱荷亭与石桥](audit/site33.jpg) | [北岸灯组](audit/yuhe-night.jpg) |
+| ![爱荷亭与石桥](audit/site33.jpg) | ![湖畔雨荷夜景](audit/yuhe-night.jpg) |
 
 | [趵突泉](audit/match8.jpg) | [泉城路商圈](audit/site14.jpg) |
 | --- | --- |
@@ -21,7 +44,7 @@
 ## 使用
 
 - 点击「景点索引」或按 / 键进入搜索。用回车进入首个匹配项，也可以按类别浏览。输入「起风桥」可查到起凤桥。选择「地标」可以集中浏览专门建模的地点。
-- 地标模型、精选视角和地图定位分别表示单独制作的模型、预设观察机位和按地图坐标定位的地点。部分记录只提供周边场景。可查阅[地点坐标表](data/places.geojson)与[分类统计](audit/places.json)。
+- 按建模方式筛选，或勾选「有实拍资料」。选中地点后点击「建模依据」查看[参考资料与限制](audit/evidence.jpg)。也可在网址末尾加 `?place=陈冕状元府` 直达。详见[地点坐标表](data/places.geojson)与[分类统计](audit/places.json)。
 - 横向滚动或点击箭头浏览底部缩略图。播放键自动巡游，手动拖动中断。
 - 直接拖动旋转、右键或 Shift 拖动平移、滚轮缩放、双击地面飞往该处。触屏可单指旋转，双指平移或缩放。右侧按钮可朝北、俯视、复位和测量地面投影距离。
 - 点选建筑看高度和来源。实景对照可在参考视角与当前视角之间切换。对照照片保留各自拍摄状态，拍摄年代、天气、光照和机位与模拟画面有差异。
@@ -52,6 +75,7 @@ node scripts/validate.js
 .venv/bin/python scripts/facade.py
 npm run build
 .venv/bin/python scripts/verify.py
+.venv/bin/python scripts/review.py /tmp/jinan-frames
 .venv/bin/python -m playwright install webkit
 .venv/bin/python scripts/webkit_test.py
 ```
@@ -60,3 +84,5 @@ npm run build
 - buildings 每项依次为多边形、主体高度、样式编号、轮廓来源、高度来源、名称及街区样式。高度来源 type 表示按类型推定，district 表示按街区风貌估算，estate 表示按住宅区楼层范围估算，sheet 表示按保护图则鸟瞰图估算，reported 表示报道中的高度，cmab 表示模型估算，osm 表示 OSM 高度或层数属性。每个环用交替的 x 和 z 数值编码，首环为外环，其余为孔洞。样式编号 0 至 3 对应普通低层、传统、普通多层及玻璃立面。树木按 x、z、树冠估计高度存储。landmarks 储存地标的 x、z 和绕 y 轴的旋转弧度。
 - scripts/extract.py 供重新提取本地 CMAB GeoPackage 和可选 Overture Parquet，需 pyarrow。现有裁剪结果随项目提供。scripts/osm_extract.py 使用 osmium 从 Geofabrik 提取山东地物。scripts/imagery.py 与 imagery_canopy.py 需 rasterio。scripts/horizon.py 提取背景地形。原始数据来源和许可详见审核记录。
 - scripts/places.py 生成地点、来源编号和可搜索的别名，并对街区屋顶作三角剖分。src/sites.js 由网页和数据构建脚本共同使用，修改地标占地后应重跑数据流程。
+- scripts/districts.py 补充地面、立面、灌木和取景信息。scripts/cameras.py 比较不同机位的遮挡。scripts/ledger.py 对照原索引 data/registry.json，写入逐项表及分类统计。场景中的 features 与 places 同序。kind 表示建模方式，photos 和 sources 分别是实拍与其他资料，view 描述机位。
+- scripts/review.py 打开每个索引入口，将截图按 80 张一页拼成[八张联系表](审核记录.md)。CSV 中「截图序号」从 1 起，「原索引」对应上一版数据，由 0 起。

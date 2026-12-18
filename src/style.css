@@ -225,3 +225,21 @@ body.immersive #sourceKey{display:none}
 .overview .caption,body.clean #coverage,body.immersive #coverage{display:none}
 .overview #shade{background:linear-gradient(#081f2990,transparent 14%,transparent 75%,#05151dda)}
 @media(max-width:440px){#categories button{flex-basis:31px;font-size:11px}#categories{padding-inline:9px}}
+#basis{font-size:12px;letter-spacing:.5px;gap:5px;margin-left:5px;padding:4px 11px;border:1px solid #fff5;border-radius:18px;background:#1020247d;text-shadow:none}
+#basis:hover{background:#172923}
+#basis .lucide{width:14px;height:14px}
+.filters{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 25px 12px;color:#e2e9e5;font-size:13px}
+.filters select{font:inherit;color:inherit;padding:6px 10px;border-radius:8px;background:#273b3f;border:1px solid #fff2}
+.filters label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.filters input{accent-color:var(--gold);width:16px;height:16px}
+#method{font-size:13px;color:#a6cec0;letter-spacing:1px}
+#citations{display:flex;gap:12px;flex-wrap:wrap;padding-block:5px}
+#evidence .fine{font-size:12px;opacity:.72;margin-top:16px}
+#evidence .dialogTitle{gap:9px}#evidence .dialogTitle button{flex:none}
+#guidebook .filters{flex:none}
+@media(max-width:640px){
+ #basis{font-size:11px;padding:3px 7px;gap:3px;margin-left:1px}
+ .filters{padding:0 15px 9px;font-size:12px}
+ .kicker{letter-spacing:1px}
+ #places button{gap:7px}
+}

@@ -16,6 +16,20 @@ for name,group in [('buildings',buildings),('water',waters)]:
  check['invalid_'+name]=int(np.count_nonzero(~s.is_valid(group)))
  assert not check['invalid_'+name] and np.all(s.area(group)>0)
  assert np.all(np.isfinite(s.get_coordinates(group)))
+# Check against each original basin, not just the total number of polygons.
+import subprocess
+sites=json.loads(subprocess.check_output(['node','--input-type=module','-e',
+ "import {sites} from './src/sites.js';console.log(JSON.stringify(sites))"]))
+water_area=s.union_all(waters)
+ratios={}
+for key,entry in sites.items():
+ if 'water' not in entry:continue
+ p=s.affinity.translate(s.affinity.rotate(s.Polygon(entry['water']),-entry['angle'],origin=(0,0),use_radians=True),entry['x'],entry['z'])
+ ratios[key]=p.intersection(water_area).area/p.area
+ assert ratios[key]>.96,(key,ratios[key])
+check['custom_basins']=len(ratios)
+check['minimum_basin_coverage']=round(min(ratios.values()),6)
+for point in [(595.54,874.74),(-98.52,298.6)]:assert water_area.contains(s.Point(*point))
 def intersects(a,b):return s.STRtree(a).query(b,predicate='intersects')
 i,j=intersects(buildings,buildings)
 m=i<j

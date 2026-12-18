@@ -2,7 +2,8 @@ import * as T from 'three'
 import {Batch,setSeed,rand,paint,texture,strip,ringArea} from './geometry.js'
 
 function siding(type){
- const ctx=paint(256),glow=paint(256)
+ const ctx=paint(1024),glow=paint(512)
+ ctx.scale(4,4);glow.scale(2,2)
  const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
  glow.fillStyle='black';glow.fillRect(0,0,256,256)
  for(let x=0;x<256;x+=64)for(let y=0;y<256;y+=64){
@@ -13,7 +14,17 @@ function siding(type){
   rect(dx-2,dy-2,w+4,h+6,'#8b8783')
   rect(dx,dy,w,h,'#3e464c')
   rect(dx+1,dy+3,w-2,h-4,old?'#565751':glass?['#839fae','#90b3c3','#7496ab'][Math.floor(rand()*3)]:['#63737e','#8497a0','#4c5f67','#9b9d91'][Math.floor(rand()*4)])
-  if(rand()>.55)rect(dx+1,dy+4,w*.55,h-5,'#adb0a6')
+  const pane=ctx.createLinearGradient(0,dy,0,dy+h)
+  pane.addColorStop(0,'#172635ab');pane.addColorStop(.17,'#758f9c66')
+  pane.addColorStop(.67,'#eff6ff14');pane.addColorStop(.69,'#22333642');pane.addColorStop(1,'#16282970')
+  rect(dx+1,dy+2,w-2,h-3,pane)
+  if(rand()>.55){
+   rect(dx+1,dy+4,w*.55,h-5,'#c5b9a997')
+   for(let j=1;j<w*.52;j+=1.85)rect(dx+j,dy+4,.45,h-6,'#38312242')
+  }
+  rect(dx-2,dy+h,w+4,1.42,'#e7dfcd')
+  rect(dx-2,dy+h+1.45,w+4,2.51,'#281d1840')
+  if(old)for(let j=0;j<9;j++)rect(dx,dy+3+j*4,w,.61,'#38291eaa')
   if(rand()>.4){
    glow.fillStyle=rand()>.45?'#ffb754':'#ffd693'
    glow.fillRect(dx+2,dy+3,w-4,h-5)
@@ -132,10 +143,15 @@ export function architecture(city,scene){
  walls.forEach((batch,i)=>{
   const m=batch.mesh(materials[i]);m.userData.indexes=segments.filter(s=>s[0]===i);group.add(m)
  })
- const tile=paint(128)
+ const tile=paint(512)
+ tile.scale(4,4)
  tile.fillStyle='#eee';tile.fillRect(0,0,128,128)
  for(let i=0;i<128;i+=5){
-  tile.fillStyle='#aaa';tile.fillRect(i,0,1,128)
+  tile.fillStyle='#909090';tile.fillRect(i,0,1,128)
+  for(let j=0;j<128;j+=8){
+   tile.fillStyle='rgba(8,11,14,'+rand()*.18+')';tile.fillRect(i+1,j,4,7.5)
+   tile.fillStyle='#93908e';tile.fillRect(i+1,j+7.5,4,.5)
+  }
   tile.fillStyle='#eee';tile.fillRect(i+1,0,2,128)
   tile.fillStyle='#c3c3c3';tile.fillRect(0,i,128,1)
  }
