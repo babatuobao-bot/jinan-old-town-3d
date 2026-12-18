@@ -159,7 +159,8 @@ assert.equal(review.modeled,Object.keys(city.landmarks).length)
 for(const [name,make] of Object.entries({...ensembles,market:nightMarket,square:streetscape})){
  const part=new Timber()
  make(part,city)
- assert(part.vertices.every(Number.isFinite)&&part.uv.every(Number.isFinite))
+ assert(part.vertices.every(n=>Number.isFinite(n)&&Math.abs(n)<5000),name+' has a vertex outside the city envelope')
+ assert(part.uv.every(Number.isFinite))
  assert(part.index.every(i=>i<part.vertices.length/3))
  const [a,b,c]=[0,1,2].map(()=>new T.Vector3())
  let zeros=0

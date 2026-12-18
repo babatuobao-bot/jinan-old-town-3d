@@ -9,7 +9,7 @@ with sync_playwright() as p:
  for arg in (sys.argv[1:] or ['default=s=0']):
   name,u=arg.split('=',1)
   start=time.time()
-  pg.goto(Path('dist/index.html').resolve().as_uri()+'?'+u)
+  pg.goto(Path('dist/offline.html').resolve().as_uri()+'?'+u)
   pg.wait_for_timeout(600)
   print(name,pg.locator('body').inner_text()[:150],round(time.time()-start,2),flush=True)
   pg.screenshot(path='audit/'+name+'.jpg',quality=91)

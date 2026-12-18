@@ -7,7 +7,7 @@ with sync_playwright() as pw:
  p=b.new_page(viewport={'width':1280,'height':800})
  p.on('pageerror',lambda e:issues.append(str(e)))
  p.on('console',lambda m:issues.append(m.text[:200]) if m.type=='error' else None)
- p.goto(Path('dist/index.html').resolve().as_uri())
+ p.goto(Path('dist/offline.html').resolve().as_uri())
  p.locator('#loading').wait_for(state='detached')
  p.wait_for_timeout(430)
  print(p.inner_text('body')[:210],issues,flush=True)

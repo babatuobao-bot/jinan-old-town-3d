@@ -1,7 +1,10 @@
+import {readVisit,restoreToggles,journal,touchGuide} from './visit.js'
+import {walkCulling} from './walk-culling.js'
+import {readFinishes} from './street-finish.js'
 import {walking} from './furong-foot.js'
 import {local,south} from './furong-axis.js'
 import {streetLight} from './street-light.js'
-import {routes,parkViews,parkFor,streetView,nearWater} from './park-routes.js'
+import {routes,streetView,nearWater} from './park-routes.js'
 import {indexPlaces} from './catalogue.js'
 import * as T from 'three'
 import {photoAngle} from "./comparison.js"
@@ -15,10 +18,10 @@ const clamp=T.MathUtils.clamp
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 export function controls(ctx){
  const {renderer,scene,camera,air,lake,landmarks,blocks,trees}=ctx
+ const culling=ctx.culling=walkCulling(ctx)
  const render=ctx.render=streetLight(renderer,air)
  const target=new T.Vector3(),canvas=renderer.domElement
- const url=new URLSearchParams(location.search)
- const bare=url.has('clean')
+ const bare=new URLSearchParams(location.search).has('clean')
  document.body.classList.toggle('clean',bare)
  $('licenses').textContent=ctx.files.licenses
  ctx.places=indexPlaces(ctx.city)
@@ -28,19 +31,12 @@ export function controls(ctx){
  const inspect=inspector(ctx,new T.Raycaster())
  const pointer=new Map(),marks=[]
  const nav=navigation(ctx,go)
- const targetName=url.get('place')
- const named=ctx.places.find(r=>r.name===targetName)
- const detail=parkViews.findIndex(v=>v[0]===targetName)
- const town=[...$('rail').children].map(b=>Number(b.dataset.scene))
- const footStart=url.get('walk')==='furong'
- const requested=footStart?'furong':url.get('street')||url.get('park')
- let route=Object.hasOwn(routes,requested)?requested:''
+ const town=[...$('rail').children].map(b=>Number(b.dataset.scene)).filter(i=>i!==5).concat(5)
+ const initial=readVisit(ctx.places,views)
+ let links,custom=false,route=initial.route
  const itinerary=()=>routes[route]?.stops||town
- const initialStop=clamp((parseInt(url.get('stop'))||1)-1,0,itinerary().length-1)
- if(!route&&named?.id>=36)route=parkFor(named.id)||''
- if(detail>=0&&!route)route=parkFor(detail+36)
  const tightCourt=i=>streetView(i)||nearWater(i)||[2,25,37,38,41,45,48,49,55,56,61].includes(i)
- let current=named?.id??(detail>=0?detail+36:route?itinerary()[initialStop]:clamp(parseInt(url.get('s'))||0,0,views.length-1)),p=preset(current)
+ let current=initial.current,p=preset(0)
  let animation,playing=false,nextStop=0,dirty=true,measuring=false,frame=0,down,activeTime=0
  function preset(i){
   const a=views[i].slice(1,7)
@@ -61,44 +57,50 @@ export function controls(ctx){
   }
   return a
  }
- const ui=initUI(ctx,{go,route:(key,id)=>{route=key;go(id??itinerary()[0])},reference:id=>photoAngle(ctx,id,light,activeTime),light,layers,play,stop,buttons:{
-  home:()=>{route='';go(0)},reset:()=>go(current<0?5:current),
+ const ui=initUI(ctx,{go,route:(key,id)=>go(id??(routes[key]?.stops||town)[0],null,false,null,key),reference:id=>photoAngle(ctx,id,light,activeTime),light:mode=>{light(mode);links?.save()},layers,play,stop,buttons:{
+  home:()=>go(0,null,false,null,''),reset:()=>go(current<0?5:current),
   north:()=>move([...p.slice(0,5),0]),
   topdown:()=>move([p[0],p[1],p[2],p[3],p[4]>80?30:89.97,p[5]]),
   minus:()=>zoom(1.38),plus:()=>zoom(1/1.38),measure:()=>measure(!measuring),toast:()=>measure(false)
  }})
  const motion=$('motion')
- motion.checked=!bare&&!reduce.matches&&!url.has('still')
- reduce.addEventListener('change',()=>{motion.checked=!bare&&!reduce.matches})
- motion.onchange=()=>{dirty=true}
+ let still=false,currentWind=1
+ reduce.addEventListener('change',()=>{motion.checked=!bare&&!reduce.matches&&!still;dirty=true})
+ motion.onchange=()=>{still=!motion.checked;dirty=true;links?.save()}
  const winds=document.querySelectorAll('[data-wind]')
  function breeze(index){
+  currentWind=index
   ctx.wind.breeze.value=[0,1,1.8][index]
   for(const el of winds)el.setAttribute('aria-pressed',String(+el.dataset.wind===index))
   dirty=true
  }
- for(const el of winds)el.onclick=()=>breeze(+el.dataset.wind)
- breeze(['0','1','2'].includes(url.get('wind'))?+url.get('wind'):1)
+ for(const el of winds)el.onclick=()=>{breeze(+el.dataset.wind);links?.save()}
  function setRain(on){
   $('rain').checked=on
   $('walkRain').setAttribute('aria-pressed',String(on))
   ctx.finish.wet(on)
   dirty=true
  }
- $('rain').onchange=()=>setRain($('rain').checked)
- $('walkRain').onclick=()=>setRain(!$('rain').checked)
- setRain(url.get('wet')==='1')
+ $('rain').onchange=()=>{setRain($('rain').checked);links?.save()}
+ $('walkRain').onclick=()=>{setRain(!$('rain').checked);links?.save()}
  let prior,resume
  const walk=walking(ctx,{
-  reduced:()=>reduce.matches,changed:()=>{dirty=true},
+  reduced:()=>reduce.matches,changed:()=>{dirty=true;links?.soon()},
   light:()=>ui.setTime((activeTime+1)%3),
   shot:pose=>photoAngle(ctx,pose,light,activeTime),
   leave:d=>{
    const nearest=routes.furong.stops.reduce((a,b)=>Math.abs(station(b)-d)<Math.abs(station(a)-d)?b:a)
-   route='furong'
-   select(nearest);p=preset(nearest);resume={nearest,d}
+   const back=prior.returnTo
+   route=back?.route??'furong'
+   select(back?.current??nearest)
+   custom=back?.custom??false
+   p=back?.pose.slice()||preset(nearest)
+   resume={nearest:current,d}
    for(const id of ['building','green','sourceLayer'])$(id).checked=prior[id]
-   layers();resize();$('enterWalk').focus({preventScroll:true})
+   layers();resize()
+   const button=$('enterWalk').hidden?$('parks'):$('enterWalk')
+   button.focus({preventScroll:true})
+   links?.save(true)
   }
  })
  function station(i){
@@ -106,12 +108,13 @@ export function controls(ctx){
   const [,x,z]=views[i]
   return i===18?south:local(x,z)[1]
  }
- function stroll(dist,align=false){
-  stop();measure(false);ui.close();pointer.clear();down=null
+ function stroll(dist,align=false,returnTo={route,current,pose:(animation?.to||p).slice(),custom}){
+  links?.save();stop();measure(false);ui.close();pointer.clear();down=null
   prior=Object.fromEntries(['building','green','sourceLayer'].map(id=>[id,$(id).checked]))
+  prior.returnTo=returnTo
   $('building').checked=$('green').checked=true
   $('sourceLayer').checked=false;layers()
-  walk.enter(dist,align);resize()
+  walk.enter(dist,align);resize();links?.save(true)
  }
  $('enterWalk').onclick=()=>resume?.nearest===current?stroll(resume.d):stroll(station(current),current!==18)
  $('walkBanner').onclick=()=>{$('routes').close();stroll(south)}
@@ -126,7 +129,7 @@ export function controls(ctx){
   for(const g of Object.values(landmarks))g.traverse(o=>{if(o.isMesh)o.material.emissiveIntensity=[0,.18,1][mode]})
   dirty=true
  }
- $('sourceKey').onclick=()=>{ $('sourceLayer').checked=false;layers() }
+ $('sourceKey').onclick=()=>{ $('sourceLayer').checked=false;layers();links?.save() }
  function layers(event){
   $('details').hidden=true
   ctx.finish.invalidate()
@@ -137,6 +140,7 @@ export function controls(ctx){
   $('sourceKey').hidden=!$('sourceLayer').checked
   blocks.shops.visible=blocks.group.visible&&!$('sourceLayer').checked
   blocks.sources($('sourceLayer').checked)
+  if(event)links?.save()
   renderer.shadowMap.needsUpdate=true
   dirty=true
  }
@@ -159,24 +163,30 @@ export function controls(ctx){
   playing=true;ui.playing(true)
   go(nextView(),null,true)
  }
- function move(to,duration=500,auto=false){
+ function moved(){custom=true;links?.soon()}
+ function move(to,duration=500,auto=false,manual=true){
+  if(manual)moved()
   if(!auto)stop()
   const start=performance.now()
   to=restrict(to)
   to[5]=p[5]+T.MathUtils.euclideanModulo(to[5]-p[5]+180,360)-180
   const length=Math.hypot(to[0]-p[0],to[1]-p[1])
   const ms=reduce.matches?0:duration
-  animation={from:p.slice(),to,start,ms,lift:Math.min(670,length*.52)}
+  if(!ms){p=to;animation=null;dirty=true}
+  else animation={from:p.slice(),to,start,ms,lift:Math.min(670,length*.52)}
   nextStop=start+ms+5400
  }
- function go(i,other,auto=false,name){
+ function go(i,other,auto=false,name,newRoute=route){
   if(i===-1&&name){
    const row=ctx.places.find(r=>r.name===name)
    if(row)i=row.id
   }
   if(measuring)measure(false)
-  select(i)
-  move(i<0?other:preset(i),auto?2600:1400,auto)
+  if(!auto&&custom)links?.save()
+  route=newRoute;select(i)
+  custom=i<0
+  move(i<0?other:preset(i),auto?2600:1400,auto,false)
+  links?.save(!auto)
   ui.close()
  }
  function zoom(multiple,instant=false){
@@ -189,7 +199,7 @@ export function controls(ctx){
    next[3]=Math.max(39,next[3])
   }
   if(current===4)next[3]=Math.max(49,next[3])
-  if(instant){stop();p=restrict(next);dirty=true}
+  if(instant){stop();p=restrict(next);dirty=true;moved()}
   else move(next,300)
  }
  function pan(dx,dy){
@@ -201,7 +211,7 @@ export function controls(ctx){
    select(-1)
   }
   if(current<0)p[2]=0
-  restrict(p);dirty=true
+  restrict(p);dirty=true;moved()
  }
  function ground(x,y){
   const v=new T.Vector3(2*x/innerWidth-1,1-2*y/innerHeight,.5).unproject(camera).sub(camera.position).normalize()
@@ -264,7 +274,7 @@ export function controls(ctx){
   else{
    p[5]-=(b.x-a.x)*.28
    p[4]+=(b.y-a.y)*.21
-   restrict(p);dirty=true
+   restrict(p);dirty=true;moved()
   }
  }
  canvas.onpointerup=e=>{
@@ -289,7 +299,7 @@ export function controls(ctx){
   if(e.key===' '&&!e.target.matches('button,input')){e.preventDefault();play()}
   if(e.key==='+'||e.key==='=')zoom(.8)
   if(e.key==='-')zoom(1.25)
-  const arrows={ArrowUp:[0,36],ArrowDown:[0,-36],ArrowLeft:[36,0],ArrowRight:[-36]}
+  const arrows={ArrowUp:[0,36],ArrowDown:[0,-36],ArrowLeft:[36,0],ArrowRight:[-36,0]}
   if(arrows[e.key]){stop();pan(...arrows[e.key]);e.preventDefault()}
  })
  function resize(){
@@ -302,6 +312,23 @@ export function controls(ctx){
   dirty=true
  }
  addEventListener('resize',resize)
+ // Keep the small texture array during aerial tours. A street approach
+ // progressively refines the same mesh without blocking the first frame.
+ let materialState=ctx.files.core?'preview':'ready'
+ function loadDetail(){
+  if(materialState!=='preview'||camera.position.y>52)return
+  materialState='loading'
+  const compact=matchMedia('(pointer: coarse), (max-width: 760px)').matches
+  const source=compact?ctx.files.compact:ctx.files.street
+  readFinishes({...source,external:true}).then(next=>{
+   ctx.finish.upgrade(next);dirty=true;materialState='ready'
+   document.body.dataset.textures=materialState
+  }).catch(()=>{
+   materialState='fallback'
+   document.body.dataset.textures=materialState
+   addEventListener('online',()=>{materialState='preview';dirty=true},{once:true})
+  })
+ }
  function draw(){
   const [x,z,y,r,pitch,theta]=walk.active?walk.pose():p
   const v=pitch*RAD,h=theta*RAD
@@ -317,6 +344,8 @@ export function controls(ctx){
   else if(portrait&&tightCourt(current))fov=55
   camera.fov=fov
   camera.near=walk.active?.075:Math.max(.12,r*.013);camera.updateProjectionMatrix();camera.lookAt(target);camera.updateMatrixWorld()
+  culling.update(walk.active,camera)
+  loadDetail()
   scene.fog.density=.97/Math.max(1180,r*2.15)
   lake.uniforms.fogDensity.value=scene.fog.density
   if(air.updateShadows(target,r))renderer.shadowMap.needsUpdate=true
@@ -331,7 +360,7 @@ export function controls(ctx){
   if(playing&&!animation&&time>nextStop)go(nextView(),null,true)
   if(animation){
    const {start,ms,lift,from,to}=animation
-   const t=ms===0?1:clamp((time-start)/ms,0,1)
+   const t=clamp((time-start)/ms,0,1)
    const f=t*t*(3-2*t)
    p=from.map((a,i)=>a+(to[i]-a)*f)
    const arc=Math.sin(f*Math.PI)
@@ -355,12 +384,31 @@ export function controls(ctx){
   }
   requestAnimationFrame(tick)
  }
+ function apply({q,walk:onFoot,pose,current:id,route:key},returnTo){
+  for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close()
+  if(walk.active)walk.leave()
+  measure(false);pointer.clear();down=null
+  route=key;select(id)
+  custom=!!pose;p=pose?restrict(pose):preset(id)
+  still=q.has('still')
+  motion.checked=!bare&&!reduce.matches&&!still
+  breeze(['0','1','2'].includes(q.get('wind'))?+q.get('wind'):1)
+  setRain(q.get('wet')==='1')
+  restoreToggles(q);layers()
+  ui.setTime(clamp(parseInt(q.get('m'))||0,0,2))
+  if(onFoot){
+   stroll(q.has('d')&&Number.isFinite(+q.get('d'))?+q.get('d'):station(current),q.has('stop')&&!q.has('d'),returnTo??null)
+   if(q.has('front'))walk.frontage(Number(q.get('front')))
+   else walk.restore(q.get('look'))
+  }
+ }
  resize()
- select(current)
- ui.setTime(clamp(parseInt(url.get('m'))||0,0,2))
- if(footStart){
-  stroll(url.has('d')&&Number.isFinite(+url.get('d'))?+url.get('d'):station(current),url.has('stop')&&!url.has('d'))
-  if(url.has('front'))walk.frontage(Number(url.get('front')))
+ apply(initial,history.state?.returnTo)
+ if(!bare){
+  links=journal(ctx,()=>({walk,route,current,camera:custom?animation?.to||p:null,time:activeTime,wind:currentWind,still,prior,
+   returnTo:walk.active?prior.returnTo:null}),back=>apply(readVisit(ctx.places,views),back))
+  $('share').onclick=$('walkShare').onclick=()=>{ui.close();links.copy()}
+  touchGuide()
  }
  tick(performance.now())
 }

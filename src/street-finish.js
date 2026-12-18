@@ -3,7 +3,7 @@ import {tagSurfaces,hasFinish,layers} from './street-surfaces.js'
 
 // Two samplers for an arbitrary number of material sets. Decode the packed
 // WebP files locally; normals and roughness remain in linear data space.
-export async function readFinishes({size:sourceSize,layers:sets}){
+export async function readFinishes({size:sourceSize,layers:sets,atlas,external=false}){
  const compact=matchMedia('(pointer: coarse), (max-width: 760px)').matches
  const size=Math.min(sourceSize,compact?512:768)
  const total=sets.length,step=size*size*4
@@ -14,11 +14,13 @@ export async function readFinishes({size:sourceSize,layers:sets}){
  async function array(channel){
   const data=new Uint8Array(step*total)
   for(const [i,set] of sets.entries()){
-   const image=new Image()
-   image.src='data:image/webp;base64,'+set[channel]
-   await image.decode()
-   if(image.width!==sourceSize||image.height!==sourceSize)throw Error(set.role)
-   c.drawImage(image,0,0,size,size)
+   const image=atlas?atlas[channel]:new Image()
+   if(!atlas){
+    image.src=external?set[channel]:'data:image/webp;base64,'+set[channel]
+    await image.decode()
+   }
+   if(image.width!==sourceSize||image.height!==sourceSize*(atlas?total:1))throw Error(set.role)
+   c.drawImage(image,0,atlas?i*sourceSize:0,sourceSize,sourceSize,0,0,size,size)
    const plane=c.getImageData(0,0,size,size).data
    data.set(plane,i*step)
    if(channel==='base'){
@@ -36,7 +38,7 @@ export async function readFinishes({size:sourceSize,layers:sets}){
   return {value:map}
  }
  if(sets.map(s=>s.role).join()!==layers.filter(k=>k!=='glass'&&k!=='paint').join())throw Error('材质索引不匹配')
- const base=await array('base'),surface=await array('surface')
+ const [base,surface]=await Promise.all([array('base'),array('surface')])
  return {base,surface,mean:{value:mean},metres:{value:metres}}
 }
 
@@ -166,7 +168,7 @@ const market=`
  }`
 // Render a broad view looking back along the actual street for shop glass.
 // The rear view is deliberately coarse, reused until the observer moves.
-export function streetFinish(scene,renderer,air,library,lake){
+export async function streetFinish(scene,renderer,air,library,lake,stage){
  const rear=new T.PerspectiveCamera(115,2,.22,410)
  const rt=new T.WebGLRenderTarget(512,256)
  const uniforms={
@@ -175,11 +177,12 @@ export function streetFinish(scene,renderer,air,library,lake){
   ambientNight:air.uniforms.night,eveningLight:air.uniforms.evening,wetRoad:lake.wetRoad,
   streetMirror:lake.streetMirror,streetPass:lake.streetPass
  }
+ const jobs=[]
  scene.traverse(mesh=>{
   if(!mesh.isMesh||!mesh.material.isMeshStandardMaterial)return
   const name=mesh.name||mesh.parent.name
   if(!hasFinish(name))return
-  tagSurfaces(mesh.geometry,name)
+  jobs.push([mesh.geometry,name])
   const mat=mesh.material
   const lane=name==='furongWalk'||name==='furong'
   mat.customProgramCacheKey=()=>lane?'street-food':'street-pbr'
@@ -209,6 +212,11 @@ export function streetFinish(scene,renderer,air,library,lake){
     .replace('#include <opaque_fragment>',sheen+'\n#include <opaque_fragment>')
   }
  })
+ for(const [geo,name] of jobs){
+  tagSurfaces(geo,name)
+  delete geo.userData.surfaceRanges
+  await stage()
+ }
  const back=new T.Vector3(),last=new T.Vector3(),aim=new T.Vector3()
  let dirty=true
  function capture(camera){
@@ -240,6 +248,13 @@ export function streetFinish(scene,renderer,air,library,lake){
  function invalidate(){dirty=true;uniforms.rearValid.value=0}
  return {
   capture,invalidate,
+  upgrade(detail){
+   for(const key of ['base','surface','mean']){
+    if(key!=='mean')library[key].value.dispose()
+    library[key].value=detail[key].value
+   }
+   invalidate()
+  },
   wet(value){uniforms.wetRoad.value=+value;invalidate()}
  }
 }

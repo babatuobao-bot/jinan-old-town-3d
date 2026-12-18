@@ -5,7 +5,7 @@ from PIL import Image, ImageStat
 from playwright.sync_api import sync_playwright
 import json, time
 from hashlib import sha256
-entry=Path('dist/index.html').resolve()
+entry=Path('dist/offline.html').resolve()
 out=dict(errors=[],samples=[],file_sha256=sha256(entry.read_bytes()).hexdigest())
 with sync_playwright() as pw:
  browser=pw.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader'])

@@ -1,3 +1,4 @@
+import {normals,unitAttribute} from './buffers.js'
 import * as T from 'three'
 
 let seed=88336
@@ -64,9 +65,9 @@ export class Batch{
  mesh(mat,cast=true){
   const geo=new T.BufferGeometry()
   geo.setAttribute('position',new T.Float32BufferAttribute(this.p,3))
-  geo.setAttribute('color',new T.Float32BufferAttribute(this.c,3))
-  geo.setAttribute('uv',new T.Float32BufferAttribute(this.uv,2))
-  geo.computeVertexNormals()
+  geo.setAttribute('color',unitAttribute(this.c,3))
+  geo.setAttribute('uv',unitAttribute(this.uv,2))
+  normals(geo)
   this.p=this.c=this.uv=null
   const obj=new T.Mesh(geo,mat||new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}))
   obj.castShadow=cast;obj.receiveShadow=true

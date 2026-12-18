@@ -9,7 +9,7 @@
 #enterWalk:hover,#walkAuto:hover{background:#ffedc9}
 body.onFoot :is(header,main,#overview,#pins,aside,#sourceKey,#hint,#leave){display:none}
 body.onFoot #shade{display:block;background:linear-gradient(#0a191d50,transparent 18%,transparent 75%,#04141488)}
-body.onFoot footer{font-size:10px;left:auto;right:15px;bottom:7px}
+body.onFoot footer{font-size:12px;left:auto;right:15px;bottom:7px}
 #walkUI{position:fixed;inset:0;pointer-events:none;--paper:#f9e0b4;--dark:#0c2023da;z-index:3}
 #walkUI .glass{background-color:var(--dark);box-shadow:0 6px 22px #00110f27,inset 0 0 0 1px #ffffef2b;border-radius:26px}
 #walkUI :is(button,input,.walkPad){pointer-events:auto;touch-action:none}
@@ -21,8 +21,6 @@ body.onFoot footer{font-size:10px;left:auto;right:15px;bottom:7px}
 #walkAlbum{padding:0 12px}
 #walkLight{color:var(--paper)}
 #walkRain[aria-pressed=true]{color:#92ece5;background:#78e4e423}
-@media(max-width:415px){.walkTools #walkShop svg,.walkTools #walkAlbum svg{display:none}}
-@media(max-width:359px){.walkTools #walkShop,.walkTools #walkAlbum{padding:0 5px;font-size:12px}}
 #walkLight[data-mode="0"] svg:not(:first-child),#walkLight[data-mode="1"] svg:not(:nth-child(2)),#walkLight[data-mode="2"] svg:not(:last-child){display:none}
 .walkDock{position:absolute;bottom:calc(34px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(540px,92vw)}
 #walkTips{display:table;margin:0 auto 15px;padding:6px 16px;background:#0c1d20a3;border-radius:19px;font-size:12px;letter-spacing:.5px;transition:opacity .4s;text-align:center}
@@ -51,28 +49,25 @@ body.onFoot footer{font-size:10px;left:auto;right:15px;bottom:7px}
 #walkGuide p{margin-top:0}
 #walkPlaces{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}
 #walkPlaces button,#albumLinks button{background:#fff1;border-radius:9px;padding:9px 12px;font-size:13px;text-align:left;justify-content:start}
-#walkPlaces small{color:var(--gold);font-size:11px;min-width:32px;font-variant-numeric:tabular-nums}
+#walkPlaces small{color:var(--gold);font-size:12px;min-width:32px;font-variant-numeric:tabular-nums}
 :is(#walkPlaces,#albumLinks) button:is(:hover,[aria-current=true]){background:#f7d39733;color:var(--gold)}
 #walkPhotos{width:min(1100px,95vw);max-height:92dvh}
 .walkCompare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 20px 14px}
 .walkCompare figure{margin:0;position:relative;min-width:0}
 .walkCompare img{display:block;width:100%;height:52dvh;object-fit:contain;background:#071b1e;border-radius:10px}
-.walkCompare figcaption{position:absolute;left:10px;bottom:9px;background:#091f24bf;padding:4px 11px;border-radius:13px;font-size:12px}
+.walkCompare figcaption{position:absolute;left:10px;top:auto;bottom:9px;background:#091f24bf;padding:4px 11px;border-radius:13px;font-size:12px}
 #albumLinks{flex-wrap:wrap;gap:6px;margin:0 20px}
 #albumCaption{margin:12px 22px 24px;line-height:1.7;color:#dbe4df;font-size:13px}
 #albumCaption a{color:var(--gold)}
 @media (pointer:coarse),(max-width:760px){.walkPad{display:block}#walkTips{max-width:56%;margin-right:0}}
 @media(max-width:650px){
  #enterWalk{padding:7px 10px;font-size:12px;gap:4px}
- .specials{margin:0 13px 14px;gap:6px}.specials button{padding:10px;gap:6px}.specials span{font-size:11px}
- #walkExit{width:41px;height:41px;padding:0}#walkExit span,#walkMap span{display:none}
+ .specials{margin:0 13px 14px;gap:6px}.specials button{padding:10px;gap:6px}.specials span{font-size:12px}
+ #walkExit{width:44px;height:44px;padding:0;flex:none}#walkExit span,#walkMap span{display:none}
  .walkHead{top:calc(14px + env(safe-area-inset-top))}
- .walkTools button{font-size:13px;min-height:35px;min-width:36px}
  .walkDock{bottom:calc(29px + env(safe-area-inset-bottom));width:calc(100% - 24px)}
  #walkUI .walkBar{gap:4px;padding:9px 10px;border-radius:19px}
- #walkAuto{width:39px;height:39px}
- #walkMap{gap:3px;font-size:13px}#walkMap small{font-size:11px}
- #walkNext,#walkPrev{flex-basis:33px;height:35px}
+ #walkMap{gap:3px;font-size:13px}
  #walkTips{padding:5px 10px}
  #walkPlaces{grid-template-columns:1fr}
  .walkCompare{grid-template-columns:1fr;margin:0 10px 10px;gap:5px}.walkCompare img{height:28dvh}
@@ -80,7 +75,14 @@ body.onFoot footer{font-size:10px;left:auto;right:15px;bottom:7px}
  #albumCaption{margin:10px 13px 18px;font-size:12px}
 }
 @media(max-height:540px){#walkTips{display:none}}
-@media(max-height:540px) and (min-width:520px){.walkPad{width:91px;height:91px;bottom:25px}.walkDock{width:min(440px,62vw);bottom:22px}#walkTips{display:none}.walkHead{top:12px}#walkMap span{display:none}}
+@media(max-height:540px) and (min-width:520px){
+ .walkPad{width:88px;height:88px;bottom:calc(32px + env(safe-area-inset-bottom))}
+ .walkDock{width:min(440px,calc(100vw - 190px - 2 * var(--edge)));bottom:calc(29px + env(safe-area-inset-bottom))}
+ .walkHead{top:calc(12px + env(safe-area-inset-top))}
+ #walkMap span{display:none}
+ .walkCompare{grid-template-columns:1fr 1fr}
+ .walkCompare img{height:50dvh}
+}
 body.clean #walkUI,body.clean.onFoot #shade{display:none}
 #walkShop{padding:0 12px}
 #walkLedger[open]{display:flex;flex-direction:column;width:min(530px,94vw);height:min(735px,85dvh);overflow:hidden}
@@ -92,25 +94,46 @@ body.clean #walkUI,body.clean.onFoot #shade{display:none}
 #walkRows{overflow:auto;padding:0 16px 18px;overscroll-behavior:contain}
 #walkRows button{width:100%;text-align:left;justify-content:start;font-size:13px;min-height:46px;padding:10px 8px;border-bottom:1px solid #ffffff12}
 #walkRows small{color:var(--gold);font-size:12px;font-variant-numeric:tabular-nums;flex:0 0 70px}
-#walkRows span{font-size:11px;color:#c1cec9;margin-left:auto;text-align:right}
+#walkRows span{font-size:12px;color:#c1cec9;margin-left:auto;text-align:right}
 #walkRows button:hover{background:#ffffff10}
 #walkEntry:not([hidden]){position:absolute;bottom:126px;pointer-events:auto;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;padding:10px 18px;max-width:90vw}
-#walkEntry small{display:block;color:#e0ebeb;font-size:11px;line-height:1.6}
+#walkEntry small{display:block;color:#e0ebeb;font-size:12px;line-height:1.6}
 #walkEntry a{color:var(--gold);white-space:nowrap;font-size:13px}
 @media(max-width:650px){
  #walkRows button{display:grid;grid-template-columns:74px 1fr;gap:3px;text-align:left;padding:8px}
  #walkRows span{grid-column:2;margin:0;text-align:left}
- #walkShop,#walkAlbum{font-size:12px;padding:0 9px;gap:5px}
+ #walkShop,#walkAlbum{font-size:12px;padding:0 9px;gap:5px;white-space:nowrap}
  #walkShop svg,#walkAlbum svg{width:15px}
- .walkHead{left:12px;right:12px}
 }
 @media (pointer:coarse),(max-width:760px){
- #walkEntry:not([hidden]){left:auto;right:15px;bottom:135px;width:min(52vw,270px);transform:none;flex-wrap:wrap;gap:2px 12px;padding:11px 16px;border-radius:14px}
+ #walkEntry:not([hidden]){left:auto;right:15px;bottom:calc(135px + env(safe-area-inset-bottom));width:min(52vw,270px);transform:none;flex-wrap:wrap;gap:2px 12px;padding:11px 16px;border-radius:14px}
  #walkEntry span{width:100%}
  #closeEntry{margin-left:auto}
 }
-@media(max-height:520px) and (min-width:520px){#walkEntry:not([hidden]){bottom:102px;width:auto;right:12px;left:auto;transform:none}}
-@media(max-width:340px){
+@media(max-height:540px) and (min-width:520px){
+ #walkEntry:not([hidden]){bottom:calc(130px + env(safe-area-inset-bottom));width:auto;right:var(--edge);left:auto;transform:none;display:grid;grid-template-columns:auto auto auto;gap:10px;padding:6px 12px}
+}
+#walkEntry:not([hidden])~.walkDock #walkTips{visibility:hidden}
+@media(pointer:coarse),(max-width:760px),(max-height:540px){
+ .specials button,#enterWalk,.walkTools button,#walkPlaces button,#albumLinks button,#walkMap,#walkSeek,#closeEntry,#walkEntry a{min-height:44px}
+ .walkTools button,#closeEntry,#walkEntry a{min-width:44px}
+ #walkNext,#walkPrev{flex-basis:44px;height:44px}
+ #walkUI .walkBar{padding-block:2px}
+ .walkTrack{margin:0 4px}
+ #walkMap{padding-top:8px}
+ #walkEntry a{display:inline-flex;align-items:center}
+ #walkRows button{min-height:50px}
+ #walkFind{font-size:16px}
+}
+@media(max-width:462px){
+ .walkTools{padding:2px 3px;gap:2px}
  #walkShop svg,#walkAlbum svg{display:none}
- #walkShop,#walkAlbum{white-space:nowrap;padding:0 6px}
+ #walkShop,#walkAlbum{padding-inline:clamp(1px,calc((100vw - 365px)/4),10px)}
+}
+@media(max-width:366px){
+ .walkTools{gap:0}
+ #walkShop,#walkAlbum{gap:0;padding:0}
+ #walkShop span,#walkAlbum span{display:none}
+ #walkShop svg,#walkAlbum svg{display:block;width:19px}
+ .walkHead{inset-inline:clamp(2px,calc((100vw - 318px)/2),12px)}
 }

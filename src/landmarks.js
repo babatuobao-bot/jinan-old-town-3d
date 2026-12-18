@@ -1,3 +1,4 @@
+import {normals,unitAttribute} from './buffers.js'
 // Geometry in metres. Local +Z is the entrance. All details share a single
 // colour/texture atlas and are indexed into one draw call per landmark.
 import * as THREE from 'three'
@@ -417,11 +418,11 @@ export class Timber {
   build(name){
     const geo=new THREE.BufferGeometry()
     for(const [key,arr,size] of [['position',this.vertices,3],['uv',this.uv,2],['color',this.colors,3]]){
-      geo.setAttribute(key,new THREE.Float32BufferAttribute(arr,size))
+      geo.setAttribute(key,key==='position'?new THREE.Float32BufferAttribute(arr,size):unitAttribute(arr,size))
     }
     geo.userData.surfaceRanges=this.surfaceRanges
     geo.setIndex(this.index)
-    geo.computeVertexNormals()
+    normals(geo)
     geo.computeBoundingSphere()
     const day=getAtlas(),historic=name==='dacheng'||name==='wangfu'
     if(historic&&day&&!heritageDay){

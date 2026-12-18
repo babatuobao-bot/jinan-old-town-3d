@@ -305,7 +305,7 @@ export function wharfRails(g,i){
    const center=1.202*s,edge=4.082*t
    g.pillar(center,edge,.646,.911,.059,0x382a25,.058)
    g.pillar(center,edge,1.549,.033,.069,brass,.056)
-   for(let j=0;j<4;j++)g.pillar(center,edge,.857+.031*j,.076,0xd6b77e,.076)
+   for(let j=0;j<4;j++)g.pillar(center,edge,.857+.031*j,.016,.076,0xd6b77e,.076)
   }
   for(let j=0;j<4;j++){
    const q=s*(.278+j*.313)

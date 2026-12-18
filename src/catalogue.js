@@ -1,9 +1,13 @@
+import {sounds,soundScore} from './pinyin.js'
 import {streetEvidence} from './street-evidence.js'
 import {parkViews,parkFor,streetView} from './park-routes.js'
 import {sites} from './sites.js'
 import {views} from './navigation.js'
 const $=id=>document.getElementById(id)
-const normalize=n=>n.toLowerCase().replace(/[\s·（）()，、。]/g,'').replaceAll('起风','起凤').replace('恒隆购物中心','恒隆广场')
+const normalize=n=>n.toLowerCase().replace(/[\s·（）()，、。]/g,'').replaceAll('起风','起凤').replace('恒隆购物中心','恒隆广场').replaceAll('ü','v')
+function keywords(name,alt='',title=''){
+ return {match:normalize(name+' '+alt+' '+title),primary:sounds(name),aliases:sounds(alt,title)}
+}
 
 // Keep the extended viewpoints separate from the 36-stop guided tour.
 // The dictionary is generated from the same clipped geometry as the minimap.
@@ -42,7 +46,7 @@ export function indexPlaces(city){
    views[id][4]=Math.max(5,views[id][4])
   }
   if(type==='地图定位')views[id][9]=[x,z]
-  data.push({record,origin,name,category,model,id,type,match:normalize(name+' '+alt),img:views[id][8]})
+  data.push({record,origin,name,category,model,id,type,...keywords(name,alt,id<36?views[id][0]:''),img:views[id][8]})
  }
  return data
 }
@@ -64,7 +68,7 @@ export function catalogue(data,events){
  // The old place register is stable. Include supplemental close-ups only
  // when the visitor searches by name, and distinguish them from new POIs.
  const extra=parkViews.map(([name],i)=>({
-  id:i+36,name,route:parkFor(i+36),match:normalize(name+' '+(streetEvidence[name]?.[2]||'')),type:streetView(i+36)?'街区视角':'园内视角',category:'导览',record:{}
+  id:i+36,name,route:parkFor(i+36),...keywords(name,streetEvidence[name]?.[2]),type:streetView(i+36)?'街区视角':'园内视角',category:'导览',record:{}
  })).filter(item=>!data.some(r=>r.name===item.name))
  function update(){
   const q=normalize(field.value)
@@ -75,9 +79,18 @@ export function catalogue(data,events){
    const key=normalize(name)
    return key===q?200:key.startsWith(q)?85:key.includes(q)?45:0
   }
-  const score=r=>Math.max(rank(r.name),r.id<36?rank(views[r.id][0]):0)+(r.img?20:0)+(r.model?8:0)+(r.record.photos?.length?4:0)
   const rows=q&&category==='全部'&&!filterBy.value&&!photos.checked?data.concat(extra):data
-  shown=rows.filter(r=>(category==='全部'||(category==='地标'?r.model:r.category===category))&&(!filterBy.value||r.type===filterBy.value)&&(!photos.checked||r.record.photos?.length)&&r.match.includes(q)).sort((a,b)=>score(b)-score(a)||a.id-b.id)
+  const scores=new Map()
+  shown=rows.filter(r=>{
+   if(category!=='全部'&&!(category==='地标'?r.model:r.category===category)
+     ||filterBy.value&&r.type!==filterBy.value||photos.checked&&!r.record.photos?.length)return false
+   const primary=soundScore(r.primary,q),alias=soundScore(r.aliases,q)
+   if(!r.match.includes(q)&&!primary&&!alias)return false
+   const main=rank(r.name)
+   const base=Math.max(main,r.id<36?rank(views[r.id][0]):0,primary,.78*alias)
+   scores.set(r,base+(r.img?20:0)+(r.model?8:0)+(r.record.photos?.length?4:0)+((main===200||primary===174)&&r.id<36?10:0))
+   return true
+  }).sort((a,b)=>scores.get(b)-scores.get(a)||a.id-b.id)
   $('total').textContent=shown.length+' 处'
   $('empty').hidden=!!shown.length
   results.replaceChildren()

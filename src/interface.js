@@ -2,9 +2,9 @@ import {streetEvidence} from './street-evidence.js'
 import {parkSelector,parkFor,routes} from './park-routes.js'
 import {catalogue} from './catalogue.js'
 import {sites} from './sites.js'
-import {createIcons, Footprints,ArrowLeft,Store,ChevronUp,CircleHelp,Search, Route, ChevronLeft, ChevronRight, Sun, Sunset, Moon, Image, MapPin, ChevronDown, Layers, Info, Maximize, Minimize, Plus, Minus, Box, LocateFixed, Ruler, Trees, Building2, Droplets, Play, Pause, Mouse, X} from 'lucide'
+import {createIcons, Link, Footprints,ArrowLeft,Store,ChevronUp,CircleHelp,Search, Route, ChevronLeft, ChevronRight, Sun, Sunset, Moon, Image, MapPin, ChevronDown, Layers, Info, Maximize, Minimize, Plus, Minus, Box, LocateFixed, Ruler, Trees, Building2, Droplets, Play, Pause, Mouse, X} from 'lucide'
 const $=id=>document.getElementById(id)
-const icons={Footprints,ArrowLeft,Store,ChevronUp,CircleHelp,Search,Route,ChevronLeft,ChevronRight,Sun,Sunset,Moon,Image,MapPin,ChevronDown,Layers,Info,Maximize,Minimize,Plus,Minus,Box,LocateFixed,Ruler,Trees,Building2,Droplets,Play,Pause,Mouse,X}
+const icons={Link,Footprints,ArrowLeft,Store,ChevronUp,CircleHelp,Search,Route,ChevronLeft,ChevronRight,Sun,Sunset,Moon,Image,MapPin,ChevronDown,Layers,Info,Maximize,Minimize,Plus,Minus,Box,LocateFixed,Ruler,Trees,Building2,Droplets,Play,Pause,Mouse,X}
 function icon(el,name){
  el.innerHTML='<i data-lucide="'+name+'"></i>'
  createIcons({icons,root:el})
@@ -86,7 +86,7 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
    $('compareMode').onclick=()=>update(!showAligned)
   }
   update(true)
-  $('reference').src='data:image/jpeg;base64,'+item.source
+  $('reference').src=files.core?item.source:'data:image/jpeg;base64,'+item.source
   $('compare').querySelector('h2').textContent=$('name').textContent+' · 实景对照'
   const link=(label,url)=>{
    const a=document.createElement('a')
@@ -123,7 +123,9 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
    const add=(text,url)=>{
     if(!/^https?:\/\//.test(url))return
     const a=document.createElement('a')
-    a.href=url;a.textContent=text+'　↗';a.target='_blank';a.rel='noopener noreferrer'
+    const site=new URL(url).hostname.replace(/^www\./,'')
+    const label=({'commons.wikimedia.org':'维基共享资源','jinan.gov.cn':'济南市政府','openstreetmap.org':'开放街图','jinan.dzwww.com':'大众网济南','news.e23.cn':'舜网','github.com':'GitHub','jn.gov.cn':'济南市政府'})[site]||site
+    a.href=url;a.textContent=text+' · '+label+'　↗';a.target='_blank';a.rel='noopener noreferrer'
     links.append(a)
    }
    if(source)add('本视角参考资料',source[0])

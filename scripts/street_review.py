@@ -7,7 +7,7 @@ from PIL import Image, ImageChops, ImageStat
 from playwright.sync_api import sync_playwright
 import json
 
-entry=Path('dist/index.html').resolve()
+entry=Path('dist/offline.html').resolve()
 expected=json.loads(Path('audit/street-sources.json').read_text())
 report=dict(file_sha256=sha256(entry.read_bytes()).hexdigest(),errors=[],frames={},touch=False)
 def viewer(b,query,phone=False):

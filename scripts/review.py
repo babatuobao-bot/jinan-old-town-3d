@@ -22,7 +22,7 @@ with sync_playwright() as pw:
  p.on('console',lambda m:errors.append(m.text[:340]) if m.type=='error' else None)
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.on('request',lambda r:errors.append(r.url) if r.url.startswith('http') else None)
- p.goto(Path('dist/index.html').resolve().as_uri()+'?clean')
+ p.goto(Path('dist/offline.html').resolve().as_uri()+'?clean')
  p.locator('#loading').wait_for(state='detached')
  assert not errors,errors[:1]
  p.evaluate('''()=>{document.querySelector('#explore').click()

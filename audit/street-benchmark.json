@@ -8,35 +8,41 @@
   "measurement_s": 4.5,
   "runs": {
     "current": {
-      "file_sha256": "5513700b5e9ab31f5aac7acb6ef3f5065cac7f75c30fad3ddc6d97c5d3b77961",
+      "file_sha256": "4d0efb33696c701fe311f6c0077d6af07d8ceea7d2813ca80b5a495c7679e19d",
       "raf_per_second": {
         "dry": [
-          39,
-          22.6,
-          24.5
+          60,
+          59.8,
+          60
         ],
         "wet": [
-          27.3,
-          32.1,
-          23
+          59.8,
+          60,
+          59.8
         ]
       },
       "median": {
-        "dry": 24.5,
-        "wet": 27.3
+        "dry": 60,
+        "wet": 59.8
       }
     },
     "baseline": {
-      "file_sha256": "03abe8f2d63d3014c21e50b87826614e1fef9d06e55dc708354db40cefbf9132",
+      "file_sha256": "5513700b5e9ab31f5aac7acb6ef3f5065cac7f75c30fad3ddc6d97c5d3b77961",
       "raf_per_second": {
         "dry": [
-          44.3,
-          23,
-          46.6
+          60,
+          60,
+          60
+        ],
+        "wet": [
+          49.8,
+          50.3,
+          49.9
         ]
       },
       "median": {
-        "dry": 44.3
+        "dry": 60,
+        "wet": 49.9
       }
     }
   },

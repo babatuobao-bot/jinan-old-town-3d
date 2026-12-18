@@ -5,7 +5,7 @@ from statistics import median
 from playwright.sync_api import sync_playwright
 import json,sys
 
-files={'current':Path('dist/index.html').resolve()}
+files={'current':Path('dist/offline.html').resolve()}
 if len(sys.argv)>1:files['baseline']=Path(sys.argv[1]).resolve()
 results={'viewport':[1280,800],'start_m':42,'warmup_s':1,'measurement_s':4.5,'runs':{}}
 errors=[]
@@ -20,11 +20,11 @@ with sync_playwright() as pw:
   p.goto(file.as_uri()+'?walk=furong&d=42',timeout=45000)
   p.locator('#loading').wait_for(state='detached',timeout=45000)
   values={'dry':[]}
-  if key=='current':values['wet']=[]
+  if p.locator('#walkRain').count():values['wet']=[]
   for i in range(4):
    # Warm up both render paths once. Alternate their order in the timed runs.
    for mode in (list(values) if i%2==0 else list(reversed(values))):
-    if key=='current' and p.is_checked('#rain')!=(mode=='wet'):p.click('#walkRain')
+    if 'wet' in values and p.is_checked('#rain')!=(mode=='wet'):p.click('#walkRain')
     p.locator('#walkSeek').evaluate("e=>{e.value=42;e.dispatchEvent(new Event('input'))}")
     p.click('#walkAuto')
     p.wait_for_timeout(1000)

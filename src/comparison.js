@@ -26,6 +26,7 @@ const viewpoints={
 }
 export function photoAngle(ctx,id,light,mode){
  const {renderer,scene,camera,air,lake}=ctx
+ ctx.culling?.update(false,camera)
  const [pos,aim,fov,aspect,lighting]=Array.isArray(id)?id:viewpoints[id]
  const shot=new T.PerspectiveCamera(fov,aspect,.34,20000)
  shot.position.fromArray(pos);shot.lookAt(...aim);shot.updateMatrixWorld()

@@ -78,10 +78,20 @@ export const parkFor=i=>Object.keys(routes).find(k=>routes[k].stops.includes(i))
 export function parkSelector(files,events){
  const $=id=>document.getElementById(id)
  const menu=$('routes'),rail=$('rail'),all=[...rail.children]
+ // Detached route buttons must never start a speculative image request.
+ const observer=files.core?new IntersectionObserver(entries=>{
+  for(const {isIntersecting,target} of entries)if(isIntersecting){
+   target.src=target.dataset.src
+   observer.unobserve(target)
+  }
+ },{root:rail,rootMargin:'0px 140px'}):null
+ if(observer)for(const item of all)observer.observe(item.querySelector('img'))
  const scenes=new Map(all.map(b=>[Number(b.dataset.scene),b]))
  for(const [j,[title]] of parkViews.entries()){
   const id=j+36,btn=document.createElement('button'),img=new Image(),label=document.createElement('span')
-  img.alt='';img.src='data:image/jpeg;base64,'+files.parkThumbs[j]
+  img.alt=''
+  if(observer){img.dataset.src=files.parkThumbs[j];observer.observe(img)}
+  else img.src='data:image/jpeg;base64,'+files.parkThumbs[j]
   btn.dataset.scene=id;label.textContent=title;btn.append(img,label)
   btn.onclick=()=>events.go(id);scenes.set(id,btn)
  }
@@ -94,12 +104,18 @@ export function parkSelector(files,events){
   btn.dataset.park=key
   if(routes[key].street)btn.dataset.street=key
   btn.innerHTML='<img alt=""><strong>'+name+'</strong><small>'+sub+'</small><b>'+stops.length+' 景</b>'
-  btn.querySelector('img').src=scenes.get(image).querySelector('img').src
+  const thumb=scenes.get(image).querySelector('img')
+  if(observer)btn.querySelector('img').dataset.src=thumb.dataset.src
+  else btn.querySelector('img').src=thumb.src
   btn.onclick=()=>{menu.close();events.route(key)}
   $(routes[key].street?'streetList':'routeList').append(btn)
  }
  $('parks').onclick=()=>{
   events.stop();events.close();menu.showModal()
+  for(const img of menu.querySelectorAll('img[data-src]')){
+   img.src=img.dataset.src
+   delete img.dataset.src
+  }
   menu.scrollTop=0
   menu.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
  }

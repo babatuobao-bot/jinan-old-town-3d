@@ -1,6 +1,6 @@
 {
   "name": "jinan-old-town",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,5 +13,8 @@
     "esbuild": "0.25.11",
     "lucide": "0.552.0",
     "three": "0.180.0"
+  },
+  "devDependencies": {
+    "sharp": "0.34.5"
   }
 }

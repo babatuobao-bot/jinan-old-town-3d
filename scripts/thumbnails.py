@@ -12,7 +12,7 @@ with sync_playwright() as pw:
  page.context.set_offline(True)
  errors=[]
  page.on('pageerror',lambda e:errors.append(str(e)))
- page.goto(Path('dist/index.html').resolve().as_uri()+'?clean&m='+os.environ.get('MODE','0'))
+ page.goto(Path('dist/offline.html').resolve().as_uri()+'?clean&m='+os.environ.get('MODE','0'))
  page.locator('#loading').wait_for(state='detached',timeout=15000)
  done=set()
  for key in ['',*page.locator('[data-park]').evaluate_all('els=>els.map(e=>e.dataset.park)')]:

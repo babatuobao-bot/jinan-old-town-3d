@@ -43,7 +43,7 @@ function archive(files,shot){
    for(const b of $('albumLinks').children)b.setAttribute('aria-current',String(b===btn))
    const img=$('archiveView')
    img.onload=()=>{if(btn.getAttribute('aria-current')==='true')$('modelView').src=shot([point(eye),point(aim),fov,img.naturalWidth/img.naturalHeight,0])}
-   img.src='data:image/jpeg;base64,'+photo.source
+   img.src=files.core?photo.source:'data:image/jpeg;base64,'+photo.source
    $('archiveDate').textContent=(photo.date?String(photo.date).slice(0,4)+' · ':'')+name
    $('albumCaption').replaceChildren(photo.description+' 照片经等比缩小或 JPEG 压缩。',document.createElement('br'),link(photo.title,photo.url),' · '+photo.author+' / Wikimedia Commons · ',link(photo.license,photo.licenseUrl))
   }
@@ -57,7 +57,7 @@ function archive(files,shot){
 }
 export function walking({renderer,city,landmarks,blocks,files},events){
  const openPhotos=archive(files,events.shot)
- let active=false,bounds,u=0,d=0,bearing=0,elevation=0,auto=false,oldTime=0,steps=0,sway=0
+ let front=0,active=false,bounds,u=0,d=0,bearing=0,elevation=0,auto=false,oldTime=0,steps=0,sway=0
  const held=new Set(),canvas=renderer.domElement,pad=$('walkPad')
  let stick=null,drag=null,dx=0,dy=0,clock
  const quiet=()=>{$('walkTips').classList.add('quiet')}
@@ -85,7 +85,7 @@ export function walking({renderer,city,landmarks,blocks,files},events){
  function toggle(){
   if(!auto){
    if(d>=north-.1)place(south)
-   bearing=0;elevation=d<0?10:3
+   front=0;bearing=0;elevation=d<0?10:3
    hint('自动向北步行中 · 再点脚印暂停')
   }else quiet()
   setAuto(!auto)
@@ -97,7 +97,7 @@ export function walking({renderer,city,landmarks,blocks,files},events){
   setAuto(false)
  }
  function place(m,face=0,up=3){
-  $('walkEntry').hidden=true
+  front=0;$('walkEntry').hidden=true
   reset()
   d=limit(m,south,north)
   const [l,r]=bounds(d)
@@ -125,7 +125,7 @@ export function walking({renderer,city,landmarks,blocks,files},events){
   document.activeElement?.blur()
  }
  function leave(){
-  $('walkEntry').hidden=true
+  front=0;$('walkEntry').hidden=true
   reset();active=false;clearTimeout(clock)
   $('walkUI').hidden=true;document.body.classList.remove('onFoot')
   events.leave(d)
@@ -153,7 +153,7 @@ export function walking({renderer,city,landmarks,blocks,files},events){
  }
  const entry=$('walkEntry')
  let focus=0
- const showRows=register(r=>{
+ const showRows=register((r,number)=>{
   quiet()
   if(r.d>340)jump(places.length-1)
   else if(r.d<0)place(-8,-32,11)
@@ -162,13 +162,13 @@ export function walking({renderer,city,landmarks,blocks,files},events){
    const [l,h]=bounds(d)
    u=limit(-1.62*r.side,l+.06,h-.06)
   }
-  focus=d
+  front=number;focus=d
   entry.querySelector('strong').textContent=r.name
   entry.querySelector('small').textContent=(r.side<0?'街西':'街东')+' · '+r.evidence
   entry.querySelector('a').href=r.url;entry.hidden=false
  })
  $('walkShop').onclick=()=>{reset();showRows(d)}
- $('closeEntry').onclick=()=>{entry.hidden=true}
+ $('closeEntry').onclick=()=>{front=0;entry.hidden=true;events.changed()}
  function joystick(e){
   if(stick!==e.pointerId)return
   const r=pad.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2
@@ -183,7 +183,7 @@ export function walking({renderer,city,landmarks,blocks,files},events){
  }
  function look(e){
   if(!drag||drag.id!==e.pointerId)return
-  bearing-=(e.clientX-drag.x)*.205;elevation=limit(elevation+(e.clientY-drag.y)*.165,-74,79)
+  front=0;bearing-=(e.clientX-drag.x)*.205;elevation=limit(elevation+(e.clientY-drag.y)*.165,-74,79)
   drag.x=e.clientX;drag.y=e.clientY;events.changed()
  }
  canvas.addEventListener('pointerdown',e=>{
@@ -214,6 +214,7 @@ export function walking({renderer,city,landmarks,blocks,files},events){
   const turn=key('ArrowRight')-key('ArrowLeft')
   const fore=dy+key('KeyW')+key('ArrowUp')-key('KeyS')-key('ArrowDown')
   const side=dx+key('KeyD')-key('KeyA')
+  if(turn||fore||side||auto)front=0
   if(turn){bearing+=turn*dt*86;events.changed()}
   if(!fore&&!side&&!auto){
    if(sway){sway=0;events.changed()}
@@ -245,5 +246,13 @@ export function walking({renderer,city,landmarks,blocks,files},events){
  function frontage(number){
   if(active)showRows(d,number)
  }
- return {get active(){return active},enter,tick,pose,frontage}
+ function restore(look){
+  const values=look?.split(',').map(Number)
+  if(values?.length!==3||!values.every(Number.isFinite))return
+  const [l,h]=bounds(d)
+  u=limit(values[0],l,h);bearing=values[1]%360;elevation=limit(values[2],-74,79)
+  events.changed()
+ }
+ return {get active(){return active},enter,leave,tick,pose,frontage,restore,
+  snapshot:()=>({d,front,angle:[u,bearing%360,elevation]})}
 }

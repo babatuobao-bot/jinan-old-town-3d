@@ -1,0 +1,4 @@
+# Generated bundles include Three.js shader strings. Compare the sources in src/.
+dist/** linguist-generated=true
+dist/assets/town-*.js -diff
+dist/offline.html -diff

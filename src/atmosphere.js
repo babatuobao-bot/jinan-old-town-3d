@@ -2,9 +2,10 @@ import * as T from 'three'
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js'
 const V=T.Vector3
 export function sky(scene,raw,elev){
- const image=new HDRLoader().parse(raw)
- const panorama=new T.DataTexture(image.data,image.width,image.height,T.RGBAFormat,image.type)
- panorama.flipY=true;panorama.needsUpdate=true
+ const packed=raw instanceof HTMLImageElement
+ const image=packed?raw:new HDRLoader().parse(raw)
+ const panorama=packed?new T.Texture(image):new T.DataTexture(image.data,image.width,image.height,T.RGBAFormat,image.type)
+ panorama.generateMipmaps=false;panorama.flipY=true;panorama.needsUpdate=true
  panorama.magFilter=panorama.minFilter=T.LinearFilter
  const horizon=new T.Color('#c7d9dc')
  scene.fog=new T.FogExp2(horizon,.00092)
@@ -21,8 +22,9 @@ export function sky(scene,raw,elev){
   void main(){
     vec3 d=normalize(v);
     vec2 uv=vec2(fract(atan(d.z,d.x)/6.283185+.62),.5+asin(max(d.y,.015))/3.141593);
+    ${packed?'uv.y=(uv.y-.5)*2.;':''}
     vec3 c=texture2D(photo,uv).rgb;
-    c=1.-exp(-c*1.25);
+    ${packed?'':'c=1.-exp(-c*1.25);'}
     c=mix(vec3(.11,.39,.78),c,.71)*tint;
     float west=pow(max(0.,dot(d.xz,direction.xz)),3.);
     float lower=exp(-max(d.y,0.)*5.);

@@ -177,7 +177,7 @@ export function architecture(city,scene){
    const kind={reported:0,osm:0,overture:0,cmab:1,sheet:2,district:2,estate:2,type:3}
    cached=group.children.map(mesh=>{
     const original=mesh.geometry.attributes.color
-    const tint=new T.BufferAttribute(new Float32Array(original.array.length),3)
+    const tint=new T.BufferAttribute(new Uint16Array(original.array.length),3,true)
     let start=0
     const pos=mesh.geometry.attributes.position
     for(const [,end,index] of mesh.userData.indexes){

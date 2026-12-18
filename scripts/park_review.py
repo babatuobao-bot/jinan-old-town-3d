@@ -3,7 +3,7 @@ import json, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-entry=Path('dist/index.html').resolve().as_uri()
+entry=Path('dist/offline.html').resolve().as_uri()
 spec=json.loads(Path('audit/itineraries.json').read_text())
 routes=spec['routes']
 walks=['quancheng','kuanhou','furong','qushui','baihua']

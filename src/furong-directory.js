@@ -1,6 +1,7 @@
 // Numbering follows the model, never infer a shop count from the number of
 // doors. Upper-level signs have separate records. The two short north-end
 // background sections lie beyond this walking route and are not listed.
+import {sounds,soundScore} from './pinyin.js'
 import {runs,signs} from './furong-walk.js'
 const notes='https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/'
 const entry='https://commons.wikimedia.org/wiki/File:濟南芙蓉街.jpg'
@@ -57,18 +58,19 @@ export function directory(){
 }
 export function register(onSelect){
  const rows=directory(),get=id=>document.getElementById(id)
+ const spellings=rows.map(r=>sounds(r.name))
  let origin=0
  const list=get('walkRows'),search=get('walkFind')
  function fill(){
   const word=search.value.trim().replaceAll(' ','')
-  const results=rows.filter(r=>(r.name+r.group+r.evidence+(r.side<0?'西侧':'东侧')).replaceAll(' ','').includes(word))
+  const results=rows.filter((r,i)=>soundScore(spellings[i],word.toLowerCase())||(r.name+r.group+r.evidence+(r.side<0?'西侧':'东侧')).replaceAll(' ','').includes(word))
   get('walkCount').textContent=results.length+' 项'
   list.replaceChildren(...results.map(r=>{
    const b=document.createElement('button'),loc=document.createElement('small'),name=document.createElement('strong'),tag=document.createElement('span')
    loc.textContent=(r.side<0?'西':'东')+' · '+(r.d<0?'南口':Math.round(r.d)+' m')
    name.textContent=r.name;tag.textContent=r.evidence
    b.append(loc,name,tag)
-   b.onclick=()=>{get('walkLedger').close();onSelect(r)}
+   b.onclick=()=>{get('walkLedger').close();onSelect(r,rows.indexOf(r)+1)}
    return b
   }))
   if(results.length&&!word){
@@ -82,7 +84,7 @@ export function register(onSelect){
  // Public frontage numbers are one-based, in the same order as the review sheets.
  return (d,number)=>{
   if(number!==undefined){
-   if(Number.isInteger(number)&&rows[number-1])onSelect(rows[number-1])
+   if(Number.isInteger(number)&&rows[number-1])onSelect(rows[number-1],number)
    return
   }
   origin=d;search.value=''

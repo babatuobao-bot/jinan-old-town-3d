@@ -6,7 +6,7 @@ import json, tempfile
 from PIL import Image, ImageStat
 from playwright.sync_api import sync_playwright
 
-entry=Path('dist/index.html').resolve()
+entry=Path('dist/offline.html').resolve()
 directory=json.loads(Path('audit/furong-directory.json').read_text())['entries']
 results=dict(errors=[],walk_stops={},directory_frames=0,photo_pairs=0,touch=False,keyboard=False,
              file_sha256=sha256(entry.read_bytes()).hexdigest())

@@ -13,11 +13,15 @@ export const streets={
 // Source: Vitsuha, 濟南芙蓉街.jpg, CC0 (in data/photos/credits.json).
 let gatePhoto
 export async function prepareGate(source){
+ if(source instanceof HTMLImageElement){gatePhoto=source;return}
  gatePhoto=new Image()
  gatePhoto.src='data:image/jpeg;base64,'+source
  await gatePhoto.decode()
 }
 function beam(c,id,x1,x2,a,b,d,e){
+ if(gatePhoto.width===600&&gatePhoto.height===200){
+  x1-=320;x2-=320;a-=640;b-=640;d-=640;e-=640
+ }
  const x=id%4*512,y=Math.floor(id/4)*512
  for(let i=0;i<512;i++){
   const f=i/512,top=a+(b-a)*f,bottom=d+(e-d)*f

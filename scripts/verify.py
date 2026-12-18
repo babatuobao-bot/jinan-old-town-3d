@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,time,re
 from playwright.sync_api import sync_playwright
-entry=Path('dist/index.html').resolve().as_uri()
+entry=Path('dist/offline.html').resolve().as_uri()
 report=dict(views=[],errors=[],network=[])
 def snap(page,n):
  page.screenshot(path=f'audit/{n}.jpg',quality=92)

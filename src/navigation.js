@@ -43,7 +43,7 @@ export const views=[
  ...parkViews
 ]
 const clamp=T.MathUtils.clamp
-export function navigation({city,camera,boundary},go){
+export function navigation({city,camera,boundary,places},go){
  const rim=city.navigationRing,{inside}=boundary
  const ctx=$('mini').getContext('2d')
  const basemap=paint(384,256)
@@ -89,7 +89,11 @@ export function navigation({city,camera,boundary},go){
  }
  for(const [name,x,z] of city.springs){
   if(!inside(x,z))continue
-  add(name,x,z,1,-1,true)
+  const plain=name.split(';')[0]
+  const row=places.find(r=>r.name===plain)
+  if(plain==='天镜泉')add(x< -800?'天镜泉（五龙潭）':'天镜泉（孙府）',x,z,1,x< -800?-1:row.id,true)
+  else if(plain==='孟家井')add(z>100?'孟家井（位置待核）':'孟家井（孟家胡同）',x,z,1,z>100?-1:row.id,true)
+  else add(name,x,z,1,row?.id??-1,true)
  }
  const focus=document.createElement('div')
  focus.className='focusPoint';focus.hidden=true;$('pins').append(focus)
@@ -120,8 +124,9 @@ export function navigation({city,camera,boundary},go){
     drawn.push([a,c-35])
    }
   }
+  const shown=new Set()
   for(const {pos,b:button,idx,spring} of markers){
-   if((spring?!$('springs').checked:(!$('labels').checked||idx===current))||r<64&&!spring){
+   if((spring?!$('springs').checked||shown.has(button.textContent):(!$('labels').checked||idx===current))||r<64&&!spring){
     button.hidden=true;continue
    }
    v.copy(pos).project(camera)
@@ -129,7 +134,7 @@ export function navigation({city,camera,boundary},go){
    const hide=v.z<0||v.z>1||py<(overview?48:innerWidth<760?88:111)||py>(px>innerWidth*.62?innerHeight-116:bottom)||px<48||px>innerWidth-87||
        drawn.some(([sx,sy])=>Math.abs(px-sx)<110&&Math.abs(py-sy)<64)
    button.hidden=hide
-   if(!hide){button.style.left=px+'px';button.style.top=py+'px';drawn.push([px,py])}
+   if(!hide){shown.add(button.textContent);button.style.left=px+'px';button.style.top=py+'px';drawn.push([px,py])}
   }
   $('needle').setAttribute('transform','rotate('+b+' 30 30)')
   const north=$('north').querySelector('b')

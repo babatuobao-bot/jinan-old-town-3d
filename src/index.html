@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#202e32">
 <title>济南古城 · 三维漫游</title>
-<link rel="icon" href="data:,">
+<meta name="description" content="从大明湖、趵突泉到芙蓉街，沿水岸与老街漫游济南古城。切换昼夜和雨后街景，查看历史照片与三维模型对照。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="济南古城 · 三维漫游">
+<meta property="og:description" content="沿芙蓉街散步，循柳岸寻泉，在日间、黄昏与夜色里看济南。">
+<meta property="og:image" content="@preview">
+<meta property="og:image:alt" content="济南古城三维漫游中的超然楼与大明湖">
+<link rel="icon" type="image/png" href="@icon">
+<link rel="apple-touch-icon" href="@apple">
 <style>/*style*/</style>
 </head>
 <body>
@@ -47,6 +55,7 @@
  <label><i data-lucide="building-2"></i>普通建筑<input id="building" type="checkbox" checked></label>
  <label><i data-lucide="ruler"></i>楼高来源<input id="sourceLayer" type="checkbox"></label>
  <label><i data-lucide="droplets"></i>泉眼位置<input id="springs" type="checkbox"></label>
+ <button id="share"><i data-lucide="link"></i>复制当前链接</button>
 </div>
 </header>
 <button id="sourceKey" class="glass" hidden aria-label="退出楼高来源图层">
@@ -90,6 +99,7 @@
  <button id="back" class="turn" title="上一组景点" aria-label="上一组景点"><i data-lucide="chevron-left"></i></button>
  <div id="rail" aria-label="选择景点">
   <button data-scene="0"><img alt="" src="@thumb0"><span>超然楼</span></button>
+  <button data-scene="5"><img alt="" src="@thumb5"><span>古城全景</span></button>
   <button data-scene="1"><img alt="" src="@thumb1"><span>大明湖</span></button>
   <button data-scene="2"><img alt="" src="@thumb2"><span>历下亭</span></button>
   <button data-scene="8"><img alt="" src="@thumb8"><span>趵突泉</span></button>
@@ -124,7 +134,6 @@
   <button data-scene="33"><img alt="" src="@thumb33"><span>爱荷泉</span></button>
   <button data-scene="34"><img alt="" src="@thumb34"><span>观澜亭</span></button>
   <button data-scene="35"><img alt="" src="@thumb35"><span>金菊巷</span></button>
-  <button data-scene="5"><img alt="" src="@thumb5"><span>古城全景</span></button>
  </div>
  <button id="next" class="turn" title="下一组景点" aria-label="下一组景点"><i data-lucide="chevron-right"></i></button>
  <button id="play" title="自动巡游" aria-label="自动巡游" aria-pressed="false"><span><i data-lucide="play"></i></span><small>自动巡游</small></button>
@@ -132,12 +141,13 @@
 </main>
 <section id="walkUI" aria-label="芙蓉街步行" hidden>
  <div class="walkHead">
-  <button id="walkExit" class="glass" title="退出步行 Esc"><i data-lucide="arrow-left"></i><span>退出步行</span></button>
+  <button id="walkExit" aria-label="退出步行" class="glass" title="退出步行 Esc"><i data-lucide="arrow-left"></i><span>退出步行</span></button>
   <div class="walkTools glass">
    <button id="walkLight" title="切换光照" aria-label="切换光照"><i data-lucide="sun"></i><i data-lucide="sunset"></i><i data-lucide="moon"></i></button>
    <button id="walkRain" aria-pressed="false" title="雨后街面" aria-label="雨后街面"><i data-lucide="droplets"></i></button>
-   <button id="walkShop"><i data-lucide="store"></i>沿街门面</button>
-   <button id="walkAlbum"><i data-lucide="image"></i>实拍对照</button>
+   <button id="walkShare" title="复制当前链接" aria-label="复制当前链接"><i data-lucide="link"></i></button>
+   <button id="walkShop" aria-label="沿街门面" title="沿街门面"><i data-lucide="store"></i><span>沿街门面</span></button>
+   <button id="walkAlbum" aria-label="实拍对照" title="实拍对照"><i data-lucide="image"></i><span>实拍对照</span></button>
    <button id="walkHelp" aria-label="步行说明"><i data-lucide="circle-help"></i></button>
   </div>
  </div>
@@ -160,7 +170,7 @@
 </section>
 <dialog id="walkLedger" aria-labelledby="walkLedgerTitle">
  <div class="dialogTitle"><h2 id="walkLedgerTitle">芙蓉街 · 沿街门面</h2><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>
- <label id="walkSearch"><i data-lucide="search"></i><input id="walkFind" placeholder="搜索招牌、门牌号或东侧 / 西侧" aria-label="搜索沿街门面"><span id="walkCount"></span></label>
+ <label id="walkSearch"><i data-lucide="search"></i><input id="walkFind" placeholder="招牌、首字母、门牌号或东侧 / 西侧" aria-label="搜索沿街门面"><span id="walkCount"></span></label>
  <p>按距南口牌楼的模型距离排列，点击可转向门面。包含住宅窗间、二楼店招和历史旧景，项目数量不代表商户数。</p>
  <div id="walkRows"></div><p id="walkEmpty" hidden>未找到匹配门面，可换个关键词再试。</p>
 </dialog>
@@ -205,7 +215,7 @@
 </dialog>
 <dialog id="guidebook" aria-labelledby="indexTitle">
  <div class="dialogTitle"><h2 id="indexTitle">景点索引</h2><span id="total" aria-live="polite"></span><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>
- <label class="find"><i data-lucide="search"></i><input type="search" autofocus id="query" placeholder="搜索泉池、街巷、古迹或商圈" aria-label="搜索地点" autocomplete="off"></label>
+ <label class="find"><i data-lucide="search"></i><input type="search" autofocus id="query" placeholder="输入地点、拼音或首字母" aria-label="搜索地点" autocomplete="off"></label>
  <div id="categories" aria-label="地点分类"></div>
  <div class="filters"><select id="work" aria-label="建模方式"><option value="">全部建模方式</option></select>
  <label><input type="checkbox" id="verified"> 有实拍资料</label></div>
@@ -218,7 +228,7 @@
  <h3>浏览济南古城</h3>
  <p>游览范围覆盖明府城、护城河与大明湖，并纳入趵突泉、五龙潭和泉城广场，约 3.50 平方公里。外围街区与远山仅作背景。选择「徒步芙蓉街」可用键盘或触屏沿主街行走。点击「分区导览」可进入「水岸光影」，也可以选择五条街区和四条园林路线。点击「景点索引」或按 / 键搜索，回车前往首个匹配地点。下方可横向滑动选择视角。带「实景对照」的地点可查看现场照片。</p>
  <p>点右上角的太阳、落日或月亮，可切换时段、调节风力或暂停水流与风动。打开「雨后街面」可观察石板和路面的积水反光。徒步时也可点水滴图标切换。静风时泉眼仍会出水。系统启用减少动态效果时，水流和风动默认暂停。</p>
- <p>拖动旋转，按右键或 Shift 拖动平移，滚轮缩放，双击地面定位。手机单指旋转，双指平移或缩放。方向键移动，空格控制巡游，Esc 退出当前工具。</p>
+ <p>拖动旋转，按右键或 Shift 拖动平移，滚轮缩放，双击地面定位。手机单指旋转，双指平移或缩放。点「图层」中的「复制当前链接」，可分享景点、路线和光照。徒步时点链条图标分享当前位置。方向键移动，空格控制巡游，Esc 退出当前工具。</p>
  <p>点选建筑可查看建模高度与数据来源。打开图层中的「楼高来源」可按来源给普通建筑着色，各颜色均不代表实测精度。点击图例可退出。点击直尺后，依次点选两个位置，显示地平面距离。画面右下方的比例尺取视野中心的水平比例。</p>
  <h3>尺度与精度</h3>
  <p>按 WGS84 坐标投影到本地平面，场景 1 单位对应 1 米，未夸大高度。地标参照公开尺寸和照片重建。地标的位置、形状与尺寸存在估算，普通建筑高度含楼层换算、模型估算及类型推定。部分传统街巷内院及店招为示意。索引收录地图上可定位的地点，部分仅能查看附近街景。王府池子西岸老楼的面宽和进深取自保护图则，高度由照片估算。街区地面简化为平面，屋顶、立面、路宽、树木与日照均有近似，局部可能缺失或与现状不符。请勿将该模型用于测绘或工程量算。</p>
@@ -237,7 +247,11 @@
  <div id="comparison"><figure><img id="render" alt="三维场景截图"><figcaption>三维场景</figcaption></figure><figure><img id="reference" alt="现场照片"><figcaption>现场照片</figcaption></figure></div>
  <p id="credit"></p>
 </dialog>
-<div id="loading"><strong>济南古城</strong><span>正在载入三维场景</span></div>
+<aside id="touchHint" hidden>单指旋转 · 双指缩放</aside>
+<div id="notice" hidden role="status"></div>
+<dialog id="copyDialog"><div class="dialogTitle"><h2>复制当前链接</h2><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div><input readonly aria-label="当前链接"></dialog>
+<div id="loading" role="status"><strong>济南古城</strong><progress id="loadProgress" aria-label="下载场景数据" max="1"></progress><span id="loadText">正在载入三维场景</span>
+<button id="retry" hidden onclick="location.reload()">重新加载</button></div>
 <script id="files" type="application/json">/*files*/</script>
 <script>/*code*/</script>
 </body>

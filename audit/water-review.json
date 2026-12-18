@@ -1,5 +1,5 @@
 {
-  "file_sha256": "5513700b5e9ab31f5aac7acb6ef3f5065cac7f75c30fad3ddc6d97c5d3b77961",
+  "file_sha256": "4d0efb33696c701fe311f6c0077d6af07d8ceea7d2813ca80b5a495c7679e19d",
   "errors": [],
   "frames": {
     "湖畔夏荷": [
@@ -55,9 +55,9 @@
   },
   "touch": true,
   "chrome": "159.0.8154.110",
-  "wind_delta": 17.6889,
-  "motion_delta": 16.9281,
+  "wind_delta": 17.7164,
+  "motion_delta": 16.6734,
   "paused_delta": 0.0,
-  "vegetation_delta": 51.8416,
+  "vegetation_delta": 51.7527,
   "restore_delta": 0.0
 }

@@ -261,24 +261,28 @@ export function treetops(city,group,scene,wind){
  // Update LOD membership once per significant camera move. Reflection and
  // visible camera share the same decision even at first-person eye height.
  const last=new T.Vector3(1e6,0,0)
+ let clipped=false
  const parentHook=scene.onBeforeRender
  scene.onBeforeRender=function(renderer,world,camera,...args){
   parentHook.call(this,renderer,world,camera,...args)
   const x=camera.position.x,z=camera.position.z,y=Math.abs(camera.position.y-.18)
-  if(!group.visible||Math.abs(x-last.x)+Math.abs(z-last.z)+Math.abs(y-last.y)<2)return
+  const walking=!!group.userData.walkRange
+  if(!group.visible||(clipped===walking&&Math.abs(x-last.x)+Math.abs(z-last.z)+Math.abs(y-last.y)<2))return
+  clipped=walking
   last.set(x,y,z)
   for(const {rows,models} of variants){
    let changed=false
    for(const row of rows){
     const dx=row.x-x,dz=row.z-z,dy=row.h*.65-y
     const distance=42+row.h*3.6
-    const lod=dx*dx+dz*dz+dy*dy<distance*distance?1:0
+    const lod=dx*dx+dz*dz+dy*dy<distance*distance?1:clipped&&dx*dx+dz*dz>Math.max(205,row.h*19)**2?-1:0
     if(row.lod!==lod){row.lod=lod;changed=true}
    }
    if(!changed)continue
    const totals=[0,0]
    for(const row of rows){
     const lod=row.lod
+    if(lod<0)continue
     const index=totals[lod]++,mesh=models[lod]
     mesh.setMatrixAt(index,row.matrix)
     mesh.setColorAt(index,row.tone)

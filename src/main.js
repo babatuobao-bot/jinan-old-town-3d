@@ -17,32 +17,60 @@ const $=id=>document.getElementById(id)
 import {paving as pavedRoutes,greenery,elevations,lamps} from './lanes.js'
 import {surfaces} from './surfaces.js'
 import {nightMarket} from './bazaar.js'
-async function main(){
+function bytes(b){
+ if(Uint8Array.fromBase64)return Uint8Array.fromBase64(b)
+ const raw=atob(b),out=new Uint8Array(raw.length)
+ for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i)
+ return out
+}
+async function offline(){
  const files=JSON.parse($('files').textContent)
  $('files').remove()
- const bytes=b=>{
-  if(Uint8Array.fromBase64)return Uint8Array.fromBase64(b)
-  const raw=atob(b),out=new Uint8Array(raw.length)
-  for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i)
-  return out
- }
  const flow=new Blob([bytes(files.scene)]).stream().pipeThrough(new DecompressionStream('gzip'))
- const city=await new Response(flow).json()
  const rgb=new Image()
  rgb.src='data:image/png;base64,'+files.rgb
- const [library]=await Promise.all([readFinishes(files.materials),rgb.decode(),prepareGate(files.photos.furong.source)])
+ const [city]=await Promise.all([new Response(flow).json(),rgb.decode()])
+ const data={files,city,rgb,sky:bytes(files.sky).buffer,hill:new Int16Array(bytes(files.hill)),gate:files.photos.furong.source}
+ delete files.sky;delete files.hill;delete files.scene;delete files.rgb
+ return data
+}
+// Yield at natural boundaries: a slow device can paint the current stage and
+// process input while buildings, attractions and the street atlases are built.
+let lastYield=0
+async function stage(label){
+ const now=performance.now()
+ if(label)$('loadText').textContent=label
+ if(!label&&now-lastYield<30)return
+ if(globalThis.scheduler?.yield)await scheduler.yield()
+ else await new Promise(resolve=>setTimeout(resolve,0))
+ lastYield=performance.now()
+}
+async function main(){
+ const data=await (window.sceneAssets||offline())
+ delete window.sceneAssets
+ if(!data)return
+ const {files,city,rgb,gate}=data
+ $('loadProgress').removeAttribute('value')
+ await stage('正在准备地形与材质')
+ const materials=files.core?{size:files.previewSize,layers:files.street.layers,atlas:data}:files.materials
+ const [library]=await Promise.all([readFinishes(materials),prepareGate(gate)])
  delete files.materials
+ if(files.core){
+  delete materials.atlas;delete data.base;delete data.surface
+ }
  const renderer=new T.WebGLRenderer({canvas:$('city'),antialias:true,alpha:false,powerPreference:'high-performance'})
  renderer.shadowMap.enabled=true
  renderer.shadowMap.type=T.PCFSoftShadowMap
  renderer.shadowMap.autoUpdate=false
  const scene=new T.Scene()
  const camera=new T.PerspectiveCamera(42,1,1,20000)
- const air=sky(scene,bytes(files.sky).buffer,new Int16Array(bytes(files.hill).buffer))
+ const air=sky(scene,data.sky,data.hill)
  const wind={time:{value:0},breeze:{value:1},sunDir:air.uniforms.direction,sunCol:air.uniforms.sun}
  const garden={...city,trees:city.trees.slice()}
  streetTrees(garden)
+ await stage('正在铺设水系与街巷')
  const {base,trees}=landscape(garden,rgb,scene,wind)
+ await stage()
  pavedRoutes(city,scene)
  greenery(city,trees)
  littoral(city,trees,wind)
@@ -50,11 +78,13 @@ async function main(){
  streetscape(paving,city)
  const boulevard=paving.build('boulevard')
  scene.add(boulevard)
+ await stage('正在建造古城街区')
  const blocks=architecture(city,scene)
  blocks.materials.push(boulevard.children[0].material)
  featherContext(scene)
  const landmarks={}
  for(const [id,[x,z,angle]] of Object.entries(city.landmarks)){
+   await stage()
    const group=makeLandmark(id)
    group.position.set(x,.02,z);group.rotation.y=angle
    landmarks[id]=group;scene.add(group)
@@ -63,6 +93,7 @@ async function main(){
  const school=new Timber()
  school.motion=[]
  for(const [name,assemble] of Object.entries(ensembles)){
+  await stage('正在布置园林与沿街店铺')
   const g=new Timber()
   g.school=school
   assemble(g,city)
@@ -80,22 +111,25 @@ async function main(){
  const booths=market.build('bazaar')
  blocks.materials.push(booths.children[0].material)
  blocks.shops.add(booths)
+ await stage()
  const facades=elevations(city)
  blocks.shops.add(facades)
  blocks.materials.push(facades.children[0].material)
  scene.add(blocks.shops)
  lamps(city,scene,blocks.materials)
  const lake=water(city,scene,renderer,base,air,wind)
- const finish=streetFinish(scene,renderer,air,library,lake)
+ await stage('正在计算材质与光影')
+ const finish=await streetFinish(scene,renderer,air,library,lake,stage)
  lake.uniforms.lanternMap.value=surfaces(scene,city,air)
  springs(scene,lake)
  swimming(scene,school,lake)
- delete files.sky;delete files.hill;delete files.scene;delete files.rgb
+ await stage('正在绘制首屏')
  const ctx={wind,finish,files,renderer,scene,camera,city,air,base,trees,blocks,landmarks,lake}
  controls(ctx)
  $('loading').remove()
 }
-main().catch(e=>{
+if(window.sceneAssets||document.getElementById('files')&&!window.loadFailure)main().catch(e=>{
  console.error(e)
- $('loading').innerText='场景加载失败，请用支持 WebGL 2 的新版 Chrome 或 Safari 打开。\n'+e.message
+ $('loadProgress').hidden=true;$('retry').hidden=false
+ $('loadText').innerText='场景加载失败，请用支持 WebGL 2 的新版 Chrome 或 Safari 打开。\n'+e.message
 })

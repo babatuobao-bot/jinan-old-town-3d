@@ -4,7 +4,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import base64, gzip, hashlib, json, re
 from tempfile import TemporaryDirectory
 root=Path(__file__).resolve().parents[1]
-paths=[Path(p) for p in ['.gitignore','LICENSE','NOTICE.md','README.md','审核记录.md','package.json','package-lock.json']]
+paths=[Path(p) for p in ['.gitattributes','.gitignore','LICENSE','NOTICE.md','README.md','审核记录.md','package.json','package-lock.json']]
 for folder in ['audit','scripts','data','src','dist']:
  paths.extend(sorted(f for f in Path(folder).rglob('*') if f.is_file() and f.name!='.DS_Store' and '__pycache__' not in f.parts))
 for f in paths:
@@ -14,7 +14,7 @@ for f in paths:
    if not href.startswith(('https://','http://','#')):
     target=(f.parent/href.partition('#')[0]).resolve().relative_to(root)
     assert target in paths,(f,href)
-html=Path('dist/index.html').read_text()
+html=Path('dist/offline.html').read_text()
 assets=json.loads(re.search('<script[^>]+id="files"[^>]*>(.*?)</script>', html,re.S).group(1))
 assert assets['outline']==json.loads(Path('data/old-town.geojson').read_text())
 assert gzip.decompress(base64.b64decode(assets['scene']))==Path('data/scene.json').read_bytes()
@@ -25,7 +25,39 @@ assert len(assets['furongRefs'])==len(references)==6
 for item,src in zip(assets['furongRefs'],references):
  assert base64.b64decode(item.pop('source'))==Path('data/furong-ref',src['file']).read_bytes()
  assert item==src and src['author'] and src['licenseUrl'].startswith('https://creativecommons.org/')
-digest=hashlib.sha256(Path('dist/index.html').read_bytes()).hexdigest()
+digest=hashlib.sha256(Path('dist/offline.html').read_bytes()).hexdigest()
+# Check that the hosted app is self-contained on the same origin and the
+# online and offline builds ship the same data, program and photographs.
+web=Path('dist/index.html').read_text()
+manifest=json.loads(re.search('<script[^>]+id="files"[^>]*>(.*?)</script>', web,re.S).group(1))
+onlineDigest=hashlib.sha256(web.encode()).hexdigest()
+assert manifest['version']==assets['version']==json.loads(Path('package.json').read_text())['version']
+assert manifest['outline']==assets['outline']
+assert not any(k in web for k in ['@thumb','@preview','@apple','@icon','base64,'])
+urls=set(re.findall(r'assets/[a-zA-Z0-9_-]+-[0-9a-f]{16}\.[a-z0-9]+',web))
+assert urls=={str(f.relative_to('dist')) for f in paths if f.parent==Path('dist/assets')}
+def local(key):return Path('dist',key).read_bytes()
+for url in urls:
+ assert hashlib.sha256(local(url)).hexdigest()[:16]==Path(url).stem[-16:],url
+ if url.endswith('.js'):assert local(url).decode() in html
+for name,item in manifest['core'].items():
+ data=local(item['path'])
+ assert len(data)==item['size']
+ if name in ('scene','hill','rgb'):
+  assert (gzip.decompress(data) if name=='hill' else data)==base64.b64decode(assets[name])
+for key,photo in manifest['photos'].items():
+ assert local(photo['source'])==base64.b64decode(assets['photos'][key]['source'])
+for photo in manifest['furongRefs']:
+ assert local(photo['source'])==Path('data/furong-ref',photo['file']).read_bytes()
+for layer in manifest['street']['layers']:
+ for kind in ('base','surface'):
+  assert local(layer[kind])==Path('data/materials',layer['role']+'-'+kind+'.webp').read_bytes()
+online=json.loads(Path('audit/online-review.json').read_text())
+walk=json.loads(Path('audit/walk-culling.json').read_text())
+assert online['file_sha256']==onlineDigest and not online['errors']
+assert all(online[k]['bytes']<3000000 for k in ['desktop','mobile'])
+assert walk['current']['file_sha256']==digest and not walk['errors']
+print('Online build verified',len(urls),'assets',onlineDigest)
 library=json.loads(Path('data/materials/credits.json').read_text())
 assert assets['materials']['size']==library['resolution']
 assert len(assets['materials']['layers'])==len(library['specs'])==9
@@ -62,4 +94,4 @@ with TemporaryDirectory(dir=root) as folder:
   for f in paths:assert z.read('jinan-old-town/'+str(f))==f.read_bytes()
  tmp.replace(out)
 print('ZIP verified',len(paths),'files',out.stat().st_size,'bytes')
-print('HTML SHA256',hashlib.sha256(Path('dist/index.html').read_bytes()).hexdigest())
+print('HTML SHA256',hashlib.sha256(Path('dist/offline.html').read_bytes()).hexdigest())

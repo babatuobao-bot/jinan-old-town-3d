@@ -6,7 +6,7 @@ from hashlib import sha256
 import json
 from playwright.sync_api import sync_playwright
 
-entry=Path('dist/index.html').resolve()
+entry=Path('dist/offline.html').resolve()
 digest=sha256(entry.read_bytes()).hexdigest()
 directory=json.loads(Path('audit/furong-directory.json').read_text())['entries']
 errors=[]
