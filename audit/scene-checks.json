@@ -1,7 +1,7 @@
 {
   "views": 605,
   "modeled": 292,
-  "frontageTriangles": 186312,
+  "frontageTriangles": 289884,
   "parkGeometry": {
     "baotuPark": {
       "triangles": 85549,
@@ -22,27 +22,27 @@
       "degenerate": 0
     },
     "waterfrontWalk": {
-      "triangles": 165958,
+      "triangles": 244621,
       "degenerate": 0
     },
     "kuanhouWalk": {
-      "triangles": 236154,
+      "triangles": 396323,
       "degenerate": 0
     },
     "quanchengWalk": {
-      "triangles": 63984,
+      "triangles": 132582,
       "degenerate": 0
     },
     "furongWalk": {
-      "triangles": 433193,
+      "triangles": 566225,
       "degenerate": 0
     },
     "market": {
-      "triangles": 27816,
+      "triangles": 60256,
       "degenerate": 0
     },
     "square": {
-      "triangles": 96753,
+      "triangles": 131781,
       "degenerate": 0
     }
   }

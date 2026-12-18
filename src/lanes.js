@@ -74,7 +74,9 @@ export function paving(city,scene){
    if(!minor&&w>6)for(let a=.19;a<l-.3;a+=5.85)paint(edge,a,Math.min(a+2.8,l),-.075,.075,.073,0xf3e4ac)
   }
  }
- scene.add(stone.mesh(coursing(false),false),asphalt.mesh(coursing(true),false),edge.mesh(undefined,false))
+ const paths=stone.mesh(coursing(false),false),roads=asphalt.mesh(coursing(true),false)
+ paths.name='path-stone';roads.name='path-asphalt'
+ scene.add(paths,roads,edge.mesh(undefined,false))
 }
 function wall(g,w,h,style,seed){
  const shop=style===1,publicHall=style===3,brick=style===2
@@ -96,6 +98,24 @@ function wall(g,w,h,style,seed){
   g.box(a,(top+bottom)*.5,.087,span+.17,top-bottom+.18,.134,oak)
   g.panel(a,(top+bottom)*.5,.163,span,top-bottom,0xfff6e9,entrance?3:6)
   g.box(a,bottom-.065,.191,span+.31,.135,entrance?.52:.23,light)
+  // A projecting transom over paired leaves with separate hardware.
+  // Secondary lanes have no proven tenancy or exact display inventory.
+  if(top-bottom>1.1&&span>.6){
+   const y=bottom+(top-bottom)*.78
+   g.surface('wood',()=>{
+    g.box(a,y,.186,span+.052,.062,.063,oak)
+    g.box(a,(bottom+top)*.5,.182,.051,top-bottom,.059,oak)
+   })
+   if(entrance)g.surface('metal',()=>{
+    const pull=shop?0xcba357:0x66513b
+    for(const side of [-1,1]){
+     const x=a+side*.093
+     g.box(x,bottom+.83,.205,.064,.31,.047,0x44362e)
+     g.box(x,bottom+.83,.241,.026,.232,.043,pull)
+    }
+   })
+   else g.surface('stone',()=>g.box(a,bottom-.142,.21,span+.21,.046,.143,0x96897a))
+  }
   if(entrance){
    g.box(a,top+.187,.253,span+.37,.211,.61,oak)
    if(shop){

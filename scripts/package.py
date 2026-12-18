@@ -26,9 +26,20 @@ for item,src in zip(assets['furongRefs'],references):
  assert base64.b64decode(item.pop('source'))==Path('data/furong-ref',src['file']).read_bytes()
  assert item==src and src['author'] and src['licenseUrl'].startswith('https://creativecommons.org/')
 digest=hashlib.sha256(Path('dist/index.html').read_bytes()).hexdigest()
-for report in ('water-review','furong-pass','furong-review'):
+library=json.loads(Path('data/materials/credits.json').read_text())
+assert assets['materials']['size']==library['resolution']
+assert len(assets['materials']['layers'])==len(library['specs'])==9
+for layer,spec in zip(assets['materials']['layers'],library['specs']):
+ assert layer['role']==spec['role'] and layer['metres']==spec['metres']
+ for kind in ('base','surface'):
+  assert base64.b64decode(layer[kind])==Path('data/materials',spec['role']+'-'+kind+'.webp').read_bytes()
+for report in ('street-review','water-review','furong-pass','furong-review'):
  result=json.loads(Path('audit',report+'.json').read_text())
  assert result['file_sha256']==digest and not result['errors'],report
+ if report=='street-review':
+  assert result['touch'] and result['wet_changes']>=42
+  assert set(result['frames'])==set(json.loads(Path('audit/street-sources.json').read_text()))
+  assert all(v['restore_delta']<.16 and v['wet_delta']>.01 for v in result['frames'].values())
 entries=json.loads(Path('audit/furong-directory.json').read_text())['entries']
 assert result['directory_frames']==len(entries) and result['photo_pairs']==len(references)+1
 assert Path('audit/furong-index.md').read_text().count('?walk=furong&front=')==len(entries)

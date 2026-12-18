@@ -1,3 +1,4 @@
+import {hinge,dining,tailor,jamb,moulding} from './furong-joinery.js'
 import {blade,laneWindow,halfPanel,portico} from './furong-details.js'
 import {stoneTexture} from './furong-ground.js'
 import {extraSigns,paintSign,inset,shopType,shopCounter,upperBay,residence,brickHouse,coffee,services,hiddenCourt,chocolate,valance} from './furong-shops.js'
@@ -171,13 +172,21 @@ function eave(g,w,y,d=.66){
  for(let j=0;j<n;j++){
   const x=w*(j+.5)/n-w/2
   g.quad([x-.033,y,d],[x+.033,y,d],[x+.033,y+.31,0],[x-.033,y+.31,0],0xa4a196)
-  g.panel(x,y-.011,d+.014,.107,.095,0x77746e)
+  // Curved half-round ends on the lower eave.
+  if(y<4.8){
+   for(let k=0;k<5;k++){
+    const point=(i,r,z)=>[x-r*cos(i*PI/5),y-.044+r*sin(i*PI/5),z]
+    g.quad(point(k,.067,d+.028),point(k+1,.067,d+.028),point(k+1,.067,d-.122),point(k,.067,d-.122),k<3?0x898986:0x605e5b)
+    g.quad(point(k,.067,d+.028),point(k,.05,d+.028),point(k+1,.05,d+.028),point(k+1,.067,d+.028),0xaaa8a2)
+    g.triangle([x,y-.044,d+.017],point(k,.049,d+.017),point(k+1,.049,d+.017),0x464443)
+   }
+  }else g.panel(x,y-.011,d+.014,.107,.095,0x77746e)
  }
 }
 function doorway(g,silk){
  // An inset vestibule instead of the food stalls' service hatch. The
  // folded panels stand on the sill, leaving the centre sightline clear.
- g.box(0,1.371,.178,2.677,2.22,.052,0x221b15)
+ g.surface('wood',()=>g.box(0,1.371,.178,2.677,2.22,.052,0x37281d))
  for(let k=-2;k<=2;k++)g.box(k*.487,2.19,.209,.308,.052,.034,0xffdf9f,14)
  for(const s of [-1,1]){
   g.box(.946*s,1.054,.244,.68,1.49,.094,0x61322a)
@@ -187,18 +196,12 @@ function doorway(g,silk){
    g.panel(0,1.55,.156,.604,1.456,0xe4cfac,4)
    g.box(0,.554,.165,.528,.294,.038,oak)
    g.box(0,1.293,.205,.034,.43,.049,gold)
+   hinge(g)
   })
  }
- if(silk){
-  for(const s of [-1,1]){
-   const x=s*2.32,t=s===1?0x2a635f:0xa24146
-   g.box(x,1.346,.241,1.34,1.951,.03,0xc7ac8e)
-   g.box(x,1.573,.269,.343,.514,.036,t,0,.614,.05)
-   g.box(x,1.052,.27,.538,.546,.034,t,0,.337,.044)
-   g.box(x,1.877,.271,.164,.118,.034,t)
-   for(let j=0;j<6;j++)g.box(x+.104,.98+j*.139,.299,.032,.03,.014,gold)
-  }
- }else{
+ if(silk)tailor(g)
+ else{
+  dining(g)
   for(let j=-5;j<=5;j++){
    const x=j*.11
    g.box(x,1.36,.29,.028,2.1,.021,j%3===0?0x988071:0x543e32)
@@ -249,13 +252,14 @@ function shop(g,[side,a,b,h,style,labels],seed){
  const gable=seed<2
  const offset=brick?4.605:cafe?4.22:gable?2.54:3.08+.24*hash(seed)
  g.local(side*offset,-(a+b)*.5,-side*PI/2,()=>{
-  g.box(0,h/2,-d/2,w-.021,h,d,masonry,2)
+  const wall=style==='ash'||brick?'brick':'plaster'
+  g.surface(wall,()=>g.box(0,h/2,-d/2,w-.021,h,d,masonry,2))
   if(brick)brickHouse(g,w,d,h)
   else{
    const rise=gable?1.23:cafe?.38:1.0
    for(const end of [-1,1]){
     const x=w*.5*end
-    g.triangle([x,h,-d],[x,h,0],[x,h+rise,-d/2],masonry,2)
+    g.surface(wall,()=>g.triangle([x,h,-d],[x,h,0],[x,h+rise,-d/2],masonry,2))
     g.quad([-w/2,h,-d/2+end*(d/2+.12)],[w/2,h,-d/2+end*(d/2+.12)],[w/2,h+rise,-d/2],[-w/2,h+rise,-d/2],tile,1)
    }
    g.box(0,h+rise,-d/2,w,.145,.17,tile)
@@ -269,6 +273,7 @@ function shop(g,[side,a,b,h,style,labels],seed){
    g.local(x,0,0,()=>{
     const bar=span-.26
     g.box(-span*.5+.09,brick?1.76:h*.5,.089,.18,brick?3.52:h,.2,frame)
+    jamb(g,-span*.5+.09,k,frame)
     if(h>5.2&&!brick){
      upperBay(g,bar,h,k,style,frame)
      if(side===1&&a===61&&j===0){
@@ -319,6 +324,7 @@ function shop(g,[side,a,b,h,style,labels],seed){
     const signHeight=restaurant?.896:.71
     const board=id===39?bar-.252:service?bar-.086:bw
     g.box(0,2.89,.325,board+.074,signHeight+.044,.067,[32,47,56].includes(id)?0xa52b20:iron)
+    if(id!==39&&id!==40)moulding(g,board,signHeight,frame,k)
     if(id!==39&&id!==40)sign(g,id,0,2.9,.371,board,signHeight)
     if(id===17){
      g.box(0,.548,.214,bar-.287,.83,.327,0x613e29)

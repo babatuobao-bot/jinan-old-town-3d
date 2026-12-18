@@ -107,7 +107,7 @@ with sync_playwright() as pw:
   click('#'+name)
   assert old!=p.is_checked('#'+name)
   wait(150)
-  if name=='springs':assert p.locator('.pin.spring:visible').count()>0
+  if name=='springs':p.locator('.pin.spring:visible').first.wait_for(state='visible')
   click('#'+name)
  click('#sourceLayer')
  click('#layers');wait(260)

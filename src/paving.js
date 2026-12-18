@@ -147,6 +147,7 @@ function busStop(g,x,s){
 }
 function pavement(g,city){
   const granite=[0xbdc1bf,0xb2b4b2,0xb4bab9,0xb6babb,0xbac1bf,0xb5b7b6]
+  const rose=[0xbda79e,0xbca8a3,0xc4b0a6,0xb29d99,0xc1aca7,0xb9a49e]
   const stone=[0xded8ce,0xd2cfc7,0xd4d0c9]
   // Sidewalk and cycle lane offsets follow ways 546352411, 549696400,
   // 546352726 and 549743024. Leave the mouths of the side streets open.
@@ -157,7 +158,9 @@ function pavement(g,city){
       const n=Math.ceil(len/8)
       for(let j=0;j<n;j++){
         const w=len/n,u=(j+.5)*w-len/2,xx=(x+X)/2+u*cos(a)
-        tile(g,u,0,w,13.46,granite[(j*13+3)%6],.03,PAVE)
+        // The renewed eastern section uses a warmer granite palette.
+        const color=(xx>=307.53?rose:granite)[(j*13+3)%6]
+        g.surface('granite',()=>tile(g,u,0,w,13.46,color,.03,PAVE))
         if(busy(xx))continue
         for(const sign of [-1,1]){
           tile(g,u,sign*8.9,w,4.34,stone[1],.031,PAVE)
@@ -165,7 +168,17 @@ function pavement(g,city){
           tile(g,u,sign*16.43,w,4.52,stone[j%3],.031,PAVE)
           g.box(u,.109,sign*6.85,w,.17,.26,0xc8c1b5)
           g.box(u,.091,sign*10.94,w,.14,.18,0xc3bfb4)
-          tile(g,u,sign*15.2,w,.34,0xb99562,.056)
+          g.surface('stone',()=>{
+            tile(g,u,sign*15.2,w,.34,0xb99562,.056)
+            for(let k=-1;k<=1;k++)g.box(u,.062,sign*15.2+k*.087,w-.01,.015,.046,0xd7b16f,0,w-.013,.037)
+            for(let k=1;k<8;k++)tile(g,u+w*(k/8-.5),sign*6.85,.016,.259,0x817b71,.196)
+          })
+          if(j%3===1)g.surface('metal',()=>{
+            const v=sign*6.552
+            tile(g,u,v,.669,.293,0x403b36,.042)
+            for(const s of [-1,1])g.box(u,.051,v+s*.137,.669,.019,.026,0x78736a)
+            for(let k=-6;k<=6;k++)g.box(u+k*.053,.052,v,.024,.02,.261,0x6e6861)
+          })
           tile(g,u,sign*3.37,3.15,.126,0xe5e3cf,.056)
         }
         tile(g,u,0,w,.14,0xe3cb67,.061)

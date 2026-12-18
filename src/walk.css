@@ -20,6 +20,9 @@ body.onFoot footer{font-size:10px;left:auto;right:15px;bottom:7px}
 .walkTools button{min-height:39px;min-width:40px;border-radius:22px}
 #walkAlbum{padding:0 12px}
 #walkLight{color:var(--paper)}
+#walkRain[aria-pressed=true]{color:#92ece5;background:#78e4e423}
+@media(max-width:415px){.walkTools #walkShop svg,.walkTools #walkAlbum svg{display:none}}
+@media(max-width:359px){.walkTools #walkShop,.walkTools #walkAlbum{padding:0 5px;font-size:12px}}
 #walkLight[data-mode="0"] svg:not(:first-child),#walkLight[data-mode="1"] svg:not(:nth-child(2)),#walkLight[data-mode="2"] svg:not(:last-child){display:none}
 .walkDock{position:absolute;bottom:calc(34px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(540px,92vw)}
 #walkTips{display:table;margin:0 auto 15px;padding:6px 16px;background:#0c1d20a3;border-radius:19px;font-size:12px;letter-spacing:.5px;transition:opacity .4s;text-align:center}

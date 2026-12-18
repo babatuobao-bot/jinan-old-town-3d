@@ -39,6 +39,7 @@ export function photoAngle(ctx,id,light,mode){
   air.updateShadows(new T.Vector3(...aim),id==='daming'?760:110)
   renderer.shadowMap.needsUpdate=true
   lake.reflect(shot)
+  ctx.finish.capture(shot)
   ctx.render(scene,shot)
   return renderer.domElement.toDataURL('image/jpeg',.94)
  }finally{

@@ -1,11 +1,12 @@
 // Two connected walks, in metres. Photo keys and measured vs inferred features
 // are documented in audit/waterfront-walk.md. No image pixels are bundled here.
 import {forEachCanalFront,customShop,bank} from './canal.js'
+import {stonework,fretwork,pulls,trellis,gateway,timberGate,dyeDoor,bookstall,scallops,signboard,teaService,wharfRails,canalFoot,paving,hutTrim} from './waterfront-detail.js'
 import {ringArea} from './geometry.js'
 const {PI,sin,cos,atan2,hypot}=Math
 const both=[-1,1],Y=1.16,oak=0x573728,ink=0x322f2c,granite=0xb2a99b,clay=0x796e68,white=0xffffff
 const boards=[
- ['青稚护手霜','#c8eed7','#295851'],['JI NAN','#819b93','#fffade'],['济 南','#819b93','#fff6d1'],['曲水亭街 15 号','#126074','#fff'],
+ ['青稚护手霜','#bee3bf','#295851'],['JI NAN','#dad6cc','#fffdf2'],['济 南','#dad6cc','#fffdf2'],['曲水亭街 15 号','#126074','#fff'],
  ['正宗成都采耳','#411f18','#ebbe67'],['济南手绘漫像','#f5c96c','#24395c'],['茗茶   啤酒','#302b2f','#abe9b1'],['手冲   酸梅汤','#242231','#fe7b6d'],
  ['涵作雲扎染','#c89634','#3d2718'],['院書花百','#2d2621','#91ceb2'],['店書陌阡','#63a68d','#201918'],['百小花茶铺','#215741','#ffe4a2'],
  ['景韵阁掐丝珐琅','#5f2821','#f4d290'],['玉萱阁鲁绣','#502a25','#ebcf98'],['百花洲 · 茶舫','#34251f','#dab46e'],['济南百花洲传统工艺工作站','#34312c','#dfbf7f']
@@ -27,8 +28,12 @@ export function waterfrontAtlas(source,night){
   for(let j=0;j<4;j++){
    const [word,bg,fg]=boards[k*4+j],y=8+j*124
    p.fillStyle=night?'#251608':bg;p.fillRect(0,y,512,124)
+   if(k===0&&(j===1||j===2)&&!night){
+    p.save();p.shadowOffsetX=4;p.shadowOffsetY=4;p.shadowBlur=3;p.shadowColor='#573f29'
+   }
    p.font=(k===0?'bold 87px "PingFang SC"':'bold 92px "Kaiti SC"')+',STKaiti,KaiTi,serif'
    p.fillStyle=night?'#ffca78':fg;p.fillText(word,256,y+65,452)
+   if(k===0&&(j===1||j===2)&&!night)p.restore()
    if(k!==0){
     p.lineWidth=2;p.strokeStyle=night?'#ac6120':fg;p.strokeRect(18,y+9,476,106)
    }
@@ -82,8 +87,21 @@ export function waterfrontAtlas(source,night){
   for(let j=0;j<512;j+=2)box(j,300+22*rand(),1,211,'rgba(12,5,2,'+rand()*.22+')')
  })
  cell(6,()=>{
+  // A spare row supplies small painted plaques below the red awnings.
+  const motifs=()=>{
+   for(const [j,word] of ['茶','泉','梅','济南'].entries()){
+    const x=102*j
+    p.fillStyle=night?'#542511':['#b4ab5f','#b14336','#b93346','#f7ecd1'][j]
+    p.fillRect(x,0,103,99)
+    p.lineWidth=2;p.strokeStyle=night?'#dfac64':'#eed1a0'
+    p.strokeRect(x+6,7,90,83)
+    p.fillStyle=night?'#ffd396':j===3?'#ae3227':'#ffedc8'
+    p.font='bold 69px STKaiti,KaiTi,serif';p.fillText(word,x+51,53,81)
+   }
+  }
   if(night){
    p.fillStyle='#79451a';p.fillRect(0,384,512,128)
+   motifs()
    return
   }
   // Shaded plaster above the plinth. Spare strip holds indigo garments.
@@ -113,6 +131,7 @@ export function waterfrontAtlas(source,night){
     }
    }
   }
+  motifs()
  })
  cell(4,()=>{
   const words=['民俗书画院','第一等好事還是讀書','幾百年人家無非積善','濟南','济南']
@@ -178,7 +197,25 @@ export function waterfrontAtlas(source,night){
    p.quadraticCurveTo(276+i,133+i*.8,308+i,205-12*sin(i));p.stroke()
   }
   p.fillStyle='#161416';p.beginPath();p.arc(216,164,5,0,PI*2);p.fill()
+  // Layered ink washes on the shoulder, cheek and haunches.
+  for(const [x,y,r,w,h] of [[286,198,.44,40,77],[408,223,-.1,51,45],[353,211,-.84,46,27],[217,184,.44,14,33]]){
+   p.save();p.translate(x,y);p.rotate(r);p.scale(w,h)
+   const ink=p.createRadialGradient(0,0,0,0,0,1)
+   ink.addColorStop(0,'#b3bcc470');ink.addColorStop(.61,'#94989e48');ink.addColorStop(1,'#afb5bf00')
+   p.fillStyle=ink;p.fillRect(-1,-1,2,2);p.restore()
+  }
+  p.strokeStyle='#2524248e';p.lineWidth=2
+  for(let j=0;j<20;j++){
+   p.beginPath();p.moveTo(456+j*.71,196)
+   p.bezierCurveTo(487+j*.66,235,469+j*.7,316,500-4*sin(j),342+j);p.stroke()
+  }
+  p.fillStyle='#7c8388';p.beginPath();p.ellipse(185,225,5,3,.7,0,2*PI);p.fill()
   p.strokeStyle='#ba3548';p.lineWidth=4
+  for(let j=0;j<17;j++){
+   p.beginPath();p.moveTo(55+j*.9,159+j*.65)
+   p.quadraticCurveTo(73+j,179-j,115+j*.9,181-j)
+   p.quadraticCurveTo(116-j,207+j,87,231-j*.8);p.stroke()
+  }
   p.stroke(new Path2D('M85 382 L84 248 Q119 228 125 166 L103 167 Q91 126 78 167 L53 159 Q34 212 84 248 M53 159 Q102 199 84 248 M125 166 L86 210 M85 313 Q61 271 33 272 Q44 309 85 313 L140 260 Q134 313 85 321'))
  })
  // Three patterned lengths of cloth under daylight and warm evening light.
@@ -238,20 +275,48 @@ function board(g,i,x,y,z,w,h){
  g.quad([x-w*.5,y-h*.5,z],[x+w*.5,y-h*.5,z],[x+w*.5,y+h*.5,z],[x-w*.5,y+h*.5,z],white,8+(i>>2),0,v+.009,1,v+.241)
 }
 function frame(g,x,y,z,w,h,c,t=5,fill=0xffefe0){
- g.panel(x,y,z,w,h,fill,t)
+ if(t===3){
+  const l=x-w/2,r=x+w/2,d=y-h/2,u=y+h/2,b=d+h*.38
+  g.surface('wood',()=>g.quad([l,d,z],[r,d,z],[r,b,z],[l,b,z],fill,t,0,0,1,.38))
+  g.surface('glass',()=>g.quad([l,b,z],[r,b,z],[r,u,z],[l,u,z],fill,t,0,.38,1,1))
+ }else if(t===5)g.surface('glass',()=>g.panel(x,y,z,w,h,fill,t))
+ else g.panel(x,y,z,w,h,fill,t)
  for(const s of both){
-  g.box(x+s*w*.5,y,z+.018,.074,h+.05,.09,c)
-  g.box(x,y+s*h*.5,z+.021,w,.075,.088,c)
+  g.surface('wood',()=>{
+   g.box(x+s*w*.5,y,z+.018,.074,h+.05,.09,c)
+   g.box(x,y+s*h*.5,z+.021,w,.075,.088,c)
+   if(t===3)g.box(x+s*w*.25,y,z+.022,.029,h,.058,c)
+  })
  }
+ if(t===3)pulls(g,x,y-.16,z+.043)
 }
 function lantern(g,x,y,z,paper=false){
- const red=paper?0xffdf91:0xd33e27
- g.pillar(x,z,y-.24,.13,.118,red,.199,10,13)
- g.pillar(x,z,y-.11,.22,.199,red,.191,10,13)
- g.pillar(x,z,y+.11,.125,.191,red,.112,10,13)
- for(const s of both)g.pillar(x,z,y+s*.25-.023,.05,.12,paper?ink:0xc69751)
- g.pillar(x,z,y+.27,.17,.014,ink)
- if(!paper)g.pillar(x,z,y-.45,.18,.031,0xf0b145,.022)
+ const red=paper?0xffe3ab:0xe14429
+ const bands=paper?6:8,n=paper?12:16,r=paper?.157:.25
+ const dot=(i,f,d=0)=>{
+  const theta=i*2*PI/n
+  const w=r*(.48+.52*sin(PI*f)**(paper?.41:.82))+d
+  return [x+w*cos(theta),y+(f-.5)*.464,z+w*sin(theta)]
+ }
+ for(let j=0;j<bands;j++){
+  const a=j/bands,b=(j+1)/bands
+  for(let i=0;i<n;i++){
+   g.quad(dot(i,a),dot(i+1,a),dot(i+1,b),dot(i,b),red,13)
+   if(!paper||i%2===0){
+    const th=paper?.043:.017
+    g.quad(dot(i-th,a,.003),dot(i+th,a,.003),dot(i+th,b,.003),dot(i-th,b,.003),paper?ink:0xe1a751)
+   }
+  }
+ }
+ for(const s of both)g.pillar(x,z,y+s*.246-.021,.052,paper?.101:.129,paper?ink:0xb9802e)
+ g.pillar(x,z,y+.263,.209,.013,ink)
+ if(!paper){
+  g.pillar(x,z,y-.326,.072,.06,0xf6c751,.043)
+  for(let i=0;i<11;i++){
+   const d=.126+.051*(1+sin(4*i))
+   g.pillar(x+.038*cos(2.4*i),z+.038*sin(2.4*i),y-.316-d,d,.009,0xd9a434,.006,4)
+  }
+ }
 }
 function disk(g,x,y,z,r,c,n=8){
  const point=a=>[x+cos(a)*r,y,z+sin(a)*r]
@@ -290,20 +355,10 @@ function pot(g,x,y,z,r,bud=true){
  blooms(g,x,y+r*1.59,z,r*1.47,bud)
 }
 function limewash(g,x,lo,z,w,hi,c=white){
- g.quad([x-w/2,lo,z],[x+w/2,lo,z],[x+w/2,hi,z],[x-w/2,hi,z],c,6,0,.276,1,1)
+ g.surface('plaster',()=>g.quad([x-w/2,lo,z],[x+w/2,lo,z],[x+w/2,hi,z],[x-w/2,hi,z],c,6,0,.276,1,.791))
 }
 function canopy(g,x,y,w,c,ext=.96){
- const z=ext
- g.quad([x-w/2,y,z],[x+w/2,y,z],[x+w/2,y+.24,.07],[x-w/2,y+.24,.07],c)
- const n=Math.floor(w/.24)
- for(let i=0;i<n;i++){
-  const a=x-w*.5+i*w/n,b=a+w/n
-  for(const s of both){
-   const u=s===1?a:b
-   g.quad([u,y-.131,z],[(a+b)/2,y-.159,z],[(a+b)/2,y,z],[u,y,z],c)
-  }
- }
- for(const s of both)g.box(x+s*(w/2-.054),y-.02,ext/2,.047,.046,ext,ink)
+ scallops(g,x,y,w,ext,c)
 }
 function roof(g,width,h,depth,tile=0x686769){
  const q=width*.5+.04,peak=h+depth*.262
@@ -335,6 +390,7 @@ function tea(g,x,z,y,j){
  // Model the crossed rails in pairs so the seat, back and armrests are
  // supported from either side. Table hardware is visible at walking height.
  g.local(x,z,j*.054,()=>{
+  teaService(g,y,j)
   const color=[0xa47350,0xb28b69,0x4d7772,0x777c60,0x9e6551][j]
   g.box(0,y+.517,0,.79,.043,.61,0x4b3626)
   g.box(0,y+.541,0,.797,.01,.615,color,15)
@@ -384,9 +440,9 @@ function no15(g,w,h){
  const b=Y+.284
  for(const s of both){
   const t=w/4+.375
-  g.box(t*s,h/2,-2.57,w/2-.74,h,5.16,0xf5f1eb)
+  g.surface('plaster',()=>g.box(t*s,h/2,-2.57,w/2-.74,h,5.16,0xf5f1eb))
   limewash(g,t*s,Y+1.04,.022,w/2-.754,h-.03)
-  g.box(t*s,(Y+1.04)*.5,-2.57,w/2-.73,Y+1.04,5.28,0xc7bdad,2)
+  g.surface('stone',()=>g.box(t*s,(Y+1.04)*.5,-2.57,w/2-.73,Y+1.04,5.28,0xc7bdad,2))
   g.box(s*.904,(b+2.44)/2+.69,0,.345,b+2.44,.294,0x777674,2)
   g.box(s*.91,b+1.34,.182,.308,1.52,.062,0xab3327)
   for(let i=0;i<7;i++)g.local(s*.916,.216,0,()=>{
@@ -394,14 +450,14 @@ function no15(g,w,h){
    g.quad([0,y-.064,0],[.063,y,0],[0,y+.064,0],[-.063,y,0],0xbb9442)
   })
   g.local(.711*s,0,-s*.26,()=>g.box(0,b+1.104,-.352,.102,2.21,.695,ink))
-  pot(g,s*(1.32+(s+1)*.25),Y,.475,s===1?.208:.306,false)
+  if(s<0)for(const [u,z,r] of [[-2.61,.746,.194],[-2.38,.425,.243],[-2.083,.511,.151]])pot(g,u,Y,z,r,false)
  }
  g.box(0,b+2.541,0,1.52,.66,.26,0x55565a,2)
  g.box(0,b+2.278,.137,1.3,.327,.071,0x902820)
  g.quad([-.642,b+2.118,.18],[.642,b+2.118,.18],[.642,b+2.438,.18],[-.642,b+2.438,.18],white,4,0,.762,.194,1)
  vertical(g,0,1.43,b+1.47,.141,.42,1.599)
  g.box(0,h-.277,.062,1.514,.567,.123,0x787975,2)
- for(const s of both)lantern(g,1.689*s,h-.623,.432)
+ gateway(g,w,h,Y)
  board(g,3,-1.639,b+2.05,.092,.79,.205)
  g.box(0,Y+.074,.562,2.07,.148,.52,granite)
  g.box(0,Y+.146,.228,1.92,.292,.421,0xbab2a6)
@@ -410,11 +466,11 @@ function no15(g,w,h){
  g.box(0,Y+1.4,-8.89,4.85,2.67,.24,0xeee4d9)
  g.box(0,Y+1.54,-8.76,2.37,1.42,.124,0x8e867b,2)
  g.box(0,Y+2.78,-8.89,5.09,.176,.58,0x625e58,1)
- for(const t of [-1,1])for(let i=0;i<9;i++)blooms(g,t*(1.1+.2*i),h-.15*i,.069,.18,false)
+ trellis(g,.386,b+2.219,-3.44,-1.27,.23,2.168)
 }
 function mural(g,w,h){
- const gate=w*.27,x=-w*.177,m=w*.62
- g.panel(x,Y+1.43,.065,m,2.86,white,12)
+ const gate=w*.31,x=-w*.137,m=w*.588
+ g.surface('brick',()=>g.panel(x,Y+1.43,.065,m,2.86,white,12))
  g.triangle([x-m/2,Y+2.86,.066],[x+m/2,Y+2.86,.066],[x,h+.72,.066],0x999899,2)
  for(const s of both){
   const u=x+s*(m/2+.174)
@@ -423,9 +479,22 @@ function mural(g,w,h){
  }
  frame(g,gate,Y+1.29,.088,1.34,2.32,0x603d29,3)
  g.box(gate,Y+2.62,.153,1.85,.173,.48,oak)
+ for(const s of both){
+  g.box(gate+s*.784,Y+1.29,.208,.117,2.547,.166,0x67311e)
+  g.box(gate+s*.784,Y+.208,.221,.212,.416,.243,0x888276,7)
+  const u=x+s*(m/2-.093)
+  g.box(u,Y+1.427,.099,.098,2.862,.098,0x959795,2)
+  for(let i=0;i<12;i++){
+   const k=i/12
+   g.box(x+(u-x)*k,h+.74+(Y+2.899-h-.74)*k,.168,.161,.109,.199,0x71706b)
+  }
+ }
+ signboard(g,gate+.868,Y+2.292,.387,.381,.381,0x605033,0)
+ trellis(g,gate-.712,Y+2.666,.274,1.407,-.117,3.124)
+ trellis(g,gate+.867,Y+1.211,.426,-.211,1.056,2.86)
  g.pillar(w/2-.31,.52,Y+.1,2.59,.054,oak)
  for(let i=0;i<8;i++)blooms(g,gate-.89+.22*i,Y+2.46,.33,.196,true)
- for(let i=0;i<7;i++)blooms(g,w/2-.31,Y+.15+.33*i,.478,.169,true)
+ for(let i=0;i<5;i++)blooms(g,w/2-.31,Y+.15+.33*i,.478,.169,true)
 }
 function drinkStand(g,w,h){
  // Three red scalloped awnings above bamboo-faced take-out windows.
@@ -434,7 +503,15 @@ function drinkStand(g,w,h){
  for(let i=0;i<49;i++)g.panel(w*((i+.5)/49-.5),(Y+h)/2,.064,.042,h-Y,0xb2987d)
  for(let i=0;i<n;i++){
   const x=(i-1)*a
-  canopy(g,x,Y+2.52,a-.074,0xb54a59)
+  canopy(g,x,Y+2.52,a-.074,0xb34959)
+  for(const s of both){
+   g.box(x+s*.784,Y+1.336,.229,.084,1.54,.168,0x5c3d23)
+   g.box(x+s*.832,Y+1.896,.422,.051,.039,.483,0x503624)
+   g.box(x+s*.793,Y+.531,.189,.082,.724,.177,oak)
+  }
+  signboard(g,x-.879,Y+1.47,.35,.403,.446,0x87542d,[1,0,2][i])
+  signboard(g,x,Y+.513,.37,.629,.516,0xb7a688,3)
+  lantern(g,x+.927,Y+2.012,.443,true)
   frame(g,x,Y+1.42,.12,1.38,.983,oak,0,0x27232a)
   g.panel(x,Y+1.42,.126,1.29,.874,0xa48a6f,5)
   for(let m=0;m<3;m++)g.panel(x+(m-1)*.339,Y+1.507,.134,.256,.441,0xbb7849,15)
@@ -453,13 +530,31 @@ function drinkStand(g,w,h){
 }
 function mint(g,w,h,main){
  const green=0x7fcbb7
+ for(const side of both){
+  g.box(side*(w*.5-.148),Y+1.354,.125,.214,2.563,.216,green)
+  g.box(side*(w*.5-.131),Y+2.562,.222,.279,.118,.424,0x66a495)
+  if(main){
+   g.box(side*(w*.5-.565),Y+1.563,.18,.516,1.168,.076,0xaf2d29)
+   for(let j=0;j<4;j++)g.panel(side*(w*.5-.565),Y+1.218+j*.152,.223,.381,.029,0xfedda6)
+  }
+ }
+ for(let i=0;i<4;i++){
+  const x=(i-1.5)*w*.25
+  g.box(x,h-.272,.125,w*.248,.068,.241,0x74bda2)
+  g.box(x,h-.326,.222,w*.245,.051,.068,0x5f9c79)
+ }
+ for(let i=0;i<22;i++)g.box((i-10.5)*w*.044,Y+.372,.129,w*.043,.713,.13,[0x8b918d,0x828684,0x676e6c][i%3],2)
+
  limewash(g,0,Y+.713,.044,w,h,0xf6f8f1)
  g.box(0,Y+.363,.037,w,.725,.106,0xb4a997,2)
  canopy(g,0,h-.54,w-.095,0xa4d7bd)
  if(main){
-  g.box(0,Y+1.662,.061,w*.352,1.751,.094,0x819b93)
-  board(g,1,0,Y+2.131,.152,w*.295,.372)
-  board(g,2,0,Y+1.51,.152,w*.337,.79)
+  g.surface('plaster',()=>g.box(0,Y+1.52,.071,w*.352,1.973,.094,0xddd8d1))
+  g.box(0,Y+1.528,.158,w*.347,1.462,.063,0xd1cfc7)
+  g.box(0,Y+2.396,.209,w*.317,.063,.068,0x9b9e91)
+  for(const t of both)g.box(t*w*.103,Y+2.454,.142,.062,.091,.184,0x8c8a83)
+  board(g,1,0,Y+2.131,.257,w*.295,.372)
+  board(g,2,0,Y+1.51,.257,w*.337,.79)
  }else frame(g,0,Y+1.224,.12,1.7,2.23,green,3,0x9edbc5)
  for(let j=-1;j<2;j++)board(g,0,j*w*.309,h-.611,.981,1.27,.165)
  for(const s of both){
@@ -469,13 +564,27 @@ function mint(g,w,h,main){
    const y=Y+.744+i*.46
    g.box(x,y,.15,w*.261,.047,.216,green)
    for(let k=0;k<8;k++){
-    const u=x+(k-3.5)*w*.031,h=.235+.22*(.5+.49*sin(k))
+    const u=x+(k-3.5)*w*.031,h=.204+.162*(.5+.49*sin(k*45+i))
     g.box(u,y+.024+h/2,.164,.146,h,.13,[0xd08a49,0xb54436,0x8ed1b6,0xb8ceb2][(i*3+k)%4])
+    if((k+i)%3){
+     g.pillar(u,.167,y+h+.024,.036,.049,0xb69d66,.043,7)
+     g.pillar(u,.167,y+h+.06,.016,.044,0xe9cf96,.044,7)
+    }
     g.panel(u,y+.132,.232,.089,.056,0xffeab3)
     g.panel(u,y+.025+h*.826,.232,.119,.022,0xe6e6cd)
    }
   }
   g.box(x,Y+1.536,.26,w*.265,.052,.06,white)
+  g.surface('wood',()=>{
+   g.box(x,Y+.686,.256,w*.274,.084,.307,0xecf3e2)
+   for(const t of both)g.box(x+t*w*.132,Y+1.525,.199,.068,1.707,.292,0x87cbb2)
+  })
+  for(let j=0;j<7;j++){
+   const u=x+(j-3)*.244
+   g.pillar(u,.307,Y+.73,.153,.062,j%2?0xfcd7af:0xdebda7,.066,8)
+   g.pillar(u,.307,Y+.883,.042,.069,0xe4a74c,.059,8)
+   disk(g,u,Y+.925,.307,.059,0xe4c590)
+  }
  }
 }
 function shop(g,w,h,a,s){
@@ -555,9 +664,10 @@ function display(g,x,y,z,w,h){
  const c=0x362e2b
  frame(g,x,y,z,w,h,c,0,0x273436)
  for(const t of both){
-  g.panel(x+t*w*.244,y,z+.025,w*.461,h-.08,0xfff9f3,5)
+  g.surface('glass',()=>g.panel(x+t*w*.244,y,z+.025,w*.461,h-.08,0xfff9f3,5))
   for(const k of both)g.box(x+t*w*.244,y+k*h*.321,z+.043,w*.466,.039,.049,c)
   }
+ fretwork(g,x,y,z+.071,w,h)
  g.box(x,y,z+.049,.065,h,.07,c)
  g.box(x,y-.5*h-.083,z+.065,w+.36,.159,.276,granite,7)
 }
@@ -579,7 +689,7 @@ function drying(g){
  }
  for(const x of [-1.05,0,1.05]){
   g.box(x,3.43,1.82,.065,.064,1.244,oak)
-  cloth(x,1.82,PI/2,2,3.4,.6)
+  cloth(x,1.82,PI/2,x===0?0:2,3.4,.6)
  }
  for(const k of [0,1]){
   const x=(k-.5)*1.04
@@ -611,11 +721,12 @@ function shopfront(g,w,h,style){
   const gable=style==='gable',tea=style==='tea'
   // Stone thresholds span the gaps between paving strips and courtyard walls.
   const setback=dye||craft?2.32:main?1.52:1.92
-  for(let i=0;i<3;i++){
-   const z=setback/2
-   g.box(b*(i-1)/3,.021,z,b/3-.006,.044,setback,0xbdb9ae,7)
-  }
-  g.box(0,h/2,.061,b-.008,h,.146,0xf4f0e4)
+  g.surface('paving',()=>{
+   for(let i=0;i<3;i++){
+    g.box(b*(i-1)/3,.031,setback/2,b/3-.006,.044,setback,0xbdb9ae,7)
+   }
+  })
+  g.surface('plaster',()=>g.box(0,h/2,.061,b-.008,h,.146,0xf4f0e4))
   limewash(g,0,.73,.151,b-.023,h,0xfffdfa)
   g.box(0,.356,.124,b,.713,.19,0x80776e)
   const units=Math.ceil(b/.674)
@@ -624,14 +735,14 @@ function shopfront(g,w,h,style){
    const u=b*(Math.min(units,k+1-row%2*.5)/units-.5)-.006
    const z=.227+.005*sin(k*7+row)
    const c=[0xb9b5ae,0xbab2a4,0xc0b8b0,0xb9ad99,0xcfc7b7][(k+row*4)%5]
-   g.quad([l,.012+row*.237,z],[u,.012+row*.237,z],[u,.232+row*.237,z],[l,.232+row*.237,z],c,7,.2,.2,.275,.239)
+   g.surface('stone',()=>g.quad([l,.012+row*.237,z],[u,.012+row*.237,z],[u,.232+row*.237,z],[l,.232+row*.237,z],c,7,.2,.2,.275,.239))
   }
   g.box(0,.727,.153,b,.107,.25,0x9d9385)
   g.box(0,h-.164,.206,b,.23,.42,0x6d6860,2)
   g.quad([-r,h-.094,.563],[r,h-.094,.563],[r,h+.146,.019],[-r,h+.146,.019],0x656565,1,0,0,1,.24)
   drip(g,b,h-.09)
   for(const s of both){
-   g.box(s*(r-.136),h/2,.137,.268,h,.218,0x938f8a,2)
+   g.surface('brick',()=>g.box(s*(r-.136),h/2,.137,.268,h,.218,0x938f8a,2))
    g.box(s*(r-.160),.519,.165,.352,.907,.283,0xb9ac9a,7)
   }
   if(gable){
@@ -645,22 +756,25 @@ function shopfront(g,w,h,style){
    const a=main?2.37:1.53
    const top=main?3.19:2.76
    g.box(x,top*.553,.17,a+.533,top+.14,.325,0x99958d,2)
-   frame(g,x,1.35,.354,a,2.37,ink,3)
+   if(main){
+    bookstall(g)
+    timberGate(g,a*.5,h)
+   }else frame(g,x,1.35,.354,a,2.37,ink,3)
    g.box(x,.128,.333,a+.498,.25,.763,0xbab3a6,7)
    g.box(x,.07,.775,a+.674,.14,.271,granite)
    g.box(x,top+.39,.234,a+.651,.14,.76,clay)
    if(main){
-    board(g,9,0,3.14,.452,2.405,.48)
-    board(g,10,0,2.704,.452,1.96,.294)
+    board(g,9,0,3.14,.73,2.035,.48)
+    board(g,10,0,2.704,.662,1.803,.294)
     for(const s of both){
-     lantern(g,1.231*s,3.182,.664)
+     lantern(g,1.147*s,3.229,1.03)
      g.box(1.42*s,1.612,.387,.233,2.27,.086,0x6fa891)
      vertical(g,s===-1?1:2,1.42*s,1.612,.438,.231,2.265)
      vertical(g,4,2.202*s,1.822,.164,.747,1.639)
     }
    }
    if(dye){
-    board(g,[8,12,13][j],x,2.826,.411,2.172,.397)
+    board(g,[8,12,13][j],x,2.826,.573,2.172,.397)
     if(!j){
      g.quad([x-.695,.227,.417],[x+.695,.227,.417],[x+.695,2.448,.417],[x-.695,2.448,.417],white,6,0,0,1,.224)
      for(const s of both)g.box(x+.726*s,1.349,.467,.082,2.35,.185,ink)
@@ -668,6 +782,7 @@ function shopfront(g,w,h,style){
     display(g,1.24,1.76,.228,2.09,1.496)
     if(!j){
      g.local(1.16,0,0,()=>drying(g))
+     dyeDoor(g,x)
      pot(g,-2.631,.076,.531,.229,false)
      g.box(x,1.954,.448,1.27,.036,.046,0x896944)
      for(const s of both){
@@ -687,7 +802,7 @@ function shopfront(g,w,h,style){
     board(g,11,0,2.979,.377,2.258,.4)
     vertical(g,3,0,1.789,.172,.974,1.803)
     g.box(0,.278,.722,1.776,.389,.351,0x966742)
-   for(let l=0;l<3;l++)g.box(0,.188+l*.101,.908,1.752,.081,.035,l===1?0x865233:0xb58258)
+    for(let l=0;l<3;l++)g.box(0,.188+l*.101,.908,1.752,.081,.035,l===1?0x865233:0xb58258)
     for(const x of [-.77,.77])g.box(x,.238,.722,.092,.466,.362,ink)
    }
   }
@@ -761,6 +876,7 @@ function barge(g){
  }
 }
 function hut(g,i){
+ hutTrim(g,i)
  g.box(0,.142,0,2.24,.171,3.44,0x6b4331)
  g.box(0,1.364,-1.438,2.07,2.364,.128,0x905c42)
  g.box(0,.647,.04,2.08,.88,2.99,0x996338)
@@ -812,8 +928,11 @@ function quay(g){
    pot(g,-1.266,.076,0,.22)
   })
  }
- for(const x of [-31.47,-26.59,-21.71,-16.83]){
-  g.local(x,-136.26,.078,()=>barge(g))
+ for(const [i,x] of [-31.47,-26.59,-21.71,-16.83].entries()){
+  g.local(x,-136.26,.078,()=>{
+   barge(g)
+   wharfRails(g,i)
+  })
   g.box(x,.524,-141.79,1.738,.132,3.234,0x956f4b)
   for(const s of both)g.rail(x+s*.766,.473,-142.2,.27,oak)
  }
@@ -831,7 +950,9 @@ function quay(g){
  }
 }
 export function waterfrontWalk(g,city){
+ canalFoot(g,Y)
  canalWalk(g)
+ paving(g)
  baihuaFronts(g,city)
  quay(g)
 }

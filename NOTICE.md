@@ -8,4 +8,5 @@
 - 背景高程取自 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)，含 SRTM，详见 [Tilezen 数据说明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。天空取自 Greg Zaal 和 Jarod Guest 的 [Poly Haven](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) 环境光素材，CC0。
 - 全城对照图集内置的 20 张现场照片取自 Wikimedia Commons，各图的标题、作者、原作链接和许可版本详见[照片清单](data/photos/credits.json)。网页使用分辨率适合浏览的版本。照片各自保留原许可。芙蓉街牌楼的匾额和横梁采用 Vitsuha 的[芙蓉街照片](https://commons.wikimedia.org/wiki/File:濟南芙蓉街.jpg)局部，经透视校正后用于纹理，原图采用 CC0。[核对表](audit/coverage.csv)中的其他实拍资料只附原始链接，未将外部网页照片作为贴图或离线资产分发。
 - 芙蓉街步行另含 Wikimedia Commons 上 rheins、Rolfmueller、Reinhold Möller (Ermell) 和猫猫的日记本的 6 张照片。各图按原许可 CC BY 3.0、CC BY-SA 3.0 或 CC BY-SA 4.0 提供。采用等比缩小版本，部分另经 JPEG 压缩。详见[逐张署名、原作及许可链接](audit/furong-ref.md)与[照片元数据](data/furong-ref/credits.json)。实拍对照截图中的照片保留相同署名和许可。
+- 木纹、砖墙、灰泥、岩面、金属、地面、沥青、石块和花岗岩使用 [Poly Haven 的 CC0 资源](https://polyhaven.com/license)。本项目缩放、重排贴图通道并在渲染中调色。[作者与作品](audit/street-materials.md)及[九组源文件、校验值](data/materials/credits.json)随仓库提供。
 - Three.js、Lucide 许可全文内置在独立网页的数据说明中。工程使用 esbuild 打包。其余建模资料与重建局限见[审核记录](审核记录.md)。

@@ -2,6 +2,7 @@
 // The existing scene's origin is used throughout. In local coordinates +z faces the street.
 import {ringArea} from './geometry.js'
 import {shopEave} from './architecture.js'
+import {festivalLantern,doorTrim,signTrim,detailBay,pantiles,fanlight,porch as balcony,stepEdges,portal,lionTrim,theatre,saloon,showroom,gateDetail} from './kuanhou-detail.js'
 const {PI,sin,cos,atan2,hypot,round,ceil,max,min}=Math
 const oak=0x51342b,red=0x8f2920,ink=0x343234,slate=0x595a5c,gold=0xd4a652,
  brick=0x8c8883,stone=0xbeb5a5,white=0xffffff,plaster=0xf5f0df
@@ -124,7 +125,7 @@ export function kuanhouWalkAtlas(source,night){
    const x=k*99,y=179+64*sin(k*1.7)
    c.fillStyle='#1d21265c';c.fillRect(x,y,96,350)
    for(let j=0;j<6;j++){
-    c.fillStyle=j===3?'#ffd188b4':'#ede8da4b'
+    c.fillStyle=j===3?'#ffd18863':'#ede8da24'
     c.fillRect(x+4,y+j*46+6,86,7)
    }
   }
@@ -142,13 +143,14 @@ export function kuanhouWalkAtlas(source,night){
 }
 
 function sign(g,id,x,y,z,w,h){
+ signTrim(g,id,x,y,z,w,h)
  g.box(x,y,z-.064,w+.05,h+.045,.116,ink)
  const v=(4-Math.floor(id/4))/5
  g.quad([x-w/2,y-h/2,z],[x+w/2,y-h/2,z],[x+w/2,y+h/2,z],[x-w/2,y+h/2,z],white,id%4+8,0,v+.005,1,v+.195)
 }
 function flag(g,x,y,id){
  g.local(x,.13,0,()=>{
-  g.box(0,y+.06,.54,.075,.075,1.1,oak)
+  g.surface('wood',()=>g.box(0,y+.06,.54,.075,.075,1.1,oak))
   for(const s of [-1,1])g.local(0,.6,s*PI/2,()=>{
    g.quad([-.374,y-1.77,.013],[.374,y-1.77,.013],[.374,y,.013],[-.374,y,.013],white,15,(id+.04)/8,0,(id+.96)/8,1)
   })
@@ -156,13 +158,7 @@ function flag(g,x,y,id){
  })
 }
 function lantern(g,x,y,z,r=.172){
- const h=1.22*r
- g.pillar(x,z,y-h-.056,.061,.68*r,gold)
- g.pillar(x,z,y-h,h,.69*r,0xc62812,r,8,14)
- g.pillar(x,z,y,h,r,0xdc3419,.69*r,8,14)
- g.pillar(x,z,y+h,.058,.68*r,gold)
- g.pillar(x,z,y+h+.056,.185,.016,ink)
- g.pillar(x,z,y-h-.24,.19,.031,red)
+ festivalLantern(g,x,y,z,r,0xd42f13)
 }
 function squash(g,x,y,z,r,h,col,n=7){
  const pt=(k,f)=>[x+r*cos(k*2*PI/n)*f,y,z+r*sin(k*2*PI/n)*f]
@@ -185,8 +181,8 @@ function leaves(g,x,y,z,r,a,col=white){
  })
 }
 function planting(g,x,z,w=2.3,h=3.3){
- g.box(x,.265,z,w,.46,.99,brick,2)
- g.box(x,.481,z,w+.13,.102,1.095,stone)
+ g.surface('brick',()=>g.box(x,.265,z,w,.46,.99,brick,2))
+ g.surface('stone',()=>g.box(x,.481,z,w+.13,.102,1.095,stone))
  g.box(x,.547,z,w-.13,.069,.84,0x504639)
  for(let i=0;i<ceil(w*5);i++){
   const a=x-w*.5+.111+i*.2,b=z+sin(i*3.81)*.18
@@ -210,7 +206,8 @@ function planting(g,x,z,w=2.3,h=3.3){
  }
 }
 function door(g,x,y,z,w,h,col,tex=3){
- g.panel(x,y,z,w,h,white,tex)
+ if(tex===13)g.surface('glass',()=>g.panel(x,y,z,w,h,white,tex))
+ else {g.panel(x,y,z,w,h,white,tex);doorTrim(g,x,y,z,w,h,col)}
  for(const s of [-1,1]){
   g.box(x+s*w*.49,y,z+.04,.092,h+.13,.13,col)
   g.box(x,y+s*h*.495,z+.04,w+.13,.103,.137,col)
@@ -221,9 +218,9 @@ function ledge(g,y,w,d=.75,col=slate){
  for(let i=0;i<n;i++){
   const a=w*(i/n-.5),b=a+w/n
   g.quad([a,y,d],[b,y,d],[b,y+.32,.01],[a,y+.32,.01],col,1,0,0,1,.28)
-  g.quad([b,y-.09,d],[a,y-.09,d],[a,y-.09,0],[b,y-.09,0],oak,2)
+  g.surface('wood',()=>g.quad([b,y-.09,d],[a,y-.09,d],[a,y-.09,0],[b,y-.09,0],oak,2))
  }
- g.box(0,y-.061,d-.071,w,.126,.169,oak)
+ g.surface('wood',()=>g.box(0,y-.061,d-.071,w,.126,.169,oak))
 }
 // The sign assignment uses the centre of the facade bay closest to the POI.
 // The west corner is matched to the paired street photos rather than an inferred address.
@@ -250,10 +247,10 @@ function service(g,id,bay,top,frame){
  // Sit-down shops have paired doors and outdoor stools rather than serving bars.
  if([5,9,10,17,18].includes(id)){
   for(const s of [-1,1]){
-   g.box(s*bay*.372,.51,.144,bay*.239,.61,.148,frame)
+   g.surface('wood',()=>g.box(s*bay*.372,.51,.144,bay*.239,.61,.148,frame))
    g.pillar(s*.113,.207,.95,.461,.018,0xb6a36a)
   }
-  g.box(0,.16,.328,bay*.6,.215,.59,stone,2)
+  g.surface('stone',()=>g.box(0,.16,.328,bay*.6,.215,.59,stone,2))
   g.box(0,.207,.804,bay*.563,.044,.54,body)
   if(id===10||id===17)cafe(g,bay*.18,1.47)
   else lantern(g,bay*.315,top-.34,.442,.166)
@@ -305,22 +302,22 @@ function service(g,id,bay,top,frame){
   g.box(x,.192,1.271,.667,.089,.382,ink)
   sign(g,id,x,.949,1.397,.522,.146)
   for(let i=0;i<5;i++){
-   g.box(x-.054,.36+i*.1,1.314,.311,.033,.01,plaster)
+   g.surface('plaster',()=>g.box(x-.054,.36+i*.1,1.314,.311,.033,.01,plaster))
    g.box(x+.174,.36+i*.1,1.314,.046,.033,.01,gold)
   }
  }
 }
 function cafe(g,x,z){
  g.local(x,z,0,()=>{
-  g.box(0,.893,0,.707,.073,.643,0xa27b50)
+  g.surface('wood',()=>g.box(0,.893,0,.707,.073,.643,0xa27b50))
   for(const s of [-1,1]){
    for(const k of [-1,1]){
     g.box(.27*s,.484,.24*k,.046,.786,.046,ink)
     for(const m of [-1,1])g.box(.746*s+m*.16,.36,.17*k,.035,.469,.035,oak)
-    g.box(.907*s,.741,.17*k,.045,.55,.046,oak)
+    g.surface('wood',()=>g.box(.907*s,.741,.17*k,.045,.55,.046,oak))
    }
-   g.box(.746*s,.57,0,.437,.065,.438,0x92643a)
-   g.box(.92*s,.927,0,.043,.173,.426,0x92643a)
+   g.surface('wood',()=>g.box(.746*s,.57,0,.437,.065,.438,0x92643a))
+   g.surface('wood',()=>g.box(.92*s,.927,0,.043,.173,.426,0x92643a))
    g.pillar(.144*s,0,.922,.103,.059,plaster,.049)
   }
  })
@@ -333,7 +330,7 @@ function front(g,name,x,z,dx,dz,h){
  const dark=[0x54443c,0x333234,0x623a32,0x47382e,0x3d4444],tints=[0x928b81,0x928e8a,0x807d7b,0xada797,0x87847e]
  g.local(x,z,-atan2(dz,dx),()=>{
   const facade=tints[seed%5]
-  g.box(0,.188,.07,w,.38,.26,stone,2)
+  g.surface('stone',()=>g.box(0,.188,.07,w,.38,.26,stone,2))
   if(span<1.56){g.box(0,h*.5,.026,w,h,.068,facade,2);return}
   for(let i=0;i<n;i++){
    const t=(i+.5)/n-.5,X=x+t*dx,Z=z+t*dz
@@ -343,18 +340,21 @@ function front(g,name,x,z,dx,dz,h){
    const shopTexture=id>=0&&!glass?5:id>=0||k===1?13:3
    const major=Z>730&&Z<753||X<454||id>=0
    g.local(t*w,0,0,()=>{
-    g.panel(0,h*.5,.027,span,h,tints[k],2)
-    g.box(-span*.5+.1,h*.51,.083,.218,h*.976,.227,facade,2)
+    g.surface('brick',()=>g.panel(0,h*.5,.027,span,h,tints[k],2))
+    g.surface('brick',()=>g.box(-span*.5+.1,h*.51,.083,.218,h*.976,.227,facade,2))
     const top=storey-.96
-    g.panel(0,(top+.245)/2,.041,bay,top-.245,white,shopTexture)
+    if(id>=0||X>674&&X<692&&Z>712&&Z<771||X>611&&X<643&&Z>735&&Z<752)detailBay(g,id,bay,top,storey,h,k,frame)
+    const window=()=>g.panel(0,(top+.245)/2,.041,bay,top-.245,white,shopTexture)
+    if(shopTexture===13)g.surface('glass',window)
+    else window()
     for(const s of [-1,1]){
-     g.box(s*(bay*.5+.031),top*.526,.112,.143,top-.05,.179,frame)
+     g.surface('wood',()=>g.box(s*(bay*.5+.031),top*.526,.112,.143,top-.05,.179,frame))
      if(major)g.box(s*(bay*.5+.031),.389,.137,.224,.56,.245,brick,2)
     }
-    g.box(0,top+.355,.083,bay+.23,.71,.15,frame)
+    g.surface('wood',()=>g.box(0,top+.355,.083,bay+.23,.71,.15,frame))
     if(id<0&&major&&k===1){
-     g.box(0,top*.521,.077,.085,top-.132,.108,oak)
-     g.box(0,top*.29,.097,bay,.066,.078,oak)
+     g.surface('wood',()=>g.box(0,top*.521,.077,.085,top-.132,.108,oak))
+     g.surface('wood',()=>g.box(0,top*.29,.097,bay,.066,.078,oak))
     }
     if(id>=0){
      service(g,id,bay,top,frame)
@@ -366,19 +366,20 @@ function front(g,name,x,z,dx,dz,h){
      const base=j*storey
      const H=storey-.972
      if(id===17){
-      g.panel(0,base+.41+H/2,.071,bay,H,white,13)
+      g.surface('glass',()=>g.panel(0,base+.41+H/2,.071,bay,H,white,13))
       for(let k=-2;k<=2;k++)g.box(k*bay*.22,base+.41+H/2,.114,.055,H,.069,ink)
-     }else g.panel(0,base+.42+H/2,.072,bay,H,white,(i+seed)%4?6:13)
+     }else if((i+seed)%4)g.panel(0,base+.42+H/2,.072,bay,H,white,6)
+     else g.surface('glass',()=>g.panel(0,base+.42+H/2,.072,bay,H,white,13))
      for(const s of [-1,1]){
-      g.box(s*bay*.5,base+.392+H/2,.12,.115,H+.18,.151,upper)
+      g.surface('wood',()=>g.box(s*bay*.5,base+.392+H/2,.12,.115,H+.18,.151,upper))
       if(major&&k!==1)g.box(s*bay*.246,base+.37+H/2,.104,.064,H+.092,.094,upper)
      }
-     g.box(0,base+.43,.164,bay+.129,.166,.266,upper)
+     g.surface('wood',()=>g.box(0,base+.43,.164,bay+.129,.166,.266,upper))
      if(k===3||id===17||id===18||id===16){
-      g.box(0,base+.821,.274,bay+.08,.113,.096,frame)
+      g.surface('wood',()=>g.box(0,base+.821,.274,bay+.08,.113,.096,frame))
       for(let bar=-5;bar<=5;bar++){
        const x=bar*bay/11
-       g.panel(x,base+.62,.28,.043,.418,frame)
+       g.surface('wood',()=>g.panel(x,base+.62,.28,.043,.418,frame))
       }
      }
     }
@@ -387,17 +388,21 @@ function front(g,name,x,z,dx,dz,h){
    })
   }
   ledge(g,storey-.138,w,.72)
+  if((x>674&&x<696&&z>698&&z<778)||(x>595&&x<669&&z>731&&z<757)||x<450){
+   pantiles(g,w,storey-.138,.72)
+   pantiles(g,w,h-.17,.491)
+  }
   ledge(g,h-.17,w,.491)
   if(levels>2)g.box(0,storey*2-.142,.148,w,.155,.31,oak)
  })
 }
 function screenWall(g,x,z,angle){
  g.local(x,z,angle,()=>{
-  g.box(0,1.322,0,2.82,2.58,.41,brick,2)
-  g.box(0,.174,0,3.15,.348,.739,stone)
+  g.surface('brick',()=>g.box(0,1.322,0,2.82,2.58,.41,brick,2))
+  g.surface('stone',()=>g.box(0,.174,0,3.15,.348,.739,stone))
   for(const a of [0,PI])g.local(0,0,a,()=>{
    ledge(g,2.578,3.09,.501)
-   g.panel(0,1.41,.218,2.35,1.72,stone,2)
+   g.surface('stone',()=>g.panel(0,1.41,.218,2.35,1.72,stone,2))
    for(let i=0;i<4;i++){
     const p=(j,r)=>[cos(j*PI*.5)*r,1.41+sin(j*PI*.5)*r*.71,.241]
     g.quad(p(i,.95),p(i+1,.95),p(i+1,.87),p(i,.87),brick)
@@ -412,7 +417,7 @@ function gateway(g){
    g.box(5.49*s,6.02,0,.292,3.74,.292,red)
    g.pillar(5.49*s,0,3.83,.348,.036,gold,.2,8)
    g.box(x,5.118,0,2.55,1.61,.238,red)
-   g.box(x,6.697,0,2.68,.131,1.118,oak,2)
+   g.surface('wood',()=>g.box(x,6.697,0,2.68,.131,1.118,oak,2))
    for(let j=-2;j<=2;j++)g.corbel(x+j*.487,6.54,0,oak,gold,.69)
    for(const a of [0,PI])g.local(x,0,a,()=>{
     for(const y of [4.58,5.39])g.box(0,y,.004,2.596,.485,.312,white,4)
@@ -432,7 +437,7 @@ function gateway(g){
     for(const r of [-1,1]){
      for(let j=0;j<16;j++){
       const pt=(k,t)=>[X+r*.247,.798+cos(k*PI/8)*t,f*(.557+sin(k*PI/8)*t)]
-      g.quad(pt(j,.238),pt(j+1,.238),pt(j+1,.17),pt(j,.17),stone)
+      g.surface('stone',()=>g.quad(pt(j,.238),pt(j+1,.238),pt(j+1,.17),pt(j,.17),stone))
      }
     }
    }
@@ -447,7 +452,7 @@ function gateway(g){
    }
    // Stone bases, hanging posts and square light standards either side of the approach.
    for(const d of [3.29,7,10.82]){
-    g.box(s*3.65,.676,d,.312,1.352,.312,stone,2)
+    g.surface('stone',()=>g.box(s*3.65,.676,d,.312,1.352,.312,stone,2))
     g.box(s*3.65,1.39,d,.379,.119,.379,brick)
     g.pillar(s*3.65,d,1.45,.292,.171,slate,.115)
    }
@@ -465,10 +470,7 @@ function gateway(g){
     g.panel(x,y,.175,.094,.042,gold)
    }
   })
-  for(let i=0;i<8;i++)for(let j=-3;j<=3;j++){
-   const w=.452+sin(i*12+j*4)*.102
-   g.box(j*.565,.112,3.45+i*.87,w,.024,.472+cos(j*7+i*3)*.079,0x867969)
-  }
+  gateDetail(g)
  })
 }
 // Gabled stone houses: gently dipped roof planes, curved end trim, tile caps and rafters.
@@ -485,7 +487,7 @@ function roof(g,w,d,h,rise,wall=brick,over=.416,tile=slate){
     g.quad(pt(l,f),pt(b,f),pt(b,F),pt(l,F),tile,1,i%6/6,f,(i%6+1)/6,F)
    }
    g.quad(pt(l,0,-.111),pt(b,0,-.111),pt(b,0),pt(l,0),ink)
-   g.quad(pt(l,0,-.111),pt(b,0,-.111),pt(b,.39,-.111),pt(l,.39,-.111),oak,2)
+   g.surface('wood',()=>g.quad(pt(l,0,-.111),pt(b,0,-.111),pt(b,.39,-.111),pt(l,.39,-.111),oak,2))
    for(let k=0;k<4;k++){
     const [x,y,z]=pt(l+(b-l)*k*.25,0)
     const p=j=>[x+.045*cos(j*PI/3),y+.045*sin(j*PI/3),z+.027]
@@ -498,15 +500,16 @@ function roof(g,w,d,h,rise,wall=brick,over=.416,tile=slate){
     g.quad(pt(s,v,.12),pt(s,V,.12),pt(s,V,-.34),pt(s,v,-.34),tile,2)
    }
   }
-  g.box(0,h-.165,t-.256,2*r-.03,.164,.249,oak,2)
+  g.surface('wood',()=>g.box(0,h-.165,t-.256,2*r-.03,.164,.249,oak,2))
  })
  g.box(0,h+rise+.071,0,w+.397,.153,.203,tile)
  for(const s of [-1,1])for(let i=0;i<4;i++)g.box(s*(r-.147+i*.09),h+rise+.08+i*i*.018,0,.107,.156,.219,tile)
 }
 function steps(g,w,z,h=.484,n=3){
+ stepEdges(g,w,z,h,n)
  for(let i=0;i<n;i++){
   const y=h*(i+1)/n
-  g.box(0,y*.5,z+.339*(n-i-.5),w,y,.345,stone,7)
+  g.surface('stone',()=>g.box(0,y*.5,z+.339*(n-i-.5),w,y,.345,stone,7))
  }
 }
 function arch(g,x,y,w,h,trim){
@@ -514,7 +517,8 @@ function arch(g,x,y,w,h,trim){
  const R=w*.5,rise=w*.185,Z=.071
  const pt=(u,span,v)=>[x+span*cos(u),y+h-rise+(rise+span-R)*sin(u),v]
  const foot=y+h-rise
- g.panel(x,y+(h-rise)*.5,Z,w,h-rise,white,13)
+ fanlight(g,x,foot,R,rise,y,trim)
+ g.surface('glass',()=>g.panel(x,y+(h-rise)*.5,Z,w,h-rise,white,13))
  for(let i=0;i<12;i++){
   const a=i*PI/12,b=(i+1)*PI/12
   g.triangle([x,foot,Z],pt(a,R,Z),pt(b,R,Z),0x36464e)
@@ -527,21 +531,29 @@ function arch(g,x,y,w,h,trim){
  }
  for(const v of [foot,foot-.617*h,y])g.box(x,v,.123,w,.077,.075,trim)
  g.box(x,y+h*.5,.113,.068,h,.075,trim)
- g.box(x,y-.071,.099,w+.269,.121,.211,brick,2)
+ g.surface('brick',()=>g.box(x,y-.071,.099,w+.269,.121,.211,brick,2))
  g.box(x,y+h+.089,.101,.175,.194,.125,brick)
 }
 function jin(g){
  g.local(548.61,706.11,-.077,()=>{
-  g.box(0,.113,0,17.63,.226,31.073,stone,7)
+  g.surface('paving',()=>g.box(0,.113,0,17.63,.226,31.073,stone,7))
+  // Keep the apron level below the raised threshold and porch steps.
+  g.surface('paving',()=>{
+   for(let i=-2;i<=2;i++)for(let j=0;j<2;j++){
+    const x=i*3.56,z=15.5+j*2.324
+    g.quad([x-1.78,.119,z+2.324],[x+1.78,.119,z+2.324],[x+1.78,.119,z],[x-1.78,.119,z],0xc2bcae,7)
+   }
+  })
   for(let i=-2;i<=2;i++)g.quad([-3.65,.229,i*3.42+1.71],[3.65,.229,i*3.42+1.71],[3.65,.229,i*3.42-1.71],[-3.65,.229,i*3.42-1.71],0xd7cfc1,7)
   // North and south blocks are two storeys high. The south door is offset by one bay.
   for(const a of [0,PI])g.local(0,0,a,()=>{
    const south=!a
    g.local(0,11.983,0,()=>{
-    g.box(0,1.865,0,17.16,3.73,6.84,0xc1baae,2)
-    g.box(0,5.518,0,17.16,3.57,6.84,brick,2)
+    g.surface('brick',()=>g.box(0,1.865,0,17.16,3.73,6.84,0xc1baae,2))
+    g.surface('brick',()=>g.box(0,5.518,0,17.16,3.57,6.84,brick,2))
     g.box(0,3.718,0,17.328,.115,6.992,slate)
     roof(g,17.27,6.89,7.31,1.49)
+    pantiles(g,17.27,7.31,3.865,.19)
     for(const b of [0,PI])g.local(0,0,b,()=>g.local(0,3.44,0,()=>{
      const porch=!!(south!==!!b)
      const w=porch?11.97:14.1
@@ -552,29 +564,26 @@ function jin(g){
       if(!porch)arch(g,x,4.387,1.545,2.221,0x793e30)
      }
      if(porch){
-      g.box(0,3.614,.549,12.422,.328,1.251,oak)
+      g.surface('wood',()=>g.box(0,3.614,.549,12.422,.328,1.251,oak))
       g.box(0,3.715,.572,12.628,.149,1.262,red)
       for(let i=-2;i<=2;i++){
        const x=i*w/5
        door(g,x,5.821,.563,2.319,2.021,0x813625,13)
+       balcony(g,x,2.396)
        for(let k=-2;k<=2;k++)g.box(x+k*.38,5.828,.646,.046,1.957,.045,red)
        g.box(x,4.325,.568,2.401,.957,.204,0x9e5141)
-       for(let j=0;j<2;j++){
-        const X=x-.591+1.182*j
-        for(const s of [-1,1])g.quad([X-.524,4.33-s*.389,.701],[X+.524,4.33+s*.389,.701],[X+.524,4.394+s*.389,.701],[X-.524,4.394-s*.389,.701],gold)
-       }
       }
-      g.box(0,6.95,.479,12.397,.305,.998,oak,2)
+      g.surface('wood',()=>g.box(0,6.95,.479,12.397,.305,.998,oak,2))
       for(let i=0;i<6;i++){
        const x=(i-2.5)*w/5
        g.pillar(x,.891,.218,3.34,.108,red,.105,12)
-       g.pillar(x,.891,.219,.209,.156,stone)
+       g.surface('stone',()=>g.pillar(x,.891,.219,.209,.156,stone))
        g.box(x,5.276,.798,.144,3.156,.154,red)
        g.corbel(x,3.435,.842,oak,red,.527)
        if(i<5)lantern(g,x+w/10,3.024,.976,.203)
       }
       for(const s of [-1,1]){
-       g.box(s*7.4,3.646,.418,2.313,7.021,.838,0x9a9690,2)
+       g.surface('brick',()=>g.box(s*7.4,3.646,.418,2.313,7.021,.838,0x9a9690,2))
        g.local(s*7.4,.842,0,()=>{
         arch(g,0,1.27,1.096,1.307,red)
         arch(g,0,4.825,1.18,1.505,red)
@@ -586,7 +595,7 @@ function jin(g){
    })
   })
   for(const s of [-1,1])g.local(s*6.116,0,s*PI/2,()=>{
-   g.box(0,1.976,0,17.068,3.952,4.876,0xc6c0b3,2)
+   g.surface('brick',()=>g.box(0,1.976,0,17.068,3.952,4.876,0xc6c0b3,2))
    roof(g,17.114,4.872,3.952,1.256)
    for(const a of [0,PI])g.local(0,0,a,()=>g.local(0,2.488,0,()=>{
     for(let k=-2;k<=2;k++){
@@ -615,9 +624,10 @@ function lobe(g,x,y,z,r,h,d,c,n=10){
 }
 function lion(g,x,z){
  g.local(x,z,0,()=>{
-  g.box(0,.345,0,.719,.691,.781,0x88817a,2)
+  lionTrim(g)
+  g.surface('stone',()=>g.box(0,.345,0,.719,.691,.781,0x88817a,2))
   for(const y of [.179,.688])g.box(0,y,0,.791,.127,.868,0xaba398)
-  g.box(0,.772,0,.746,.054,.84,stone,2)
+  g.surface('stone',()=>g.box(0,.772,0,.746,.054,.84,stone,2))
   const gray=0x756d62,shadow=0x514e49
   lobe(g,0,1.198,-.047,.306,.488,.303,gray)
   lobe(g,0,1.618,.079,.367,.376,.291,0x847e76)
@@ -640,20 +650,22 @@ function lion(g,x,z){
 }
 function templeEntrance(g,w,h){
  const span=w*.23
- g.box(0,.251,0,w,.502,3.171,stone,7)
+ g.surface('stone',()=>g.box(0,.251,0,w,.502,3.171,stone,7))
  roof(g,w,3.1,h,1.136,brick,.572)
+ pantiles(g,w,h,2.122,.19)
  for(const s of [-1,1]){
-  g.box(s*w*.487,h/2,0,.232,h,3.112,brick,2)
-  g.box(s*(w*.25+span/2),h*.45,0,w*.5-span,h*.9,.39,oak)
+  g.surface('brick',()=>g.box(s*w*.487,h/2,0,.232,h,3.112,brick,2))
+  g.surface('wood',()=>g.box(s*(w*.25+span/2),h*.45,0,w*.5-span,h*.9,.39,oak))
   g.pillar(s*span,1.313,.432,h-.531,.158,oak,.148,12)
   g.box(s*span,2.163,.131,.206,3.533,.248,red)
   g.corbel(s*span,h-.266,1.218,oak,gold,.71)
   lion(g,s*(w*.5+.412),2.321)
+  portal(g,w,h,s,true)
   for(let i=0;i<3;i++)lantern(g,s*(span+.26),h-.823-.563*i,1.518,.162)
  }
- g.box(0,h-.42,1.024,w-.177,.592,.887,oak)
- g.box(0,h-.192,1.613,w,.178,.349,oak,2)
- g.box(0,h-.71,.106,2*span,1.403,.291,oak)
+ g.surface('wood',()=>g.box(0,h-.42,1.024,w-.177,.592,.887,oak))
+ g.surface('wood',()=>g.box(0,h-.192,1.613,w,.178,.349,oak,2))
+ g.surface('wood',()=>g.box(0,h-.71,.106,2*span,1.403,.291,oak))
  sign(g,0,0,h-.843,1.546,span*1.84,.813)
  {
   // Flanking painted leaves of the south portal. The two painted figures are
@@ -686,17 +698,17 @@ function templeEntrance(g,w,h){
 }
 function hall(g,x,z,a,w,d,h,roofH,posts=4){
  g.local(x,z,a,()=>{
-  g.box(0,h*.5,-.425,w,h,d-.85,plaster,2)
-  g.box(0,.28,0,w+.162,.56,d,stone,7)
+  g.surface('plaster',()=>g.box(0,h*.5,-.425,w,h,d-.85,plaster,2))
+  g.surface('paving',()=>g.box(0,.28,0,w+.162,.56,d,stone,7))
   roof(g,w,d,h,roofH)
   for(let i=0;i<posts;i++){
    const X=w*(.94*i/(posts-1)-.47)
    g.pillar(X,d*.5-.247,.513,h-.59,.139,red,.119,10)
-   g.pillar(X,d*.5-.247,.354,.414,.197,stone)
+   g.surface('stone',()=>g.pillar(X,d*.5-.247,.354,.414,.197,stone))
    g.corbel(X,h-.267,d*.5-.347,oak,red,.558)
    if(i+1<posts)door(g,X+w*.47/(posts-1),h*.493,d*.5-.819,w*.91/(posts-1),h-.973,oak)
   }
-  g.box(0,h-.276,d/2-.319,w,.469,.473,oak)
+  g.surface('wood',()=>g.box(0,h-.276,d/2-.319,w,.469,.473,oak))
  })
 }
 // Reopening photograph, September 2025. The open portal and the two
@@ -704,12 +716,13 @@ function hall(g,x,z,a,w,d,h,roofH,posts=4){
 function guildEntry(g){
  const w=7.71,h=4.613,ruby=0x78211e,sand=0xb6aba0
  roof(g,w,3.1,h,1.136,brick,.572)
- g.box(0,.368,0,w,.736,3.19,sand,7)
+ pantiles(g,w,h,2.122,.19)
+ g.surface('stone',()=>g.box(0,.368,0,w,.736,3.19,sand,7))
  steps(g,6.93,1.59,.736,5)
  for(const s of [-1,1]){
-  g.box(s*3.75,h/2,0,.244,h,3.14,brick,2)
-  g.box(s*2.404,2.396,.097,2.44,3.37,.427,plaster)
-  g.box(s*2.404,1.146,.103,2.448,.822,.461,brick,2)
+  g.surface('brick',()=>g.box(s*3.75,h/2,0,.244,h,3.14,brick,2))
+  g.surface('plaster',()=>g.box(s*2.404,2.396,.097,2.44,3.37,.427,plaster))
+  g.surface('brick',()=>g.box(s*2.404,1.146,.103,2.448,.822,.461,brick,2))
   const x=s*2.442
   for(const t of [-1,1]){
    g.box(x+t*.956,2.27,.411,.153,1.187,.171,slate)
@@ -732,12 +745,13 @@ function guildEntry(g){
     g.box(s*1.046,y+t*.481,.427,.265,.018,.012,gold)
    }
   }
-  g.box(s*.956,1,.483,.226,.579,.353,sand,2)
+  g.surface('stone',()=>g.box(s*.956,1,.483,.226,.579,.353,sand,2))
   lantern(g,1.985*s,3.151,1.36,.214)
   lion(g,s*4.318,2.317)
+  portal(g,w,h,s,false)
  }
  g.box(0,3.385,.228,2.451,.525,.439,ruby)
- g.box(0,3.811,1.277,7.109,.333,.239,oak)
+ g.surface('wood',()=>g.box(0,3.811,1.277,7.109,.333,.239,oak))
  g.box(0,4.197,1.263,7.163,.354,.265,0xbcd5ff,4)
  for(let i=-15;i<=15;i++)g.box(i*.221,3.813,1.408,.029,.302,.054,0x9f855a)
  for(const y of [3.699,3.85,3.967])g.box(0,y,1.433,7.061,.028,.037,0x9f855a)
@@ -745,12 +759,12 @@ function guildEntry(g){
 }
 function guild(g){
  g.local(556.18,811.941,.015,()=>{
-  g.box(0,.074,-23.55,31.29,.148,47.3,stone,7)
+  g.surface('paving',()=>g.box(0,.074,-23.55,31.29,.148,47.3,stone,7))
   guildEntry(g)
   for(const s of [-1,1]){
    g.local(s*9.754,0,0,()=>{
-    g.box(0,1.741,0,11.78,3.482,.634,plaster,2)
-    g.box(0,.474,0,11.79,.948,.742,brick,2)
+    g.surface('plaster',()=>g.box(0,1.741,0,11.78,3.482,.634,plaster,2))
+    g.surface('brick',()=>g.box(0,.474,0,11.79,.948,.742,brick,2))
     roof(g,11.78,.65,3.49,.419,brick,.215)
     planting(g,0,1.271,5.184,4.89)
    })
@@ -769,14 +783,14 @@ function guild(g){
 }
 function temple(g){
  g.local(429.77,706.574,.003,()=>{
-  g.box(0,.069,0,13.74,.138,32.92,stone,7)
+  g.surface('paving',()=>g.box(0,.069,0,13.74,.138,32.92,stone,7))
   g.local(0,14.971,0,()=>templeEntrance(g,7.98,4.669))
   for(const s of [-1,1]){
-   g.box(s*5.324,1.679,15.071,2.902,3.358,.682,plaster,2)
+   g.surface('plaster',()=>g.box(s*5.324,1.679,15.071,2.902,3.358,.682,plaster,2))
    g.local(s*5.324,15.071,0,()=>roof(g,2.941,.785,3.369,.527))
    hall(g,s*5.111,1.613,-s*PI/2,9.939,3.401,3.698,1.361,4)
    for(const z of [-6.964,10.6]){
-    g.box(s*6.641,1.553,z,.448,3.106,7.619,0xf2ede1,2)
+    g.surface('plaster',()=>g.box(s*6.641,1.553,z,.448,3.106,7.619,0xf2ede1,2))
     g.box(s*6.641,3.103,z,.675,.161,7.697,slate)
    }
    planting(g,s*5.838,16.228,1.886,3.485)
@@ -794,11 +808,12 @@ function temple(g){
 }
 function stage(g){
  g.local(428.797,767.33,PI-.012,()=>{
-  g.box(0,.568,-.611,12.69,1.136,14.683,0x8c8780,2)
-  g.box(0,1.184,-.56,12.894,.168,14.877,stone,7)
+  theatre(g)
+  g.surface('stone',()=>g.box(0,.568,-.611,12.69,1.136,14.683,0x8c8780,2))
+  g.surface('stone',()=>g.box(0,1.184,-.56,12.894,.168,14.877,stone,7))
   hall(g,0,-4.729,PI,12.772,6.326,5.489,1.683)
-  g.box(0,3.57,-1.578,11.288,5.088,.327,oak)
-  g.box(0,1.427,2.774,11.878,.321,8.613,0x81422f)
+  g.surface('wood',()=>g.box(0,3.57,-1.578,11.288,5.088,.327,oak))
+  g.surface('wood',()=>g.box(0,1.427,2.774,11.878,.321,8.613,0x81422f))
   for(let i=-15;i<=15;i++)g.box(i*.38,1.591,2.774,.014,.008,8.61,oak)
   for(let i=-2;i<=2;i++)g.panel(i*1.84,3.789,-1.381,1.768,4.326,white,6)
   for(const s of [-1,1]){
@@ -808,7 +823,7 @@ function stage(g){
    })
    for(const z of [-1.442,2.78,6.38]){
     g.pillar(s*5.27,z,1.553,4.906,.213,red,.192,14)
-    g.pillar(s*5.27,z,1.557,.351,.3,stone)
+    g.surface('stone',()=>g.pillar(s*5.27,z,1.557,.351,.3,stone))
     g.pillar(s*5.27,z,1.93,.111,.238,gold)
     g.corbel(s*5.27,6.349,z,oak,gold,.803)
    }
@@ -818,15 +833,15 @@ function stage(g){
    for(let k=0;k<3;k++)lantern(g,s*4.74,5.62-k*.568,6.786,.205)
   }
   g.box(0,6.097,6.431,10.654,.423,.38,white,4)
-  g.box(0,6.593,1.889,11.16,.391,9.976,oak,2)
+  g.surface('wood',()=>g.box(0,6.593,1.889,11.16,.391,9.976,oak,2))
   // Curved front eaves and rising corners frame the stage opening.
   g.local(0,1.917,0,()=>g.roof(6.759,6.364,1.025,3.283,slate,0x6a6056,4,0,.821),1,.886)
   g.box(0,10.097,1.917,2.296,.207,1.937,slate)
   for(let i=-4;i<=4;i++){
    const x=i*1.239
-   g.box(x,.69,6.749,.991,.571,.048,0xa29b90,2)
+   g.surface('stone',()=>g.box(x,.69,6.749,.991,.571,.048,0xa29b90,2))
    g.box(x,.701,6.784,.828,.433,.041,0x766e67)
-   g.box(x,.701,6.809,.745,.369,.036,0x91887d,2)
+   g.surface('stone',()=>g.box(x,.701,6.809,.745,.369,.036,0x91887d,2))
   }
   for(const s of [-1,1]){
    for(let i=0;i<12;i++){
@@ -843,11 +858,11 @@ function gallery(g){
  // 2022 building, before the September 2025 closure. The masonry back bar and glazed
  // east gallery are separate so that the two slots between roofs remain open.
  g.local(701.576,771.618,-.15,()=>{
-  g.box(0,.161,0,10.931,.322,29.315,stone,7)
-  g.box(0,.049,0,16.273,.098,30.146,0xc0b8ae,7)
+  g.surface('paving',()=>g.box(0,.161,0,10.931,.322,29.315,stone,7))
+  g.surface('paving',()=>g.box(0,.049,0,16.273,.098,30.146,0xc0b8ae,7))
   for(const [z,d,h] of [[-10.722,7.518,6.722],[.236,6.521,3.768],[10.728,7.347,3.71]]){
    g.local(-1.103,z,0,()=>{
-    g.box(0,h*.514,0,8.641,h*.973,d,brick,2)
+    g.surface('brick',()=>g.box(0,h*.514,0,8.641,h*.973,d,brick,2))
     roof(g,8.641,d,h,1.77,brick,.239)
     for(const a of [0,PI])g.local(0,0,a,()=>{
      const n=h>6?2:1
@@ -857,12 +872,12 @@ function gallery(g){
     })
    })
   }
-  g.box(-3.272,1.816,.19,4.295,3.632,18.43,brick,2)
+  g.surface('brick',()=>g.box(-3.272,1.816,.19,4.295,3.632,18.43,brick,2))
   g.local(2.426,0,PI/2,()=>{
    const edge=(t,y)=>[t,y,4.651-.137*Math.abs(t-5.897)]
    for(const x of [-14.306,14.446]){
     for(const [a,b] of [[.014,.319],[3.908,4.19]]){
-     g.quad([x,a,.782],edge(x,a),edge(x,b),[x,b,.782],stone)
+     g.surface('stone',()=>g.quad([x,a,.782],edge(x,a),edge(x,b),[x,b,.782],stone))
     }
     const z=edge(x,0)[2]
     g.pillar(x,z,.312,3.68,.082,0xb5bab7)
@@ -876,40 +891,20 @@ function gallery(g){
     g.quad(p(a+.18,.372),p(a+.193,.372),p(a+.823,3.878),p(a+.816,3.878),0x9fa9aa)
     g.quad(p(a,3.733),p(b,3.733),p(b,3.77),p(a,3.77),0x9a9fa1)
     g.quad(p(a,.487),p(b,.487),p(b,.511),p(a,.511),0x515a5a)
-    g.quad(edge(a,.327),edge(b,.327),edge(b,-.015),edge(a,-.015),0xc6bcae,2)
+    g.surface('stone',()=>g.quad(edge(a,.327),edge(b,.327),edge(b,-.015),edge(a,-.015),0xc6bcae,2))
     g.quad(edge(a,4.172),edge(b,4.172),[b,4.172,-2],[a,4.172,-2],0x9ea29c)
     g.quad(edge(a,4.159),edge(b,4.159),edge(b,4.36),edge(a,4.36),0xf6f3df)
-    g.box(a+.89,1.987,.806,1.8,3.189,.083,0xefe3cf)
+    g.surface('plaster',()=>g.box(a+.89,1.987,.806,1.8,3.189,.083,0xefe3cf))
     g.box(a+.89,3.091,.877,1.767,.065,.049,0xffdcac,14)
     g.box(a+.89,1.087,.877,1.76,.197,.048,0xdbbf96)
     g.quad(edge(a,3.934),edge(b,3.934),[b,3.934,-2],[a,3.934,-2],0xe8e5d7)
     g.quad(edge(a,3.919),edge(b,3.919),edge(b,4.152),edge(a,4.152),0xf3eee5)
-    g.quad(edge(a,4.152),edge(b,4.152),edge(b,5.087),edge(a,5.087),0xedf7f9,13,.09,.68,.91,.998)
-    g.quad(edge(a,.327),edge(b,.327),[b,.327,-1.21],[a,.327,-1.21],plaster)
+    g.surface('glass',()=>g.quad(edge(a,4.152),edge(b,4.152),edge(b,5.087),edge(a,5.087),0xedf7f9,13,.09,.68,.91,.998))
+    g.surface('plaster',()=>g.quad(edge(a,.327),edge(b,.327),[b,.327,-1.21],[a,.327,-1.21],plaster))
     g.box(a+.89,3.893,1.211,1.626,.044,.069,0xffdfb4,14)
    }
-   for(const x of [-8.733,5.049]){
-    const w=.987
-    g.local(x,1.648,.092,()=>{
-     g.box(0,.849,0,4.82,.697,1.917,0x425361,0,4.475,1.931)
-     g.box(.206,1.471,0,3.253,.617,1.859,0x252c32,13,2.293,1.576)
-     g.box(.206,1.789,0,2.361,.068,1.609,0x515c62)
-     for(const s of [-1,1]){
-      g.box(.164,1.423,s*.88,.103,.52,.051,ink)
-      g.box(0,1.224,s*.947,3.26,.035,.024,stone)
-      g.box(.101,.613,s*.981,2.014,.059,.049,ink)
-      for(const a of [-1,1])g.box(.11+a*.748,1.067,s*.977,.238,.028,.024,stone)
-     }
-     for(const s of [-1,1])for(const t of [-1,1]){
-      const p=(j,r)=>[s*1.523+r*cos(j*.392699),.706+r*sin(j*.392699),t*w]
-      for(let i=0;i<16;i++){
-       g.triangle([s*1.523,.706,t*w],p(i,.237),p(i+1,.237),stone)
-       g.quad(p(i,.237),p(i,.364),p(i+1,.364),p(i+1,.237),ink)
-      }
-      g.box(s*2.102,.967,t*.976,.467,.099,.047,s>0?white:red,14)
-     }
-    })
-   }
+   showroom(g)
+   for(const x of [-7.1,5.049])g.local(x,x>0?2.551:1.924,.037,()=>saloon(g,x>0?0x486377:0x545e63))
   })
   g.local(3.249,-10.676,PI/2,()=>{
    for(let i=0;i<16;i++){
@@ -939,10 +934,10 @@ function lanes(g){
     const m=round(d/3.45)
     for(let j=0;j<m;j++){
      const c=d*(j/m-.5),e=c+d/m
-     g.quad([a,y,e],[b,y,e],[b,y,c],[a,y,c],(i+j)%3?0xc5c0b7:0xbcb7ae,7)
+     g.surface('paving',()=>g.quad([a,y,e],[b,y,e],[b,y,c],[a,y,c],(i+j)%3?0xc5c0b7:0xbcb7ae,7))
     }
     for(const z of [-1.95,1.95]){
-     g.box((a+b)/2,y+.003,z,b-a,.009,.16,0x8e8983)
+     g.surface('paving',()=>g.box((a+b)/2,y+.003,z,b-a,.009,.16,0x8e8983))
      for(let j=0;j<6;j++)g.box(a+(j+.5)*(b-a)/6,y+.009,z,.167,.006,.042,0x514e48)
     }
    }

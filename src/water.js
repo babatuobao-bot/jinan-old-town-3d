@@ -208,43 +208,63 @@ const fragment=`
   #include <colorspace_fragment>
  }`
 
-export function water(city,scene,renderer,base,sky,wind,lampsMap){
+export function water(city,scene,renderer,base,sky,wind){
  const batch=new Batch()
  for(const p of city.water)batch.cap(p,level,'white')
  const mirror=new T.PerspectiveCamera(),size=new T.Vector2()
  const rt=new T.WebGLRenderTarget(1,1,{type:renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType})
  const uniforms={...T.UniformsUtils.clone(T.UniformsLib.lights),shores:{value:bankMap(city)},reflection:{value:rt.texture},
-  relief:{value:relief()},lanternMap:{value:lampsMap},...wind,base:{value:new T.Color('#397c7a')},fogColor:sky.uniforms.horizon,
+  relief:{value:relief()},lanternMap:{value:null},...wind,base:{value:new T.Color('#397c7a')},fogColor:sky.uniforms.horizon,
   fogDensity:{value:scene.fog.density},evening:sky.uniforms.evening,night:sky.uniforms.night}
  const obj=batch.mesh(new T.ShaderMaterial({side:T.DoubleSide,uniforms,lights:true,vertexShader:vertex,fragmentShader:fragment}),false)
  scene.add(obj)
  const look=new T.Vector3()
  const plane=new T.Plane(),normal=new T.Vector3(0,1,0),clip=new T.Vector4(),corner=new T.Vector4()
+ // Keep secondary cameras from reading reflections belonging to another
+ // projection or sampling their own framebuffer.
+ const streetMirror={value:rt.texture},streetPass={value:1},wetRoad={value:0}
+ // Qu Shui Ting's raised stone path, the boat landing and Furong's pool
+ // coping need a different reflection height from the adjacent water.
+ // Allocate this second target only when looking from one of those sites.
+ let raised
  function reflect(camera){
+  pass(camera,rt,level)
+  if(!wetRoad.value)return
+  const {x,y,z}=camera.position
+  if(y>18)return
+  const height=x> -62&&x< -5&&z> -4&&z<130?1.18:
+               x> -48&&x<8&&z> -161&&z< -115?.59:
+               x> -182&&x< -157&&z>335&&z<358?.446:level
+  if(height===level||y<=height+.06)return
+  raised??=new T.WebGLRenderTarget(1,1,{type:rt.texture.type})
+  pass(camera,raised,height)
+ }
+ function pass(camera,target,altitude){
   renderer.getDrawingBufferSize(size)
   const scale=Math.min(1,Math.sqrt(850000/(size.x*size.y)))
-  rt.setSize(Math.round(size.x*scale),Math.round(size.y*scale))
+  target.setSize(Math.round(size.x*scale),Math.round(size.y*scale))
   mirror.copy(camera)
   camera.getWorldDirection(look)
   look.y*=-1
-  mirror.position.y=level*2-camera.position.y
+  mirror.position.y=altitude*2-camera.position.y
   mirror.lookAt(look.add(mirror.position));mirror.updateMatrixWorld()
   // Oblique near plane in reflected eye space. Do not mirror the
   // underside of paving, bridge abutments or the buried part of a wall.
-  plane.set(normal,-level+.012).applyMatrix4(mirror.matrixWorldInverse)
+  plane.set(normal,-altitude+.012).applyMatrix4(mirror.matrixWorldInverse)
   clip.set(plane.normal.x,plane.normal.y,plane.normal.z,plane.constant)
   corner.set(Math.sign(clip.x),Math.sign(clip.y),1.,1.).applyMatrix4(mirror.projectionMatrixInverse)
   const dot=clip.dot(corner)
-  if(dot>.01&&camera.position.y>level+.03){
+  if(dot>.01&&camera.position.y>altitude+.03){
    clip.multiplyScalar(2/dot)
    const a=mirror.projectionMatrix.elements
    a[2]=clip.x;a[6]=clip.y;a[10]=clip.z+1;a[14]=clip.w
    mirror.projectionMatrixInverse.copy(mirror.projectionMatrix).invert()
   }
   const previous=renderer.getRenderTarget(),oldBase=base.visible
+  streetMirror.value=null;streetPass.value=0
   obj.visible=base.visible=false
-  try{renderer.setRenderTarget(rt);renderer.render(scene,mirror)}
-  finally{renderer.setRenderTarget(previous);obj.visible=true;base.visible=oldBase}
+  try{renderer.setRenderTarget(target);renderer.render(scene,mirror)}
+  finally{renderer.setRenderTarget(previous);streetMirror.value=target.texture;streetPass.value=1;obj.visible=true;base.visible=oldBase}
  }
- return {uniforms,reflect}
+ return {uniforms,reflect,streetMirror,streetPass,wetRoad}
 }

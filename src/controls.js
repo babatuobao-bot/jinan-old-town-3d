@@ -79,6 +79,15 @@ export function controls(ctx){
  }
  for(const el of winds)el.onclick=()=>breeze(+el.dataset.wind)
  breeze(['0','1','2'].includes(url.get('wind'))?+url.get('wind'):1)
+ function setRain(on){
+  $('rain').checked=on
+  $('walkRain').setAttribute('aria-pressed',String(on))
+  ctx.finish.wet(on)
+  dirty=true
+ }
+ $('rain').onchange=()=>setRain($('rain').checked)
+ $('walkRain').onclick=()=>setRain(!$('rain').checked)
+ setRain(url.get('wet')==='1')
  let prior,resume
  const walk=walking(ctx,{
   reduced:()=>reduce.matches,changed:()=>{dirty=true},
@@ -111,7 +120,7 @@ export function controls(ctx){
 
   activeTime=mode
   air.light(mode)
-  ctx.finish.mode(mode)
+  ctx.finish.invalidate()
   lake.uniforms.base.value.set(['#267f79','#627775','#153548'][mode])
   for(const m of blocks.materials)m.emissiveIntensity=[0,.12,.72][mode]
   for(const g of Object.values(landmarks))g.traverse(o=>{if(o.isMesh)o.material.emissiveIntensity=[0,.18,1][mode]})
@@ -120,6 +129,7 @@ export function controls(ctx){
  $('sourceKey').onclick=()=>{ $('sourceLayer').checked=false;layers() }
  function layers(event){
   $('details').hidden=true
+  ctx.finish.invalidate()
   trees.visible=$('green').checked
   if(event?.target===$('sourceLayer')&&$('sourceLayer').checked)$('building').checked=true
   blocks.group.visible=$('building').checked
@@ -310,8 +320,9 @@ export function controls(ctx){
   scene.fog.density=.97/Math.max(1180,r*2.15)
   lake.uniforms.fogDensity.value=scene.fog.density
   if(air.updateShadows(target,r))renderer.shadowMap.needsUpdate=true
-  // No water crosses the lane. Recompute reflections near the spring only.
-  if(!walk.active||z>329&&z<362)lake.reflect(camera)
+  // A dry walk only needs the ground reflection near the spring.
+  if(!walk.active||$('rain').checked||z>329&&z<362)lake.reflect(camera)
+  if(!$('sourceLayer').checked)ctx.finish.capture(camera)
   if(!walk.active){nav(p,current);drawMeasure()}
  }
  let lastTick=0,lastMirror=0

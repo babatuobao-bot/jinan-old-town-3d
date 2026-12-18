@@ -1,0 +1,272 @@
+{
+  "file_sha256": "5513700b5e9ab31f5aac7acb6ef3f5065cac7f75c30fad3ddc6d97c5d3b77961",
+  "errors": [],
+  "frames": {
+    "恒隆北广场": {
+      "scene": 66,
+      "wet_delta": 5.7872,
+      "restore_delta": 0.0,
+      "night_delta": 54.6085
+    },
+    "丝芙兰转角": {
+      "scene": 67,
+      "wet_delta": 3.2214,
+      "restore_delta": 0.0,
+      "night_delta": 45.706
+    },
+    "西翼沿街橱窗": {
+      "scene": 68,
+      "wet_delta": 4.6028,
+      "restore_delta": 0.0,
+      "night_delta": 55.8027
+    },
+    "Apple 济南恒隆广场": {
+      "scene": 69,
+      "wet_delta": 5.3474,
+      "restore_delta": 0.0,
+      "night_delta": 41.1656
+    },
+    "贵和北门": {
+      "scene": 70,
+      "wet_delta": 1.3253,
+      "restore_delta": 0.0,
+      "night_delta": 39.2947
+    },
+    "贵和南门": {
+      "scene": 71,
+      "wet_delta": 4.4801,
+      "restore_delta": 0.0,
+      "night_delta": 64.4951,
+      "day_restore_delta": 0.0
+    },
+    "路易威登街角": {
+      "scene": 72,
+      "wet_delta": 3.2051,
+      "restore_delta": 0.0,
+      "night_delta": 53.9008
+    },
+    "世茂连桥": {
+      "scene": 73,
+      "wet_delta": 10.9792,
+      "restore_delta": 0.0,
+      "night_delta": 62.7273
+    },
+    "世纪缘珠宝": {
+      "scene": 74,
+      "wet_delta": 2.4459,
+      "restore_delta": 0.0,
+      "night_delta": 48.7835
+    },
+    "世茂写字楼": {
+      "scene": 75,
+      "wet_delta": 3.9889,
+      "restore_delta": 0.0,
+      "night_delta": 33.7773
+    },
+    "宽厚里东坊": {
+      "scene": 76,
+      "wet_delta": 9.5317,
+      "restore_delta": 0.0,
+      "night_delta": 70.5166
+    },
+    "月夜萧歌街角": {
+      "scene": 77,
+      "wet_delta": 12.0755,
+      "restore_delta": 0.0,
+      "night_delta": 51.05
+    },
+    "三坡顶展厅": {
+      "scene": 78,
+      "wet_delta": 14.0192,
+      "restore_delta": 0.0,
+      "night_delta": 76.2811
+    },
+    "躬耕历山店面": {
+      "scene": 79,
+      "wet_delta": 8.8451,
+      "restore_delta": 0.0,
+      "night_delta": 59.46
+    },
+    "宽厚所街灯市": {
+      "scene": 80,
+      "wet_delta": 5.6125,
+      "restore_delta": 0.0,
+      "night_delta": 48.471,
+      "day_restore_delta": 0.0
+    },
+    "金宅外廊": {
+      "scene": 81,
+      "wet_delta": 9.1329,
+      "restore_delta": 0.0,
+      "night_delta": 56.2555
+    },
+    "金宅内院": {
+      "scene": 82,
+      "wet_delta": 2.832,
+      "restore_delta": 0.0,
+      "night_delta": 46.2066
+    },
+    "浙闽会馆南门": {
+      "scene": 83,
+      "wet_delta": 0.1129,
+      "restore_delta": 0.0,
+      "night_delta": 75.3152
+    },
+    "舜帝庙南门": {
+      "scene": 84,
+      "wet_delta": 8.6215,
+      "restore_delta": 0.0,
+      "night_delta": 57.5298
+    },
+    "舜庙戏台": {
+      "scene": 85,
+      "wet_delta": 5.1171,
+      "restore_delta": 0.0,
+      "night_delta": 63.3225
+    },
+    "南口茶铺": {
+      "scene": 86,
+      "wet_delta": 2.4556,
+      "restore_delta": 0.0,
+      "night_delta": 69.9708
+    },
+    "牌楼内街": {
+      "scene": 87,
+      "wet_delta": 2.5164,
+      "restore_delta": 0.0,
+      "night_delta": 39.4226,
+      "day_restore_delta": 0.0
+    },
+    "教育图书社旧址": {
+      "scene": 88,
+      "wet_delta": 0.9737,
+      "restore_delta": 0.0,
+      "night_delta": 76.6242
+    },
+    "灰瓦红灯": {
+      "scene": 89,
+      "wet_delta": 3.8709,
+      "restore_delta": 0.0,
+      "night_delta": 42.4686
+    },
+    "会仙楼饭庄": {
+      "scene": 90,
+      "wet_delta": 4.4799,
+      "restore_delta": 0.0,
+      "night_delta": 39.4465
+    },
+    "金菊巷口": {
+      "scene": 91,
+      "wet_delta": 6.4649,
+      "restore_delta": 0.0,
+      "night_delta": 48.4875
+    },
+    "芙蓉街北段": {
+      "scene": 92,
+      "wet_delta": 6.7169,
+      "restore_delta": 0.0,
+      "night_delta": 61.2613
+    },
+    "泉畔旗袍店": {
+      "scene": 93,
+      "wet_delta": 2.4657,
+      "restore_delta": 0.0,
+      "night_delta": 38.418
+    },
+    "芙蓉泉石刻": {
+      "scene": 94,
+      "wet_delta": 2.432,
+      "restore_delta": 0.0,
+      "night_delta": 44.6462
+    },
+    "鲁菜门楼": {
+      "scene": 95,
+      "wet_delta": 1.7605,
+      "restore_delta": 0.0,
+      "night_delta": 40.9528
+    },
+    "关帝庙山门": {
+      "scene": 96,
+      "wet_delta": 5.4673,
+      "restore_delta": 0.0,
+      "night_delta": 55.3215
+    },
+    "柳下茶座": {
+      "scene": 97,
+      "wet_delta": 2.9416,
+      "restore_delta": 0.0,
+      "night_delta": 51.7904,
+      "day_restore_delta": 0.0
+    },
+    "马与玫瑰": {
+      "scene": 98,
+      "wet_delta": 3.5688,
+      "restore_delta": 0.0,
+      "night_delta": 51.5644
+    },
+    "临水饮铺": {
+      "scene": 99,
+      "wet_delta": 2.3369,
+      "restore_delta": 0.0,
+      "night_delta": 45.7481
+    },
+    "桥北柳岸": {
+      "scene": 100,
+      "wet_delta": 2.4291,
+      "restore_delta": 0.0,
+      "night_delta": 57.8369
+    },
+    "十五号院门": {
+      "scene": 101,
+      "wet_delta": 3.554,
+      "restore_delta": 0.0,
+      "night_delta": 51.2289
+    },
+    "薄荷绿檐": {
+      "scene": 102,
+      "wet_delta": 6.3958,
+      "restore_delta": 0.0,
+      "night_delta": 49.6806
+    },
+    "百花洲茶舫": {
+      "scene": 103,
+      "wet_delta": 0.0492,
+      "restore_delta": 0.0,
+      "night_delta": 56.0155
+    },
+    "思敏街扎染": {
+      "scene": 104,
+      "wet_delta": 5.479,
+      "restore_delta": 0.0,
+      "night_delta": 68.0526
+    },
+    "百花洲东岸": {
+      "scene": 105,
+      "wet_delta": 2.2822,
+      "restore_delta": 0.0,
+      "night_delta": 62.4327
+    },
+    "百花书院": {
+      "scene": 106,
+      "wet_delta": 5.1672,
+      "restore_delta": 0.0,
+      "night_delta": 40.7559,
+      "day_restore_delta": 0.0
+    },
+    "茶铺花窗": {
+      "scene": 107,
+      "wet_delta": 5.931,
+      "restore_delta": 0.0,
+      "night_delta": 61.0881
+    },
+    "百花洲南街": {
+      "scene": 108,
+      "wet_delta": 5.0165,
+      "restore_delta": 0.0,
+      "night_delta": 54.3516
+    }
+  },
+  "touch": true,
+  "wet_changes": 42,
+  "walk_delta": 10.8579
+}

@@ -3,10 +3,27 @@ import {makeLandmark} from '../src/landmarks.js'
 import * as T from 'three'
 import {writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
+import {tagSurfaces,hasFinish,layers} from '../src/street-surfaces.js'
+const surfaces={}
+function checkFinish(name,geo){
+ assert(hasFinish(name),name)
+ const counts=tagSurfaces(geo,name)
+ const face=geo.getAttribute('streetFace')
+ assert(face.count===geo.getAttribute('position').count&&face.array.every(Number.isFinite),name)
+ assert.equal(Object.values(counts).reduce((a,b)=>a+b),geo.index.count/3)
+ const index=geo.index.array
+ for(let i=0;i<index.length;i+=3){
+  const a=index[i],b=index[i+1],c=index[i+2]
+  assert.equal(face.getZ(a),face.getZ(b))
+  assert.equal(face.getZ(a),face.getZ(c))
+ }
+ surfaces[name]=counts
+}
 const data={}
 for(const [id,height] of Object.entries({chaoran:51.7,lixia:9,jiefang:30,dacheng:13.86,wangfu:11.54,...Object.fromEntries(Object.entries(sites).map(([k,v])=>[k,v.height]))})){
  const group=makeLandmark(id)
  const g=group.children[0].geometry
+ if(hasFinish(id))checkFinish(id,g)
  for(const a of Object.values(g.attributes))assert(a.array.every(Number.isFinite))
  const idx=g.getIndex().array,pts=g.attributes.position
  assert(Math.max(...idx.subarray(0,8000))<pts.count)
@@ -102,6 +119,7 @@ const points=indexPlaces(city)
 assert.equal(points.length,605)
 assert.equal(city.features.length,points.length)
 const f=elevations(city).children[0].geometry
+checkFinish('fronts',f)
 for(const a of Object.values(f.attributes))assert(a.array.every(Number.isFinite))
 for(const i of f.index.array)assert(i<f.attributes.position.count)
 const va=new T.Vector3(),vb=new T.Vector3(),vc=new T.Vector3()
@@ -154,7 +172,19 @@ for(const [name,make] of Object.entries({...ensembles,market:nightMarket,square:
  assert.equal(zeros,0)
  const results=name.endsWith("Park")?review.parkGeometry:review.streetGeometry
  results[name]={triangles:part.index.length/3,degenerate:zeros}
+ if(results===review.streetGeometry){
+  const group=({market:'bazaar',square:'boulevard'})[name]||name
+  checkFinish(group,part.build(group).children[0].geometry)
+ }
 }
+const specs=JSON.parse(readFileSync('data/materials/credits.json')).specs
+assert.deepEqual(specs.map(m=>m.role),layers.filter(k=>k!=='glass'&&k!=='paint'))
+for(const {metres} of specs)assert(metres.length===2&&metres.every(n=>Number.isFinite(n)&&n>0))
+for(const key of ['waterfrontWalk','kuanhouWalk','quanchengWalk','furongWalk','fronts']){
+ for(const layer of ['wood','metal','glass'])assert(surfaces[key][layer]>0,key+' / '+layer)
+}
+assert(surfaces.boulevard.granite>0)
+writeFileSync('audit/street-surfaces.json',JSON.stringify(surfaces,null,2)+'\n')
 writeFileSync('audit/scene-checks.json',JSON.stringify(review,null,2)+'\n')
 
 import {routes,parkViews,streetView,nearWater} from '../src/park-routes.js'

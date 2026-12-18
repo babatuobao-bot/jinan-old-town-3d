@@ -38,6 +38,7 @@
  <div id="winds" role="group" aria-label="风力">
   <button data-wind="0">静风</button><button data-wind="1">微风</button><button data-wind="2">和风</button>
  </div>
+ <label><i data-lucide="droplets"></i>雨后街面<input id="rain" type="checkbox"></label>
  <label><i data-lucide="droplets"></i>水流与风动<input id="motion" type="checkbox"></label>
 </div>
 <div id="choices" class="menu glass" hidden>
@@ -134,6 +135,7 @@
   <button id="walkExit" class="glass" title="退出步行 Esc"><i data-lucide="arrow-left"></i><span>退出步行</span></button>
   <div class="walkTools glass">
    <button id="walkLight" title="切换光照" aria-label="切换光照"><i data-lucide="sun"></i><i data-lucide="sunset"></i><i data-lucide="moon"></i></button>
+   <button id="walkRain" aria-pressed="false" title="雨后街面" aria-label="雨后街面"><i data-lucide="droplets"></i></button>
    <button id="walkShop"><i data-lucide="store"></i>沿街门面</button>
    <button id="walkAlbum"><i data-lucide="image"></i>实拍对照</button>
    <button id="walkHelp" aria-label="步行说明"><i data-lucide="circle-help"></i></button>
@@ -215,7 +217,7 @@
  <div class="contents">
  <h3>浏览济南古城</h3>
  <p>游览范围覆盖明府城、护城河与大明湖，并纳入趵突泉、五龙潭和泉城广场，约 3.50 平方公里。外围街区与远山仅作背景。选择「徒步芙蓉街」可用键盘或触屏沿主街行走。点击「分区导览」可进入「水岸光影」，也可以选择五条街区和四条园林路线。点击「景点索引」或按 / 键搜索，回车前往首个匹配地点。下方可横向滑动选择视角。带「实景对照」的地点可查看现场照片。</p>
- <p>点右上角的太阳、落日或月亮，可切换时段、调节风力或暂停水流与风动。静风时泉眼仍会出水。系统启用减少动态效果时，水流和风动默认暂停。</p>
+ <p>点右上角的太阳、落日或月亮，可切换时段、调节风力或暂停水流与风动。打开「雨后街面」可观察石板和路面的积水反光。徒步时也可点水滴图标切换。静风时泉眼仍会出水。系统启用减少动态效果时，水流和风动默认暂停。</p>
  <p>拖动旋转，按右键或 Shift 拖动平移，滚轮缩放，双击地面定位。手机单指旋转，双指平移或缩放。方向键移动，空格控制巡游，Esc 退出当前工具。</p>
  <p>点选建筑可查看建模高度与数据来源。打开图层中的「楼高来源」可按来源给普通建筑着色，各颜色均不代表实测精度。点击图例可退出。点击直尺后，依次点选两个位置，显示地平面距离。画面右下方的比例尺取视野中心的水平比例。</p>
  <h3>尺度与精度</h3>
@@ -226,6 +228,7 @@
  <p>大成殿参考<a href="https://www.cactch.org.cn/webfile/upload/2021/02-09/18-09-460991-1017068946.pdf">大修论文</a>与<a href="https://www.zysbs.cn/html/zhoubian/qilu/2025_04/14/89237829.html">验收报道</a>。王府池子参考<a href="https://nrp.jinan.gov.cn/attach/upfiles/lsjztz02.pdf">济南市第二批历史建筑保护图则</a>第 1–2 页。部分院落按<a href="https://nrp.jinan.gov.cn/col43841/art/2018/art_43841_3510798.html">芙蓉街—百花洲</a>及<a href="https://nrp.jinan.gov.cn/col43841/art/2018/art_43841_3510796.html">将军庙</a>街区规划中记载的一至二层风貌估算。</p>
  <p>Contains modified Copernicus Sentinel data 2026. 树冠高度采用 Meta &amp; WRI, <a href="https://registry.opendata.aws/dataforgood-fb-forestsv2/">CHMv2 (2026)</a>，经重采样与筛选，CC BY 4.0。Source imagery for CHM © 2016 Vantor. Accessed 18 December 2026.</p>
  <p>远山取自 <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>，含 SRTM 高程。天空采用 Greg Zaal 与 Jarod Guest 的 <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky">Poly Haven HDRI</a>，CC0。各照片的作者与许可见实景对照。</p>
+ <p>街区使用 <a href="https://polyhaven.com/license">Poly Haven 的九组 CC0 材质</a>。木作、砖墙、石板和路面等按照片调色，纹理来自通用样本，未在济南现场采样。橱窗陈设、路面湿度与反射为模拟效果。</p>
  <details><summary>开源软件许可</summary><pre id="licenses"></pre></details>
  </div>
 </dialog>

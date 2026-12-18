@@ -182,12 +182,22 @@ function getAtlas() {
 
 export class Timber {
   constructor(){
+    this.surfaceRanges=[]
     this.vertices=[]
     this.colors=[]
     this.uv=[]
     this.index=[]
     this.colours=new Map()
     this.matrix=new THREE.Matrix4()
+  }
+
+  // Tag contiguous geometry without giving each fitting its own material.
+  // Nested overrides are resolved in the order in which the ranges open.
+  surface(kind,fn){
+    const range=[kind,this.vertices.length/3]
+    this.surfaceRanges.push(range)
+    fn()
+    range.push(this.vertices.length/3)
   }
 
   local(x,z,angle,fn,sx=1,sz=1) {
@@ -409,6 +419,7 @@ export class Timber {
     for(const [key,arr,size] of [['position',this.vertices,3],['uv',this.uv,2],['color',this.colors,3]]){
       geo.setAttribute(key,new THREE.Float32BufferAttribute(arr,size))
     }
+    geo.userData.surfaceRanges=this.surfaceRanges
     geo.setIndex(this.index)
     geo.computeVertexNormals()
     geo.computeBoundingSphere()
