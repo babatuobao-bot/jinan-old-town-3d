@@ -1,3 +1,4 @@
+import {routes,parkViews,parkFor} from './park-routes.js'
 import {indexPlaces} from './catalogue.js'
 import * as T from 'three'
 import {photoAngle} from "./comparison.js"
@@ -22,12 +23,21 @@ export function controls(ctx){
  const inspect=inspector(ctx,new T.Raycaster())
  const pointer=new Map(),marks=[]
  const nav=navigation(ctx,go)
- const named=ctx.places.find(r=>r.name===url.get('place'))
- let current=named?.id??clamp(parseInt(url.get('s'))||0,0,views.length-1),p=preset(current)
+ const targetName=url.get('place')
+ const named=ctx.places.find(r=>r.name===targetName)
+ const detail=parkViews.findIndex(v=>v[0]===targetName)
+ const town=[...$('rail').children].map(b=>Number(b.dataset.scene))
+ let route=Object.hasOwn(routes,url.get('park'))?url.get('park'):''
+ const itinerary=()=>routes[route]?.stops||town
+ const initialStop=clamp((parseInt(url.get('stop'))||1)-1,0,itinerary().length-1)
+ if(detail>=0&&!route)route=parkFor(detail+36)
+ const tightCourt=i=>[2,37,38,41,45,48,49,55,56,61].includes(i)
+ let current=named?.id??(detail>=0?detail+36:route?itinerary()[initialStop]:clamp(parseInt(url.get('s'))||0,0,views.length-1)),p=preset(current)
  let animation,playing=false,nextStop=0,dirty=true,measuring=false,frame=0,down,activeTime=0
  function preset(i){
   const a=views[i].slice(1,7)
   if(innerWidth/innerHeight<.95){
+   if(tightCourt(i))return a
    if(i===24)return [-30.34,50,2.78,22.35,5.5,-7.75]
    if(i===8)return [-837.8,1048,1.82,13.95,11,82]
    if(i===12)return [-96.4,231.8,1.78,9.6,13,175]
@@ -40,8 +50,8 @@ export function controls(ctx){
   }
   return a
  }
- const ui=initUI(ctx,{go,reference:id=>photoAngle(ctx,id,light,activeTime),light,layers,play,stop,buttons:{
-  home:()=>go(0),reset:()=>go(current<0?5:current),
+ const ui=initUI(ctx,{go,route:(key,id)=>{route=key;go(id??itinerary()[0])},reference:id=>photoAngle(ctx,id,light,activeTime),light,layers,play,stop,buttons:{
+  home:()=>{route='';go(0)},reset:()=>go(current<0?5:current),
   north:()=>move([...p.slice(0,5),0]),
   topdown:()=>move([p[0],p[1],p[2],p[3],p[4]>80?30:89.97,p[5]]),
   minus:()=>zoom(1.38),plus:()=>zoom(1/1.38),measure:()=>measure(!measuring),toast:()=>measure(false)
@@ -50,7 +60,7 @@ export function controls(ctx){
 
   activeTime=mode
   air.light(mode)
-  lake.uniforms.base.value.set(['#357f7d','#667975','#153548'][mode])
+  lake.uniforms.base.value.set(['#267f79','#627775','#153548'][mode])
   for(const m of blocks.materials)m.emissiveIntensity=[0,.12,.72][mode]
   for(const g of Object.values(landmarks))g.traverse(o=>{if(o.isMesh)o.material.emissiveIntensity=[0,.18,1][mode]})
   dirty=true
@@ -68,14 +78,19 @@ export function controls(ctx){
   renderer.shadowMap.needsUpdate=true
   dirty=true
  }
- function select(i){current=i;ui.select(i,views[i])}
+ function select(i){
+  if(i>=0&&route&&!itinerary().includes(i))route=''
+  current=i;ui.select(i,views[i],route)
+ }
  function stop(){
   animation=null
   $('details').hidden=true
   if(playing){playing=false;ui.playing(false)}
  }
- const tour=[...document.querySelectorAll('#rail button')].map(b=>Number(b.dataset.scene))
- const nextView=()=>tour[(tour.indexOf(current)+1)%tour.length]
+ const nextView=()=>{
+  const tour=itinerary()
+  return tour[(tour.indexOf(current)+1)%tour.length]
+ }
  function play(){
   if(playing){stop();return}
   measure(false)
@@ -227,6 +242,8 @@ export function controls(ctx){
   const v=pitch*RAD,h=theta*RAD
   target.set(x,y,z)
   camera.position.set(Math.sin(h)*Math.cos(v),Math.sin(v),Math.cos(h)*Math.cos(v)).multiplyScalar(r).add(target)
+  // Keep short courtyard cameras in front of the eaves on portrait screens.
+  camera.fov=camera.aspect<.95&&tightCourt(current)?55:42
   camera.near=Math.max(.12,r*.013);camera.updateProjectionMatrix();camera.lookAt(target);camera.updateMatrixWorld()
   scene.fog.density=.97/Math.max(1180,r*2.15)
   lake.uniforms.fogDensity.value=scene.fog.density

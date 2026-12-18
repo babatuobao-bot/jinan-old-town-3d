@@ -143,8 +143,18 @@ function shoreline(city,scene){
  for(const area of city.water)for(const r of area)for(let i=0;i<r.length;i+=2){
   const j=(i+2)%r.length
   if(bank((r[i]+r[j])/2,(r[i+1]+r[j+1])/2))continue
+  if(r[i]>-830&&r[i]<-818&&r[i+1]>608&&r[i+1]<616)continue
   const v=strip(r[i],r[i+1],r[j],r[j+1],.85)
   rim.solid(v,.01,.46,'#7e7667','#aba08b')
+  const x=r[i],z=r[i+1],a=r[j]-x,b=r[j+1]-z,d=Math.hypot(a,b)
+  // Stone coping follows the bends in the lake, park ponds and moat.
+  if(d<.72||!(z<-220||x<-690||x>740||z>790&&z<915))continue
+  const n=Math.ceil(d/1.57)
+  for(let k=0;k<n;k++){
+   const t=k/n,u=(k+.984)/n
+   const stripTop=strip(x+a*t,z+b*t,x+a*u,z+b*u,.893)
+   rim.solid(stripTop,.409,.519+.009*Math.sin(k+z),'#776f5f',k%3?'#aea493':'#b9ad9d')
+  }
  }
  // At the Beixi inlet lay individual coping blocks along the mapped bends.
  for(const [x,z,a,b] of [[7.25,-136.8,15.3,-136.91],[7.35,-134.68,15.2,-134.78],

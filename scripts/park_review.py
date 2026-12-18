@@ -1,0 +1,101 @@
+"""Exercise the built, offline tour controls and capture park views."""
+import json, tempfile
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+entry=Path('dist/index.html').resolve().as_uri()
+spec=json.loads(Path('audit/itineraries.json').read_text())
+routes=spec['routes']
+problems=[]
+summary=dict(errors=problems,viewports=[],links=[],loop_checks=[])
+def capture(p,name):
+ p.screenshot(path=f'audit/{name}.jpg',quality=93)
+def loaded(p,query):
+ p.goto(entry+query)
+ p.locator('#loading').wait_for(state='detached',timeout=20000)
+ p.wait_for_timeout(190)
+ assert not problems,problems
+def make(browser,w,h,mobile=False):
+ p=browser.new_page(viewport=dict(width=w,height=h),device_scale_factor=1,has_touch=mobile,is_mobile=mobile,reduced_motion='reduce')
+ p.context.set_offline(True)
+ p.on('pageerror',lambda e:problems.append(str(e)))
+ p.on('request',lambda r:problems.append(r.url) if r.url.startswith('http') else None)
+ p.on('console',lambda m:problems.append(m.text[:380]) if m.type=='error' else None)
+ p.set_default_timeout(11000)
+ return p
+
+with sync_playwright() as pw:
+ b=pw.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader'])
+ for w,h in [(1320,824),(390,844)]:
+  mobile=w<550
+  p=make(b,w,h,mobile)
+  loaded(p,'')
+  press=p.tap if mobile else p.click
+  count=0
+  for key,stops in routes.items():
+   press('#parks')
+   if key=='baotu':capture(p,'parks-mobile' if mobile else 'parks-menu')
+   press(f'[data-park="{key}"]')
+   assert p.locator('#rail span').all_inner_texts()==stops
+   assert p.locator('#rail img').evaluate_all('items=>items.every(i=>i.complete&&i.naturalWidth>0)')
+   for i,name in enumerate(stops):
+    btn=p.locator('#rail button').nth(i)
+    btn.evaluate('''async btn=>{
+     btn.click()
+     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+    }''')
+    assert btn.get_attribute('aria-current')=='true'
+    assert p.inner_text('#name')==name
+    assert p.inner_text('#routeProgress')==f'{i+1} / {len(stops)}'
+    assert p.is_visible('#basis'),(key,name)
+    assert p.evaluate("""() => {
+      const inFrame=e=>{const b=e.getBoundingClientRect()
+       return b.left>=-0.5&&b.right<=innerWidth+.5&&b.top>=0&&b.bottom<=innerHeight+.5}
+      return ['#name','#basis','#play','#parks','nav'].every(s=>inFrame(document.querySelector(s)))
+     }"""),(key,name,w)
+    if not mobile and i==0:capture(p,'route-'+key)
+    if mobile and name in ('名士轩','龙潭观鱼','泺源堂','黑虎泉'):capture(p,'route-phone-'+key)
+    count+=1
+   press('#play')
+   assert p.inner_text('#name')==stops[0] and p.get_attribute('#play','aria-pressed')=='true'
+   press('#play')
+   assert p.get_attribute('#play','aria-pressed')=='false'
+   summary['loop_checks'].append([key,w])
+   press('#basis')
+   assert p.locator('#citations a').last.get_attribute('href').endswith(key+'-park.md')
+   press('#evidence [data-close]')
+  press('#parks');press('#townTour')
+  assert p.locator('#rail button').count()==36 and p.is_hidden('#routeProgress')
+  for query in ['名士轩','李清照纪念堂','月牙飞瀑','黑虎泉兽首']:
+   press('#explore')
+   p.fill('#query',query);p.press('#query','Enter')
+   assert p.inner_text('#name')==query and p.is_visible('#routeProgress')
+   press('#home')
+   assert p.inner_text('#name')=='超然楼' and p.locator('#rail button').count()==36
+  summary['viewports'].append(dict(width=w,height=h,stops=count))
+  print(w,h,count,flush=True)
+  p.close()
+ p=make(b,1440,900)
+ for key,names in routes.items():
+  q=f'?park={key}&stop=2'
+  loaded(p,q)
+  assert p.inner_text('#name')==names[1]
+  summary['links'].append(q)
+ # The four panels come directly from the running 3D viewer.
+ with tempfile.TemporaryDirectory() as tmp:
+  items=[]
+  for key,stop,mode in [('baotu',1,0),('lake',2,1),('wulong',6,0),('moat',1,0)]:
+   loaded(p,f'?park={key}&stop={stop}&clean&m={mode}')
+   assert p.text_content('#name')==routes[key][stop-1]
+   capture(p,'park-'+key)
+   items.append(Path('audit/park-'+key+'.jpg').resolve().as_uri())
+  q=b.new_page(viewport=dict(width=1608,height=1008))
+  html=Path(tmp,'parks.html')
+  html.write_text('<body style="margin:0;background:#172b30;display:grid;gap:8px;grid-template-columns:800px 800px">'+''.join(f'<img width="800" height="500" src="{img}">' for img in items))
+  q.goto(html.as_uri())
+  capture(q,'four-parks')
+  q.close()
+ p.close()
+ b.close()
+assert not problems,problems
+Path('audit/park-review.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n')

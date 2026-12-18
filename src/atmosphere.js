@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js'
-import {Batch,rand} from './geometry.js'
+import {Batch,rand,paint} from './geometry.js'
 const V=T.Vector3
 export function sky(scene,raw,elev){
  const image=new HDRLoader().parse(raw)
@@ -103,31 +103,59 @@ export function water(city,scene,renderer,base,sky){
  const noise=new T.DataTexture(pixels,256,256)
  noise.needsUpdate=true;noise.wrapS=noise.wrapT=T.RepeatWrapping;noise.generateMipmaps=true
  noise.minFilter=T.LinearMipmapLinearFilter;noise.magFilter=T.LinearFilter
- const uniforms={reflection:{value:rt.texture},noise:{value:noise},time:{value:0},base:{value:new T.Color('#397c7a')},fogColor:sky.uniforms.horizon,fogDensity:{value:scene.fog.density},sunDir:sky.uniforms.direction,sunCol:sky.uniforms.sun}
+ // Metre-scale bands traced along the real rings, including island holes.
+ // The bands control shallow-water colour. They do not imply measured depth.
+ const bank=paint(2048),cx=1088,cz=880,k=.91
+ bank.fillStyle='#000';bank.fillRect(0,0,2048,2048)
+ bank.translate(cx,cz);bank.scale(k,k);bank.lineJoin='round'
+ bank.beginPath()
+ for(const poly of city.water)for(const r of poly){
+  bank.moveTo(r[0],r[1])
+  for(let i=2;i<r.length;i+=2)bank.lineTo(r[i],r[i+1])
+  bank.closePath()
+ }
+ for(const [width,color] of [[26,'#1d1d1d'],[14,'#434343'],[8,'#757575'],[4,'#a9a9a9'],[2,'#dedede']]){
+  bank.lineWidth=width;bank.strokeStyle=color;bank.stroke()
+ }
+ const shores=new T.CanvasTexture(bank.canvas)
+ shores.flipY=false
+ const uniforms={shores:{value:shores},reflection:{value:rt.texture},noise:{value:noise},time:{value:0},base:{value:new T.Color('#397c7a')},fogColor:sky.uniforms.horizon,fogDensity:{value:scene.fog.density},sunDir:sky.uniforms.direction,sunCol:sky.uniforms.sun}
  const obj=batch.mesh(new T.ShaderMaterial({side:T.DoubleSide,uniforms,
   vertexShader:`varying vec3 world; varying vec4 screen;
    void main(){world=position;screen=projectionMatrix*viewMatrix*vec4(position,1.);gl_Position=screen;}`,
-  fragmentShader:`uniform sampler2D reflection,noise;uniform float time,fogDensity;
+  fragmentShader:`uniform sampler2D reflection,noise,shores;uniform float time,fogDensity;
    uniform vec3 base,fogColor,sunDir,sunCol;varying vec3 world;varying vec4 screen;
    void main(){
     vec2 uv=world.xz;
     float t=time*.016;
+    float shallowness=texture2D(shores,(uv*.91+vec2(1088.,880.))/2048.).r;
     vec3 v=cameraPosition-world;
     float dist=length(v);v/=dist;
     vec2 waves=texture2D(noise,uv*vec2(.0019,.0063)+t*.12).rg+
                texture2D(noise,uv.yx*vec2(.003,.006)-t*.19).ba+
                texture2D(noise,uv*vec2(.008,.027)+vec2(t*.46,t)).gr-1.5;
+    float nearPool=1.-smoothstep(18.,75.,dist);
+    vec2 grain=texture2D(noise,uv*vec2(.021,.065)+t*vec2(-.39,.67)).xy-.5;
+    waves+=grain*.32*nearPool;
     vec2 coord=(screen.xy/screen.w)*vec2(.5,-.5)+.5;
-    vec2 diff=waves*vec2(.006,.021)*clamp(220./dist,.28,1.);
+    vec2 diff=waves*vec2(.005,.018)*clamp(220./dist,.28,1.);
     vec3 reflected=texture2D(reflection,clamp(coord+diff,.001,.999)).rgb;
     vec3 n=normalize(vec3(waves.x*.18,1.,waves.y*.18));
     float spec=pow(max(0.,dot(n,normalize(v+sunDir))),510.);
-    float f=.172+.72*pow(1.-abs(dot(n,v)),3.);
+    float f=.113+.73*pow(1.-abs(dot(n,v)),3.);
     float shade=.87+.14*waves.x+.13*waves.y+.19*texture2D(noise,uv*.00014).x;
     vec2 flow=uv*.0023+t*.015;
     float shallows=texture2D(noise,flow).r*.29+texture2D(noise,uv*.00034).b*.65;
-    vec3 dye=mix(vec3(.51,.74,.83),vec3(1.34,1.27,1.10),shallows);
-    vec3 c=mix(base*dye*shade,reflected,clamp(f+.08,.18,.94))+sunCol*spec*1.2;
+    vec3 dye=mix(vec3(.29,.47,.61),vec3(.91,1.17,1.05),shallows);
+    vec2 bed=uv*.012+waves*.001;
+    float grit=texture2D(noise,bed).g-.5;
+    float lightWeb=texture2D(noise,bed*.63+t*.054).r+texture2D(noise,bed.yx-t*.093).b-1.;
+    float caustic=pow(max(0.,1.-abs(lightWeb)),12.);
+    float pool=nearPool*(.16+.84*shallowness);
+    vec3 bottom=base*dye*shade*mix(.75,1.49,shallowness);
+    bottom*=1.+pool*(grit*.59+caustic*.53);
+    bottom+=sunCol*vec3(.064,.069,.018)*pool;
+    vec3 c=mix(bottom,reflected,clamp(f+.065,.12,.92))+sunCol*spec*1.12;
     vec2 edge=min(world.xz-vec2(-1750.,-1425.),vec2(1340.,1750.)-world.xz);
     c=mix(fogColor,c,exp(-pow(dist*fogDensity,2.))*smoothstep(0.,325.,min(edge.x,edge.y)));
     gl_FragColor=vec4(c,1.);

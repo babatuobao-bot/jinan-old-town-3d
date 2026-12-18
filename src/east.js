@@ -6,7 +6,7 @@ const roof=0x56575c, wood=0x612519, brown=0x422822
 export const east={
  heihu:{
   label:'黑虎泉',x:750.734,z:871.982,angle:PI+.227,regions:[[-10,-15,10,7.6]],
-  height:11.26,description:'护城河南岸的泉水经暗道从三只石雕兽口涌入方池，池壁上方题有“黑虎嘯月”。',
+  height:7.215,description:'护城河南岸的泉水经暗道从三只石雕兽口涌入方池，池壁上方题有“黑虎嘯月”。',
   build:heihu
  },
  baishi:{
@@ -28,7 +28,7 @@ function tint(c,v){
  return [16,8,0].reduce((sum,k)=>sum|(Math.min(255,Math.round((c>>k&255)*v))<<k),0)
 }
 // A ringed solid with irregular control sections for limestone and weathered relief.
-function round(g,x,y,z,a,b,c,color,n=8,m=5,rnd=null){
+export function round(g,x,y,z,a,b,c,color,n=8,m=5,rnd=null){
  const at=(i,j)=>{
   const u=2*PI*i/n+(rnd?.()||0)*.24,v=PI*(j/m-.5)
   const radius=cos(v)*(rnd ? .72+rnd()*.45:1)
@@ -70,7 +70,7 @@ function coping(g,a,b,y){
  })
 }
 // Tapered, bowed eaves with individually articulated ends on the exposed roof tiles.
-function ridge(g,x,y,z,w,d,h,c=roof,bow=.11){
+export function ridge(g,x,y,z,w,d,h,c=roof,bow=.11){
  for(const side of [-1,1])g.local(x,z,side>0?0:PI,()=>{
   const edge=(i,t)=>[i*w/2,y+h*(.55*t+.45*t*t)+bow*i**6*(1-t),d*(1-t)/2]
   const cols=Math.ceil(w/.19)
@@ -159,7 +159,7 @@ function heihu(g){
  }
  along(g,[-1.81,5.98],[1.81,6.68],w=>g.box(0,.094,0,w,.185,.36,0x848178))
  // Terrace and symmetrical stair flights behind the spring eye.
- g.box(0,2.11,-10.9,19.48,4.22,5.71,0xaca18a,stone)
+ g.box(0,2.11,-10.9,19.48,4.22,5.71,0xbeb5a2,stone)
  g.box(0,5.16,-11.51,19.47,1.89,4.38,0xb8a68b,stone)
  g.box(0,4.94,-8.935,5.32,2.21,1.89,0xb5a88b,stone)
  g.box(0,6.065,-10.84,5.63,.2,5.83,0xd3c4a6)
@@ -188,6 +188,27 @@ function heihu(g){
     scale*.86,tint(0x786f60,.76+rand()*.52),7,5,rand)
   }
  }
+ // Raking limestone courses follow the stair cheeks. Keep the stair
+ // treads above them and the inscription proud of the central bedding.
+ for(let i=0;i<13;i++){
+  const y=4.236+i*.138
+  for(const s of [-1,1]){
+   const end=6.53-i*.246
+   const n=Math.ceil((end-2.64)/.475)
+   for(let j=0;j<n;j++){
+    const w=(end-2.64)/n
+    g.box(s*(2.64+(j+.5)*w),y,-8.023,w-.016,.126,.117,
+          tint(0xada496,.78+rand()*.354))
+   }
+  }
+ }
+ for(let j=0;j<14;j++){
+  const y=4.246+j*.129
+  for(let i=0;i<14;i++){
+   const x=(i-6.5)*.366+(j%2?.073:-.073)
+   g.box(x,y,-7.984,.354,.119,.091,tint(0xbab29b,.73+rand()*.38))
+  }
+ }
  // Dark cave opening, water-smoothed limestone and the inset four-character tablet.
  round(g,0,2.57,-7.82,1.13,1.09,.5,0x22211c,12,6)
  for(let j=0;j<31;j++){
@@ -199,20 +220,22 @@ function heihu(g){
  g.box(0,5.244,-7.922,2.95,1.04,.26,0x565650)
  nameplate(g,0,5.244,-7.779,2.79,.899,0,1)
  coping(g,[-2.63,-8.04],[2.63,-8.04],6.17)
- // Viewing gallery, dark red posts and a plain tiled roof.
- g.box(0,6.125,-11.43,18.08,.14,4.51,pale,pave)
- g.box(0,7.891,-12.39,15.85,3.48,2.17,brown)
- for(let i=-4;i<=4;i++){
-  const x=i*1.96
-  g.pillar(x,-9.55,6.19,3.51,.114,wood,.101,12)
-  g.box(x,6.31,-9.55,.314,.23,.314,grey)
-  if(i!==4)g.panel(x+.98,7.84,-11.285,1.85,2.95,0xe6ba90,screen)
+ for(const side of [1,-1]){
+  for(let i=0;i<18;i++){
+   const h=.24+rand()*.43
+   round(g,side*(1.23+rand()*1.47),2.026+h*.72,-7.448+rand()*.45,h*.8,h,h*.76,
+    tint(0x6d6a5c,.66+rand()*.67),8,4,rand)
+  }
  }
- g.box(0,9.331,-9.47,17.12,.418,.35,wood)
- g.box(0,9.584,-9.47,17.16,.117,.42,dark)
- for(let i=-26;i<=26;i++)g.box(i*.316,8.975,-9.5,.058,.46,.105,brown)
- g.box(0,8.76,-9.5,16.66,.071,.154,wood)
- ridge(g,0,9.728,-11.6,18.34,5.83,1.232)
+ // The viewing terrace and the tea house are built in moat-park.js.
+ g.box(0,6.125,-11.43,18.08,.14,4.51,pale,pave)
+ for(const sign of [-1,1]){
+  coping(g,[sign*2.83,-9.33],[sign*8.96,-9.33],6.195)
+  for(let i=0;i<11;i++){
+   const x=sign*(3.02+i*.525)
+   g.box(x,5.142,-9.302,.511,1.741,.231,i%2?0x918a7b:0xaca393,stone)
+  }
+ }
 }
 
 function baishi(g){

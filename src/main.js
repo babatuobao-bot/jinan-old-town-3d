@@ -1,8 +1,10 @@
 import {streetscape,streetTrees} from './paving.js'
+import {swimming} from './shoal.js'
 import {springs} from './springs.js'
 import * as T from 'three'
 import {architecture} from './architecture.js'
 import {decorateStreets} from './streets.js'
+import {ensembles} from './sites.js'
 import {Timber,makeLandmark} from './landmarks.js'
 import {landscape} from './landscape.js'
 import {sky,water,featherContext} from './atmosphere.js'
@@ -51,6 +53,17 @@ async function main(){
    group.position.set(x,.02,z);group.rotation.y=angle
    landmarks[id]=group;scene.add(group)
  }
+ const school=new Timber()
+ school.motion=[]
+ for(const [name,assemble] of Object.entries(ensembles)){
+  const g=new Timber()
+  g.school=school
+  assemble(g)
+  const ensemble=g.build(name)
+  ensemble.position.y=.02
+  scene.add(ensemble)
+  blocks.materials.push(ensemble.children[0].material)
+ }
  const shops=new Timber()
  decorateStreets(shops,city)
  blocks.shops=shops.build('fronts')
@@ -68,6 +81,7 @@ async function main(){
  surfaces(scene,city)
  const lake=water(city,scene,renderer,base,air)
  springs(scene,lake)
+ swimming(scene,school,lake)
  delete files.sky;delete files.hill;delete files.scene;delete files.rgb
  const ctx={files,renderer,scene,camera,city,air,base,trees,blocks,landmarks,lake}
  controls(ctx)

@@ -138,6 +138,114 @@
     {
       "type": "Feature",
       "properties": {
+        "name": "虎泉阁",
+        "category": "胜迹",
+        "source": "model/huquan",
+        "alias": "Pavilion of Heihu Spring",
+        "method": "独立模型",
+        "original": "way/595422324",
+        "photoReferences": [
+          "https://commons.wikimedia.org/wiki/File:Black_Tiger_Spring_20251105_01.jpg"
+        ],
+        "references": [
+          "https://shandong-chorography.org/database/b1/section/4/article/19/",
+          "https://m.thepaper.cn/baijiahao_25884859"
+        ],
+        "limitations": "沿黑虎泉石阶登临，门前设石栏、廊柱和茶座。临水立面按正面实拍对齐泉池，建筑进深、标高与后墙为估算。",
+        "frame": 6,
+        "shiftMetres": 7.56
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.02723362,
+          36.66201467
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "清音阁",
+        "category": "胜迹",
+        "source": "model/qingyin",
+        "alias": "Qingyin Pavilion",
+        "method": "独立模型",
+        "original": "way/595422322",
+        "photoReferences": [
+          "https://news.e23.cn/content/2022-09-20/2022092000266.html"
+        ],
+        "references": [
+          "https://shandong-chorography.org/database/b1/section/4/article/20/"
+        ],
+        "limitations": "琵琶泉南岸的高阁。按地图底面和地方志所记方位推定临水平台、石座、开间和屋面。参考图仅用于泉池和周边环境。",
+        "frame": 7,
+        "shiftMetres": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.02618601,
+          36.66201014
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "泉水生活馆",
+        "category": "胜迹",
+        "source": "model/folk",
+        "alias": "Springs Life Museum",
+        "method": "独立模型",
+        "original": "way/627313680",
+        "photoReferences": [
+          "https://news.e23.cn/jnnews/2022-09-01/2022090100344.html"
+        ],
+        "references": [
+          "https://news.bandao.cn/news_html/201605/20160529/news_20160529_2636789.shtml"
+        ],
+        "limitations": "五莲轩旧址的泉水生活馆。参考五莲泉航拍布置两层水榭、栏杆、回廊与西厢，开间和高差推定。",
+        "frame": 8,
+        "shiftMetres": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.02477813,
+          36.66193687
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "水缸院落",
+        "category": "园林",
+        "source": "model/vats",
+        "alias": "",
+        "method": "独立模型",
+        "original": "way/627313681",
+        "photoReferences": [],
+        "references": [
+          "https://news.bandao.cn/news_html/201605/20160529/news_20160529_2636789.shtml",
+          "https://jinan.dzwww.com/qcxw/201610/t20161027_15072865.htm"
+        ],
+        "limitations": "听仙亭旁的露天小院。陶缸与石磨为民俗布景示意，数量、摆放和细部没有实测。院落中心移至回廊之间。",
+        "frame": 9,
+        "shiftMetres": 9.22
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.02492936,
+          36.66193794
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "name": "明代城墙遗址",
         "category": "人文",
         "source": "model/mingwall",
@@ -150,7 +258,7 @@
         ],
         "references": [],
         "limitations": "按 2017 年围栏后可见的约 15 米墙段重建，条石基、混色青砖和绿化隔离带参照报道。两端按地图墙线延伸，未表现地下遗存。",
-        "frame": 6,
+        "frame": 10,
         "shiftMetres": 0.67
       },
       "geometry": {
@@ -175,7 +283,7 @@
           "https://news.e23.cn/jnnews/2022-03-25/2022032500052.html"
         ],
         "limitations": "按文献以河壁上约 1.8 米高、1 米宽的题名石碑标示古寺位置。在地图点西南侧约一米避开桥台。顶部仿檐，题字重新排印，未重建消失的寺庙。",
-        "frame": 7,
+        "frame": 11,
         "shiftMetres": 0.9
       },
       "geometry": {
@@ -200,7 +308,7 @@
           "https://epaper.qlwb.com.cn/qlwb/PDF/20170822/C08.pdf#page=1"
         ],
         "limitations": "南门桥西侧现有遗址石柱。按齐鲁晚报记载表现，方柱比例、标高和题字排布待核实。",
-        "frame": 8,
+        "frame": 12,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -225,7 +333,7 @@
           "https://m.thepaper.cn/baijiahao_4808035"
         ],
         "limitations": "依五龙潭西侧的转折廊道范围做瓦顶、廊柱及碑板。碑文内容、柱间距与开间缺实测，板面只表示行列。",
-        "frame": 9,
+        "frame": 13,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -250,7 +358,7 @@
           "https://blog.sina.com.cn/s/blog_49aa26a50102z0uz.html"
         ],
         "limitations": "西更道街 2 号，按访泉记录作直径 0.5 米的圆形石井。方形井底及室内环境未建。",
-        "frame": 10,
+        "frame": 14,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -275,7 +383,7 @@
           "https://blog.sina.com.cn/s/blog_49aa26a50102z0uz.html"
         ],
         "limitations": "芙蓉街 95 号院。访泉记录称口径 0.4 米，石口砖壁。地表井圈与灰缝是估计。",
-        "frame": 11,
+        "frame": 15,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -301,7 +409,7 @@
           "https://blog.sina.com.cn/s/blog_49aa26a50102z0uz.html"
         ],
         "limitations": "芙蓉街 73 号。按访泉记录做直径 0.7 米水泥井及东侧题石。题字重新排版，为避让墙面向西移约 0.85 米。",
-        "frame": 12,
+        "frame": 16,
         "shiftMetres": 0.85
       },
       "geometry": {
@@ -328,7 +436,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "地图点在万竹园西院，暂按相邻的泉亭池处理，别名关系待核。采用 2022 年资料的 21.16 × 13 米，另建爱荷亭、两列朱柱、石桥及青绿栏杆。桥亭位置和尺寸系估计。",
-        "frame": 13,
+        "frame": 17,
         "shiftMetres": 4.97
       },
       "geometry": {
@@ -355,7 +463,7 @@
           "https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html"
         ],
         "limitations": "曲水亭街 15 号东屋。按室内照片制作井台、墙裙、四只龙头与祈愿带，仅表现局部开敞剖面，井口和墙面尺寸按人物比例估计。",
-        "frame": 14,
+        "frame": 18,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -383,7 +491,7 @@
           "https://tour.dzwww.com/shandong/ztly/200808/t20080824_3882774.htm"
         ],
         "limitations": "双忠祠街 12 号。旧记录长 1.05 米、宽 0.7 米，栏板和铁栅参照重修后照片。为避让建筑调整了位置，栏杆尺寸未测。",
-        "frame": 15,
+        "frame": 19,
         "shiftMetres": 1.49
       },
       "geometry": {
@@ -411,7 +519,7 @@
           "https://www.jnpub.com/article/detail/25-1.html"
         ],
         "limitations": "芙蓉街 5 号院，东厢房前有泉。井口按个人访泉记录取直径 0.25 米。周围叠石参考修缮期同院照片，不能确认与井口的相对关系。",
-        "frame": 16,
+        "frame": 20,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -436,7 +544,7 @@
         ],
         "references": [],
         "limitations": "地图保留“天镜泉”写法。按孙公馆院内报道中的“天净泉”做约一米见方石口。同一院落内的名称对应及具体位置尚需复核，未套用五龙潭的天镜泉。",
-        "frame": 17,
+        "frame": 21,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -462,7 +570,7 @@
           "https://tour.dzwww.com/shandong/ztly/200808/t20080824_3882774.htm"
         ],
         "limitations": "县西巷 2 号院内井泉，东墙有石碣。地图点与建筑重合，按早期记录在楼体中留出示意院心。圆井、石碣与开口大小均为推定，现状待核。",
-        "frame": 18,
+        "frame": 22,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -488,7 +596,7 @@
           "https://news.sina.com.cn/o/2012-11-01/030025482869.shtml"
         ],
         "limitations": "芙蓉街 38 号庙内许愿池。原地图点与山门叠合，在庙内通廊留出近水位置，矩形池口、尺寸与钱币分布均为示意。",
-        "frame": 19,
+        "frame": 23,
         "shiftMetres": 10.85
       },
       "geometry": {
@@ -517,7 +625,7 @@
           "https://www.ctnews.com.cn/chanye/content/2026-02/10/content_183924.html"
         ],
         "limitations": "大明湖北岸钢琴广场的常设花灯。2025 年 8 月 23 日，第二版在这里首次亮灯。按北岸日夜照片构建半身灯架、簪花、流苏、蓝白花丛和活动护栏。沿用首版约 12 米高度估计，背面、朝向和占地据照片推定。灯面为程序绘制，采用静态展示。",
-        "frame": 20,
+        "frame": 24,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -544,7 +652,7 @@
           "https://mt.sohu.com/20170220/n481163829.shtml"
         ],
         "limitations": "府学文庙门前的万仞宫墙，北面有圆形砖雕，墙顶覆盖黄色琉璃瓦。按建筑资料取墙身长 9.72 米、厚 0.94 米，总高约 5.96 米。照片核对红色墙心、灰砖包边与圆形纹饰，砖雕细纹简化。",
-        "frame": 21,
+        "frame": 25,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -569,7 +677,7 @@
           "https://mapcarta.com/zh/N2001529125"
         ],
         "limitations": "大明湖东南部、七桥风月南面的休憩点，三条步道在此相会。地图可确认位置和遮蔽设施。未查到能与此节点相互印证的独立照片。沿三条来路设置开口，六角屋盖、花盆、色彩与尺度均为推定。",
-        "frame": 22,
+        "frame": 26,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -596,7 +704,7 @@
           "https://jinan.dzwww.com/ztzh/jnmfc/zmbhz/201712/t20171227_16308837.htm"
         ],
         "limitations": "百花洲东侧水院的临水小亭，开敞一面向南，平台伸入池中。百花洲组图可见临水灰瓦长亭、石柱和红木栏。位置与矩形水池相符，图中未辨认出亭名。按此对照估计柱距和进深。",
-        "frame": 23,
+        "frame": 27,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -624,7 +732,7 @@
           "https://py.hangzhou.com.cn/content/2024-08/13/content_8772974.htm"
         ],
         "limitations": "百花洲南端的曲水亭。这里展示 2003 年修建、此后翻修过的六角凉亭式样。旧照可辨曲水亭横匾、木格和灰瓦。2024 年报道确认原亭拆除并计划按原样重建，未核实重建后的式样和尺寸。",
-        "frame": 24,
+        "frame": 28,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -652,7 +760,7 @@
           "https://news.e23.cn/jnnews/2022-07-09/2022070900071.html"
         ],
         "limitations": "遐园朝爽台上的单檐方亭。木檐下设方柱、石桌和石砌高台。实景核对石柱、灰瓦、平台和进亭石阶。台下山石轮廓、柱联与屋面尺寸为估计。",
-        "frame": 25,
+        "frame": 29,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -680,7 +788,7 @@
           "https://shandong-chorography.org/database/c11/section/5/article/38/"
         ],
         "limitations": "大明湖西南门内的黑色大理石影壁，题刻为《采桑子·重阳》。《大明湖风景名胜区总体规划》征求意见稿载高 3.40 米、宽 10.20 米。按照片布置金色竖行与低矮绿篱，字迹用装饰笔画概括，未复刻原手书。",
-        "frame": 26,
+        "frame": 30,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -707,7 +815,7 @@
           "https://t.sdnews.com.cn/tbch/sd10dly/qcjn/txdyq/baotuquan/"
         ],
         "limitations": "大明湖北门内的明湖宝鼎，立在石台上。圆腹两侧是方耳，下接兽面纹足。近照可辨双耳、鼎腹纹带和三足。按游记估计鼎高约 2.3 米、口径约 1.5 米。铸文作浅浮雕肌理，石台范围参考底图估算。",
-        "frame": 27,
+        "frame": 31,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -730,7 +838,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "大明湖南岸步道边的休憩亭，北侧靠近花木，南面朝向园路。采用地图标注的亭址，未找到可独立核验的实景照片。四柱亭、坐栏、灰瓦和山石皆按邻近园亭推定。",
-        "frame": 28,
+        "frame": 32,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -757,7 +865,7 @@
           "https://sd.sina.cn/news/2020-08-21/detail-iivhuipn9901857.d.html"
         ],
         "limitations": "东护城河老东门一带的水上停靠点。低平台与画舫顺河岸展开。码头位置和岸线取自地图。护城河照片用于核对黄篷和船身色彩，未确认是本泊位。船数、栏杆、牌匾与平台为推定，未标示营业状态。",
-        "frame": 29,
+        "frame": 33,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -784,7 +892,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/24/"
         ],
         "limitations": "五龙潭北岸假山上的渊默亭，从北侧步道入亭，南面临潭。地方志载有临潭假山与小亭。照片只核对假山石色和周围水面，亭身、台阶和檐角为推定。",
-        "frame": 30,
+        "frame": 34,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -812,7 +920,7 @@
           "https://post.smzdm.com/p/ag87dwo7/"
         ],
         "limitations": "五龙潭东北隅林中的静观亭，由淡咖啡色花岗石构成，设六柱、坐栏和宝顶。柱数、材质、挑檐和坐栏依据地方志，紫藤参考游记。照片仅核对园内紫藤与石景，亭身比例、朝向和柱刻推定。",
-        "frame": 31,
+        "frame": 35,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -840,7 +948,7 @@
           "https://www.sohu.com/a/421359845_120736335"
         ],
         "limitations": "五龙潭公园池中的和平龙。石质圆盘向下收窄，龙身立于莲瓣座上。照片核对喇叭形基座、莲瓣、竖起的鳞身与侧鳍。总高、头部及池中朝向为估计。",
-        "frame": 32,
+        "frame": 36,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -867,7 +975,7 @@
           "https://shandong-chorography.org/database/d1/section/4/article/171/"
         ],
         "limitations": "趵突泉东门内的龟石，竹丛中可见贯穿石身的孔洞和曲折石脊。按现场说明牌转述取石高约 4 米。照片核对狭长形态、孔洞和竹丛位置，背面与孔道进深用三维曲面推定。",
-        "frame": 33,
+        "frame": 37,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -893,7 +1001,7 @@
         ],
         "references": [],
         "limitations": "济南府学文庙外泮池，北岸为直边，五孔泮桥贯通南北。桥线及水面采用地图轮廓。核对航拍与侧面照后还原五孔、抬升的桥面和白石栏板。拱矢和桥宽按比例估计。",
-        "frame": 34,
+        "frame": 38,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -918,7 +1026,7 @@
         ],
         "references": [],
         "limitations": "府学文庙学宫的正殿。面阔五间，单檐歇山顶，设彩绘斗拱。按文献采用面阔 20.3 米、进深 13.4 米、通高 10.54 米。照片确认黄瓦、深蓝梁枋和红柱。檐坡与台基分配为估算。",
-        "frame": 35,
+        "frame": 39,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -944,7 +1052,7 @@
         ],
         "references": [],
         "limitations": "府学文庙北侧藏书阁，双层黄瓦重檐，二层有朱红围栏。公开尺寸为面阔 18.4 米、进深 13.2 米、室内地坪至宝顶 16.88 米。参考正面照与修建期间北侧照，台基高度设为 1.2 米。",
-        "frame": 36,
+        "frame": 40,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -969,7 +1077,7 @@
         ],
         "references": [],
         "limitations": "芙蓉街中段东侧的关帝庙，坐东朝西，山门正对省府东街。对照旧照重建单开间庙门、灰瓦、红柱与灯笼。三间正殿和两侧配房依院界、文字说明估计。",
-        "frame": 37,
+        "frame": 41,
         "shiftMetres": 2.68
       },
       "geometry": {
@@ -994,7 +1102,7 @@
         ],
         "references": [],
         "limitations": "将军庙街天主堂，石砌外墙，青瓦卷棚顶。院南设西式石券门。按礼拜堂独立轮廓落位，参考正面及院门照片表现彩色圆窗、十字架与券柱。山墙弧度、总高、南门位置和钟塔细部仍有推估。",
-        "frame": 38,
+        "frame": 42,
         "shiftMetres": 12.67
       },
       "geometry": {
@@ -1019,7 +1127,7 @@
         ],
         "references": [],
         "limitations": "五龙潭西侧的武中奇书法篆刻作品展览馆。地图名称中“篆刻”作“镌刻”。按入口照片表现四根方石柱、白墙、门前宽阶和灰瓦。三列展厅、南北连廊围合两院，屋脊及配房高度按轮廓估算。",
-        "frame": 39,
+        "frame": 43,
         "shiftMetres": 1.78
       },
       "geometry": {
@@ -1045,7 +1153,7 @@
         ],
         "references": [],
         "limitations": "李清照纪念堂西院易安旧居，地图作“育竹堂”，资料记载正厅门额为“有竹堂”。参考纪念堂组群照片的灰瓦、深色柱、石栏及园池配置，正厅和曲廊按西院轮廓复原。未确认正厅特写，立面与檐高推估。",
-        "frame": 40,
+        "frame": 44,
         "shiftMetres": 24.04
       },
       "geometry": {
@@ -1070,7 +1178,7 @@
         ],
         "references": [],
         "limitations": "大明湖西南岸的临水建筑，南侧为荷区。侧面照片可见灰瓦、红柱、栏板与粉墙，主体按地图水上轮廓布置。西向引桥、门窗和荷丛范围为推定。",
-        "frame": 41,
+        "frame": 45,
         "shiftMetres": 0.23
       },
       "geometry": {
@@ -1095,7 +1203,7 @@
         ],
         "references": [],
         "limitations": "回马泉旁的余乐榭，临池围白石栏，两翼接廊。按回马泉实拍核对深色木柱、彩枋、灰瓦和白石护栏。主榭开间及连廊走向取自底图，出檐、抱厦和标高推定。",
-        "frame": 42,
+        "frame": 46,
         "shiftMetres": 0.02
       },
       "geometry": {
@@ -1120,7 +1228,7 @@
         ],
         "references": [],
         "limitations": "五龙潭西北隅的圆形茅亭，仿木柱，下设石桌凳。地方志记载圆形茅亭与仿木柱。园林画册五龙潭页的圆亭照片未单独题名，按其座凳、檐口、六柱与地台比例推估。",
-        "frame": 43,
+        "frame": 47,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -1146,7 +1254,7 @@
         ],
         "references": [],
         "limitations": "修缮照可见朱漆木格、灰瓦硬山、院内十字石径与分块草地。西侧为状元井留下开口。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 44,
+        "frame": 48,
         "shiftMetres": 0.56
       },
       "geometry": {
@@ -1172,7 +1280,7 @@
         ],
         "references": [],
         "limitations": "沿用街景中的红砖山墙、白色券廊、毛石基座和灰砖院门。西式楼与中式院落的分界为推测。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 45,
+        "frame": 49,
         "shiftMetres": 1.02
       },
       "geometry": {
@@ -1198,7 +1306,7 @@
         ],
         "references": [],
         "limitations": "据修缮后内院照片处理两层回廊、朱柱、彩枋、白墙和木格窗。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 46,
+        "frame": 50,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -1221,7 +1329,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "依正殿底图取硬山、前廊和台明。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 47,
+        "frame": 51,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -1246,7 +1354,7 @@
         ],
         "references": [],
         "limitations": "北屋与两侧厢房围合。参照院内照片处理青色花格、红柱、花窗和挂灯。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 48,
+        "frame": 52,
         "shiftMetres": 0.89
       },
       "geometry": {
@@ -1269,7 +1377,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "双忠祠街旧址，留出不匮泉一带的院心。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 49,
+        "frame": 53,
         "shiftMetres": 3.6
       },
       "geometry": {
@@ -1292,7 +1400,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "依门牌与地块排列三组窄院，斜街一面取木格门窗。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 50,
+        "frame": 54,
         "shiftMetres": 3.22
       },
       "geometry": {
@@ -1315,7 +1423,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "南北向两进院，南院留天镜泉井口。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 51,
+        "frame": 55,
         "shiftMetres": 0.46
       },
       "geometry": {
@@ -1338,7 +1446,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按不规则保护地块分别建正院与偏院。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 52,
+        "frame": 56,
         "shiftMetres": 2.3
       },
       "geometry": {
@@ -1361,7 +1469,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿街楼面与后宅分开建模。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 53,
+        "frame": 57,
         "shiftMetres": 1.18
       },
       "geometry": {
@@ -1384,7 +1492,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "主厅和东侧院落沿保护范围转折。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 54,
+        "frame": 58,
         "shiftMetres": 3.26
       },
       "geometry": {
@@ -1407,7 +1515,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "依保护范围的折角布置主院和偏房。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 55,
+        "frame": 59,
         "shiftMetres": 3.59
       },
       "geometry": {
@@ -1430,7 +1538,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按纵长地块分前后院。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 56,
+        "frame": 60,
         "shiftMetres": 1.0
       },
       "geometry": {
@@ -1453,7 +1561,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿街设前屋，北侧保留院心。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 57,
+        "frame": 61,
         "shiftMetres": 0.29
       },
       "geometry": {
@@ -1476,7 +1584,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地块保留正屋和两侧厢房。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 58,
+        "frame": 62,
         "shiftMetres": 0.24
       },
       "geometry": {
@@ -1499,7 +1607,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按门牌与南北向地块布置三组小院。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 59,
+        "frame": 63,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -1522,7 +1630,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "狭长地块内两进院，地块轮廓来自地图。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 60,
+        "frame": 64,
         "shiftMetres": 0.69
       },
       "geometry": {
@@ -1545,7 +1653,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按横向宅基地安排长排正房和厢房。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 61,
+        "frame": 65,
         "shiftMetres": 0.01
       },
       "geometry": {
@@ -1568,7 +1676,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地块在西侧退台，灰砖勒脚、白墙和灰瓦取自街区风貌。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 62,
+        "frame": 66,
         "shiftMetres": 1.64
       },
       "geometry": {
@@ -1591,7 +1699,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按近方形宅地围合小院。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 63,
+        "frame": 67,
         "shiftMetres": 0.19
       },
       "geometry": {
@@ -1614,7 +1722,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "北屋和厢房围合内院，为司家井保留空间。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 64,
+        "frame": 68,
         "shiftMetres": 0.14
       },
       "geometry": {
@@ -1637,7 +1745,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图外围轮廓分两进，院内殿堂形制为推定。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 65,
+        "frame": 69,
         "shiftMetres": 0.08
       },
       "geometry": {
@@ -1660,7 +1768,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按会馆屋基建立硬山厅堂和石阶。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 66,
+        "frame": 70,
         "shiftMetres": 0.01
       },
       "geometry": {
@@ -1683,7 +1791,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "以现有屋基为准，传统房屋细节为估算。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 67,
+        "frame": 71,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -1706,7 +1814,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "临巷建筑保留地图外轮廓。二层窗格和楼高为推定。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 68,
+        "frame": 72,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -1729,7 +1837,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿南北轴分两进围合院落。依据保护范围或建筑轮廓推定。各进院落、尺寸、门窗、植物和内部分隔没有实测。",
-        "frame": 69,
+        "frame": 73,
         "shiftMetres": 0.21
       },
       "geometry": {
@@ -1755,7 +1863,7 @@
           "https://www.jnmfc.cn/?a=index&c=Lists&m=home&tid=20"
         ],
         "limitations": "省府前街东侧的创意园区，步行街串联多组院落。范围取自园区用地，剔除手造中心后沿内部九片楼身布置。参考运营方方案示意推定灰砖、坡屋顶和店招，缺少实景立面测量。",
-        "frame": 70,
+        "frame": 74,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -1783,7 +1891,7 @@
           "https://news.e23.cn/jnnews/2023-05-08/2023050800270.html"
         ],
         "limitations": "泉城路东段的比赛馆。省志记载馆长 76 米、宽 58 米、高 19.8 米。省志提供主馆尺寸。体育局照片仅核对校舍的浅色窗间墙，主馆屋盖、外墙分格与附楼据改造报道及平面估计。",
-        "frame": 71,
+        "frame": 75,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -1811,7 +1919,7 @@
           "https://jinan.dzwww.com/qcxw/201807/t20180711_16560893.htm"
         ],
         "limitations": "沿街串起深色框架、错层白墙和室外楼梯的步行商业街。夜景和街景可见高位店招、深灰色首层、方形白色楼身与扶梯。六处体量沿底图分布，屋顶标高、楼梯位置为估算。",
-        "frame": 72,
+        "frame": 76,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -1836,7 +1944,7 @@
         ],
         "references": [],
         "limitations": "沿趵突泉北路南北展开的长条商场，西面分布入口与玻璃连廊。照片可辨转角挑出玻璃、暗红色腰线和石材窗框。外墙分段与玻璃拱廊位置按平面估算。",
-        "frame": 73,
+        "frame": 77,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -1862,7 +1970,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/35/"
         ],
         "limitations": "舜井保留地方志所记圆井形，井圈和叠石尺度估计。参考文字资料与地图点位，局部形制和高度推估，现状待核。",
-        "frame": 74,
+        "frame": 78,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -1890,7 +1998,7 @@
           "https://www.lixiahg.cn/index.php?a=show&c=index&catid=37&id=28499&m=content"
         ],
         "limitations": "泉城路与省府前街交会处的手造展馆，入口由玻璃面和多彩装饰带构成。照片可见斜向玻璃、彩色条板、竖排列字及白色实墙。按照片比例重建，纹样为程序绘制。",
-        "frame": 75,
+        "frame": 79,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -1917,7 +2025,7 @@
           "https://www.sohu.com/a/696051711_120778465"
         ],
         "limitations": "旧悦荟广场已改造为泉城里，保留底图旧名方便检索。新外观照片显示白墙上散布彩色矩形板，正中为大屏和横向标识。未沿用已撤场商户的门头。",
-        "frame": 76,
+        "frame": 80,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -1944,7 +2052,7 @@
           "https://www.amap.com/place/B02130234F"
         ],
         "limitations": "百货大楼旧址所在的齐鲁国际大厦，西北转角有大型弧形显示屏。照片可见圆角玻璃、浅金窗格和上下两层广告位。弧面半径、高度及南部附楼层数为估计。",
-        "frame": 77,
+        "frame": 81,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -1969,7 +2077,7 @@
         ],
         "references": [],
         "limitations": "泉城路南侧商厦，北面凹进，转角立有竖式铭牌。同名丰利大厦租赁照片显示灰褐色墙面、纵向玻璃窗和红字标牌。门牌对应关系及后侧细节尚待现场核实。",
-        "frame": 78,
+        "frame": 82,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -1996,7 +2104,7 @@
           "https://www.jncq.com/project_info.aspx?cateid=70&productsid=1156"
         ],
         "limitations": "开元广场北侧商场，屋顶以金属格栅衬托红色招牌。照片核对了深色网格、暖灰色分段墙体与红色店铺带，标牌朝向与屋顶设备为估算。",
-        "frame": 79,
+        "frame": 83,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2021,7 +2129,7 @@
         ],
         "references": [],
         "limitations": "临近榜棚街的办公楼，弧形玻璃门厅上方有高挑的出檐。楼宇资料给出 17 层、70 米。照片核对蓝灰玻璃翼楼、主楼竖框、弧窗和方形顶盖，进深按轮廓估计。",
-        "frame": 80,
+        "frame": 84,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2048,7 +2156,7 @@
           "https://finance.sina.cn/2024-02-07/detail-inahecmr5665394.d.html"
         ],
         "limitations": "曾为贵和商厦所在楼宇，圆角入口连接两侧石材立面。参照 2024 年报道中的圆柱角、粉褐墙、窄窗、深色雨棚及顶端格架。橱窗与近年营业状态未能逐项核实。",
-        "frame": 81,
+        "frame": 85,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2075,7 +2183,7 @@
           "https://www.jncq.com/project_info.aspx?cateid=70&productsid=37200"
         ],
         "limitations": "泉城路与榜棚街交会处，圆角广告屏上方为浅色楼身。公开项目列至地上十三层。大屏实景可辨暗红竖格、弧形转角与上层方窗，按商业层及办公层推算高度。",
-        "frame": 82,
+        "frame": 86,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2100,7 +2208,7 @@
         ],
         "references": [],
         "limitations": "珍珠泉院内的人民会堂。台阶前的红柱、石塔与深色瓦顶构成入口。以人民会堂正立面照片核对两侧八角塔、四根红柱、横匾及浮雕带。东西向礼堂和南北两翼按重合轮廓合并，立面朝向和高度为估计。",
-        "frame": 83,
+        "frame": 87,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2125,7 +2233,7 @@
           "https://hotels.ctrip.com/hotels/125122995.html"
         ],
         "limitations": "位于狮子口街的综合商业楼，沿街底层商铺上方为多层楼身。住宿登记可定位二楼。平面和高度参考底图与 CMAB，街廊、窗列、沿街店铺和雨棚按邻近建筑推定。",
-        "frame": 84,
+        "frame": 88,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2152,7 +2260,7 @@
           "https://m.antpedia.com/index.php?cid=151427&r=site%2Finstrument-contract-detail"
         ],
         "limitations": "趵突泉北路东侧的高层商厦，白色条窗立面朝向西侧护城河。可查到十八层的地址记录。街景中白色高楼有横向连续窗、竖向深槽和下部大屏，按图估计总高及层距。",
-        "frame": 85,
+        "frame": 89,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2180,7 +2288,7 @@
           "https://www.chinapost.com.cn/cn/report/1911/0060-1.htm"
         ],
         "limitations": "黑虎泉西路北侧的邮政办公楼，隔河与泉城广场相望。参照改造前的水平窗带、通高玻璃中段、出挑檐口和西侧竖排文字。2026 年修缮期间的围挡未建模。",
-        "frame": 86,
+        "frame": 90,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2206,7 +2314,7 @@
           "https://www.arrbid.com/cqjydetail/2026-162735C2CE78421EB6C59B3EA726C42F.html"
         ],
         "limitations": "泉城路西段的商业楼，店铺沿北面展开，南面分段退让。公开招商资料确认三、四层面积。轮廓取自底图，玻璃展示面、横向灯带、遮阳板和门头为推定。",
-        "frame": 87,
+        "frame": 91,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2232,7 +2340,7 @@
           "https://www.sdaeu.edu.cn/rwxy/info/1056/2300.htm"
         ],
         "limitations": "趵突泉北路的折形楼身，长翼南伸，面向五龙潭。据整栋房源所述五层与露台信息，按底图近似楼高。外墙石材、玻璃分隔与入口位置为推定。",
-        "frame": 88,
+        "frame": 92,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2260,7 +2368,7 @@
           "https://m.huazhu.com/Hotel/Detail/9017872"
         ],
         "limitations": "新郎希努尔大厦南面为更新后的 Q77 美食广场，东端有弧面大屏。2025 年改造实景可见菱格墙面、转角屏、上部浅色竖窗。酒店塔楼进深和被遮挡楼层为估计。",
-        "frame": 89,
+        "frame": 93,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2287,7 +2395,7 @@
           "https://m.ctrip.com/html5/hotel/hoteldetail/133483242.html"
         ],
         "limitations": "泉城路北侧的酒店楼宇，双段楼身错位，顶部有天线。酒店资料图可见浅色墙身、青灰横向条窗、深色底座与中央天线。按照片比例推定层高及屋面。",
-        "frame": 90,
+        "frame": 94,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2314,7 +2422,7 @@
           "https://www.bjwmb.gov.cn/wmdt/tzq/10089225.html"
         ],
         "limitations": "北侧为韩美林艺术馆，南侧衔接济南剧院。东侧有横向金属板、玻璃入口和浅水池。参照 2025 年 4 月组照。两处建筑共用地图外轮廓，地块只有西缘在游览边界内。高度、分界、机房及水景范围由照片估计。",
-        "frame": 91,
+        "frame": 95,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2340,7 +2448,7 @@
         ],
         "references": [],
         "limitations": "大明湖北岸铁公祠，红柱彩枋，中央明间面向荷池。照片确认绿字匾、朱红格扇与阶石。地图标注的是整座园区，正殿位置按荷池与小沧浪亭关系估计。",
-        "frame": 92,
+        "frame": 96,
         "shiftMetres": 13.24
       },
       "geometry": {
@@ -2366,7 +2474,7 @@
         ],
         "references": [],
         "limitations": "万竹园门楼及多进灰砖院落，廊墙与内院相连。照片确认花格窗、门楼彩绘和悬山檐。按总轮廓分院，内部分隔及屋高推定。",
-        "frame": 93,
+        "frame": 97,
         "shiftMetres": 11.88
       },
       "geometry": {
@@ -2391,7 +2499,7 @@
         ],
         "references": [],
         "limitations": "明湖楼正面为两层门楼，连接长翼楼与临湖露台。灰瓦、彩枋、二层红灯和木栏据正面照。翼楼、后院与层高按地图外轮廓估算。",
-        "frame": 94,
+        "frame": 98,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2417,7 +2525,7 @@
         ],
         "references": [],
         "limitations": "明湖居沿湖布置，二层白墙深色窗格，临水面设外廊。核对过正立面及沿湖斜视照片，灰色腰檐与深木门楣可见。内部戏台与进深分配简化。",
-        "frame": 95,
+        "frame": 99,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2443,7 +2551,7 @@
         ],
         "references": [],
         "limitations": "奎虚书藏的红砖书库、阶梯女儿墙及前排灰瓦建筑。照片可见红砖、浅色檐带和竖向长窗。依据地图折线分出两座体量，层数与窗距估计。",
-        "frame": 96,
+        "frame": 100,
         "shiftMetres": 2.48
       },
       "geometry": {
@@ -2468,7 +2576,7 @@
         ],
         "references": [],
         "limitations": "秋柳园的一殿一卷式垂花门、院墙和游廊。照片确认门楣彩绘、垂柱及墙窗。参考秋柳诗社地图边界组织院落，连廊与楼高推定。",
-        "frame": 97,
+        "frame": 101,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2494,7 +2602,7 @@
         ],
         "references": [],
         "limitations": "南丰祠主厅、前廊与南侧戏楼。南丰祠实拍可见红色木格、灰砖基墙、白底回纹及红柱。戏楼和东翼按折线估算。",
-        "frame": 98,
+        "frame": 102,
         "shiftMetres": 0.34
       },
       "geometry": {
@@ -2520,7 +2628,7 @@
         ],
         "references": [],
         "limitations": "秦琼祠院落与三开间大门，山门中轴贯穿前庭。照片显示浅灰瓦、白墙裙、深褐柱、竖栅和坡道。院墙、厢房、内殿高度按外轮廓推定。",
-        "frame": 99,
+        "frame": 103,
         "shiftMetres": 11.04
       },
       "geometry": {
@@ -2547,7 +2655,7 @@
         ],
         "references": [],
         "limitations": "北极阁山门与高台大殿，正面为带分隔栏杆的长石阶。通过航拍与台阶正视照片确认绿瓦山门、双侧院墙和高台。台高、进深按画面比例估计。",
-        "frame": 100,
+        "frame": 104,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2573,7 +2681,7 @@
         ],
         "references": [],
         "limitations": "济南惨案纪念堂，入口上方为绿色琉璃瓦重檐。照片确认两层入口、绿色翘角檐、白墙拱窗与深色圆柱。侧翼、后部体量与高度依轮廓估算。",
-        "frame": 101,
+        "frame": 105,
         "shiftMetres": 2.39
       },
       "geometry": {
@@ -2598,7 +2706,7 @@
         ],
         "references": [],
         "limitations": "尚志堂临庭一面以罩廊、朱色隔扇与浅底匾额为主。实拍核对灰瓦、白底木匾和柱色。外廊按有内孔的建筑轮廓重组，开间和檐高为估算。",
-        "frame": 102,
+        "frame": 106,
         "shiftMetres": 7.78
       },
       "geometry": {
@@ -2623,7 +2731,7 @@
         ],
         "references": [],
         "limitations": "静治堂为易安旧居东院堂屋，灰瓦前廊与石阶相接。照片可见双坡檐、深色木柱及红色格扇，按地图外形配置左右配房。台阶高度和檐宽估计。",
-        "frame": 103,
+        "frame": 107,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2649,7 +2757,7 @@
         ],
         "references": [],
         "limitations": "老舍纪念馆的砖券门、白墙院落与红窗展室。对照砖拱入口与院内正面照片。院进深、展室高度及门向依据外轮廓估算。",
-        "frame": 104,
+        "frame": 108,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2676,7 +2784,7 @@
         ],
         "references": [],
         "limitations": "晏公庙，为大明湖南岸的小型庙宇建筑。照片确认正中开门、两侧花格门窗与柱间木匾。前墙位置、屋顶及面阔比例参照地图估计。",
-        "frame": 105,
+        "frame": 109,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2702,7 +2810,7 @@
         ],
         "references": [],
         "limitations": "五龙潭西岸名士阁，下层临水，二层设环廊和栏杆。照片确认灰柱、蓝绿彩枋、中央山花和侧梯。上层匾用潭西精舍，柱距及楼高估算。",
-        "frame": 106,
+        "frame": 110,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2727,7 +2835,7 @@
         ],
         "references": [],
         "limitations": "白雪楼双层木构，明间前有开敞式楼廊。照片核对浅色匾额、上层红柱与栏板，下檐灰瓦。建筑朝向、进深与层高参照地图及景区位置估算。",
-        "frame": 107,
+        "frame": 111,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2753,7 +2861,7 @@
         ],
         "references": [],
         "limitations": "二郎庙入口设香炉，山墙侧开小拱门。照片确认素灰瓦、红褐菱格、蓝色彩枋与香炉。拱门洞尺度和后进进深估算。",
-        "frame": 108,
+        "frame": 112,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2779,7 +2887,7 @@
         ],
         "references": [],
         "limitations": "藕神祠小院中的红柱灰瓦祠堂，前置供案。正面近照确认红门、深色楹联、供案与藤荫。开间尺寸、藤冠范围和屋高为估算。",
-        "frame": 109,
+        "frame": 113,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2805,7 +2913,7 @@
         ],
         "references": [],
         "limitations": "五龙潭南门内五龙壁，灰石须弥座上嵌青色浮雕。照片确认长条浮雕、深色边框和绿瓦压顶。五龙用曲线和起伏色块概括，墙高及长度推定。",
-        "frame": 110,
+        "frame": 114,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2830,7 +2938,7 @@
         ],
         "references": [],
         "limitations": "天尺亭位于监测设施之上，圆形基台中央立水位展示屏。实拍可见翘檐、朱柱、浅色圆台和中央显示箱。屏幕不展示虚构读数，屋顶与池台尺寸推估。",
-        "frame": 111,
+        "frame": 115,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2855,7 +2963,7 @@
         ],
         "references": [],
         "limitations": "五三纪念碑，浅色石栏围住方尖碑。对照纪念园照片表现略收分的石碑与四周石栏。以地图节点为锚点，碑身比例与方位推估。",
-        "frame": 112,
+        "frame": 116,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2880,7 +2988,7 @@
         ],
         "references": [],
         "limitations": "得月亭倚潭西泉，木栏和朱柱立在挑出的平台上。照片核对方亭灰瓦、攒尖宝顶及临水开间。基台出挑、标高和坐栏尺寸推估。",
-        "frame": 113,
+        "frame": 117,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2905,7 +3013,7 @@
         ],
         "references": [],
         "limitations": "濂轩附近的临泉亭廊与石凳。濂泉实拍可见水上灰瓦亭、朱柱和石凳。以濂轩点定位亭廊组群，未核实相邻各构筑物各自的门牌和尺寸。",
-        "frame": 114,
+        "frame": 118,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2934,7 +3042,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "北岸六孔双级叠瀑、三边临河与浅色石栏。池口按报道取3.7×3.2米。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 115,
+        "frame": 119,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2962,7 +3070,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/22/"
         ],
         "limitations": "山石围潭，伴月亭挑出石崖。山洞与亭高按照片估计。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 116,
+        "frame": 120,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -2991,7 +3099,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "金虎泉小桥南端的碎石驳岸，池沿有曲折。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 117,
+        "frame": 121,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3019,7 +3127,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/21/"
         ],
         "limitations": "河中绿瓦四角亭，屋顶正中留天井，白石栏围方池。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 118,
+        "frame": 122,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3048,7 +3156,7 @@
           "https://www.openstreetmap.org/way/603453272"
         ],
         "limitations": "临坡曲池，三处石洞依次排开，山石间有虎首。石洞位置按岸形和实拍估算。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 119,
+        "frame": 123,
         "shiftMetres": 7.13
       },
       "geometry": {
@@ -3076,7 +3184,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/20/"
         ],
         "limitations": "椭圆石池紧挨九女亭，向护城河中伸出，浅色湖石围岸。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 120,
+        "frame": 124,
         "shiftMetres": 0.93
       },
       "geometry": {
@@ -3105,7 +3213,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "取报道6×5米内池，北侧跌水与石栏置于地图较大的水面内。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 121,
+        "frame": 125,
         "shiftMetres": 5.56
       },
       "geometry": {
@@ -3135,7 +3243,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "芙蓉街69号院内长方池，按报道东西10米、南北5.3米复原三面砖墙和北侧石栏，墙上石刻仅示分框。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 122,
+        "frame": 126,
         "shiftMetres": 0.76
       },
       "geometry": {
@@ -3163,7 +3271,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/32/"
         ],
         "limitations": "小方池四周设石栏，南面有红色泉名。长宽均按地方志取1.6米。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 123,
+        "frame": 127,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3193,7 +3301,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "路旁长方形青石池，泉名刻在东侧墙面，井沿低矮。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 124,
+        "frame": 128,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3220,7 +3328,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "两道相扣的圆环，相邻山石夹护井口，主井直径按1.3米。外形依据地方志，具体尺寸除注明外均为估计，现状未核。",
-        "frame": 125,
+        "frame": 129,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3249,7 +3357,7 @@
           "https://www.openstreetmap.org/way/667080408"
         ],
         "limitations": "卧牛与皇华两泉并列，北壁题字，石栏围合。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 126,
+        "frame": 130,
         "shiftMetres": 0.5
       },
       "geometry": {
@@ -3278,7 +3386,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "狭长雕栏小池，池壁嵌题名，水面金线用一条细纹示意。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 127,
+        "frame": 131,
         "shiftMetres": 0.36
       },
       "geometry": {
@@ -3307,7 +3415,7 @@
           "https://www.openstreetmap.org/way/667080395"
         ],
         "limitations": "北壁嵌泉名，南面开口以山石衔接螺丝泉。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 128,
+        "frame": 132,
         "shiftMetres": 1.1
       },
       "geometry": {
@@ -3335,7 +3443,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/16/"
         ],
         "limitations": "此处按花墙子街广会杜康泉的南北长方池表现。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 129,
+        "frame": 133,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3363,7 +3471,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/36/"
         ],
         "limitations": "复原后的圆石井与直立题名石，未复刻旁侧艺术品。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 130,
+        "frame": 134,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3392,7 +3500,7 @@
           "https://www.openstreetmap.org/way/667080409"
         ],
         "limitations": "与卧牛泉东西并列，北壁有题名。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 131,
+        "frame": 135,
         "shiftMetres": 0.46
       },
       "geometry": {
@@ -3421,7 +3529,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "南北长方池，东侧题名，四周浅色雕栏。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 132,
+        "frame": 136,
         "shiftMetres": 0.11
       },
       "geometry": {
@@ -3450,7 +3558,7 @@
           "https://www.openstreetmap.org/way/667080407"
         ],
         "limitations": "石砌方池，北侧嵌隶书题额，池中细线示意偶见的水纹。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 133,
+        "frame": 137,
         "shiftMetres": 0.69
       },
       "geometry": {
@@ -3479,7 +3587,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "与石湾、湛露同处南门假山一带，连池东段石岸。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 134,
+        "frame": 138,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3508,7 +3616,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "取南门连池西段的不规则石岸和岸边小草。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 135,
+        "frame": 139,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3537,7 +3645,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "李清照纪念堂院内，池岸以自然石环绕。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 136,
+        "frame": 140,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3566,7 +3674,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "灰色花岗岩六角池，设有透空栏板和泉名石刻。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 137,
+        "frame": 141,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3595,7 +3703,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "恢复后的石砌长方池，长宽按场地估计。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 138,
+        "frame": 142,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3624,7 +3732,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "吕祖庙以西的长方石池，池壁与压顶分层。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 139,
+        "frame": 143,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3652,7 +3760,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/14/"
         ],
         "limitations": "参照地方志约12×5米的弯曲水岸，表面散布突起石块。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 140,
+        "frame": 144,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3681,7 +3789,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "万竹园方池与清末石碑，刻名立在岸边。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 141,
+        "frame": 145,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3710,7 +3818,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "万竹园西花园的规则八角池。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 142,
+        "frame": 146,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3737,7 +3845,7 @@
           "https://www.openstreetmap.org/node/5495029761"
         ],
         "limitations": "贤清亭前临水一角，按实拍布置一段石岸。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 143,
+        "frame": 147,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3765,7 +3873,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/28/"
         ],
         "limitations": "濂泉亭临水一侧树荫下的石岸，保留原图大池。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 144,
+        "frame": 148,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3792,7 +3900,7 @@
           "https://www.openstreetmap.org/way/616109137"
         ],
         "limitations": "转角呈L形，块石池岸按地图逐段折转。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 145,
+        "frame": 149,
         "shiftMetres": 1.36
       },
       "geometry": {
@@ -3819,7 +3927,7 @@
           "https://www.openstreetmap.org/way/616109136"
         ],
         "limitations": "低矮椭圆池，长轴沿地图水面方向。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 146,
+        "frame": 150,
         "shiftMetres": 3.8
       },
       "geometry": {
@@ -3845,7 +3953,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/28/"
         ],
         "limitations": "官家池自然石驳岸，表现不规则水池的一段。外形依据地方志，具体尺寸除注明外均为估计，现状未核。",
-        "frame": 147,
+        "frame": 151,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3872,7 +3980,7 @@
           "https://www.openstreetmap.org/relation/8523183"
         ],
         "limitations": "长方形石池，沿用地图上微斜的四边形。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 148,
+        "frame": 152,
         "shiftMetres": 0.13
       },
       "geometry": {
@@ -3899,7 +4007,7 @@
           "https://www.openstreetmap.org/way/616648561"
         ],
         "limitations": "北岸立有秀石，水池东西伸展。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 149,
+        "frame": 153,
         "shiftMetres": 2.3
       },
       "geometry": {
@@ -3927,7 +4035,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/28/"
         ],
         "limitations": "玉泉泉口由石块叠成，水从下方石缝流出。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 150,
+        "frame": 154,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -3954,7 +4062,7 @@
           "https://www.openstreetmap.org/way/616648564"
         ],
         "limitations": "石砌长方池，井状尺度与方向取自开放地图。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 151,
+        "frame": 155,
         "shiftMetres": 0.23
       },
       "geometry": {
@@ -3983,7 +4091,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/28/"
         ],
         "limitations": "深色卧石上叠置黄褐色山石，石面跌水示意丰水时的景象。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 152,
+        "frame": 156,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4010,7 +4118,7 @@
           "https://www.openstreetmap.org/way/616648576"
         ],
         "limitations": "月牙泉东北，石岸沿不规则曲折水面延伸。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 153,
+        "frame": 157,
         "shiftMetres": 2.95
       },
       "geometry": {
@@ -4036,7 +4144,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/26/"
         ],
         "limitations": "自然石驳岸，泉水出自石隙。外形依据地方志，具体尺寸除注明外均为估计，现状未核。",
-        "frame": 154,
+        "frame": 158,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4065,7 +4173,7 @@
           "https://www.openstreetmap.org/way/606667906"
         ],
         "limitations": "按当前地图的饮虎池四边形水面布置池沿，旧志中已填的方池未重建。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 155,
+        "frame": 159,
         "shiftMetres": 1.38
       },
       "geometry": {
@@ -4093,7 +4201,7 @@
           "https://www.openstreetmap.org/way/615801848"
         ],
         "limitations": "长池内留有低矮八角井口，侧壁有题名。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 156,
+        "frame": 160,
         "shiftMetres": 3.31
       },
       "geometry": {
@@ -4119,7 +4227,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/31/"
         ],
         "limitations": "珍珠泉东的块石小方池，池边长按地方志1.45米。参考文字资料与地图点位，局部形制和高度推估，现状待核。",
-        "frame": 157,
+        "frame": 161,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4147,7 +4255,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/32/"
         ],
         "limitations": "假山下的长方泉口，侧面立石有红色题名，石栏围护。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 158,
+        "frame": 162,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4176,7 +4284,7 @@
           "https://www.openstreetmap.org/way/558231796"
         ],
         "limitations": "浅石横卧于水面，岸线随现有地图水面折转。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 159,
+        "frame": 163,
         "shiftMetres": 10.98
       },
       "geometry": {
@@ -4205,7 +4313,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "护城河北岸下以青石垒岸，池北题名。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 160,
+        "frame": 164,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4233,7 +4341,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/21/"
         ],
         "limitations": "河中的石环与小灌木，池中表现五簇泉泡。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 161,
+        "frame": 165,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4262,7 +4370,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "护城河南岸的石砌小方池。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 162,
+        "frame": 166,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4290,7 +4398,7 @@
           "https://www.openstreetmap.org/way/601653986"
         ],
         "limitations": "旧巡抚院署北侧西池，汉白玉栏内保留古泉井，平面沿用地图折角。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 163,
+        "frame": 167,
         "shiftMetres": 1.47
       },
       "geometry": {
@@ -4318,7 +4426,7 @@
           "https://www.openstreetmap.org/way/601653988"
         ],
         "limitations": "同组东池呈长方形，约12×6米，白石栏围护。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 164,
+        "frame": 168,
         "shiftMetres": 1.37
       },
       "geometry": {
@@ -4347,7 +4455,7 @@
           "https://www.openstreetmap.org/way/600736289"
         ],
         "limitations": "石砌小池紧邻院墙。地图水面比报道中约两米的内池大，按地图外缘放置。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 165,
+        "frame": 169,
         "shiftMetres": 1.73
       },
       "geometry": {
@@ -4374,7 +4482,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "王府池子街院内方井，井口尺寸估计。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
-        "frame": 166,
+        "frame": 170,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4401,7 +4509,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "方井形砖壁，按旧志的院内泉井形式表现。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
-        "frame": 167,
+        "frame": 171,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4430,7 +4538,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "方池长宽按旧志各取2米，石栏内覆盖金属格网。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 168,
+        "frame": 172,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4457,7 +4565,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "地方志记载修复后为边长1.2米的方池。参考文字资料与地图点位，局部形制和高度推估，现状待核。",
-        "frame": 169,
+        "frame": 173,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4485,7 +4593,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/33/"
         ],
         "limitations": "小王府池东侧的圆井，外有木栏和廊架，按两泉相距约一米定位。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 170,
+        "frame": 174,
         "shiftMetres": 4.39
       },
       "geometry": {
@@ -4514,7 +4622,7 @@
           "https://www.openstreetmap.org/way/571712185"
         ],
         "limitations": "位于湛露、酒泉之间，连池中段以散石驳岸。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 171,
+        "frame": 175,
         "shiftMetres": 3.75
       },
       "geometry": {
@@ -4543,7 +4651,7 @@
           "https://www.openstreetmap.org/way/616109170"
         ],
         "limitations": "得月亭东侧石岸，旧亭与现有建筑重合，未另建。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 172,
+        "frame": 176,
         "shiftMetres": 1.12
       },
       "geometry": {
@@ -4571,7 +4679,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/28/"
         ],
         "limitations": "余乐池南岸石栏，水下保持与相邻泉池连通。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 173,
+        "frame": 177,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4598,7 +4706,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "古温泉北侧的石砌方池，四面设栏。参考文字资料与地图点位，局部形制和高度推估，现状待核。",
-        "frame": 174,
+        "frame": 178,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4627,7 +4735,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/24/"
         ],
         "limitations": "柳荫下的五龙潭，按主水体轮廓配置临水石岸。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 175,
+        "frame": 179,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4655,7 +4763,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/14/"
         ],
         "limitations": "漱玉泉南侧自然形水面，石矶错落，北侧与漱玉泉相邻。平面按地图水面，岸石分布与高度为估算。",
-        "frame": 176,
+        "frame": 180,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4683,7 +4791,7 @@
           "https://www.sohu.com/a/163072093_803093"
         ],
         "limitations": "双忠祠旧址附近，两方形水池错叠，东北角立碑。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 177,
+        "frame": 181,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4709,7 +4817,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "回马泉西南小方池，照1983年调查边长取1.5米，保留下方余乐池原有水面。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
-        "frame": 178,
+        "frame": 182,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4735,7 +4843,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "岱宗街南首石砌小圆井，旧志直径半米。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
-        "frame": 179,
+        "frame": 183,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4761,7 +4869,7 @@
           "https://bkso.baidu.com/item/%E5%88%98%E6%B0%8F%E6%B3%89/4577101?fromModule=lemma_inlink"
         ],
         "limitations": "曲水亭街南首方池，按修复后的形制概略表示。参考文字资料与地图点位，局部形制和高度推估，现状待核。",
-        "frame": 180,
+        "frame": 184,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4787,7 +4895,7 @@
           "https://www.jinan.gov.cn/cms_files/jcms1/web1/site/attach/0/dcf346415ea04656a2c56cade11bc786.pdf?fileName=dcf346415ea04656a2c56cade11bc786.pdf#page=200"
         ],
         "limitations": "北极阁东侧，石栏围护长方干池，北边留圆井。参考文字资料与地图点位，局部形制和高度推估，现状待核。",
-        "frame": 181,
+        "frame": 185,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4813,7 +4921,7 @@
           "https://m.dzplus.dzng.com/share/general/1/DZHN113528SRWPZGUUED"
         ],
         "limitations": "旧宅内的司家井，按报道所载两处泉眼示意，井口外径推定。参考文字资料与地图点位，局部形制和高度推估，现状待核。",
-        "frame": 182,
+        "frame": 186,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4841,7 +4949,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "汇波泉对岸的石砌长方池，临水有青柱绿瓦方亭。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 183,
+        "frame": 187,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4869,7 +4977,7 @@
           "https://www.sohu.com/a/115869320_351299"
         ],
         "limitations": "东门桥南取水处，石砌护岸，设青色龙首。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 184,
+        "frame": 188,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4899,7 +5007,7 @@
           "https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html"
         ],
         "limitations": "小兴隆街13号院中，石井圈外呈六边形，里层留圆口与井盖。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 185,
+        "frame": 189,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4925,7 +5033,7 @@
           "https://jinan.iqilu.com/news/2021/1015/4975412.shtml"
         ],
         "limitations": "按九角形池栏和南北两处泉口建模，边长推定。参考文字资料与地图点位，局部形制和高度推估，现状待核。",
-        "frame": 186,
+        "frame": 190,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4951,7 +5059,7 @@
           "https://news.iqilu.com/shandong/shandonggedi/20171006/3703772.shtml"
         ],
         "limitations": "曲水亭街15号院内，方井口、圆井身依旧时形制表达。参考文字资料与地图点位，局部形制和高度推估，现状待核。",
-        "frame": 187,
+        "frame": 191,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -4977,7 +5085,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "起凤桥街9号院内长方石池，1997年调查长宽为2.6米和1.9米。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
-        "frame": 188,
+        "frame": 192,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5005,7 +5113,7 @@
           "https://www.sohu.com/a/115869268_351299"
         ],
         "limitations": "芙蓉街吉舜阁内，缸形井身，井水涌出后从缸沿溢流。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 189,
+        "frame": 193,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5031,7 +5139,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "西更道街4号的小圆井，1983年调查直径为半米。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
-        "frame": 190,
+        "frame": 194,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5057,7 +5165,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "王府池子街6号老宅圆井，1983年记录井径0.7米。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
-        "frame": 191,
+        "frame": 195,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5083,7 +5191,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "王府池子街39号院内，旧志记载2.6米长、1.4米宽的长方石池。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
-        "frame": 192,
+        "frame": 196,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5111,7 +5219,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "平泉胡同砖石小池，依1997年调查尺寸，池内点缀荷叶。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 193,
+        "frame": 197,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5137,7 +5245,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "省政府南门内，按方志记载15×5米的长方石池复原。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
-        "frame": 194,
+        "frame": 198,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5163,7 +5271,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "旧山东省政府西院内的石砌方池，按1983年调查取边长7米。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
-        "frame": 195,
+        "frame": 199,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5191,7 +5299,7 @@
           "https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html"
         ],
         "limitations": "孟家胡同1号院，方井边有盆栽与苔石。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 196,
+        "frame": 200,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5219,7 +5327,7 @@
           "https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html"
         ],
         "limitations": "孟家胡同7号院内，青石圆形井口，外缘较低。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 197,
+        "frame": 201,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5247,7 +5355,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "西公界街3号院内，块石砌成3米见方的池壁，池面加设铁网。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
-        "frame": 198,
+        "frame": 202,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5275,7 +5383,7 @@
           "https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html"
         ],
         "limitations": "西公界街40号院内，圆井设铜色盖板。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 199,
+        "frame": 203,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5304,7 +5412,7 @@
           "https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html"
         ],
         "limitations": "太平胡同5号院内圆井，报道记载井内径0.4米、壁高0.35米，有黄色井盖。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 200,
+        "frame": 204,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5330,7 +5438,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "双忠祠街33号圆井，井径据旧志取0.5米。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
-        "frame": 201,
+        "frame": 205,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5356,7 +5464,7 @@
           "https://news.e23.cn/jnnews/2021-12-23/2021C2300016.html"
         ],
         "limitations": "鞭指巷9号陈冕状元府里，石砌圆井直径0.8米，井壁附有青苔。参考文字资料与地图点位，局部形制和高度推估，现状待核。",
-        "frame": 202,
+        "frame": 206,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5383,7 +5491,7 @@
           "https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html"
         ],
         "limitations": "启明街87号院内，石砌圆井，井径按报道取0.9米。参考文字资料与地图点位，局部形制和高度推估，现状待核。",
-        "frame": 203,
+        "frame": 207,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5411,7 +5519,7 @@
           "https://www.sohu.com/a/115869320_351299"
         ],
         "limitations": "启明街路北的新井壁上有折叠井盖，旁边配长凳。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 204,
+        "frame": 208,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5441,7 +5549,7 @@
           "https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html"
         ],
         "limitations": "启明街47号，八角石井圈内留约0.6米圆口，井壁嵌两根管道。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 205,
+        "frame": 209,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5467,7 +5575,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "奎虚书藏附近，按旧志长6米宽4米的扇面轮廓示意。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
-        "frame": 206,
+        "frame": 210,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5495,7 +5603,7 @@
           "https://www.sohu.com/a/290783261_100280025"
         ],
         "limitations": "依墙而置的小池，石栏围合，池内有圆形井圈。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 207,
+        "frame": 211,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5523,7 +5631,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "坤顺桥以南的石砌方井，临水竖泉名石碑。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
-        "frame": 208,
+        "frame": 212,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5551,7 +5659,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "南门桥西南的长方石池，近岸一侧池壁有泉名。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
-        "frame": 209,
+        "frame": 213,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5579,7 +5687,7 @@
           "https://sd.people.com.cn/n2/2022/0216/c166188-35136002.html"
         ],
         "limitations": "一方一圆，泉池中间以狭渠相通。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 210,
+        "frame": 214,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5605,7 +5713,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/203/"
         ],
         "limitations": "旧志中的王庙池，珍池街中段路旁的长方石池，长1.4米宽0.7米。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
-        "frame": 211,
+        "frame": 215,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5631,7 +5739,7 @@
           "https://www.sohu.com/a/163072093_803093"
         ],
         "limitations": "起凤桥街5号院内有雕饰的井壁，井口轮廓为估计。参考文字资料与地图点位，局部形制和高度推估，现状待核。",
-        "frame": 212,
+        "frame": 216,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5658,7 +5766,7 @@
           "https://sd.sina.cn/news/2018-11-29/detail-ihmutuec4614207.d.html?from=qudao"
         ],
         "limitations": "按施工发现时的0.5×0.4米小泉口示意，现状待核。参考文字资料与地图点位，局部形制和高度推估，现状待核。",
-        "frame": 213,
+        "frame": 217,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5686,7 +5794,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
         "limitations": "万竹园西院，长方池与过水桥。方志原长20米，因现有模型两侧翼廊位置，池长暂缩至13米。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 214,
+        "frame": 218,
         "shiftMetres": 3.97
       },
       "geometry": {
@@ -5713,7 +5821,7 @@
           "https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html"
         ],
         "limitations": "启明街41号院内水泥井，按济南地名资料取直径0.42米。参考文字资料与地图点位，局部形制和高度推估，现状待核。",
-        "frame": 215,
+        "frame": 219,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5740,7 +5848,7 @@
           "https://www.openstreetmap.org/way/666830273"
         ],
         "limitations": "李清照纪念堂北侧，按地图布置南侧弯岸与报道中的石板步道，沿用原有池面。外形依据地方志，具体尺寸除注明外均为估计，现状未核。",
-        "frame": 216,
+        "frame": 220,
         "shiftMetres": 10.79
       },
       "geometry": {
@@ -5768,7 +5876,7 @@
           "https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html"
         ],
         "limitations": "启明街35号院，低井沿内可见凹凸砖石，井径按照片估算。平面、位置和高差结合现场照片与地图估计。",
-        "frame": 217,
+        "frame": 221,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -5793,7 +5901,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 54.8 米。弧形石拱和镂空石栏。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 218,
+        "frame": 222,
         "shiftMetres": 0.0,
         "photoOrdinal": 82
       },
@@ -5819,7 +5927,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 46.1 米。石拱和整板栏心。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 219,
+        "frame": 223,
         "shiftMetres": 0.0,
         "photoOrdinal": 33
       },
@@ -5845,7 +5953,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 40.7 米。弧形石拱和镂空石栏。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 220,
+        "frame": 224,
         "shiftMetres": 0.0,
         "photoOrdinal": 48
       },
@@ -5871,7 +5979,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 36.5 米。低矮石缘和缓坡拱面。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 221,
+        "frame": 225,
         "shiftMetres": 0.0,
         "photoOrdinal": 93
       },
@@ -5897,7 +6005,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 35.3 米。分孔梁桥和抬高的中跨。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 222,
+        "frame": 226,
         "shiftMetres": 0.0,
         "photoOrdinal": 27
       },
@@ -5923,7 +6031,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 34.2 米。分孔梁桥和抬高的中跨。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 223,
+        "frame": 227,
         "shiftMetres": 0.0,
         "photoOrdinal": 46
       },
@@ -5949,7 +6057,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 29.3 米。多孔条石平桥。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 224,
+        "frame": 228,
         "shiftMetres": 0.0,
         "photoOrdinal": 24
       },
@@ -5975,7 +6083,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 28.5 米。方形中孔、侧拱与石栏。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 225,
+        "frame": 229,
         "shiftMetres": 0.0,
         "photoOrdinal": 11
       },
@@ -6001,7 +6109,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 27.7 米。高拱、石栏和台阶。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 226,
+        "frame": 230,
         "shiftMetres": 0.0,
         "photoOrdinal": 7
       },
@@ -6027,7 +6135,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 26.4 米。高拱、石栏和台阶。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 227,
+        "frame": 231,
         "shiftMetres": 0.0,
         "photoOrdinal": 30
       },
@@ -6053,7 +6161,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 21.3 米。弧形石拱和镂空石栏。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 228,
+        "frame": 232,
         "shiftMetres": 0.0,
         "photoOrdinal": 72
       },
@@ -6079,7 +6187,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 21.2 米。两排墩柱支撑的浅坡桥面。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 229,
+        "frame": 233,
         "shiftMetres": 0.0,
         "photoOrdinal": 19
       },
@@ -6105,7 +6213,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 20.8 米。弧形石拱和镂空石栏。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 230,
+        "frame": 234,
         "shiftMetres": 0.0,
         "photoOrdinal": 44
       },
@@ -6131,7 +6239,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 19.9 米。石拱和整板栏心。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 231,
+        "frame": 235,
         "shiftMetres": 0.0,
         "photoOrdinal": 95
       },
@@ -6157,7 +6265,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 18.8 米。低矮石缘和缓坡拱面。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 232,
+        "frame": 236,
         "shiftMetres": 0.0,
         "photoOrdinal": 18
       },
@@ -6183,7 +6291,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 18.1 米。石拱和整板栏心。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 233,
+        "frame": 237,
         "shiftMetres": 0.0,
         "photoOrdinal": 41
       },
@@ -6209,7 +6317,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 17.3 米。低矮石缘和缓坡拱面。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 234,
+        "frame": 238,
         "shiftMetres": 0.0,
         "photoOrdinal": 17
       },
@@ -6235,7 +6343,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 14.3 米。弧形石拱和镂空石栏。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 235,
+        "frame": 239,
         "shiftMetres": 0.0,
         "photoOrdinal": 74
       },
@@ -6261,7 +6369,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 11.9 米。平板桥面与分段石栏。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 236,
+        "frame": 240,
         "shiftMetres": 0.0,
         "photoOrdinal": 79
       },
@@ -6287,7 +6395,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 6.3 米。高拱、石栏和台阶。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 237,
+        "frame": 241,
         "shiftMetres": 0.0,
         "photoOrdinal": 62
       },
@@ -6313,7 +6421,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 66.1 米。机动车道、侧缘人行步道和桥墩。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 238,
+        "frame": 242,
         "shiftMetres": 3.03,
         "photoOrdinal": 10
       },
@@ -6339,7 +6447,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 50.7 米。机动车道、侧缘人行步道和桥墩。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 239,
+        "frame": 243,
         "shiftMetres": 5.08,
         "photoOrdinal": 18
       },
@@ -6365,7 +6473,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 36.5 米。机动车道、侧缘人行步道和桥墩。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 240,
+        "frame": 244,
         "shiftMetres": 0.1,
         "photoOrdinal": 31
       },
@@ -6391,7 +6499,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 34.0 米。机动车道、侧缘人行步道和桥墩。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 241,
+        "frame": 245,
         "shiftMetres": 0.0,
         "photoOrdinal": 5
       },
@@ -6417,7 +6525,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 22.3 米。红褐色单拱钢桥及斜撑。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 242,
+        "frame": 246,
         "shiftMetres": 0.0,
         "photoOrdinal": 11
       },
@@ -6443,7 +6551,7 @@
         ],
         "references": [],
         "limitations": "地图桥轴长约 28.0 米。弧形石拱和镂空石栏。参照实拍判断桥面、栏板与支承形式。宽度、桥高及细部均为估计。",
-        "frame": 243,
+        "frame": 247,
         "shiftMetres": 0.0,
         "photoOrdinal": 16
       },
@@ -6467,7 +6575,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图桥轴长约 50.0 米。弧形石拱和镂空石栏。按地图路径和相邻桥型推定。宽度、桥高及细部均为估计。",
-        "frame": 244,
+        "frame": 248,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6490,7 +6598,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图桥轴长约 30.8 米。石拱和整板栏心。按地图路径和相邻桥型推定。宽度、桥高及细部均为估计。",
-        "frame": 245,
+        "frame": 249,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6513,7 +6621,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图桥轴长约 27.3 米。弧形石拱和镂空石栏。按地图路径和相邻桥型推定。宽度、桥高及细部均为估计。",
-        "frame": 246,
+        "frame": 250,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6536,7 +6644,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图桥轴长约 39.4 米。弧形石拱和镂空石栏。按地图路径和相邻桥型推定。宽度、桥高及细部均为估计。",
-        "frame": 247,
+        "frame": 251,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6559,7 +6667,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图桥轴长约 35.4 米。平板桥面与分段石栏。按地图路径和相邻桥型推定。宽度、桥高及细部均为估计。",
-        "frame": 248,
+        "frame": 252,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6582,7 +6690,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图桥轴长约 65.7 米。平板桥面与分段石栏。按地图路径和相邻桥型推定。宽度、桥高及细部均为估计。",
-        "frame": 249,
+        "frame": 253,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6605,7 +6713,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图桥轴长约 21.6 米。平板桥面与分段石栏。按地图路径和相邻桥型推定。宽度、桥高及细部均为估计。",
-        "frame": 250,
+        "frame": 254,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6628,7 +6736,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图桥轴长约 11.2 米。低矮石缘和缓坡拱面。按地图路径和相邻桥型推定。宽度、桥高及细部均为估计。",
-        "frame": 251,
+        "frame": 255,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6651,7 +6759,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图桥轴长约 8.0 米。平板桥面与分段石栏。按地图路径和相邻桥型推定。宽度、桥高及细部均为估计。",
-        "frame": 252,
+        "frame": 256,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6674,7 +6782,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图桥轴长约 6.3 米。平板桥面与分段石栏。按地图路径和相邻桥型推定。宽度、桥高及细部均为估计。",
-        "frame": 253,
+        "frame": 257,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6697,7 +6805,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿东护城河的平台边界取自地图。铺板、护栏、坐凳和标高为估计。",
-        "frame": 254,
+        "frame": 258,
         "shiftMetres": 0.01
       },
       "geometry": {
@@ -6720,7 +6828,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿东护城河的平台边界取自地图。铺板、护栏、坐凳和标高为估计。",
-        "frame": 255,
+        "frame": 259,
         "shiftMetres": 0.07
       },
       "geometry": {
@@ -6745,7 +6853,7 @@
         ],
         "references": [],
         "limitations": "曲水亭河小兴隆街桥一带。河岸与两座桥按开放地图定位，白墙灰裙、青石路、临水树池与远处的后宰门教堂参考历史街景复原。门窗、铺面、树木与高度为估算。",
-        "frame": 256,
+        "frame": 260,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6770,7 +6878,7 @@
         ],
         "references": [],
         "limitations": "泉池四周设白石栏，南岸浮玑亭伸向水面。亭子按地图轮廓定位，高度与岸边装饰按照片估算。",
-        "frame": 257,
+        "frame": 261,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6793,7 +6901,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "趵突泉五三纪念园内的圆亭，八根石方柱承托双层穹顶。",
-        "frame": 258,
+        "frame": 262,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6818,7 +6926,7 @@
         ],
         "references": [],
         "limitations": "湖心岛上的大方亭，亭中有刻着苏辙诗作的石碑。",
-        "frame": 259,
+        "frame": 263,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6843,7 +6951,7 @@
         ],
         "references": [],
         "limitations": "秋柳诗社以北，一座六角攒尖亭立在湖面的石台上。",
-        "frame": 260,
+        "frame": 264,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6868,7 +6976,7 @@
         ],
         "references": [],
         "limitations": "顺着曲桥走进湖中，朱柱与六角飞檐映在荷池里。",
-        "frame": 261,
+        "frame": 265,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6893,7 +7001,7 @@
         ],
         "references": [],
         "limitations": "铁公祠畔的临水亭堂，卷棚青瓦下设有墙窗和外廊。",
-        "frame": 262,
+        "frame": 266,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6918,7 +7026,7 @@
         ],
         "references": [],
         "limitations": "南北两段石桥在亭下相接，从朱柱之间可以望见对岸。",
-        "frame": 263,
+        "frame": 267,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6943,7 +7051,7 @@
         ],
         "references": [],
         "limitations": "超然楼北的竹港清风，深绿色横枋下排着临水长凳。",
-        "frame": 264,
+        "frame": 268,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6968,7 +7076,7 @@
         ],
         "references": [],
         "limitations": "护城河北岸，石台托起四根深色木柱和两重青瓦飞檐。",
-        "frame": 265,
+        "frame": 269,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -6993,7 +7101,7 @@
         ],
         "references": [],
         "limitations": "临护城河的六角小亭，木栏沿亭柱转折。",
-        "frame": 266,
+        "frame": 270,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7018,7 +7126,7 @@
         ],
         "references": [],
         "limitations": "湖西岸两座相接的方亭，南侧连着一段狭长的游廊。",
-        "frame": 267,
+        "frame": 271,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7043,7 +7151,7 @@
         ],
         "references": [],
         "limitations": "北水门上的两层城楼，七间朱柱回廊，上覆绿瓦，檐角下悬着风铃。",
-        "frame": 268,
+        "frame": 272,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7068,7 +7176,7 @@
         ],
         "references": [],
         "limitations": "晏公台上的重檐十字歇山亭，正中悬有金代明昌铁钟。",
-        "frame": 269,
+        "frame": 273,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7093,7 +7201,7 @@
         ],
         "references": [],
         "limitations": "临水的卷棚亭，檐下四面通风。",
-        "frame": 270,
+        "frame": 274,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7118,7 +7226,7 @@
         ],
         "references": [],
         "limitations": "明湖南岸，灰白色双檐方亭的上檐高高挑起。",
-        "frame": 271,
+        "frame": 275,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7143,7 +7251,7 @@
         ],
         "references": [],
         "limitations": "青瓦屋顶上，两道相交的屋脊向四面伸出。",
-        "frame": 272,
+        "frame": 276,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7168,7 +7276,7 @@
         ],
         "references": [],
         "limitations": "遐园假山上的六角小亭，朱柱下承石座。",
-        "frame": 273,
+        "frame": 277,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7191,7 +7299,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "五龙潭南门前的四柱三间石坊，盘龙柱之间是青绿彩枋和红底金字。",
-        "frame": 274,
+        "frame": 278,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7216,7 +7324,7 @@
         ],
         "references": [],
         "limitations": "稼轩祠西的长亭，青瓦下设通透的彩绘梁架。",
-        "frame": 275,
+        "frame": 279,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7239,7 +7347,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "三股蓝色钢柱盘旋向上，中央托起直径约 4 米的钢球。造型取自篆书“泉”字。",
-        "frame": 276,
+        "frame": 280,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7264,7 +7372,7 @@
         ],
         "references": [],
         "limitations": "直径 50 米的喷泉水池内，九朵小荷花环绕中央的不锈钢荷花。水柱展示一种喷放形态。",
-        "frame": 277,
+        "frame": 281,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7287,7 +7395,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "泉城广场东端的三层弧形长廊。十二根方柱与两端门额上的浮雕按位置简化表现。",
-        "frame": 278,
+        "frame": 282,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7312,7 +7420,7 @@
         ],
         "references": [],
         "limitations": "三股泉眼定位取自开放地图。北岸泺源堂三殿、西侧观澜亭和水中石碑、东侧来鹤桥与南廊依地方志与航拍照片重建，屋高、装饰和局部驳岸按照片估算。",
-        "frame": 279,
+        "frame": 283,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7337,7 +7445,7 @@
         ],
         "references": [],
         "limitations": "五龙潭公园东门内的五龙迎客雕塑。位置取自开放地图，花岗岩龙首、弧形龙身、池形与喷口位置按照片估算。",
-        "frame": 280,
+        "frame": 284,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7362,7 +7470,7 @@
         ],
         "references": [],
         "limitations": "护城河南岸的泉水经暗道从三只石雕兽口涌入方池，池壁上方题有“黑虎嘯月”。",
-        "frame": 281,
+        "frame": 285,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7387,7 +7495,7 @@
         ],
         "references": [],
         "limitations": "解放阁南侧的泉池紧邻护城河。白色山石环绕池岸，泉水从石隙间冒出。",
-        "frame": 282,
+        "frame": 286,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7410,7 +7518,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "起凤桥街的青石小桥跨过一渠泉水。桥南的月亮门题有“起凤”二字，门下水流向北。",
-        "frame": 283,
+        "frame": 287,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7435,7 +7543,7 @@
         ],
         "references": [],
         "limitations": "东西两翼由弯曲的玻璃廊体连接。屋顶光伏板、露台和临街橱窗参照商场航拍与街景建模。",
-        "frame": 284,
+        "frame": 288,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7460,7 +7568,7 @@
         ],
         "references": [],
         "limitations": "下部为购物中心，上部为济南鲁能贵和洲际酒店。南面隔护城河与泉城广场相望。",
-        "frame": 285,
+        "frame": 289,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7483,7 +7591,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "泉城路沿线的三座办公楼以浅金色竖向构件分隔玻璃幕墙。东西座之间保留架空连桥。",
-        "frame": 286,
+        "frame": 290,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7509,7 +7617,7 @@
         ],
         "references": [],
         "limitations": "宽厚里东侧入口，对望解放阁。牌楼按地图轮廓定位，红柱、彩绘与翼角按实拍估算。",
-        "frame": 287,
+        "frame": 291,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7535,7 +7643,7 @@
         ],
         "references": [],
         "limitations": "泉城路北侧，芙蓉街南口。坊额、柱头彩绘和灰瓦屋面参照现场照片重建，位置沿街道轴线估算。",
-        "frame": 288,
+        "frame": 292,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7558,7 +7666,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「大明湖」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 289,
+        "frame": 293,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7583,7 +7691,7 @@
         ],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 290,
+        "frame": 294,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7606,7 +7714,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「济南恒隆广场」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 291,
+        "frame": 295,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7631,7 +7739,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/14/"
         ],
         "limitations": "地方志记两泉原有隔墙，后合为一池。沿用马跑泉北侧视角，与原地图标记相距约 17 米。",
-        "frame": 292,
+        "frame": 296,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7656,7 +7764,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/22/"
         ],
         "limitations": "据地方志在护城河内补涌泡。地图点位于岸上，取景向北移至约 7.5 米外水面。实际泉眼位置与流量待核。",
-        "frame": 293,
+        "frame": 297,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7681,7 +7789,7 @@
           "https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html"
         ],
         "limitations": "命名批复记珍池街 1 号。井口位置紧邻建筑边线，尚未查到可核对的开口形状。",
-        "frame": 294,
+        "frame": 298,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7706,7 +7814,7 @@
           "https://www.jnpub.com/article/detail/25-1.html"
         ],
         "limitations": "原地图点与资料指向的万家大院相距约 615 米，保留原索引坐标。",
-        "frame": 295,
+        "frame": 299,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7731,7 +7839,7 @@
           "https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html"
         ],
         "limitations": "命名批复记院后街 16 号。院内具体位置与形状尚需确认。",
-        "frame": 296,
+        "frame": 300,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7754,7 +7862,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图已给出位置。当前缺少能把这处泉口与现状外观可靠对应的资料。",
-        "frame": 297,
+        "frame": 301,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7781,7 +7889,7 @@
           "https://www.jinan.gov.cn/col252/art/2018/art_252_2060278.html"
         ],
         "limitations": "名录和地图点在东北，地方志及寻访记录指向西北。取景用西侧水面涌泡示意，距地图点约 24 米，未确认水下位置。",
-        "frame": 298,
+        "frame": 302,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7806,7 +7914,7 @@
           "https://blog.sina.com.cn/s/blog_49aa26a50102z0uz.html"
         ],
         "limitations": "个人记录中的地址与地图位置不一致，同院另有水芝泉。井壁和身份尚不能确认。",
-        "frame": 299,
+        "frame": 303,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7829,7 +7937,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图点落在现有建筑轮廓内。院墙、井口与建筑间的相对位置待核。",
-        "frame": 300,
+        "frame": 304,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7852,7 +7960,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图点落在现有建筑轮廓内。院墙、井口与建筑间的相对位置待核。",
-        "frame": 301,
+        "frame": 305,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7875,7 +7983,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图已给出位置。当前缺少能把这处泉口与现状外观可靠对应的资料。",
-        "frame": 302,
+        "frame": 306,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7900,7 +8008,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/111/"
         ],
         "limitations": "不能将平阴云翠山的同名泉资料套用于此处。此处井形待核。",
-        "frame": 303,
+        "frame": 307,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7926,7 +8034,7 @@
           "https://shandong-chorography.org/database/b1/section/4/article/33/"
         ],
         "limitations": "地方志记被水泥覆盖，旧志和名录所列门牌有出入，尚未确认地表遗迹。",
-        "frame": 304,
+        "frame": 308,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7949,7 +8057,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图点落在现有建筑轮廓内。院墙、井口与建筑间的相对位置待核。",
-        "frame": 305,
+        "frame": 309,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7972,7 +8080,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图已给出位置。当前缺少能把这处泉口与现状外观可靠对应的资料。",
-        "frame": 306,
+        "frame": 310,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -7995,7 +8103,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图点落在现有建筑轮廓内。院墙、井口与建筑间的相对位置待核。",
-        "frame": 307,
+        "frame": 311,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8018,7 +8126,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「趵突泉」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 308,
+        "frame": 312,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8041,7 +8149,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「趵突泉」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 309,
+        "frame": 313,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8064,7 +8172,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「趵突泉」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 310,
+        "frame": 314,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8087,7 +8195,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「王府池子」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 311,
+        "frame": 315,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8110,7 +8218,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图已给出位置。当前缺少能把这处泉口与现状外观可靠对应的资料。",
-        "frame": 312,
+        "frame": 316,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8136,7 +8244,7 @@
           "https://tour.dzwww.com/shandong/ztly/200808/t20080824_3882774.htm"
         ],
         "limitations": "名录又称鉴泉。早期记载已填埋，碑石位置与现状待核。",
-        "frame": 313,
+        "frame": 317,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8159,7 +8267,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图已给出位置。当前缺少能把这处泉口与现状外观可靠对应的资料。",
-        "frame": 314,
+        "frame": 318,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8182,7 +8290,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "地图点落在现有建筑轮廓内。院墙、井口与建筑间的相对位置待核。",
-        "frame": 315,
+        "frame": 319,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8207,7 +8315,7 @@
         ],
         "references": [],
         "limitations": "与「泉标」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 316,
+        "frame": 320,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8230,7 +8338,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「趵突泉」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 317,
+        "frame": 321,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8253,7 +8361,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「解放阁」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 318,
+        "frame": 322,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8276,7 +8384,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「五龙喷泉」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 319,
+        "frame": 323,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8299,7 +8407,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 320,
+        "frame": 324,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8322,7 +8430,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「泉城路」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 321,
+        "frame": 325,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8345,7 +8453,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「百花洲」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 322,
+        "frame": 326,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8368,7 +8476,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「世茂国际广场」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 323,
+        "frame": 327,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8391,7 +8499,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「济南恒隆广场」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 324,
+        "frame": 328,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8414,7 +8522,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「济南恒隆广场」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 325,
+        "frame": 329,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8437,7 +8545,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「大成殿」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 326,
+        "frame": 330,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8460,7 +8568,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图园地或岛岸范围布置绿地、灌木与树冠。树种与种植密度为估计。",
-        "frame": 327,
+        "frame": 331,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8483,7 +8591,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图园地或岛岸范围布置绿地、灌木与树冠。树种与种植密度为估计。",
-        "frame": 328,
+        "frame": 332,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8506,7 +8614,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「珍珠泉」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 329,
+        "frame": 333,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8529,7 +8637,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 330,
+        "frame": 334,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8552,7 +8660,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 331,
+        "frame": 335,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8575,7 +8683,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「世茂国际广场」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 332,
+        "frame": 336,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8598,7 +8706,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按所在范围的 8 个现有建筑底面细化门窗和檐口。具体房间用途、历史原貌与地块内部分界待核实。",
-        "frame": 333,
+        "frame": 337,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8621,7 +8729,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「寿康楼历史建筑群」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 334,
+        "frame": 338,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8646,7 +8754,7 @@
         ],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 335,
+        "frame": 339,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8669,7 +8777,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按所在范围的 12 个现有建筑底面细化门窗和檐口。具体房间用途、历史原貌与地块内部分界待核实。",
-        "frame": 336,
+        "frame": 340,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8692,7 +8800,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「历下亭」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 337,
+        "frame": 341,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8715,7 +8823,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图园地或岛岸范围布置绿地、灌木与树冠。树种与种植密度为估计。",
-        "frame": 338,
+        "frame": 342,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8738,7 +8846,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 339,
+        "frame": 343,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8761,7 +8869,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 340,
+        "frame": 344,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8784,7 +8892,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 341,
+        "frame": 345,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8807,7 +8915,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图园地或岛岸范围布置绿地、灌木与树冠。树种与种植密度为估计。",
-        "frame": 342,
+        "frame": 346,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8830,7 +8938,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 343,
+        "frame": 347,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8853,7 +8961,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 344,
+        "frame": 348,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8876,7 +8984,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 345,
+        "frame": 349,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8899,7 +9007,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图园地或岛岸范围布置绿地、灌木与树冠。树种与种植密度为估计。",
-        "frame": 346,
+        "frame": 350,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8922,7 +9030,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 347,
+        "frame": 351,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8945,7 +9053,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 348,
+        "frame": 352,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8968,7 +9076,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 349,
+        "frame": 353,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -8991,7 +9099,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「题壁堂」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 350,
+        "frame": 354,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9014,7 +9122,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 351,
+        "frame": 355,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9037,7 +9145,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 352,
+        "frame": 356,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9060,7 +9168,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 353,
+        "frame": 357,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9083,7 +9191,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 354,
+        "frame": 358,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9106,7 +9214,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图园地或岛岸范围布置绿地、灌木与树冠。树种与种植密度为估计。",
-        "frame": 355,
+        "frame": 359,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9129,7 +9237,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「世茂国际广场」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 356,
+        "frame": 360,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9152,7 +9260,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 357,
+        "frame": 361,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9175,7 +9283,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图园地或岛岸范围布置绿地、灌木与树冠。树种与种植密度为估计。",
-        "frame": 358,
+        "frame": 362,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9198,7 +9306,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 359,
+        "frame": 363,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9221,7 +9329,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「珍珠泉礼堂」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 360,
+        "frame": 364,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9244,7 +9352,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 361,
+        "frame": 365,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9267,7 +9375,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 362,
+        "frame": 366,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9290,7 +9398,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 363,
+        "frame": 367,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9313,7 +9421,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 364,
+        "frame": 368,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9336,7 +9444,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「世茂国际广场」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 365,
+        "frame": 369,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9359,7 +9467,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「世茂国际广场」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 366,
+        "frame": 370,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9382,7 +9490,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「世茂国际广场」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 367,
+        "frame": 371,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9405,7 +9513,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「环波亭」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 368,
+        "frame": 372,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9428,7 +9536,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 369,
+        "frame": 373,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9451,7 +9559,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 370,
+        "frame": 374,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9474,7 +9582,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图园地或岛岸范围布置绿地、灌木与树冠。树种与种植密度为估计。",
-        "frame": 371,
+        "frame": 375,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9497,7 +9605,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 372,
+        "frame": 376,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9520,7 +9628,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 373,
+        "frame": 377,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9543,7 +9651,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 374,
+        "frame": 378,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9566,7 +9674,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图园地或岛岸范围布置绿地、灌木与树冠。树种与种植密度为估计。",
-        "frame": 375,
+        "frame": 379,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9589,7 +9697,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 376,
+        "frame": 380,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9612,7 +9720,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图园地或岛岸范围布置绿地、灌木与树冠。树种与种植密度为估计。",
-        "frame": 377,
+        "frame": 381,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9635,7 +9743,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 378,
+        "frame": 382,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9658,7 +9766,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 379,
+        "frame": 383,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9681,7 +9789,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 380,
+        "frame": 384,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9704,7 +9812,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 381,
+        "frame": 385,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9727,7 +9835,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「曲水亭街」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 382,
+        "frame": 386,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9750,7 +9858,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 383,
+        "frame": 387,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9773,7 +9881,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 384,
+        "frame": 388,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9796,7 +9904,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 385,
+        "frame": 389,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9819,7 +9927,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 386,
+        "frame": 390,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9842,7 +9950,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 387,
+        "frame": 391,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9865,7 +9973,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 388,
+        "frame": 392,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9888,7 +9996,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 389,
+        "frame": 393,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9911,7 +10019,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 390,
+        "frame": 394,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9934,7 +10042,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 391,
+        "frame": 395,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9957,7 +10065,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 392,
+        "frame": 396,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -9980,7 +10088,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 393,
+        "frame": 397,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10003,7 +10111,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 394,
+        "frame": 398,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10026,7 +10134,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 395,
+        "frame": 399,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10051,7 +10159,7 @@
         ],
         "references": [],
         "limitations": "与「秋柳园」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 396,
+        "frame": 400,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10074,7 +10182,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 7 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 397,
+        "frame": 401,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10097,7 +10205,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 398,
+        "frame": 402,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10120,7 +10228,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 2 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 399,
+        "frame": 403,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10143,7 +10251,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 2 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 400,
+        "frame": 404,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10166,7 +10274,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 401,
+        "frame": 405,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10189,7 +10297,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 402,
+        "frame": 406,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10212,7 +10320,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 403,
+        "frame": 407,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10235,7 +10343,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 404,
+        "frame": 408,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10258,7 +10366,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 405,
+        "frame": 409,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10281,7 +10389,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 406,
+        "frame": 410,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10289,29 +10397,6 @@
         "coordinates": [
           117.02493642,
           36.66363685
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "泉水生活馆",
-        "category": "胜迹",
-        "source": "way/627313680",
-        "alias": "Springs Life Museum",
-        "method": "轮廓建模",
-        "original": "way/627313680",
-        "photoReferences": [],
-        "references": [],
-        "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 407,
-        "shiftMetres": 0.0
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          117.02477813,
-          36.66193687
         ]
       }
     },
@@ -10327,7 +10412,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 408,
+        "frame": 411,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10350,7 +10435,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 409,
+        "frame": 412,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10373,7 +10458,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 410,
+        "frame": 413,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10396,7 +10481,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 411,
+        "frame": 414,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10419,7 +10504,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 3 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 412,
+        "frame": 415,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10442,7 +10527,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 413,
+        "frame": 416,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10465,7 +10550,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 10 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 414,
+        "frame": 417,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10488,7 +10573,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 415,
+        "frame": 418,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10511,7 +10596,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 416,
+        "frame": 419,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10534,7 +10619,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图园地或岛岸范围布置绿地、灌木与树冠。树种与种植密度为估计。",
-        "frame": 417,
+        "frame": 420,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10559,7 +10644,7 @@
         ],
         "references": [],
         "limitations": "与「超然楼」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 418,
+        "frame": 421,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10582,7 +10667,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 419,
+        "frame": 422,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10605,7 +10690,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「世茂国际广场」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 420,
+        "frame": 423,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10628,7 +10713,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 16 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 421,
+        "frame": 424,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10651,7 +10736,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 422,
+        "frame": 425,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10674,7 +10759,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 423,
+        "frame": 426,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10699,7 +10784,7 @@
         ],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。参照实拍局部的材质和色彩。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 424,
+        "frame": 427,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10722,7 +10807,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 425,
+        "frame": 428,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10745,7 +10830,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 2 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 426,
+        "frame": 429,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10768,7 +10853,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 427,
+        "frame": 430,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10791,7 +10876,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 428,
+        "frame": 431,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10814,7 +10899,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 429,
+        "frame": 432,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10837,7 +10922,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 2 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 430,
+        "frame": 433,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10860,7 +10945,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 5 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 431,
+        "frame": 434,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10883,7 +10968,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 7 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 432,
+        "frame": 435,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10908,7 +10993,7 @@
         ],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。参照实拍局部的材质和色彩。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 433,
+        "frame": 436,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10933,7 +11018,7 @@
         ],
         "references": [],
         "limitations": "沿泉城路轴线建立中央绿带、路灯、斑马线、站台与铺地。",
-        "frame": 434,
+        "frame": 437,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10956,7 +11041,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 435,
+        "frame": 438,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -10979,7 +11064,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 436,
+        "frame": 439,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11002,7 +11087,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 437,
+        "frame": 440,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11027,7 +11112,7 @@
         ],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。参照实拍局部的材质和色彩。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 438,
+        "frame": 441,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11052,7 +11137,7 @@
         ],
         "references": [],
         "limitations": "与「超然楼」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 439,
+        "frame": 442,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11075,7 +11160,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 440,
+        "frame": 443,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11098,7 +11183,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 441,
+        "frame": 444,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11121,7 +11206,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 442,
+        "frame": 445,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11144,7 +11229,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 443,
+        "frame": 446,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11167,7 +11252,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 444,
+        "frame": 447,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11175,29 +11260,6 @@
         "coordinates": [
           117.01112442,
           36.66747126
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "水缸院落",
-        "category": "园林",
-        "source": "way/627313681",
-        "alias": "",
-        "method": "水岸园林",
-        "original": "way/627313681",
-        "photoReferences": [],
-        "references": [],
-        "limitations": "沿地图园地或岛岸范围布置绿地、灌木与树冠。树种与种植密度为估计。",
-        "frame": 445,
-        "shiftMetres": 0.0
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          117.0248816,
-          36.66201157
         ]
       }
     },
@@ -11215,7 +11277,7 @@
         ],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。参照实拍局部的材质和色彩。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 446,
+        "frame": 448,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11238,7 +11300,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 4 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 447,
+        "frame": 449,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11261,7 +11323,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 448,
+        "frame": 450,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11284,7 +11346,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 449,
+        "frame": 451,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11307,7 +11369,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 450,
+        "frame": 452,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11330,7 +11392,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 451,
+        "frame": 453,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11353,7 +11415,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「趵突泉」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 452,
+        "frame": 454,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11376,7 +11438,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "使用原街区屋顶、檐口与商铺门面。高度与立面细部仍需现场核对。",
-        "frame": 453,
+        "frame": 455,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11399,7 +11461,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 454,
+        "frame": 456,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11422,7 +11484,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 455,
+        "frame": 457,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11445,7 +11507,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 456,
+        "frame": 458,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11468,7 +11530,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 457,
+        "frame": 459,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11491,7 +11553,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 2 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 458,
+        "frame": 460,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11514,7 +11576,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 459,
+        "frame": 461,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11522,29 +11584,6 @@
         "coordinates": [
           117.0186538,
           36.66537277
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "虎泉阁",
-        "category": "胜迹",
-        "source": "way/595422324",
-        "alias": "Pavilion of Heihu Spring",
-        "method": "轮廓建模",
-        "original": "way/595422324",
-        "photoReferences": [],
-        "references": [],
-        "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 460,
-        "shiftMetres": 0.0
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          117.02723451,
-          36.66194654
         ]
       }
     },
@@ -11560,7 +11599,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 461,
+        "frame": 462,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11583,7 +11622,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 462,
+        "frame": 463,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11606,7 +11645,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 463,
+        "frame": 464,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11629,7 +11668,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 464,
+        "frame": 465,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11652,7 +11691,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 3 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 465,
+        "frame": 466,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11675,7 +11714,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 3 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 466,
+        "frame": 467,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11698,7 +11737,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 467,
+        "frame": 468,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11721,7 +11760,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 468,
+        "frame": 469,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11744,7 +11783,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 469,
+        "frame": 470,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11767,7 +11806,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 470,
+        "frame": 471,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11790,7 +11829,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 471,
+        "frame": 472,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11813,7 +11852,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 3 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 472,
+        "frame": 473,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11836,7 +11875,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 473,
+        "frame": 474,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11859,7 +11898,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 474,
+        "frame": 475,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11882,7 +11921,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 475,
+        "frame": 476,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11905,7 +11944,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 476,
+        "frame": 477,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11928,7 +11967,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 477,
+        "frame": 478,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11951,7 +11990,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「曲水亭街」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 478,
+        "frame": 479,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11974,7 +12013,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 479,
+        "frame": 480,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -11997,7 +12036,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 480,
+        "frame": 481,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12020,7 +12059,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 481,
+        "frame": 482,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12043,7 +12082,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 482,
+        "frame": 483,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12066,7 +12105,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "与「趵突泉」共用场景，展示同一建筑、其中一部分或所在片区。",
-        "frame": 483,
+        "frame": 484,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12089,7 +12128,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 484,
+        "frame": 485,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12112,7 +12151,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 485,
+        "frame": 486,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12135,7 +12174,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 486,
+        "frame": 487,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12160,7 +12199,7 @@
         ],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。参照实拍局部的材质和色彩。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 487,
+        "frame": 488,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12183,7 +12222,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图岸线建立水面、驳岸和岸石，植被分布由树冠数据及近岸采样估计。",
-        "frame": 488,
+        "frame": 489,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12206,7 +12245,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 2 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 489,
+        "frame": 490,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12229,7 +12268,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 490,
+        "frame": 491,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12254,7 +12293,7 @@
         ],
         "references": [],
         "limitations": "按地图分段铺装，计 2 段。参照实拍局部的材质和色彩。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 491,
+        "frame": 492,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12277,7 +12316,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 492,
+        "frame": 493,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12300,7 +12339,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 493,
+        "frame": 494,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12323,7 +12362,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "沿地图广场边界铺设石材地坪与收边，拼缝和色差按街区估算。",
-        "frame": 494,
+        "frame": 495,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12346,7 +12385,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 495,
+        "frame": 496,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12369,7 +12408,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 496,
+        "frame": 497,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12392,7 +12431,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 497,
+        "frame": 498,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12415,7 +12454,7 @@
         "photoReferences": [],
         "references": [],
         "limitations": "按地图分段铺装，计 1 段。路宽、店铺开间、植物和路灯位置多为推定。",
-        "frame": 498,
+        "frame": 499,
         "shiftMetres": 0.0
       },
       "geometry": {
@@ -12423,29 +12462,6 @@
         "coordinates": [
           117.02002869,
           36.6690511
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "清音阁",
-        "category": "胜迹",
-        "source": "way/595422322",
-        "alias": "Qingyin Pavilion",
-        "method": "轮廓建模",
-        "original": "way/595422322",
-        "photoReferences": [],
-        "references": [],
-        "limitations": "按建筑底面设置立面分格、窗框和底层入口。高度与立面细部仍需现场核对。",
-        "frame": 499,
-        "shiftMetres": 0.0
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          117.02618601,
-          36.66201014
         ]
       }
     },
@@ -14782,7 +14798,7 @@
         "original": "node/5829768660",
         "photoReferences": [],
         "references": [],
-        "limitations": "依据园地标记在附近空地试布灌木群，花木品种、园界待核实。",
+        "limitations": "按地图点位和园内空地布置季节性花木，位置、品种与花期均为示意。",
         "frame": 600,
         "shiftMetres": 0.0
       },

@@ -1,5 +1,6 @@
 // Each entry below is located independently. Coordinates and lengths are metres.
 // Existing pool polygons stay on the map. Only missing basins supply a water mask.
+import {karst,foliage} from './wulong-park.js'
 const {sin,cos,PI,hypot,atan2}=Math
 const cut=0x999688,edge=0xd0caba,stone=0x77746a,moss=0x64694c,light=0xe7e0ca
 const signs=[-1,1], slots=[8,9,10,11,12,15], hues=[0xa7a296,0x96948b,0x858175,0xc3b8a7,0x8e8678]
@@ -415,6 +416,30 @@ function details(g,o,p,rnd){
   }
  }
 }
+// Fine stone chips at the waterline, then smaller rocks and leaves in the
+// crevices. Preserve the original pool outline and separate bubble positions.
+function moatRocks(g,id,p){
+ let seed=id*575
+ const r=()=>((seed=seed*16807%2147483647)/2147483647)
+ edges(p,(x,z,w,a,i)=>{
+  const sides=Math.ceil(w/.6)
+  g.local(x,z,a,()=>{
+   for(let k=0;k<sides;k++){
+    const along=w*((k+.5)/sides-.5)
+    for(const sign of signs){
+     const h=.22+r()*.38
+     karst(g,along,.086,sign*(.32+.214*r()),.32+.51*r(),h,.39+.42*r(),
+       sign<0?0x7c806b:hues[(i+k)%5],r()*17)
+     if(r()<.47)foliage(g,along,.065+h,sign*.42,.154+r()*.307,r)
+    }
+    if(id===97&&i%3!==1||id===46&&i>5&&i<12){
+     karst(g,along,.272,0,.681,.499+r()*.443,.674,hues[(k+3)%5],r()*7)
+     if(i%2)for(let j=0;j<3;j++)foliage(g,along+.132*cos(j),.731+j*.072,.111*sin(j),.41+r()*.196,r,22)
+    }
+   }
+  })
+ })
+}
 function model(g,o,p){
  let seed=o.id*719
  const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
@@ -435,6 +460,11 @@ function model(g,o,p){
      }
     })
    }
+  }else if(id===64){
+   // Keep a visible water slot through Xibo's shallow, elongated basin.
+   const bank=p.map(([x,z])=>[x*1.038,z*1.119])
+   boulders(g,bank,rnd,.461)
+   rock(g,-1.84,-.23,.67,.88651,.498,cut,11)
   }else boulders(g,p,rnd,r)
  }else if(style==='grotto'){
   arch(g,0,0,1.1,1.333,1.244,id)
@@ -482,6 +512,7 @@ function model(g,o,p){
    g.quad(point(j,0),point(j,.019),point(j+1,.019),point(j+1,0),0xe9bf65,13)
   }
  }
+ if(id===97||id===46)moatRocks(g,id,p)
  details(g,o,p,rnd)
  feature(g,o,p,rnd)
 }

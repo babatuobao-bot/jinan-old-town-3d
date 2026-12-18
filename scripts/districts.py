@@ -143,7 +143,7 @@ def fieldwork(city,osm,local,sites,blocks,lake,land,parts,polygons):
     continue
   if n in ('天香园','紫薇园'):
    obj['view']=[x,z,1.4,26,31,-27]
-   asset(obj,'水岸园林','依据园地标记在附近空地试布灌木群，花木品种、园界待核实。')
+   asset(obj,'水岸园林','按地图点位和园内空地布置季节性花木，位置、品种与花期均为示意。' if n=='紫薇园' else '依据园地标记在附近空地试布灌木群，花木品种、园界待核实。')
    continue
   if n in aliases and (n!='七桥风月' or c!='商圈'):
    asset(obj,'共用场景','与「'+aliases[n]+'」共用场景，展示同一建筑、其中一部分或所在片区。')

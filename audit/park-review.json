@@ -1,0 +1,55 @@
+{
+  "errors": [],
+  "viewports": [
+    {
+      "width": 1320,
+      "height": 824,
+      "stops": 44
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "stops": 44
+    }
+  ],
+  "links": [
+    "?park=baotu&stop=2",
+    "?park=lake&stop=2",
+    "?park=wulong&stop=2",
+    "?park=moat&stop=2"
+  ],
+  "loop_checks": [
+    [
+      "baotu",
+      1320
+    ],
+    [
+      "lake",
+      1320
+    ],
+    [
+      "wulong",
+      1320
+    ],
+    [
+      "moat",
+      1320
+    ],
+    [
+      "baotu",
+      390
+    ],
+    [
+      "lake",
+      390
+    ],
+    [
+      "wulong",
+      390
+    ],
+    [
+      "moat",
+      390
+    ]
+  ]
+}

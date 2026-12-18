@@ -1,3 +1,4 @@
+import {parkViews,parkFor} from './park-routes.js'
 import {sites} from './sites.js'
 import {views} from './navigation.js'
 const $=id=>document.getElementById(id)
@@ -48,11 +49,22 @@ export function catalogue(data,events){
   if(count)filterBy.add(new Option(level+'  ·  '+count,level))
  }
  let category='全部',shown=[]
- const choose=row=>{menu.close();events.go(row.id)}
+ const choose=row=>{
+  menu.close()
+  const route=row.route||row.id>=36&&parkFor(row.id)
+  if(route)events.route(route,row.id)
+  else events.go(row.id)
+ }
+ // The old place register is stable. Include supplemental close-ups only
+ // when the visitor searches by name, and distinguish them from new POIs.
+ const extra=parkViews.map(([name],i)=>({
+  id:i+36,name,route:parkFor(i+36),match:normalize(name),type:'园内视角',category:'导览',record:{}
+ })).filter(item=>!data.some(r=>r.name===item.name))
  function update(){
   const q=normalize(field.value)
   const score=r=>(q?(normalize(r.name)===q?200:normalize(r.name).startsWith(q)?85:normalize(r.name).includes(q)?45:0):0)+(r.img?20:0)+(r.model?8:0)+(r.record.photos?.length?4:0)
-  shown=data.filter(r=>(category==='全部'||(category==='地标'?r.model:r.category===category))&&(!filterBy.value||r.type===filterBy.value)&&(!photos.checked||r.record.photos?.length)&&r.match.includes(q)).sort((a,b)=>score(b)-score(a)||a.id-b.id)
+  const rows=q&&category==='全部'&&!filterBy.value&&!photos.checked?data.concat(extra):data
+  shown=rows.filter(r=>(category==='全部'||(category==='地标'?r.model:r.category===category))&&(!filterBy.value||r.type===filterBy.value)&&(!photos.checked||r.record.photos?.length)&&r.match.includes(q)).sort((a,b)=>score(b)-score(a)||a.id-b.id)
   $('total').textContent=shown.length+' 处'
   $('empty').hidden=!!shown.length
   results.replaceChildren()

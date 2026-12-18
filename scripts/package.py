@@ -25,6 +25,10 @@ geometry=json.loads(Path('audit/geometry.json').read_text())
 assert sum(counts['height'].values())==sum(counts['footprint'].values())==counts['total']
 assert all(geometry['sources'][key]>=val for key,val in counts['height'].items())
 assert sum(geometry['sources'].values())==json.loads(Path('audit/roof-heights.json').read_text())['buildings']
+assert len(assets['parkThumbs'])==len(list(Path('data').glob('thumb*.jpg')))-36
+for i,img in enumerate(assets['parkThumbs'],36):
+ assert base64.b64decode(img)==Path('data',f'thumb{i}.jpg').read_bytes()
+assert len(set(assets['parkThumbs']))==len(assets['parkThumbs'])
 out=Path('济南古城三维漫游-完整项目.zip')
 with TemporaryDirectory(dir=root) as folder:
  tmp=Path(folder)/out.name

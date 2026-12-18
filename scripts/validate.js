@@ -1,4 +1,4 @@
-import {sites} from '../src/sites.js'
+import {sites,ensembles} from '../src/sites.js'
 import {makeLandmark} from '../src/landmarks.js'
 import * as T from 'three'
 import {writeFileSync} from 'node:fs'
@@ -119,16 +119,22 @@ for(const [i,item] of city.features.entries()){
  if(item.related)assert(points.some(p=>p.name===item.related),item.related)
 }
 
-const review={views:points.length,modeled:0,frontageTriangles:f.index.count/3,streetGeometry:{}}
+const review={views:points.length,modeled:0,frontageTriangles:f.index.count/3,parkGeometry:{},streetGeometry:{}}
 for(const place of points){
  const [,x,z,y,r,pitch,theta]=views[place.id]
+ // Identically named features can occur in different parks. Do not let an
+ // extra camera hijack an index row on the other side of the city.
+ if(36<=place.id&&place.id<36+parkViews.length){
+  const anchor=city.places[points.indexOf(place)]
+  assert(Math.hypot(anchor[1]-x,anchor[2]-z)<40,place.name)
+ }
  assert([x,z,y,r,pitch,theta].every(Number.isFinite))
  assert(inside(x,z),place.name)
  assert(r>=5&&pitch>0&&pitch<=90,place.name)
  if(place.model)review.modeled++
 }
 assert.equal(review.modeled,Object.keys(city.landmarks).length)
-for(const [name,make] of Object.entries({market:nightMarket,buildings:decorateStreets,square:streetscape})){
+for(const [name,make] of Object.entries({...ensembles,market:nightMarket,buildings:decorateStreets,square:streetscape})){
  const part=new Timber()
  make(part,city)
  assert(part.vertices.every(Number.isFinite)&&part.uv.every(Number.isFinite))
@@ -142,6 +148,34 @@ for(const [name,make] of Object.entries({market:nightMarket,buildings:decorateSt
   if(b.sub(a).cross(c.sub(a)).length()<=2e-8)zeros++
  }
  assert.equal(zeros,0)
- review.streetGeometry[name]={triangles:part.index.length/3,degenerate:zeros}
+ const results=ensembles[name]?review.parkGeometry:review.streetGeometry
+ results[name]={triangles:part.index.length/3,degenerate:zeros}
 }
 writeFileSync('audit/scene-checks.json',JSON.stringify(review,null,2)+'\n')
+
+import {routes,parkViews} from '../src/park-routes.js'
+import {moatFish} from '../src/shoal.js'
+const supplement=new Set()
+const school=new Timber()
+school.motion=[]
+for(const [key,{name,stops,image}] of Object.entries(routes)){
+ assert(stops.includes(image)&&new Set(stops).size===stops.length,name)
+ for(const i of stops){
+  assert(i>=0&&i<36+parkViews.length)
+  const [n,x,z,y,d,pitch,b]=views[i]
+  assert(inside(x,z)&&[y,d,pitch,b].every(Number.isFinite)&&pitch>=5&&d>=5,n)
+  if(i>=36)supplement.add(i)
+ }
+}
+assert.equal(supplement.size,parkViews.length)
+const pond=new Timber()
+pond.school=school
+ensembles.wulongPark(pond)
+moatFish(school)
+assert(school.motion.length===school.vertices.length/3*4)
+assert(school.motion.every(Number.isFinite)&&school.vertices.every(Number.isFinite))
+assert(school.index.every(i=>i<school.vertices.length/3))
+const routesAudit={routes:Object.fromEntries(Object.entries(routes).map(([k,r])=>[k,r.stops.map(i=>views[i][0])])),
+ distinct_cameras:36+parkViews.length,park_stops:Object.values(routes).reduce((n,r)=>n+r.stops.length,0),
+ fish_triangles:school.index.length/3,school_vertices:school.motion.length/4}
+writeFileSync('audit/itineraries.json',JSON.stringify(routesAudit,null,2)+'\n')

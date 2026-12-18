@@ -1,14 +1,28 @@
 {
   "views": 605,
-  "modeled": 288,
-  "frontageTriangles": 193338,
+  "modeled": 292,
+  "frontageTriangles": 189398,
+  "parkGeometry": {
+    "baotuPark": {
+      "triangles": 85549,
+      "degenerate": 0
+    },
+    "wulongPark": {
+      "triangles": 98658,
+      "degenerate": 0
+    },
+    "lakePark": {
+      "triangles": 159506,
+      "degenerate": 0
+    }
+  },
   "streetGeometry": {
     "market": {
       "triangles": 35256,
       "degenerate": 0
     },
     "buildings": {
-      "triangles": 122726,
+      "triangles": 123134,
       "degenerate": 0
     },
     "square": {

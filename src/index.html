@@ -22,6 +22,7 @@
  <span>济南古城<small>JINAN OLD TOWN</small></span>
 </button>
 <nav aria-label="场景选项">
+ <button id="parks" class="glass" title="四园导览" aria-label="四园导览" aria-haspopup="dialog"><i data-lucide="route"></i><span>四园导览</span></button>
  <button id="explore" class="glass" title="景点索引  /" aria-label="搜索景点" aria-haspopup="dialog"><i data-lucide="search"></i><span>景点索引</span></button>
  <button id="lighting" class="glass" aria-expanded="false" aria-controls="times"><i data-lucide="sun"></i><span>日间</span><i data-lucide="chevron-down"></i></button>
  <button id="layers" class="glass" aria-controls="choices" aria-expanded="false"><i data-lucide="layers"></i><span>图层</span></button>
@@ -73,7 +74,7 @@
 <button id="details" class="glass" title="关闭建筑信息" hidden><strong></strong><span></span><small></small></button>
 <main>
  <div class="caption">
-  <div class="kicker"><i data-lucide="map-pin"></i><span id="district"></span><button id="basis" aria-haspopup="dialog" title="查看模型依据与照片来源" hidden><i data-lucide="info"></i>建模依据</button></div>
+  <div class="kicker"><i data-lucide="map-pin"></i><small id="routeProgress" hidden></small><span id="district"></span><button id="basis" aria-haspopup="dialog" title="查看模型依据与照片来源" hidden><i data-lucide="info"></i>建模依据</button></div>
   <div class="headline">
    <h1 id="name">超然楼</h1>
    <button id="photo" class="glass"><i data-lucide="image"></i>实景对照</button>
@@ -136,6 +137,11 @@
  <div class="contents"><span id="method"></span><p id="evidenceText"></p>
  <div id="citations"></div>
  <p class="fine">场景按米建模。实拍参考可能是局部、同院、周边或历史照片。细部和植物含估计。查看外部原始资料需要联网。</p></div>
+</dialog>
+<dialog id="routes" aria-labelledby="routeTitle">
+ <div class="dialogTitle"><h2 id="routeTitle">四园导览</h2><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>
+ <div id="routeList"></div>
+ <button id="townTour"><i data-lucide="map-pin"></i>返回古城巡游</button>
 </dialog>
 <dialog id="guidebook" aria-labelledby="indexTitle">
  <div class="dialogTitle"><h2 id="indexTitle">景点索引</h2><span id="total" aria-live="polite"></span><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>

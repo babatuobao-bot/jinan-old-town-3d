@@ -1,8 +1,9 @@
+import {parkSelector,parkFor} from './park-routes.js'
 import {catalogue} from './catalogue.js'
 import {sites} from './sites.js'
-import {createIcons, Search, ChevronLeft, ChevronRight, Sun, Sunset, Moon, Image, MapPin, ChevronDown, Layers, Info, Maximize, Minimize, Plus, Minus, Box, LocateFixed, Ruler, Trees, Building2, Droplets, Play, Pause, Mouse, X} from 'lucide'
+import {createIcons, Search, Route, ChevronLeft, ChevronRight, Sun, Sunset, Moon, Image, MapPin, ChevronDown, Layers, Info, Maximize, Minimize, Plus, Minus, Box, LocateFixed, Ruler, Trees, Building2, Droplets, Play, Pause, Mouse, X} from 'lucide'
 const $=id=>document.getElementById(id)
-const icons={Search,ChevronLeft,ChevronRight,Sun,Sunset,Moon,Image,MapPin,ChevronDown,Layers,Info,Maximize,Minimize,Plus,Minus,Box,LocateFixed,Ruler,Trees,Building2,Droplets,Play,Pause,Mouse,X}
+const icons={Search,Route,ChevronLeft,ChevronRight,Sun,Sunset,Moon,Image,MapPin,ChevronDown,Layers,Info,Maximize,Minimize,Plus,Minus,Box,LocateFixed,Ruler,Trees,Building2,Droplets,Play,Pause,Mouse,X}
 function icon(el,name){
  el.innerHTML='<i data-lucide="'+name+'"></i>'
  createIcons({icons,root:el})
@@ -23,6 +24,7 @@ export function initUI({places,city,files,renderer,scene,camera},events){
  }
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('header'))close()})
  catalogue(places,{...events,close})
+ const showRoute=parkSelector(files,{...events,close})
  const setTime=mode=>{
   close()
   const btn=$('lighting')
@@ -100,14 +102,16 @@ export function initUI({places,city,files,renderer,scene,camera},events){
   icon(player.querySelector('span'),value?'pause':'play')
   const text=value?'暂停巡游':'自动巡游'
   player.title=text;player.setAttribute('aria-label',text);player.querySelector('small').textContent=text
- },select(i,view){
+ },select(i,view,route){
+  showRoute(route,i)
   const rows=places.filter(p=>p.id===i)
   const row=i===26?places.find(p=>p.name==='宽厚里'):rows.find(p=>p.name===view?.[0])||rows.find(p=>p.model)||rows[0]
-  $('basis').hidden=!row
+  const park=parkFor(i)
+  $('basis').hidden=!row&&!park
   $('basis').onclick=()=>{
-   if(!row)return
+   if(!row&&!park)return
    events.stop();close()
-   const {record:r,origin,name,category}=row
+   const {record:r,name,category}=row||{record:{kind:'共用场景',detail:'见园内建模记录。建筑外观据公开影像和文字资料推定，尺寸、花木和陈设未经现场测绘。'},name:view[0],category:view[7].split(' · ')[0]}
    const links=$('citations')
    $('spot').textContent=name
    $('method').textContent=category+'　·　'+r.kind
@@ -122,6 +126,7 @@ export function initUI({places,city,files,renderer,scene,camera},events){
    for(const [j,url] of (r.photos||[]).entries())add('实拍参考 '+(j+1)+(r.plate==null?'':' · 原图集序号 '+(r.plate+1)),url)
    for(const [j,url] of (r.sources||[]).entries())add('资料 '+(j+1),url)
    if(r.original&&!r.original.startsWith('model/'))add('OpenStreetMap','https://www.openstreetmap.org/'+r.original)
+   if(park)add('园内建模记录','https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/'+park+'-park.md')
    if(!links.children.length)add('项目核对记录','https://github.com/babatuobao-bot/jinan-old-town-3d/tree/main/audit')
    $('evidence').showModal()
   }

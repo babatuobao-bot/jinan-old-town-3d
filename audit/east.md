@@ -4,7 +4,7 @@
 
 ## 黑虎泉
 
-[地方志](https://shandong-chorography.org/database/b1/section/4/article/19/)记载石池约长 13 米、宽 9 米。[OSM 泉池](https://www.openstreetmap.org/way/602807996)投影面积约 122.5 平方米，以水面质心定位，长轴偏北向西约 13°。池后泉眼与池内喷口位置分开。根据[水位较高时的正面](https://news.e23.cn/jnnews/2024-08-11/2024081100005.html)、[兽首近照](https://news.e23.cn/jnnews/2025-09-05/2025090500044.html)及[2026 年斜侧景](https://news.e23.cn/jnnews/2026-04-20/2026042000183.html)表现三石雕、近水苔痕、石栏、石洞、题字和对向踏步。兽口局部横坐标为 -3.25、0、3.25 米，三者高度、间距与模拟水量均为估计。顶层观览建筑与台地简化，顶高 11.26 米。
+[地方志](https://shandong-chorography.org/database/b1/section/4/article/19/)记载石池约长 13 米、宽 9 米。[OSM 泉池](https://www.openstreetmap.org/way/602807996)投影面积约 122.5 平方米，以水面质心定位，长轴偏北向西约 13°。池后泉眼与池内喷口位置分开。根据[水位较高时的正面](https://news.e23.cn/jnnews/2024-08-11/2024081100005.html)、[兽首近照](https://news.e23.cn/jnnews/2025-09-05/2025090500044.html)及[2026 年斜侧景](https://news.e23.cn/jnnews/2026-04-20/2026042000183.html)表现三石雕、近水苔痕、石栏、石洞、题字和对向踏步。兽口局部横坐标为 -3.25、0、3.25 米，三者高度、间距与模拟水量均为估计。石阶和崖壁为黑虎泉本体，台地之上的虎泉阁另建，见[南岸核对记录](moat-park.md)。
 
 ## 白石泉
 

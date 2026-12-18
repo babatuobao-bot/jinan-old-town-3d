@@ -2,28 +2,41 @@
 
 [在线漫游](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/)　·　[下载离线网页](https://github.com/babatuobao-bot/jinan-old-town-3d/releases/latest/download/jinan-old-town-3d.html)　·　[完整项目与校验值](https://github.com/babatuobao-bot/jinan-old-town-3d/releases/latest)　·　[建模与审核记录](审核记录.md)　·　[数据许可](NOTICE.md)
 
-![从大明湖东岸看超然楼](audit/home.jpg)
+![网页运行画面，左上为趵突泉，右上为大明湖，左下为五龙潭，右下为黑虎泉](audit/four-parks.jpg)
 
-从大明湖穿过明府城的街巷，沿护城河游览泉群，再到泉城路与泉城广场。网页提供 **36 个巡游视角、20 组离线实景对照、288 组独立模型**。可在 605 条地点记录中搜索泉池、街巷、园林、古迹、桥梁和商业建筑。
+从大明湖穿过明府城的街巷，沿护城河游览泉群，再到泉城路与泉城广场。网页提供 **36 个古城巡游视角、30 个园内新增视角、20 组离线实景对照、292 组独立模型**。可在 605 条地点记录中搜索泉池、街巷、园林、古迹、桥梁和商业建筑。
 
-在线版首次访问需加载约 21 MB，建议开启浏览器硬件加速。下载后用 Chrome 或 Safari 打开 HTML。已下载完整工程时，请打开 [dist/index.html](dist/index.html)。网页内置引擎、模型、贴图与照片，使用系统中文字体，支持离线浏览，无需安装或注册。
+在线版首次访问需加载约 23 MiB，建议开启浏览器硬件加速。下载后用 Chrome 或 Safari 打开 HTML。已下载完整工程时，请打开 [dist/index.html](dist/index.html)。网页内置引擎、模型、贴图与照片，使用系统中文字体，支持离线浏览，无需安装或注册。
 
 场景采用米制坐标，游览范围约 3.50 平方公里。公开资料只能支撑部分位置和尺寸的核对。楼高、内院、店招、树木与材质包含估算，市区地面简化为平面。这个版本适合游览展示，无法证明全区逐栋一比一实景精度，不能用于工程量算。
 
-## 这版能看到什么
+## 四园导览
 
-保留了上一版的全部 605 条索引，独立模型从 38 组增加至 288 组。这里按地点的主要建模方式计数，每条只计一次。各处的模型精度不同。
+从首页选择[四园导览](audit/parks-menu.jpg)，或直接打开下表中的路线。底栏只显示当前路线，按播放键可循环巡游。四条游线共 44 站，含 14 个古城巡游中的原有视角。可在链接中添加 `&stop=2` 进入第二站。
+
+| 入口 | 站数 | 园内近景 | 资料与估算 |
+| --- | ---: | --- | --- |
+| [趵突泉](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=baotu&v=3.1.0) | 9 | [观澜亭和三股泉](audit/park-baotu.jpg)、来鹤桥、泺源堂、李清照纪念堂、万竹园 | [趵突泉公园](audit/baotu-park.md) |
+| [大明湖](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=lake&v=3.1.0) | 11 | [湖心画舫](audit/park-lake.jpg)、历下亭岛南门、名士轩、码头、超然楼前场 | [大明湖景区](audit/lake-park.md) |
+| [五龙潭](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=wulong&v=3.1.0) | 10 | 五龙壁、[潭西精舍](audit/park-wulong.jpg)、曲桥观鱼、月牙飞瀑、秦琼祠 | [五龙潭公园](audit/wulong-park.md) |
+| [护城河](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=moat&v=3.1.0) | 14 | [黑虎泉和虎泉阁](audit/park-moat.jpg)、九女泉、玛瑙泉、琵琶泉、清音阁、五莲轩 | [环城公园](audit/moat-park.md) |
+
+可直接搜索「漱玉堂」「名士轩」等新增镜头，搜索结果标为「园内视角」。回到四园导览后选择「返回古城巡游」即可切换到全城路线。[导览清单](audit/itineraries.json)按播放顺序列出每一站。
+
+## 全城索引
+
+保留了上一版的全部 605 条索引，本轮将虎泉阁、清音阁、泉水生活馆和水缸院落改为独立模型，独立模型由 288 组增至 292 组。其余园内建筑和景物多在现有场景中补建。这里按地点的主要建模方式计数，每条只计一次。各处的模型精度不同。
 
 | 建模方式 | 条目 | 场景内容 |
 | --- | ---: | --- |
-| 独立模型 | 288 | 单独制作的地标、院落、泉井、桥梁、商场和灯组等 |
-| 轮廓建模 | 74 | 按建筑或院落底面增加屋顶、门窗、檐口等细节 |
+| 独立模型 | 292 | 单独制作的地标、院落、泉井、桥梁、商场和灯组等 |
+| 轮廓建模 | 71 | 按建筑或院落底面增加屋顶、门窗、檐口等细节 |
 | 街巷建模 | 131 | 分段铺装、沿街立面及广场边界等 |
-| 水岸园林 | 40 | 水域、驳岸、园地、岛屿或河内涌泡 |
+| 水岸园林 | 39 | 水域、驳岸、园地、岛屿或河内涌泡 |
 | 共用场景 | 55 | 同一建筑群、共池的泉眼、片区和单体共用模型 |
 | 地图定位 | 17 | 只显示附近环境，均为井泉 |
 
-[逐项核对表](audit/coverage.csv)列出地点、原图元、建模方式、锚点调整、限制和参考资料。218 条附实拍参考，共 164 个不同链接。其中包含历史照片、局部、同院或邻近环境，不能据此认定已逐栋、逐店或逐株实拍匹配。外部参考页面需要联网。
+[逐项核对表](audit/coverage.csv)列出地点、原图元、建模方式、锚点调整、限制和参考资料。221 条附实拍参考，共 164 个不同链接。其中包含历史照片、局部、同院或邻近环境，不能据此认定已逐栋、逐店或逐株实拍匹配。外部参考页面需要联网。
 
 | [宽厚里内街](audit/site26.jpg) | [夜间灯市](audit/market-night.jpg) |
 | --- | --- |
@@ -75,6 +88,7 @@ node scripts/validate.js
 .venv/bin/python scripts/facade.py
 npm run build
 .venv/bin/python scripts/verify.py
+.venv/bin/python scripts/park_review.py
 .venv/bin/python scripts/review.py /tmp/jinan-frames
 .venv/bin/python -m playwright install webkit
 .venv/bin/python scripts/webkit_test.py
@@ -83,6 +97,7 @@ npm run build
 - scripts/scene.py 读取 scripts/heritage.py 中的历史街区取样范围，调用 scripts/perimeter.py 生成 data/old-town.geojson，并将米制边界写入 data/scene.json 的 navigationRing。以东经 117.0188°、北纬 36.6700° 为原点建立 WGS84 方位等距投影。x 向东，z 向南，y 表示相对于简化地面的高度。1 单位等于 1 米。
 - buildings 每项依次为多边形、主体高度、样式编号、轮廓来源、高度来源、名称及街区样式。高度来源 type 表示按类型推定，district 表示按街区风貌估算，estate 表示按住宅区楼层范围估算，sheet 表示按保护图则鸟瞰图估算，reported 表示报道中的高度，cmab 表示模型估算，osm 表示 OSM 高度或层数属性。每个环用交替的 x 和 z 数值编码，首环为外环，其余为孔洞。样式编号 0 至 3 对应普通低层、传统、普通多层及玻璃立面。树木按 x、z、树冠估计高度存储。landmarks 储存地标的 x、z 和绕 y 轴的旋转弧度。
 - scripts/extract.py 供重新提取本地 CMAB GeoPackage 和可选 Overture Parquet，需 pyarrow。现有裁剪结果随项目提供。scripts/osm_extract.py 使用 osmium 从 Geofabrik 提取山东地物。scripts/imagery.py 与 imagery_canopy.py 需 rasterio。scripts/horizon.py 提取背景地形。原始数据来源和许可详见审核记录。
+- scripts/parkland.py 用四园轮廓裁剪步道，扣除水域、地标、建筑和已铺装院落。在园路旁布置的花木为示意。src/park-routes.js 记录路线与取景。
 - scripts/places.py 生成地点、来源编号和可搜索的别名，并对街区屋顶作三角剖分。src/sites.js 由网页和数据构建脚本共同使用，修改地标占地后应重跑数据流程。
 - scripts/districts.py 补充地面、立面、灌木和取景信息。scripts/cameras.py 比较不同机位的遮挡。scripts/ledger.py 对照原索引 data/registry.json，写入逐项表及分类统计。场景中的 features 与 places 同序。kind 表示建模方式，photos 和 sources 分别是实拍与其他资料，view 描述机位。
 - scripts/review.py 打开每个索引入口，将截图按 80 张一页拼成[八张联系表](审核记录.md)。CSV 中「截图序号」从 1 起，「原索引」对应上一版数据，由 0 起。

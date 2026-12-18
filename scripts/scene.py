@@ -61,6 +61,16 @@ for key,site in sites.items():
  if site.get('court'):inner_wells.append(s.Point(x,z).buffer(2.65,quad_segs=1).envelope)
  if 'water' in site:ponds.append(world(s.Polygon(site['water'])))
  replace.update('way/'+str(i) for i in site.get('remove',[]))
+# Bespoke ensembles built directly in projected metres, including annexes
+# from secondary footprint sources. Exclude their generic massing as well.
+# OSM wall lines at these three springs mark low submerged stone
+# enclosures. Keep the individual rocks from fountains.js, not a 2.2 m wall.
+replace.update({'way/603453273','way/603453275','way/603453279'})
+replace.update({'way/667080359','way/667080362'})
+landmarks.extend(box(*r) for r in [
+ (-729,945,-707,982), # Li Qingzhao Memorial
+ (114,-489,144,-477),(105,-463,115,-455),(140,-459,149,-447),(122,-498,132,-490)
+])
 land=s.union_all(landmarks)
 courtyards=s.union_all(inner_wells)
 dormitory=None
@@ -139,6 +149,9 @@ def keys(g):
  return [(i,j) for i in range(a,c+1) for j in range(b,d+1)]
 for g,h,c,name,src in build:
  if not bounds.contains(g.centroid) or g.area<10:continue
+ # The 17 m estimated block on the west end of the Five Dragon Wall
+ # conflicts with the photographed hedge and the wall itself.
+ if src=='cmab' and g.contains(Point(-940.24,626.16)):continue
  g=g.simplify(.58)
  if g.area<10:continue
  if land.intersects(g) and land.intersection(g).area>g.area*.1:skips['landmark']+=1;continue
@@ -231,6 +244,8 @@ used=set()
 for i in np.argsort(-field[iy,ix]):
  if not valid[i]:continue
  x,z=tx[i],tz[i]
+ # Keep the entrance and the central path into Lixia Pavilion open.
+ if (120<x<121.4 and -438.4<z<-435.8) or (123<x<125.4 and -446.2<z<-443.8):continue
  k=(int(x//5),int(z//5))
  if k in used:continue
  used.add(k)
@@ -242,6 +257,8 @@ roofs(city)
 catalogue(osm,local,city,sites,project)
 from districts import fieldwork
 fieldwork(city,osm,local,sites,accepted,lake,land,parts,polygons)
+from parkland import gardens
+gardens(city,osm,local,lake,accepted,land,parts,polygons)
 from cameras import frame
 frame(city,accepted,sites)
 from ledger import report as write_report

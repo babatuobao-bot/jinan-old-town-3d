@@ -1,0 +1,75 @@
+{
+  "baotu": {
+    "places_by_anchor": 59,
+    "methods": {
+      "独立模型": 37,
+      "共用场景": 10,
+      "地图定位": 1,
+      "水岸园林": 3,
+      "轮廓建模": 3,
+      "街巷建模": 5
+    },
+    "point_only": [
+      "日月泉"
+    ],
+    "outlines": [
+      "way/40190301"
+    ],
+    "path_polygons": 23,
+    "plant_groups": 980,
+    "mapped_path_area_m2": 7138.7
+  },
+  "wulong": {
+    "places_by_anchor": 50,
+    "methods": {
+      "独立模型": 33,
+      "共用场景": 5,
+      "街巷建模": 4,
+      "水岸园林": 4,
+      "轮廓建模": 4
+    },
+    "point_only": [],
+    "outlines": [
+      "way/40190302"
+    ],
+    "path_polygons": 28,
+    "plant_groups": 731,
+    "mapped_path_area_m2": 4621.1
+  },
+  "lake": {
+    "places_by_anchor": 108,
+    "methods": {
+      "独立模型": 61,
+      "共用场景": 14,
+      "水岸园林": 14,
+      "街巷建模": 7,
+      "轮廓建模": 12
+    },
+    "point_only": [],
+    "outlines": [
+      "relation/5294364"
+    ],
+    "path_polygons": 58,
+    "plant_groups": 3188,
+    "mapped_path_area_m2": 14342.0
+  },
+  "moat": {
+    "places_by_anchor": 23,
+    "methods": {
+      "独立模型": 13,
+      "共用场景": 1,
+      "水岸园林": 3,
+      "街巷建模": 6
+    },
+    "point_only": [],
+    "outlines": [
+      "way/571558524",
+      "way/571558525",
+      "way/571558526",
+      "way/571558527"
+    ],
+    "path_polygons": 33,
+    "plant_groups": 2191,
+    "mapped_path_area_m2": 9821.9
+  }
+}

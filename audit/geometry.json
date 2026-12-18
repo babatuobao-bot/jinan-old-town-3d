@@ -4,6 +4,9 @@
   "invalid_water": 0,
   "custom_basins": 81,
   "minimum_basin_coverage": 0.975529,
+  "park_paths": 142,
+  "verge_clumps": 7090,
+  "plants_in_water": 0,
   "overlap_max_m2": 0.1191,
   "overlap_above_1m2": 0,
   "water_footprint_area_m2": 0.0,
@@ -13,8 +16,8 @@
   "max_height": 259.0,
   "sources": {
     "sheet": 6,
-    "cmab": 1857,
-    "type": 2893,
+    "cmab": 1856,
+    "type": 2883,
     "osm": 49,
     "estate": 9,
     "district": 75

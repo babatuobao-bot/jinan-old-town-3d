@@ -27,6 +27,15 @@ function coursing(road){
 export function paving(city,scene){
  setSeed(574)
  const stone=new Batch(),asphalt=new Batch(),edge=new Batch()
+ for(const area of city.parkPaths){
+  stone.cap(area,.041,0xe3ded1,2.64)
+  edge.walls(area,.001,.044,0x9b9280)
+  for(const ring of area)for(let i=0;i<ring.length;i+=2){
+   const j=(i+2)%ring.length
+   if(hypot(ring[i]-ring[j],ring[i+1]-ring[j+1])<.17)continue
+   edge.cap([strip(ring[i],ring[i+1],ring[j],ring[j+1],.113)],.049,0x988d7b)
+  }
+ }
  for(const area of city.courts){
   stone.cap(area,.055,0xe8ded1,3.2)
   for(const p of area)for(let i=0;i<p.length;i+=2){
@@ -193,4 +202,45 @@ export function greenery(city,group){
   }
  }
  group.add(lush.mesh(undefined,false))
+ verges(city,group)
+}
+
+// Three intersecting sprays of leaves form one clump. The leaf silhouette and
+// individual flower heads are rendered once and shared across all four parks.
+function verges(city,group){
+ setSeed(214)
+ const c=paint(512,256)
+ for(let variant=0;variant<2;variant++){
+  c.save()
+  c.translate(variant*256,0)
+  c.beginPath();c.rect(1,2,254,254);c.clip()
+  for(let j=0;j<112;j++){
+   const u=(rand()-.5)*1.99,h=(.71+rand()*.28)*(1-u*u*.6),tip=114*u
+   const x=t=>128+tip*t+8*sin(t*3+j)
+   const y=t=>260-226*h*t+16*(1-cos(t*3))
+   c.strokeStyle='#524729';c.lineWidth=1.6
+   c.beginPath();c.moveTo(x(0),y(0));c.quadraticCurveTo(x(.42),y(.7),x(1),y(1));c.stroke()
+   for(let k=0;k<14;k++){
+    const t=.19+.058*k,a=k%2?1:-1
+    c.fillStyle='hsl('+(78+rand()*30)+',42%,'+(13+rand()*19+t*16)+'%)'
+    c.beginPath();c.ellipse(x(t)+6*a,y(t),4+2*rand(),10+4*rand(),a*.94,0,6.29);c.fill()
+   }
+   if(variant&&rand()<.46)for(let i=0;i<7;i++){
+    c.fillStyle=['#e7c1c0','#dd9288','#ffe5c1','#ebcca0'][i%4]
+    c.beginPath();c.arc(x(1)+6*sin(i*2.4),y(1)+5*cos(i*2.4),2+rand()*3,0,6.29);c.fill()
+   }
+  }
+  c.restore()
+ }
+ const b=new Batch()
+ for(const [x,z,r] of city.verge){
+  const rot=rand()*PI,flower=cos(x*.237+z*.391)>.78?.5:0
+  for(let i=0;i<3;i++){
+   const a=rot+i*PI/3,u=r*.531*cos(a),v=r*.531*sin(a)
+   const point=(s,t)=>[x+s*u+v*t*.39,t*.78*r,z+s*v-u*t*.39]
+   b.quad(point(-1,0),point(1,0),point(1,1),point(-1,1),i===1?0xe8efcf:0xffffff,.49,1,.48)
+   for(let q=b.uv.length-12;q<b.uv.length;q+=2)b.uv[q]+=flower+.005
+  }
+ }
+ group.add(b.mesh(new T.MeshLambertMaterial({map:texture(c),alphaTest:.42,side:T.DoubleSide,vertexColors:true})))
 }

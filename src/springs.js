@@ -44,7 +44,7 @@ export function springs(scene,water){
   {x:-.19,z:.1,height:.026,radius:.127},{x:.3,z:-.21,height:.02,radius:.091},
   {x:.62,z:.17,height:.024,radius:.117},{x:-.68,z:-.4,height:.019,radius:.068}]},
   huiWell:{x:-98.52,z:298.6,angle:0,jets:[{x:0,z:0,height:.068,radius:.292}]}}
- for(const id of [...Object.keys(outlets),'baishi','wulong','heihu','zhenzhu',...Object.keys(sites).filter(id=>sites[id].jets)]){
+ for(const id of [...Object.keys(outlets),'yueya','baishi','wulong','heihu','zhenzhu',...Object.keys(sites).filter(id=>sites[id].jets)]){
   const loc=outlets[id]||sites[id],position=[],motion=[],grain=[]
   function emit(x,y,z,dx,dy,dz,t,size,a,phase=rand()){
    position.push(x,y,z);motion.push(dx,dy,dz,t);grain.push(phase,size,a)
@@ -63,6 +63,28 @@ export function springs(scene,water){
   if(id==='zhenzhu')for(let i=0;i<7;i++)bubble(rand()*7,rand()*5-2,.018,.08+rand()*.08)
   if(loc.jets)for(const v of loc.jets)bubble(v.x,v.z,v.height,v.radius)
   if(id==='baishi'){bubble(1.3,1.55,.053,.36);bubble(-2.4,-.45,.07,.25)}
+  if(id==='yueya'){
+   for(let j=0;j<1900;j++){
+    const a=(rand()-.5)*.411+4.85,r=1.27+rand()*.102
+    const v=Math.sin(a),w=Math.cos(a),l=1.25+rand()*.17
+    emit(v*r,3.05+rand()*.08,w*r,l*v,-2.25,l*w,.661,.024+rand()*.042,.33)
+    emit(v*2.63,.827,w*2.63,.42*v,-.18,.42*w,.217,.028+rand()*.034,.37)
+   }
+  }
+  // Spill over the two successive lips into the moat. Each particle
+  // reaches the next tread or the water plane on a ballistic trajectory.
+  if(id==='pipa'||id==='manao'||id==='heihu'){
+   const pipa=id!=='heihu',manao=id==='manao'
+   for(let j=0;j<(pipa?2:1);j++)for(let i=0;i<3200;i++){
+    const x=(rand()-.5)*(manao?3.53:pipa?6.73:3.54)
+    const y=pipa?.712-.248*j:.229+rand()*.025
+    const z=pipa?(manao?-1.906:-4.206)-.298*j:6.518+x*.193
+    const dy=(pipa&&!j?.468:.187)-y
+    emit(x,y,z,(rand()-.5)*.045,dy,(pipa?-.18:.34)*(.88+rand()*.25),
+      Math.sqrt(-dy/4.905),.025+rand()*.056,.4)
+    if(i%2===0)emit(x,y+dy,z+(pipa?-.18:.34),.04,0,pipa?-.12:.25,.15,.029+rand()*.045,.46)
+   }
+  }
   if(id==='wulong'||id==='heihu'){
    const dragon=id==='wulong'
    const [length,height,z,thick]=dragon?[3.65,4.65,-1.4,.042]:[1.94,1.03,-4.14,.16]

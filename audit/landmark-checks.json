@@ -24,6 +24,26 @@
     "triangles": 7700,
     "degenerate": 0
   },
+  "huquan": {
+    "height": 11.880000114440918,
+    "triangles": 9956,
+    "degenerate": 0
+  },
+  "qingyin": {
+    "height": 8.350000381469727,
+    "triangles": 8328,
+    "degenerate": 0
+  },
+  "folk": {
+    "height": 9.819999694824219,
+    "triangles": 32610,
+    "degenerate": 0
+  },
+  "vats": {
+    "height": 1.9859999418258667,
+    "triangles": 6400,
+    "degenerate": 0
+  },
   "mingwall": {
     "height": 6,
     "triangles": 10788,
@@ -596,7 +616,7 @@
   },
   "jiunvquan": {
     "height": 1.5585620403289795,
-    "triangles": 1663,
+    "triangles": 10359,
     "degenerate": 0
   },
   "pipa": {
@@ -675,8 +695,8 @@
     "degenerate": 0
   },
   "xibo": {
-    "height": 0.8865143656730652,
-    "triangles": 725,
+    "height": 0.8865100145339966,
+    "triangles": 1313,
     "degenerate": 0
   },
   "manjing": {
@@ -801,7 +821,7 @@
   },
   "wulian": {
     "height": 1.8058027029037476,
-    "triangles": 1971,
+    "triangles": 12527,
     "degenerate": 0
   },
   "douya": {
@@ -1400,8 +1420,8 @@
     "degenerate": 0
   },
   "heihu": {
-    "height": 11.260000228881836,
-    "triangles": 24402,
+    "height": 7.215000152587891,
+    "triangles": 23538,
     "degenerate": 0
   },
   "baishi": {

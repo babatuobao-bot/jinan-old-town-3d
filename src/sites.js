@@ -18,7 +18,13 @@ import {wells,wellAtlas} from './wells.js'
 import {lotusLight,yuheAtlas} from './lotus-light.js'
 import {stones,inscriptionAtlas} from './stones.js'
 import {marketAtlas} from './bazaar.js'
-export const sites={...stones,...wells,...lotusLight,...memorials,...courts,...houses,...retail,...gardens,...fountains,...bridges,...canal,...pearl,...pavilions,...plaza,...west,...east,...malls,...streets}
+import {moatSites,moatAtlas} from './moat-park.js'
+import {baotuPark,baotuParkAtlas} from './baotu-park.js'
+import {wulongPark,wulongParkAtlas} from './wulong-park.js'
+import {lakePark,lakeParkAtlas} from './lake-park.js'
+export const ensembles={baotuPark,wulongPark,lakePark}
+const parkMaps={baotuPark:baotuParkAtlas,wulongPark:wulongParkAtlas,lakePark:lakeParkAtlas}
+export const sites={...moatSites,...stones,...wells,...lotusLight,...memorials,...courts,...houses,...retail,...gardens,...fountains,...bridges,...canal,...pearl,...pavilions,...plaza,...west,...east,...malls,...streets}
 const cache=new Map()
 
 function paint(source,night,kind){
@@ -46,7 +52,7 @@ function paint(source,night,kind){
  }else if(kind==='street'){
   paintSigns(c,night)
  }else{
-  for(const [i,name,bg,ink] of [[0,'月嘯虎黑','#585958','#233449'],[1,'白石泉','#d3cabc','#1c5440'],[2,'起凤','#444544','#dad5bc']]){
+  for(const [i,name,bg,ink] of [[0,'月嘯虎黑','#2f363c','#66b8bf'],[1,'白石泉','#d3cabc','#1c5440'],[2,'起凤','#444544','#dad5bc']]){
    c.save();c.translate(1536+i%2*256,1536+Math.floor(i/2)*256)
    c.fillStyle=night?'#201705':bg;c.fillRect(0,0,256,256)
    c.fillStyle=night?'#503719':ink
@@ -64,9 +70,9 @@ function paint(source,night,kind){
  return t
 }
 export function siteMaps(name,day,night){
- const kind=name==='bazaar'?'bazaar':wells[name]?'well':lotusLight[name]?'yuhe':stones[name]?'stone':memorials[name]?'memorial':retail[name]?'retail':gardens[name]||courts[name]?'garden':fountains[name]?'spring':pearl[name]?'pearl':plaza[name]?'plaza':west[name]?'west':east[name]?'east':malls[name]?'mall':streets[name]||name==='fronts'?'street':''
+ const kind=parkMaps[name]?name:moatSites[name]?'moat':name==='bazaar'?'bazaar':wells[name]?'well':lotusLight[name]?'yuhe':stones[name]?'stone':memorials[name]?'memorial':retail[name]?'retail':gardens[name]||courts[name]?'garden':fountains[name]?'spring':pearl[name]?'pearl':plaza[name]?'plaza':west[name]?'west':east[name]?'east':malls[name]?'mall':streets[name]||name==='fronts'?'street':''
  if(!kind||!day)return [day,night]
- const atlas={yuhe:yuheAtlas,well:wellAtlas,bazaar:marketAtlas,stone:inscriptionAtlas,memorial:memorialsAtlas,west:westAtlas,garden:gardensAtlas,spring:fountainAtlas}[kind]
+ const atlas=parkMaps[kind]||{moat:moatAtlas,yuhe:yuheAtlas,well:wellAtlas,bazaar:marketAtlas,stone:inscriptionAtlas,memorial:memorialsAtlas,west:westAtlas,garden:gardensAtlas,spring:fountainAtlas}[kind]
  if(!cache.has(kind))cache.set(kind,[day,night].map((src,i)=>atlas?atlas(src,!!i):paint(src,!!i,kind)))
  return cache.get(kind)
 }

@@ -94,6 +94,9 @@ with sync_playwright() as pw:
   assert p.inner_text('#name')==title,(title,p.inner_text('#name'))
   p.keyboard.press('/')
  p.keyboard.press('Escape')
+ # Searching for 琵琶泉 selects its route. Return home to test the city rail.
+ assert p.is_visible('#routeProgress')
+ click('#home')
  click('[data-scene="5"]');wait(250)
  click('#layers')
  for name in ['green','building','labels','springs']:
