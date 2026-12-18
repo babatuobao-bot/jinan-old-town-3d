@@ -55,7 +55,7 @@ with sync_playwright() as pw, TemporaryDirectory() as folder:
   name=f'audit/furong-fronts-{first//capacity+1}.jpg'
   out.screenshot(path=name,quality=93)
   print(name,len(batch),flush=True)
- b.close()
+ out.close();p.close()
 assert digest==sha256(entry.read_bytes()).hexdigest() and not errors
 
 version=json.loads(Path('package.json').read_text())['version']

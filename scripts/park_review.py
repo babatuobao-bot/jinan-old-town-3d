@@ -126,6 +126,5 @@ with sync_playwright() as pw:
   capture(q,'five-walks')
   q.close()
  p.close()
- b.close()
 assert not problems,problems
 Path('audit/park-review.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n')

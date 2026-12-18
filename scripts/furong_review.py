@@ -164,7 +164,7 @@ with sync_playwright() as pw:
    results['links'].append(p.inner_text('#walkEntry strong'))
    checkFrame(p)
   else:assert p.is_hidden('#walkEntry') and p.is_hidden('#walkLedger') and read(p)==-10
- p.close();montage(b);b.close()
+ p.close();montage(b)
  assert not results['errors'],results
  assert results['file_sha256']==sha256(entry.read_bytes()).hexdigest()
  Path('audit/furong-review.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')

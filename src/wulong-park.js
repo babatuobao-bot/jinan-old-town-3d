@@ -659,29 +659,9 @@ function willow(g,x,z,r,h,lean){
   }
  })
 }
-function flower(g,x,z,r){
- const h=.402+r()*.206
- g.pillar(x,z,.135,h-.103,.013,0x638531,.009,4)
- for(let i=0;i<9;i++){
-  const a=i*2.399,r=.091+i*.003
-  const p=[x+.035*sin(a),h-.024,z+.035*cos(a)]
-  const u=[x+r*sin(a-.5),h+.04,z+r*cos(a-.5)]
-  const v=[x+r*sin(a+.5),h+.052,z+r*cos(a+.5)]
-  const top=[x+r*1.069*sin(a),h+.193-.011*i,z+r*1.069*cos(a)]
-  g.triangle(p,u,v,0xf1c5cb);g.triangle(u,v,top,i%2?0xdc8295:0xe490ac)
- }
-}
-function lotus(g,x,z,k,r){
- for(let i=0;i<k;i++){
-  const a=i*2.398,u=x+sqrt(i)*.309*cos(a),v=z+sqrt(i)*.309*sin(a),radius=.128+.196*r(),y=.197+r()*.121
-  const p=(j,scale)=>[u+radius*scale*sin(j*.59+a),y+.064*scale*scale+.013*sin(j),v+radius*scale*cos(j*.59+a)]
-  for(let j=0;j<10;j++)g.triangle([u,y-.012,v],p(j,1),p(j+1,1),i%2?0x4e803f:0x78973f)
-  if(i%11===1)flower(g,u+.195,v+.123,r)
- }
-}
+// Reeds, floating leaves and lotus are part of the vegetation layer.
 function lotusPond(g){
  const r=generator(431)
- for(const [x,z,count] of [[-870.14,530.99,54],[-855.89,541.74,40],[-858.75,548.86,25],[-864.67,551.97,23],[-873.39,538.61,25]])lotus(g,x,z,count,r)
  rockBank(g,[[-878.05,530.05],[-879.71,525.98],[-884.822,524.02]],r,.87)
  rockBank(g,[[-851.899,539.568],[-852.321,547.517],[-854.55,551.113],[-859.661,555.627]],r,.63)
  fishSchool(g,-864.224,542.06,3.87,1.57,61,r)

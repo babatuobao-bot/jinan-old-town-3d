@@ -1,6 +1,9 @@
-#walkBanner{display:flex;margin:0 23px 18px;width:calc(100% - 46px);background:linear-gradient(115deg,#24483f,#203c39);padding:13px 18px;border-radius:12px;color:#ffdfa7;border:1px solid #fed99738;justify-content:start;gap:12px}
-#walkBanner span{color:#dae6df;margin-left:auto;font-size:13px}
-#walkBanner:hover{background:#395743}
+.specials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;margin:0 23px 18px}
+.specials button{display:flex;background:linear-gradient(115deg,#24483f,#203c39);padding:13px 18px;border-radius:12px;color:#ffdfa7;border:1px solid #fed99738;justify-content:start;gap:12px}
+.specials span{color:#dae6df;margin-left:auto;font-size:13px}
+.specials button:hover{background:#395743}
+#waterBanner{background:linear-gradient(115deg,#1b5556,#1b4046);color:#a6e9dd;border-color:#9be1e250}
+#waterBanner:hover,#waterBanner[aria-pressed=true]{background:#236165;border-color:#a6e9dd}
 #enterWalk,#walkAuto{background:#ffdfa6;color:#2b2921;box-shadow:0 3px 15px #25170026}
 #enterWalk{padding:9px 16px;border-radius:25px;font-weight:600}
 #enterWalk:hover,#walkAuto:hover{background:#ffedc9}
@@ -58,7 +61,7 @@ body.onFoot footer{font-size:10px;left:auto;right:15px;bottom:7px}
 @media (pointer:coarse),(max-width:760px){.walkPad{display:block}#walkTips{max-width:56%;margin-right:0}}
 @media(max-width:650px){
  #enterWalk{padding:7px 10px;font-size:12px;gap:4px}
- #walkBanner{margin:0 13px 14px;width:calc(100% - 26px);padding:10px;gap:6px}#walkBanner span{font-size:11px}
+ .specials{margin:0 13px 14px;gap:6px}.specials button{padding:10px;gap:6px}.specials span{font-size:11px}
  #walkExit{width:41px;height:41px;padding:0}#walkExit span,#walkMap span{display:none}
  .walkHead{top:calc(14px + env(safe-area-inset-top))}
  .walkTools button{font-size:13px;min-height:35px;min-width:36px}

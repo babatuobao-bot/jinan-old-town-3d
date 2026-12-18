@@ -1,7 +1,7 @@
 import {walking} from './furong-foot.js'
 import {local,south} from './furong-axis.js'
 import {streetLight} from './street-light.js'
-import {routes,parkViews,parkFor,streetView} from './park-routes.js'
+import {routes,parkViews,parkFor,streetView,nearWater} from './park-routes.js'
 import {indexPlaces} from './catalogue.js'
 import * as T from 'three'
 import {photoAngle} from "./comparison.js"
@@ -15,7 +15,7 @@ const clamp=T.MathUtils.clamp
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 export function controls(ctx){
  const {renderer,scene,camera,air,lake,landmarks,blocks,trees}=ctx
- const renderStreet=streetLight(renderer)
+ const render=ctx.render=streetLight(renderer,air)
  const target=new T.Vector3(),canvas=renderer.domElement
  const url=new URLSearchParams(location.search)
  const bare=url.has('clean')
@@ -24,7 +24,7 @@ export function controls(ctx){
  ctx.places=indexPlaces(ctx.city)
  ctx.boundary=makeBoundary(ctx.city.navigationRing)
  const {inside}=ctx.boundary
- const restrict=p=>ctx.boundary.restrict(p,streetView(current))
+ const restrict=p=>ctx.boundary.restrict(p,streetView(current)||nearWater(current))
  const inspect=inspector(ctx,new T.Raycaster())
  const pointer=new Map(),marks=[]
  const nav=navigation(ctx,go)
@@ -39,15 +39,18 @@ export function controls(ctx){
  const initialStop=clamp((parseInt(url.get('stop'))||1)-1,0,itinerary().length-1)
  if(!route&&named?.id>=36)route=parkFor(named.id)||''
  if(detail>=0&&!route)route=parkFor(detail+36)
- const tightCourt=i=>streetView(i)||[2,37,38,41,45,48,49,55,56,61].includes(i)
+ const tightCourt=i=>streetView(i)||nearWater(i)||[2,25,37,38,41,45,48,49,55,56,61].includes(i)
  let current=named?.id??(detail>=0?detail+36:route?itinerary()[initialStop]:clamp(parseInt(url.get('s'))||0,0,views.length-1)),p=preset(current)
  let animation,playing=false,nextStop=0,dirty=true,measuring=false,frame=0,down,activeTime=0
  function preset(i){
   const a=views[i].slice(1,7)
   if(innerWidth/innerHeight<.95){
+   if(i===25)return [11.5,325,2.15,18.6,17,176]
    if(tightCourt(i))return a
    if(i===24)return [-30.34,50,2.78,22.35,5.5,-7.75]
-   if(i===8)return [-837.8,1048,1.82,13.95,11,82]
+   if(i===8)return [-836.8,1046.96,1.82,15.58,11,78]
+   if(i===9)return [-846,426.51,2.85,28,6,89]
+   if(i===62)return [751.41,875.27,1.24,14.55,11,193]
    if(i===12)return [-96.4,231.8,1.78,9.6,13,175]
    if(i===0)return [631,-531,14,216,13,71]
    if(i===5)return [116,236,0,Math.max(4080,3600*innerHeight/innerWidth),85,0]
@@ -64,6 +67,18 @@ export function controls(ctx){
   topdown:()=>move([p[0],p[1],p[2],p[3],p[4]>80?30:89.97,p[5]]),
   minus:()=>zoom(1.38),plus:()=>zoom(1/1.38),measure:()=>measure(!measuring),toast:()=>measure(false)
  }})
+ const motion=$('motion')
+ motion.checked=!bare&&!reduce.matches&&!url.has('still')
+ reduce.addEventListener('change',()=>{motion.checked=!bare&&!reduce.matches})
+ motion.onchange=()=>{dirty=true}
+ const winds=document.querySelectorAll('[data-wind]')
+ function breeze(index){
+  ctx.wind.breeze.value=[0,1,1.8][index]
+  for(const el of winds)el.setAttribute('aria-pressed',String(+el.dataset.wind===index))
+  dirty=true
+ }
+ for(const el of winds)el.onclick=()=>breeze(+el.dataset.wind)
+ breeze(['0','1','2'].includes(url.get('wind'))?+url.get('wind'):1)
  let prior,resume
  const walk=walking(ctx,{
   reduced:()=>reduce.matches,changed:()=>{dirty=true},
@@ -261,7 +276,7 @@ export function controls(ctx){
    if(document.body.classList.contains('immersive'))$('leave').click()
    ui.close();measure(false);return
   }
-  if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();play()}
+  if(e.key===' '&&!e.target.matches('button,input')){e.preventDefault();play()}
   if(e.key==='+'||e.key==='=')zoom(.8)
   if(e.key==='-')zoom(1.25)
   const arrows={ArrowUp:[0,36],ArrowDown:[0,-36],ArrowLeft:[36,0],ArrowRight:[-36]}
@@ -269,7 +284,7 @@ export function controls(ctx){
  })
  function resize(){
   $('details').hidden=true
-  const pixels=walk.active?1820000:4200000
+  const pixels=walk.active?1820000:2500000
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.6,Math.sqrt(pixels/(innerWidth*innerHeight))))
   renderer.setSize(innerWidth,innerHeight,false)
   camera.aspect=innerWidth/innerHeight
@@ -283,7 +298,14 @@ export function controls(ctx){
   target.set(x,y,z)
   camera.position.set(Math.sin(h)*Math.cos(v),Math.sin(v),Math.cos(h)*Math.cos(v)).multiplyScalar(r).add(target)
   // Keep short courtyard cameras in front of the eaves on portrait screens.
-  camera.fov=walk.active?(camera.aspect<.95?82:64):streetView(current)?(camera.aspect<.95?70:52):camera.aspect<.95&&tightCourt(current)?55:42
+  const portrait=camera.aspect<.95
+  let fov=42
+  if(walk.active)fov=portrait?82:64
+  else if(streetView(current))fov=portrait?70:52
+  else if(portrait&&current===8)fov=70
+  else if(portrait&&(current===62||current===9))fov=64
+  else if(portrait&&tightCourt(current))fov=55
+  camera.fov=fov
   camera.near=walk.active?.075:Math.max(.12,r*.013);camera.updateProjectionMatrix();camera.lookAt(target);camera.updateMatrixWorld()
   scene.fog.density=.97/Math.max(1180,r*2.15)
   lake.uniforms.fogDensity.value=scene.fog.density
@@ -292,6 +314,7 @@ export function controls(ctx){
   if(!walk.active||z>329&&z<362)lake.reflect(camera)
   if(!walk.active){nav(p,current);drawMeasure()}
  }
+ let lastTick=0,lastMirror=0
  function tick(time){
   walk.tick(time)
   if(playing&&!animation&&time>nextStop)go(nextView(),null,true)
@@ -308,11 +331,15 @@ export function controls(ctx){
   }else if(playing&&!reduce.matches&&!streetView(current)){
    p[5]+=Math.min(60,time-frame)*.0017;dirty=true
   }
-  if(dirty||(!walk.active&&!reduce.matches&&!bare&&time-frame>62&&!document.querySelector('dialog[open]'))){
-   lake.uniforms.time.value=bare?0:time/1000
-   if(dirty)draw()
-   if(walk.active||routes[route]?.street||streetView(current))renderStreet(scene,camera)
-   else renderer.render(scene,camera)
+  const moving=motion.checked&&!bare&&!document.hidden&&!document.querySelector('dialog[open]')
+  if(moving&&lastTick)ctx.wind.time.value+=Math.min(.16,(time-lastTick)*.001)
+  lastTick=time
+  if(dirty||(!walk.active&&moving&&time-frame>62)){
+   if(dirty){draw();lastMirror=time}
+   else if(time-lastMirror>400){
+    lake.reflect(camera);lastMirror=time
+   }
+   render(scene,camera,!$('sourceLayer').checked)
    dirty=false;frame=time
   }
   requestAnimationFrame(tick)

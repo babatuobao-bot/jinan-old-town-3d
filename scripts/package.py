@@ -26,7 +26,7 @@ for item,src in zip(assets['furongRefs'],references):
  assert base64.b64decode(item.pop('source'))==Path('data/furong-ref',src['file']).read_bytes()
  assert item==src and src['author'] and src['licenseUrl'].startswith('https://creativecommons.org/')
 digest=hashlib.sha256(Path('dist/index.html').read_bytes()).hexdigest()
-for report in ('furong-pass','furong-review'):
+for report in ('water-review','furong-pass','furong-review'):
  result=json.loads(Path('audit',report+'.json').read_text())
  assert result['file_sha256']==digest and not result['errors'],report
 entries=json.loads(Path('audit/furong-directory.json').read_text())['entries']

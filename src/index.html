@@ -35,10 +35,14 @@
  <button data-time="0"><i data-lucide="sun"></i>日间</button>
  <button data-time="1"><i data-lucide="sunset"></i>黄昏</button>
  <button data-time="2"><i data-lucide="moon"></i>夜景</button>
+ <div id="winds" role="group" aria-label="风力">
+  <button data-wind="0">静风</button><button data-wind="1">微风</button><button data-wind="2">和风</button>
+ </div>
+ <label><i data-lucide="droplets"></i>水流与风动<input id="motion" type="checkbox"></label>
 </div>
 <div id="choices" class="menu glass" hidden>
  <label><i data-lucide="map-pin"></i>地标名称<input id="labels" type="checkbox" checked></label>
- <label><i data-lucide="trees"></i>树木<input id="green" type="checkbox" checked></label>
+ <label><i data-lucide="trees"></i>植被<input id="green" type="checkbox" checked></label>
  <label><i data-lucide="building-2"></i>普通建筑<input id="building" type="checkbox" checked></label>
  <label><i data-lucide="ruler"></i>楼高来源<input id="sourceLayer" type="checkbox"></label>
  <label><i data-lucide="droplets"></i>泉眼位置<input id="springs" type="checkbox"></label>
@@ -187,7 +191,10 @@
 </dialog>
 <dialog id="routes" aria-labelledby="routeTitle">
  <div class="dialogTitle"><h2 id="routeTitle">分区导览</h2><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>
+ <div class="specials">
+ <button id="waterBanner" data-park="water"><i data-lucide="droplets"></i><b>水岸光影</b><span>荷塘、柳岸与涌泉</span><i data-lucide="chevron-right"></i></button>
  <button id="walkBanner"><i data-lucide="footprints"></i><b>徒步芙蓉街</b><span>南口牌楼 → 关帝庙</span><i data-lucide="chevron-right"></i></button>
+ </div>
  <h3>街巷与商圈</h3>
  <div id="streetList" class="routeGrid"></div>
  <h3>泉湖与园林</h3>
@@ -207,7 +214,8 @@
  <div class="dialogTitle"><h2>漫游说明</h2><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>
  <div class="contents">
  <h3>浏览济南古城</h3>
- <p>游览范围覆盖明府城、护城河与大明湖，并纳入趵突泉、五龙潭和泉城广场，约 3.50 平方公里。外围街区与远山仅作背景。选择「徒步芙蓉街」可用键盘或触屏沿主街行走。点击「分区导览」切换五条街区和四条园林路线。点击「景点索引」或按 / 键搜索，回车前往首个匹配地点。下方可横向滑动选择视角。带「实景对照」的地点可查看现场照片。</p>
+ <p>游览范围覆盖明府城、护城河与大明湖，并纳入趵突泉、五龙潭和泉城广场，约 3.50 平方公里。外围街区与远山仅作背景。选择「徒步芙蓉街」可用键盘或触屏沿主街行走。点击「分区导览」可进入「水岸光影」，也可以选择五条街区和四条园林路线。点击「景点索引」或按 / 键搜索，回车前往首个匹配地点。下方可横向滑动选择视角。带「实景对照」的地点可查看现场照片。</p>
+ <p>点右上角的太阳、落日或月亮，可切换时段、调节风力或暂停水流与风动。静风时泉眼仍会出水。系统启用减少动态效果时，水流和风动默认暂停。</p>
  <p>拖动旋转，按右键或 Shift 拖动平移，滚轮缩放，双击地面定位。手机单指旋转，双指平移或缩放。方向键移动，空格控制巡游，Esc 退出当前工具。</p>
  <p>点选建筑可查看建模高度与数据来源。打开图层中的「楼高来源」可按来源给普通建筑着色，各颜色均不代表实测精度。点击图例可退出。点击直尺后，依次点选两个位置，显示地平面距离。画面右下方的比例尺取视野中心的水平比例。</p>
  <h3>尺度与精度</h3>

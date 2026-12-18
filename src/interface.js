@@ -9,7 +9,7 @@ function icon(el,name){
  el.innerHTML='<i data-lucide="'+name+'"></i>'
  createIcons({icons,root:el})
 }
-export function initUI({places,city,files,renderer,scene,camera},events){
+export function initUI({places,city,files,renderer,scene,camera,render},events){
  createIcons({icons})
  const close=()=>{
   $('times').hidden=$('choices').hidden=true
@@ -37,7 +37,7 @@ export function initUI({places,city,files,renderer,scene,camera},events){
  }
  for(const el of document.querySelectorAll('[data-time]'))el.onclick=()=>setTime(+el.dataset.time)
  for(const btn of document.querySelectorAll('[data-scene]'))btn.onclick=()=>events.go(+btn.dataset.scene)
- for(const input of document.querySelectorAll('.menu input'))input.onchange=events.layers
+ for(const input of document.querySelectorAll('#choices input'))input.onchange=events.layers
  const player=$('play')
  player.onclick=events.play
  for(const [id,cb] of Object.entries(events.buttons))$(id).onclick=cb
@@ -76,7 +76,7 @@ export function initUI({places,city,files,renderer,scene,camera},events){
   events.stop()
   const key=$('photo').dataset.key
   const item=files.photos[key]
-  renderer.render(scene,camera)
+  render(scene,camera,!$('sourceLayer').checked)
   const actual=renderer.domElement.toDataURL('image/jpeg',.93)
   const aligned=events.reference(key)
   const update=showAligned=>{
@@ -108,7 +108,7 @@ export function initUI({places,city,files,renderer,scene,camera},events){
   $('enterWalk').hidden=i<0||route!=='furong'&&i!==18&&parkFor(i)!=='furong'
   const rows=places.filter(p=>p.id===i)
   const row=i===26?places.find(p=>p.name==='宽厚里'):rows.find(p=>p.name===view?.[0])||rows.find(p=>p.model)||rows[0]
-  const park=parkFor(i),walk=routes[park]?.record
+  const park=route==='water'&&i>=0?'water':parkFor(i),walk=routes[park]?.record
   const source=walk&&streetEvidence[view?.[0]]
   $('basis').hidden=!row&&!park
   $('basis').onclick=()=>{
@@ -116,9 +116,9 @@ export function initUI({places,city,files,renderer,scene,camera},events){
    events.stop();close()
    const {record:r,name,category}=row||{record:{kind:'共用场景',detail:walk?'沿街立面按实拍与街道走向重建。部分店招沿用照片拍摄时的样貌，铺位、开间、绿化与陈设含估算。':'见园内建模记录。建筑外观据公开影像和文字资料推定，尺寸、花木和陈设未经现场测绘。'},name:view[0],category:view[7].split(' · ')[0]}
    const links=$('citations')
-   $('spot').textContent=source?view[0]:name
+   $('spot').textContent=source||park==='water'?view[0]:name
    $('method').textContent=category+'　·　'+r.kind
-   $('evidenceText').textContent=(source?.[1]||r.detail)+(r.offset?' 模型锚点与原索引相差约 '+r.offset+' 米。':'')
+   $('evidenceText').textContent=park==='water'?'水色、倒影、泉涌形态与岸边植被参照公开实景影像制作。水深、流量、光照和植株位置均未经实测。':(source?.[1]||r.detail)+(r.offset?' 模型锚点与原索引相差约 '+r.offset+' 米。':'')
    links.replaceChildren()
    const add=(text,url)=>{
     if(!/^https?:\/\//.test(url))return
@@ -131,7 +131,7 @@ export function initUI({places,city,files,renderer,scene,camera},events){
    for(const [j,url] of (r.sources||[]).entries())if(!walk||!url.endsWith(walk+'-walk.md'))add('资料 '+(j+1),url)
    if(r.original&&!r.original.startsWith('model/'))add('OpenStreetMap','https://www.openstreetmap.org/'+r.original)
    if(walk)add('街区实拍与建模记录','https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/'+walk+'-walk.md')
-   else if(park)add('园内建模记录','https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/'+park+'-park.md')
+   else if(park)add(park==='water'?'水岸实景与渲染说明':'园内建模记录','https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/'+park+'-park.md')
    if(!links.children.length)add('项目核对记录','https://github.com/babatuobao-bot/jinan-old-town-3d/tree/main/audit')
    $('evidence').showModal()
   }

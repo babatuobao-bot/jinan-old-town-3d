@@ -1,0 +1,31 @@
+{
+  "polygons": 127,
+  "fixtures": 1271,
+  "plants": {
+    "lixia-lotus": {
+      "roots": 2388,
+      "triangles": 57245
+    },
+    "daming-lotus": {
+      "roots": 2432,
+      "triangles": 56958
+    },
+    "wulong-lotus": {
+      "roots": 1298,
+      "triangles": 20600
+    },
+    "moat-sedges": {
+      "roots": 2379,
+      "triangles": 7930
+    },
+    "qushui-sedges": {
+      "roots": 780,
+      "triangles": 2600
+    }
+  },
+  "roots": 9277,
+  "springMeshes": 19,
+  "springTriangles": 39744,
+  "sprayPoints": 26993,
+  "degenerate": 0
+}

@@ -659,27 +659,7 @@ function launch(g,kind){
     for(const x of [-4.541,4.541])lantern(g,x,2.413,1.784,.165,true)
   })
 }
-// Individual leaves use a folded surface, stems rise from the lake plane.
-function lotusBed(g,x,z,rx,rz,count){
-  for(let i=0;i<count;i++){
-    const a=i*2.39996,r=Math.sqrt((i+.7)/count),X=x+rx*r*cos(a),Z=z+rz*r*sin(a)
-    const Y=.209+hash(i+70)*.375,R=.272+.317*hash(i+74)
-    const green=[0x467d4d,0x7d9a45,0x90a651,0x597f40,0x668e47][i%5]
-    if(Y>.356)rod(g,[X+.028,.172,Z+.029],[X,Y,Z],.018,green)
-    const p=t=>[X+R*cos(t),Y+.038+.072*sin(2*t+a),Z+R*sin(t)]
-    for(let k=0;k<9;k++)g.triangle([X,Y,Z],p(.675*k),p(.675*(k+1)),green)
-    if(i%9===0){
-      const top=Y+.393
-      rod(g,[X,.177,Z],[X+.187,top,Z+.09],.022,0x578345)
-      for(let j=0;j<7;j++){
-        const q=(t,r,h)=>[X+.187+r*cos(t),top+h,Z+.09+r*sin(t)]
-        const b=tau*j/7
-        g.quad(q(b,.018,0),q(b-.46,.119,.082),q(b,.167,.211),q(b+.46,.119,.082),j%2?0xe6809a:0xf4c6cb)
-      }
-      g.pillar(X+.187,Z+.09,top+.023,.111,.031,0xd69338,.063)
-    }
-  }
-}
+// The wharf and island lotus beds are moving meshes in littoral.js.
 function wharf(g,w,d,moored,kind){
   const y=.966
   for(let i=0;i<ceil(d/.365);i++){
@@ -724,9 +704,6 @@ function docks(g){
   // A launch arriving beside the south steps, and two on open water.
   g.local(131.2245,-465.9704,.2,()=>{
     g.local(1.871,33.195,0,()=>launch(g,0))
-    lotusBed(g,-29.258,32.677,10.712,4.068,175)
-    lotusBed(g,-46.343,1.48,4.349,12.519,206)
-    lotusBed(g,30.617,-14.717,5.428,11.723,155)
   })
   g.local(131.2245,-465.9704,.2,()=>{
     g.local(-50.137,-18.355,.041,()=>launch(g,0))
@@ -735,9 +712,6 @@ function docks(g){
   })
   g.local(-196.826,-597.171,-.512,()=>launch(g,1))
   g.local(362.9,-636.97,.649,()=>launch(g,2))
-  lotusBed(g,-513.927,-711.662,11.67,5.39,185)
-  lotusBed(g,-425.359,-713.478,16.729,4.787,196)
-  lotusBed(g,-62.631,-242.276,11.067,4.552,165)
 }
 function gardenLight(g,x,z){
   g.box(x,.177,z,.537,.354,.537,BRICK,2,.469,.469)

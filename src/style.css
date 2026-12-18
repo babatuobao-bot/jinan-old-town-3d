@@ -32,7 +32,10 @@ nav>button{padding:0 16px;font-weight:500}
 .pair button+button:before{left:0;height:19px;width:1px}
 .tools button+button:before{top:0;width:20px;height:1px}
 .menu{position:absolute;top:calc(100% + 11px);padding:7px;min-width:132px;background:#142227df}
-#times{right:187px}
+#times{right:187px;min-width:196px;max-height:calc(100dvh - 102px);overflow:auto}
+#winds{display:flex;gap:3px;padding:8px 0 3px;border-top:1px solid #ffffff26;margin-top:5px}
+#winds button{font-size:13px;justify-content:center;padding:9px}
+#winds [aria-pressed=true]{background:#ffdc9926;color:var(--gold)}
 #choices{right:96px;min-width:202px}
 .menu button,.menu label{display:flex;align-items:center;gap:11px;border-radius:8px;width:100%;padding:10px 11px;cursor:pointer;justify-content:flex-start}
 .menu button[aria-checked=true]{color:var(--gold);background:#ffffff10}

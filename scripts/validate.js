@@ -157,7 +157,7 @@ for(const [name,make] of Object.entries({...ensembles,market:nightMarket,square:
 }
 writeFileSync('audit/scene-checks.json',JSON.stringify(review,null,2)+'\n')
 
-import {routes,parkViews,streetView} from '../src/park-routes.js'
+import {routes,parkViews,streetView,nearWater} from '../src/park-routes.js'
 import {streetEvidence} from '../src/street-evidence.js'
 import {moatFish} from '../src/shoal.js'
 const supplement=new Set()
@@ -168,7 +168,8 @@ for(const [key,{name,stops,image}] of Object.entries(routes)){
  for(const i of stops){
   assert(i>=0&&i<36+parkViews.length)
   const [n,x,z,y,d,pitch,b]=views[i]
-  assert(inside(x,z)&&[y,d,pitch,b].every(Number.isFinite)&&(streetView(i)?validStreetPose(y,d,pitch):pitch>=5&&d>=5),n)
+  assert(inside(x,z)&&[y,d,pitch,b].every(Number.isFinite)&&(streetView(i)||nearWater(i)?validStreetPose(y,d,pitch):pitch>=5&&d>=5),n)
+  if(nearWater(i))assert.deepEqual(restrict([x,z,y,d,pitch,b],true),[x,z,y,d,pitch,b],n)
   if(streetView(i)){
    const ref=streetEvidence[n]
    assert(ref&&new URL(ref[0]).protocol==='https:'&&ref[1].length>16,n)
@@ -190,7 +191,8 @@ assert(school.motion.every(Number.isFinite)&&school.vertices.every(Number.isFini
 assert(school.index.every(i=>i<school.vertices.length/3))
 const routesAudit={routes:Object.fromEntries(Object.entries(routes).map(([k,r])=>[k,r.stops.map(i=>views[i][0])])),
  distinct_cameras:36+parkViews.length,street_stops:Object.values(routes).filter(r=>r.street).reduce((n,r)=>n+r.stops.length,0),
- park_stops:Object.values(routes).filter(r=>!r.street).reduce((n,r)=>n+r.stops.length,0),
+ water_stops:routes.water.stops.length,
+ park_stops:Object.values(routes).filter(r=>!r.street&&r!==routes.water).reduce((n,r)=>n+r.stops.length,0),
  fish_triangles:school.index.length/3,school_vertices:school.motion.length/4}
 writeFileSync('audit/itineraries.json',JSON.stringify(routesAudit,null,2)+'\n')
 

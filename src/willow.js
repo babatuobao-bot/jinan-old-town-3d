@@ -1,67 +1,119 @@
-// Supplemental water-side vegetation from reference views. These are not
-// surveyed tree positions. One pair of instanced meshes serves all willows.
+// Supplemental water-side trees follow the recorded planting positions.
+// Each curved frond carries a spray of leaves, with increasing flex at the tip.
 import {canalWillows} from './canal.js'
+import {treeMaterial} from './canopy.js'
 import * as T from 'three'
 import {Batch,rand,setSeed,paint,texture} from './geometry.js'
 const {sin,cos,PI}=Math
-export function willows(group){
+function mask(){
+ const c=paint(1536,1024)
+ for(let variant=0;variant<4;variant++){
+  c.save()
+  c.translate(variant*384,0)
+  c.beginPath();c.rect(5,0,374,1024);c.clip()
+  for(let i=0;i<17;i++){
+   const x=46+rand()*290,y=rand()*66
+   const phase=rand()*6.28,l=544+447*rand(),gain=5+rand()*13
+   const strand=t=>x+sin(t*.012+phase)*gain+sin(t*.029+phase)*3
+   c.strokeStyle='#735e34';c.lineWidth=1.8
+   c.beginPath();c.moveTo(strand(y),y)
+   for(let j=y+6;j<l;j+=6)c.lineTo(strand(j),j)
+   c.stroke()
+   const hue=72+rand()*25
+   for(let j=y;j<l;j+=5+rand()*5){
+    const direction=rand()>.5?-1:1,h=14+rand()*20
+    c.save();c.translate(strand(j),j);c.rotate(direction*(.19+rand()*.66))
+    c.fillStyle='hsl('+hue+', '+(29+rand()*19)+'%, '+(25+rand()*24+(1-j/1000)*3)+'%)'
+    c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-6,h*.46,0,h)
+    c.quadraticCurveTo(4,h*.63,0,0);c.fill()
+    c.restore()
+   }
+  }
+  c.restore()
+ }
+ return texture(c)
+}
+export function willows(group,wind){
  setSeed(3791)
- const bark=new Batch(),plumes=new Batch(),leafMask=paint(384,768)
- for(let i=0;i<31;i++){
-  const x0=rand()*353+13,z0=rand()*4.3,l=rand()*398+362
-  const top=rand()*122
-  let x=x0
-  leafMask.strokeStyle='#534e27bd'
-  leafMask.lineWidth=1.25
-  leafMask.beginPath();leafMask.moveTo(x,top)
-  for(let y=top;y<l;y+=5){
-   x=x0+sin(y*.011+z0)*8+sin(y*.038+z0)*1.6
-   leafMask.lineTo(x,y)
-   if(rand()<.35)continue
-   const direction=rand()>.5?-1:1
-   leafMask.fillStyle='hsl('+(73+rand()*21)+', '+(36+rand()*18)+'%, '+(23+rand()*25+(1-y/750)*6)+'%)'
-   leafMask.beginPath()
-   leafMask.ellipse(x+direction*3.2,y,1.06+rand()*1.16,5+rand()*6,direction*.5,0,PI*2)
-   leafMask.fill()
+ const bark=new Batch(),plumes=new Batch(),normals=[],flex=[]
+ function branch(a,b,r,s,sides=7){
+  const axis=new T.Vector3().fromArray(b).sub(new T.Vector3().fromArray(a)).normalize()
+  const e=new T.Vector3(1,0,0).cross(axis).normalize()
+  const f=axis.clone().cross(e)
+  function point(p,w,t){
+   return p.map((v,j)=>v+w*(e.getComponent(j)*cos(t)+f.getComponent(j)*sin(t)))
   }
-  leafMask.stroke()
- }
- function branch(a,b,r,s){
-  function point(c,R,t){return [c[0]+R*cos(t),c[1],c[2]+R*sin(t)]}
-  for(let i=0;i<7;i++){
-   const p=i*2*PI/7,q=(i+1)*2*PI/7
-   bark.quad(point(a,r,q),point(a,r,p),point(b,s,p),point(b,s,q),i%2?'#4c4131':'#5d5546')
+  for(let i=0;i<sides;i++){
+   const p=i*2*PI/sides,q=(i+1)*2*PI/sides
+   bark.quad(point(a,r,p),point(a,r,q),point(b,s,q),point(b,s,p),i%2?'#504737':'#615445')
   }
  }
- branch([0,0,0],[.29,1.77,.04],.31,.185)
- for(let j=0;j<14;j++){
+ branch([0,-.01,0],[.088,.43,.024],.368,.242,10)
+ branch([.088,.395,.024],[.29,1.77,.04],.244,.185,10)
+ for(let j=0;j<6;j++){
+  const a=j*2.4,r=.412+rand()*.18
+  branch([r*cos(a),.012,r*sin(a)],[.066,.518,.014],.07,.135,5)
+ }
+ const tip=new T.Vector3()
+ for(let j=0;j<15;j++){
   const theta=j*2.399963
-  const R=1.12+rand()*1.83,h=7.45+rand()*2-R*.58
+  const R=1.09+rand()*1.88,h=7.22+rand()*1.88-R*.55
   const node=(r,H)=>[.29+cos(theta)*r,H,sin(theta)*r]
   const shoulder=node(R*.42,3.1+rand()*1.43),elbow=node(R*.81,h-.8)
-  branch([.29,1.68,.04],shoulder,.124,.081)
-  branch(shoulder,elbow,.082,.053)
-  branch(elbow,node(R,h),.056,.027)
-  for(let i=0;i<4;i++){
-   const a=theta+rand()*.86-.43,Y=h+rand()*.87,t=(rand()-.4)*1.77
-   const len=Math.min(Y-2.4,(R*.71+rand()*3.64+1.21)),w=.51+rand()*.71
-   const point=(f,k)=>{
-    const u=theta+(a-theta)*f
-    const r=R+t+Math.min(1,f*5)*(.47+rand()*.16)
-    return [.27+r*cos(u)+sin(a)*w*k,Y-len*f,r*sin(u)-cos(a)*w*k]
+  branch([.29,1.68,.04],shoulder,.117,.081)
+  branch(shoulder,elbow,.082,.048)
+  branch(elbow,node(R,h),.053,.027)
+  for(let i=0;i<6;i++){
+   const a=theta+rand()*.86-.43,Y=h+rand()*.87,t=(rand()-.44)*1.39
+   const length=Math.min(Y-1.54,R*.73+rand()*3.45+1.83),w=.43+rand()*.43
+   const direction=(rand()-.5)*.51,angle=rand()*6.28
+   const root=[.29+(R+t)*cos(a),Y-.124,(R+t)*sin(a)]
+   branch(node(R,h-.02),root,.027,.012,4)
+   const point=(s,k)=>{
+    const u=a+direction*s*.43,r=R+t+.593*(1.-Math.exp(-9*s))+.084*sin(angle+5*s)
+    const width=k*w*(.2+.76*Math.min(1,4*s))
+    return [.29+r*cos(u)+sin(u)*width,Y-length*s+.167*Math.sin(s*4.12),r*sin(u)-cos(u)*width]
    }
-   const c=new T.Color().setScalar(.65+rand()*.55)
-   let L=point(0,-.12),H=point(0,.12)
-   for(const [u,v] of [[0,.25],[.25,1]]){
+   const tone=new T.Color().setScalar(.58+rand()*.51),variant=(i+j)%4
+   const levels=[0,.074,.166,.294,.457,.657,1]
+   let L=point(0,-1),H=point(0,1)
+   for(let k=0;k<levels.length-1;k++){
+    const u=levels[k],v=levels[k+1]
     const l=point(v,-1),r=point(v,1)
-    plumes.quad(l,r,H,L,c,1,1,.67)
-    for(let p=plumes.uv.length-11;p<plumes.uv.length;p+=2)plumes.uv[p]=1-v+plumes.uv[p]*(v-u)
+    plumes.quad(l,r,H,L,tone,1,1,.92)
+    for(let p=plumes.uv.length-12;p<plumes.uv.length;p+=2){
+     const t=plumes.uv[p+1]?u:v
+     plumes.uv[p]=(variant+.015+.97*plumes.uv[p])*.25
+     plumes.uv[p+1]=1-t
+     flex.push(.015+t*(.037+length*.022),1)
+     const off=p/2*3
+     tip.set(plumes.p[off],2.7-3.2*t,plumes.p[off+2]).normalize()
+     normals.push(tip.x,tip.y,tip.z)
+    }
     L=l;H=r
    }
   }
  }
- const leaves=plumes.mesh(new T.MeshLambertMaterial({map:texture(leafMask),transparent:false,alphaTest:.34,vertexColors:true,side:T.DoubleSide}))
+ const leaves=plumes.mesh(treeMaterial(mask(),wind,true))
+ leaves.geometry.setAttribute('normal',new T.Float32BufferAttribute(normals,3))
+ leaves.geometry.setAttribute('flex',new T.Float32BufferAttribute(flex,2))
  const trunk=bark.mesh()
+ // Longitudinal bark ridges follow the trunk in local space, so rotation
+ // and non-uniform instance scaling do not introduce sliding textures.
+ trunk.material.onBeforeCompile=s=>{
+  s.vertexShader='varying vec3 vBark;\n'+s.vertexShader.replace('#include <begin_vertex>',`
+    #include <begin_vertex>
+    vBark=position;
+  `)
+  s.fragmentShader='varying vec3 vBark;\n'+s.fragmentShader.replace('#include <color_fragment>',`
+    #include <color_fragment>
+    float r=atan(vBark.z-.018*vBark.y,vBark.x-.149*vBark.y);
+    float furrow=31.*r+1.86*sin(vBark.y*4.+9.*r)+.72*cos(r*14.-vBark.y*4.);
+    float shade=.157*sin(furrow)+.115*sin(furrow*3.81)+.071*cos(91.*r+vBark.y*6.);
+    float visible=(1.-smoothstep(1.15,1.86,vBark.y))*(1.-smoothstep(.32,1.8,fwidth(furrow)));
+    diffuseColor.rgb*=1.+shade*visible;
+  `)
+ }
  const rows=[...canalWillows,
   [-844,1033,1.12],[-851,1054,1.25],[-846,1061,1.03],[-849,1040,1.32],[-841,1061,1.24],
   [762.4,879.84,1.36],[744.26,884.71,1.42],[650.86,882.93,1.46],[669.75,882.27,1.18],
@@ -78,10 +130,11 @@ export function willows(group){
   const mesh=new T.InstancedMesh(src.geometry,src.material,rows.length)
   mesh.castShadow=mesh.receiveShadow=true
   rows.forEach(([x,z,s,y=0],i)=>{
-   const w=y?s*.79:s
+   const w=y?s*.685:s
    matrix.makeRotationY((i-canalWillows.length)*17.23).scale(new T.Vector3(w,s,w)).setPosition(x,y,z)
    mesh.setMatrixAt(i,matrix)
   })
+  mesh.name=src===leaves?'willow-leaves':'willow-stems'
   group.add(mesh)
  }
 }

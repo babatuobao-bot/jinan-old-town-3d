@@ -39,13 +39,14 @@ export function photoAngle(ctx,id,light,mode){
   air.updateShadows(new T.Vector3(...aim),id==='daming'?760:110)
   renderer.shadowMap.needsUpdate=true
   lake.reflect(shot)
-  renderer.render(scene,shot)
+  ctx.render(scene,shot)
   return renderer.domElement.toDataURL('image/jpeg',.94)
  }finally{
   renderer.setPixelRatio(ratio);renderer.setSize(size.x,size.y,false)
   light(mode)
   scene.fog.density=lake.uniforms.fogDensity.value=density
-  lake.reflect(camera)
-  renderer.render(scene,camera)
+  // The controls will rebuild both shadow and reflection maps with
+  // the live camera on the next frame, after restoring its target.
+  renderer.shadowMap.needsUpdate=true
  }
 }

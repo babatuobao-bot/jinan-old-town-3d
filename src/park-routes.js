@@ -65,7 +65,14 @@ for(const [key,name,sub,poses,before,after,cover] of walks){
  stops.push(...after)
  routes[key]={name,sub,stops,image:first+cover,street:true,record:['baihua','qushui'].includes(key)?'waterfront':key}
 }
-export const streetView=i=>i>=streetStart&&i<36+parkViews.length
+const waterside=36+parkViews.length
+parkViews.push(
+ ['湖畔夏荷',116,-429,.92,4.41,1,103,'大明湖 · 历下亭岛西南',''],
+ ['曲桥荷影',-870.14,530.99,.74,3.06,12,-91,'五龙潭公园 · 荷花池','']
+)
+routes.water={name:'水岸光影',image:waterside,stops:[waterside,63,0,24,25,8,waterside+1,46,62,11]}
+export const nearWater=i=>i>=waterside&&i<36+parkViews.length
+export const streetView=i=>i>=streetStart&&i<waterside
 export const parkFor=i=>Object.keys(routes).find(k=>routes[k].stops.includes(i))
 
 export function parkSelector(files,events){
@@ -79,6 +86,10 @@ export function parkSelector(files,events){
   btn.onclick=()=>events.go(id);scenes.set(id,btn)
  }
  for(const [key,{name,stops,image,sub}] of Object.entries(routes)){
+  if(key==='water'){
+   $('waterBanner').onclick=()=>{menu.close();events.route(key)}
+   continue
+  }
   const btn=document.createElement('button')
   btn.dataset.park=key
   if(routes[key].street)btn.dataset.street=key

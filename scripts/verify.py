@@ -209,7 +209,6 @@ with sync_playwright() as pw:
  assert start!=p.text_content('#coords')
  report['touch']=True
  p.close()
- b.close()
 print(report)
 assert not report['errors'] and not report['network']
 Path('audit/browser.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

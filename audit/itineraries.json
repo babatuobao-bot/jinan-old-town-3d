@@ -109,11 +109,24 @@
       "茶铺花窗",
       "百花洲南街",
       "百花洲"
+    ],
+    "water": [
+      "湖畔夏荷",
+      "湖心画舫",
+      "超然楼",
+      "曲水亭街",
+      "珍珠泉",
+      "趵突泉",
+      "曲桥荷影",
+      "龙潭观鱼",
+      "黑虎泉兽首",
+      "白石泉"
     ]
   },
-  "distinct_cameras": 109,
+  "distinct_cameras": 111,
   "street_stops": 48,
+  "water_stops": 10,
   "park_stops": 44,
-  "fish_triangles": 5784,
-  "school_vertices": 12532
+  "fish_triangles": 5760,
+  "school_vertices": 12480
 }

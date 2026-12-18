@@ -6,7 +6,9 @@ import {architecture} from './architecture.js'
 import {ensembles} from './sites.js'
 import {Timber,makeLandmark} from './landmarks.js'
 import {landscape} from './landscape.js'
-import {sky,water,featherContext} from './atmosphere.js'
+import {littoral} from './littoral.js'
+import {water} from './water.js'
+import {sky,featherContext} from './atmosphere.js'
 import {prepareGate} from './streets.js'
 import {streetFinish} from './furong-finish.js'
 import {controls} from './controls.js'
@@ -36,11 +38,13 @@ async function main(){
  const scene=new T.Scene()
  const camera=new T.PerspectiveCamera(42,1,1,20000)
  const air=sky(scene,bytes(files.sky).buffer,new Int16Array(bytes(files.hill).buffer))
+ const wind={time:{value:0},breeze:{value:1},sunDir:air.uniforms.direction,sunCol:air.uniforms.sun}
  const garden={...city,trees:city.trees.slice()}
  streetTrees(garden)
- const {base,trees}=landscape(garden,rgb,scene)
+ const {base,trees}=landscape(garden,rgb,scene,wind)
  pavedRoutes(city,scene)
  greenery(city,trees)
+ littoral(city,trees,wind)
  const paving=new Timber()
  streetscape(paving,city)
  const boulevard=paving.build('boulevard')
@@ -84,12 +88,12 @@ async function main(){
  blocks.materials.push(facades.children[0].material)
  scene.add(blocks.shops)
  lamps(city,scene,blocks.materials)
- surfaces(scene,city)
- const lake=water(city,scene,renderer,base,air)
+ const lampsMap=surfaces(scene,city,air)
+ const lake=water(city,scene,renderer,base,air,wind,lampsMap)
  springs(scene,lake)
  swimming(scene,school,lake)
  delete files.sky;delete files.hill;delete files.scene;delete files.rgb
- const ctx={finish,files,renderer,scene,camera,city,air,base,trees,blocks,landmarks,lake}
+ const ctx={wind,finish,files,renderer,scene,camera,city,air,base,trees,blocks,landmarks,lake}
  controls(ctx)
  $('loading').remove()
 }

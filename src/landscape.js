@@ -1,7 +1,8 @@
+import {treetops} from './canopy.js'
 import {willows} from './willow.js'
 import {sites} from './sites.js'
 import * as T from 'three'
-import {Batch,setSeed,rand,paint,texture,strip} from './geometry.js'
+import {Batch,rand,paint,texture,strip} from './geometry.js'
 
 function ground(city,satellite,scene){
  const res=innerWidth<760?2048:4096
@@ -140,8 +141,18 @@ function shoreline(city,scene){
   rim.walls(p,.08,.95,'#87715c')
   rim.cap(p,.95,'#aa957b')
  }
- for(const area of city.water)for(const r of area)for(let i=0;i<r.length;i+=2){
+ // At Heihu the pool and the moat share a spillway. Split only the
+ // long coping segment at the west jamb, leaving the two rings intact.
+ function coping(r){
+  for(let i=0;i<r.length-3;i+=2){
+   if(r[i]===729.29&&r[i+1]===866.02&&r[i+2]===753.99)
+    return [...r.slice(0,i+2),744.28,865.81,...r.slice(i+2)]
+  }
+  return r
+ }
+ for(const area of city.water)for(const r of area.map(coping))for(let i=0;i<r.length;i+=2){
   const j=(i+2)%r.length
+  if((r[i]===753.99&&r[j]===744.28||r[j]===753.99&&r[i]===744.28)&&Math.abs(r[i+1]-866)<.5)continue
   if(bank((r[i]+r[j])/2,(r[i+1]+r[j+1])/2))continue
   if(r[i]>-830&&r[i]<-818&&r[i+1]>608&&r[i+1]<616)continue
   const v=strip(r[i],r[i+1],r[j],r[j+1],.85)
@@ -167,93 +178,16 @@ function shoreline(city,scene){
  }
  scene.add(rim.mesh())
 }
-function treetops(city,scene){
- const count=8,ctx=paint(256*count,256)
- function branch(x,y,angle,r,depth){
-  const len=(24+rand()*17)*(depth/3.3)
-  const X=x+Math.cos(angle)*len,Y=y+Math.sin(angle)*len
-  ctx.strokeStyle='#56462f';ctx.lineWidth=r;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()
-  if(depth>0)for(let i=-1;i<=1;i+=2)branch(X,Y,angle+i*(.18+rand()*.5),r*.6,depth-1)
- }
- for(let n=0;n<count;n++){
-  ctx.save();ctx.translate(n*256,0)
-  const willow=n===1||n===5
-  const tall=n===3||n===6
-  const width=tall?64:92
-  ctx.beginPath();ctx.rect(0,0,256,256);ctx.clip()
-  ctx.fillStyle='#574735';ctx.beginPath();ctx.moveTo(122,257);ctx.lineTo(126,107);ctx.lineTo(133,256);ctx.fill()
-  for(let i=0;i<7;i++)branch(128,204,-Math.PI*.5+(rand()-.5)*1.7,4.8,3)
-  const hue=[91,79,99,112,88,89,98,84][n]
-  for(let i=0;i<102;i++){
-   const t=rand()*Math.PI*2,f=Math.sqrt(rand()),x=128+Math.sin(t)*f*width,y=110+Math.cos(t)*f*(tall?85:74)
-   const R=8+rand()*17,l=23+rand()*17+(110-y)*.105-(x-128)*.034
-   if(willow)for(let k=0;k<6;k++){
-    const length=(.54+rand()*.48)*(234-y),a=x+rand()*20-10
-    ctx.fillStyle='hsla('+hue+',48%,'+l+'%,.75)'
-    for(let j=0;j<length;j+=3)ctx.fillRect(a+Math.sin(.03*j)*4+rand()*3,y+j,1.6,5)
-   }
-   for(let k=0;k<252;k++){
-    const angle=rand()*6.283,dist=Math.sqrt(rand())*R,dy=Math.sin(angle)*dist
-    const light=l+rand()*14-8-dy*.36
-    ctx.fillStyle='hsl('+hue+','+(27+rand()*19)+'%,'+light+'%)'
-    const radius=.37+rand()*2.04
-    ctx.beginPath();ctx.arc(x+Math.cos(angle)*dist,y+dy,radius,0,6.29);ctx.fill()
-   }
-  }
-  ctx.restore()
- }
- const tex=texture(ctx)
- tex.anisotropy=2
- const leaf=new T.MeshLambertMaterial({map:tex,alphaTest:.36,side:T.DoubleSide,vertexColors:true})
- const batch=new Batch()
- // Two trunk planes and three smaller, upward tilted canopy lobes.
- for(const [x,z,h] of city.trees){
-  const radius=h*(.41+rand()*.13),phase=rand()*6.28,tile=Math.floor(rand()*count)
-  const tone=new T.Color().setScalar(.60+rand()*.46)
-  for(let i=0;i<5;i++){
-   const tuft=i>=2,a=phase+(tuft?2.094*i:Math.PI*i/2)
-   const width=tuft?radius*.68:radius,dx=Math.cos(a)*width,dz=Math.sin(a)*width
-   const off=tuft?radius*.32:0,slant=tuft?radius*.48:0
-   const X=x+Math.sin(a)*off,Z=z-Math.cos(a)*off
-   const sx=Math.sin(a)*slant,sz=-Math.cos(a)*slant
-   const lo=tuft?h*.36:0,hi=tuft?h*(.86+rand()*.11):h
-   batch.quad([X-dx+sx,lo,Z-dz+sz],[X+dx+sx,lo,Z+dz+sz],[X+dx-sx,hi,Z+dz-sz],[X-dx-sx,hi,Z-dz-sz],tone,1,1,.51)
-   for(let j=batch.uv.length-12;j<batch.uv.length;j+=2){
-    batch.uv[j]=(tile+.01+batch.uv[j]*.98)/count
-    if(tuft&&batch.uv[j+1]===0)batch.uv[j+1]=.14
-   }
-  }
- }
- const mesh=batch.mesh(leaf)
- const attr=new Float32Array(mesh.geometry.attributes.position.count*3)
- city.trees.forEach(([x,z,h],i)=>{
-  for(let k=i*90;k<i*90+90;k+=3){attr[k]=x;attr[k+1]=z;attr[k+2]=h}
- })
- mesh.geometry.setAttribute('stem',new T.BufferAttribute(attr,3))
- const norm=mesh.geometry.attributes.normal
- for(let i=0;i<norm.count;i++)norm.setXYZ(i,0,1,0)
- leaf.onBeforeCompile=s=>{
- s.vertexShader='attribute vec3 stem;\n'+s.vertexShader.replace('#include <project_vertex>',`
-  #include <project_vertex>
-  float nearTree=length(stem.xy-cameraPosition.xz);
-  if(nearTree<stem.z*.48 && cameraPosition.y<stem.z*1.06)gl_Position=vec4(2.,2.,2.,1.);
- `)
- s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal *= faceDirection;')}
- mesh.receiveShadow=false
- scene.add(mesh)
- return mesh
-}
-export function landscape(city,satellite,scene){
+export function landscape(city,satellite,scene,wind){
  const base=ground(city,satellite,scene)
  shoreline(city,scene)
- setSeed(31018)
  const trees=new T.Group()
  for(const s of Object.values(sites))for(const [x,z,h] of s.plants||[]){
   const a=Math.cos(s.angle),b=Math.sin(s.angle)
   city.trees.push([s.x+x*a+z*b,s.z+z*a-x*b,h])
  }
- treetops(city,trees)
- willows(trees)
+ treetops(city,trees,scene,wind)
+ willows(trees,wind)
  scene.add(trees)
  return {base,trees}
 }

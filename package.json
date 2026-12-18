@@ -1,12 +1,12 @@
 {
   "name": "jinan-old-town",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.js",
     "dev": "node scripts/build.js && python3 -m http.server 8137 --bind 127.0.0.1 --directory dist",
-    "test": "npm run build && node scripts/validate.js && python3 scripts/verify.py",
+    "test": "npm run build && node scripts/validate.js && node scripts/validate-water.js && python3 scripts/verify.py && python3 scripts/water_review.py",
     "thumbnails": "node scripts/build.js --preview && python3 scripts/thumbnails.py && npm run build"
   },
   "dependencies": {

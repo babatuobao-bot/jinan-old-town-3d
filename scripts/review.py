@@ -63,7 +63,6 @@ with sync_playwright() as pw:
   q.screenshot(path=f'audit/views-{j//size+1}.jpg',full_page=True,quality=89)
   q.close()
   print('contact sheet',j//size+1,flush=True)
- b.close()
  assert not errors,errors[:1]
  print('lowest luminance deviations',sorted(checks,key=lambda x:x[1])[:10])
  assert all(sd>1 for _,sd in checks)

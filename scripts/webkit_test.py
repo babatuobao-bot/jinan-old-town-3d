@@ -31,6 +31,15 @@ with sync_playwright() as pw:
   p.wait_for_timeout(1600)
   assert p.inner_text('#name')==expected,(route,p.inner_text('#name'))
   assert p.locator('#city').evaluate('c=>!c.getContext("webgl2").isContextLost()')
+ p.click('#parks');p.click('#waterBanner')
+ p.wait_for_timeout(1650)
+ assert p.inner_text('#name')=='湖畔夏荷'
+ p.click('#lighting');p.click('[data-wind="2"]');p.uncheck('#motion')
+ assert p.get_attribute('[data-wind="2"]','aria-pressed')=='true'
+ p.click('[data-time="2"]')
+ p.click('#rail [data-scene="110"]');p.wait_for_timeout(1650)
+ assert p.inner_text('#name')=='曲桥荷影'
+ assert p.locator('#city').evaluate('c=>!c.getContext("webgl2").isContextLost()')
  p.click('#parks');p.click('#walkBanner')
  p.locator('#walkUI').wait_for(state='visible')
  p.click('#walkNext');p.click('#walkShop')
@@ -43,5 +52,5 @@ with sync_playwright() as pw:
  assert not p.is_visible('#walkUI')
  print('WebKit',b.version,issues)
  assert not issues
- Path('audit/webkit.json').write_text(json.dumps({'engine':b.version,'issues':issues,'furongWalk':True}))
+ Path('audit/webkit.json').write_text(json.dumps({'engine':b.version,'issues':issues,'water':True,'furongWalk':True}))
  b.close()
