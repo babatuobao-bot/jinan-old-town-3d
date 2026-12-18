@@ -1,0 +1,80 @@
+"""Check serialized model-space layers, rather than only the input GeoJSON."""
+import json,numpy as np,shapely as s
+from pyproj import Geod,Transformer
+from itertools import combinations
+from pathlib import Path
+from collections import Counter
+d=json.load(open('data/scene.json'))
+def poly(p):
+ return s.Polygon(np.reshape(p[0],(-1,2)),[np.reshape(r,(-1,2)) for r in p[1:]])
+buildings=np.array([poly(v[0]) for v in d['buildings']])
+waters=np.array([poly(v) for v in d['water']])
+trees=s.points(np.array(d['trees'])[:,:2])
+h=np.array([v[1] for v in d['buildings']])
+check={'scope':'including background'}
+for name,group in [('buildings',buildings),('water',waters)]:
+ check['invalid_'+name]=int(np.count_nonzero(~s.is_valid(group)))
+ assert not check['invalid_'+name] and np.all(s.area(group)>0)
+ assert np.all(np.isfinite(s.get_coordinates(group)))
+def intersects(a,b):return s.STRtree(a).query(b,predicate='intersects')
+i,j=intersects(buildings,buildings)
+m=i<j
+over=s.area(s.intersection(buildings[i[m]],buildings[j[m]]))
+check['overlap_max_m2']=round(float(max(over,default=0)),4)
+check['overlap_above_1m2']=int(np.sum(over>1))
+i,j=intersects(waters,buildings)
+check['water_footprint_area_m2']=round(float(s.area(s.intersection(buildings[i],waters[j])).sum()),5)
+check['trunks_in_building']=int(intersects(buildings,trees).shape[1])
+check['trunks_in_water']=int(intersects(waters,trees).shape[1])
+check['min_height']=float(h.min());check['max_height']=float(h.max())
+check['sources']=dict(Counter(v[4] for v in d['buildings']))
+check['distances_m']={}
+refs={'chaoran':(117.0259082,36.6748106),'jiefang':(117.0277307,36.6627432),'lixia':(117.020268,36.674199),
+      'wangfu':(117.01763,36.6673),'dacheng':(117.0170150964,36.6705837943)}
+geod=Geod(ellps='WGS84')
+for a,b in combinations(refs,2):
+ arc=geod.inv(*refs[a],*refs[b])[2]
+ actual=np.linalg.norm(np.array(d['landmarks'][a][:2])-d['landmarks'][b][:2])
+ check['distances_m'][a+'_'+b]=[round(arc,4),round(float(actual),4)]
+ assert abs(arc-actual)<.01
+for key,w,l in [('wangfu',23,4.9),('dacheng',37.98,17.53)]:
+ x,z,angle=d['landmarks'][key]
+ foot=s.affinity.translate(s.affinity.rotate(s.box(-w/2,-l/2,w/2,l/2),-angle,origin=(0,0),use_radians=True),x,z)
+ check[key]={'area_m2':round(foot.area,3),'shore_m':round(float(min(s.distance(waters,foot))),3),
+  'overlap_m2':round(float(sum(s.area(s.intersection(buildings,foot)))),4)}
+ assert check[key]['shore_m']>0 and check[key]['overlap_m2']<.01
+ assert not np.any(s.intersects(trees,foot))
+# Cross-check the downloaded WGS84 extent against the actual navigation ring.
+extent=json.load(open('data/old-town.geojson'))
+graphic=s.geometry.shape(extent['features'][0]['geometry'])
+assert graphic.is_valid and graphic.exterior.is_ccw and tuple(extent['bbox'])==graphic.bounds
+lon,lat=d['origin']
+tr=Transformer.from_crs('EPSG:4326',f'+proj=aeqd +lon_0={lon} +lat_0={lat} +datum=WGS84 +units=m',always_xy=True)
+def project(geom):
+ return s.transform(geom,lambda xy:np.stack(tr.transform(*xy.T),axis=1)*[1,-1])
+ring=s.Polygon(np.reshape(d['navigationRing'],(-1,2)))
+assert ring.is_valid and not ring.interiors
+diff=s.hausdorff_distance(ring.boundary,project(graphic).boundary)
+assert diff<.001
+area,perimeter=geod.geometry_area_perimeter(graphic)
+assert abs(area-ring.area)<1 and abs(perimeter-ring.length)<.1
+refs={f['id']:f for f in json.load(open('data/osm.geojson'))['features']}
+omitted={}
+for osm_id in ['relation/11872584','relation/2616968','relation/5294364','relation/6159584','way/602807996','way/537049271','way/571558524','way/571558525','way/571558526','way/571558527']:
+ original=project(s.geometry.shape(refs[osm_id]['geometry']))
+ omitted[osm_id]=round(original.difference(ring).area,3)
+ assert ring.covers(original),osm_id
+sample=s.points(np.array([v[1:] for v in d['springs']]))
+centers=s.centroid(s.polygons(s.get_exterior_ring(buildings)))
+counts={'total':int(s.contains(ring,centers).sum()),'trees':int(s.contains(ring,trees).sum()),'springs':int(s.contains(ring,sample).sum())}
+core=json.load(open('audit/core.json'))
+assert all(core[k]==v for k,v in counts.items())
+report=dict(points=len(d['navigationRing'])//2,area_m2=round(ring.area,3),geodesic_area_m2=round(area,3),
+ perimeter_m=round(perimeter,3),roundtrip_max_m=round(float(diff),6),outside_m2=omitted,counts=counts)
+Path('audit/extent.json').write_text(json.dumps(report,indent=2)+'\n')
+print(report)
+print(json.dumps(check,indent=2))
+assert len(buildings)>1000 and np.all((h>0)&(h<310)) and len(d['roads'])>100
+assert not check['overlap_above_1m2'] and check['water_footprint_area_m2']<.01
+assert not check['trunks_in_building'] and not check['trunks_in_water']
+Path('audit/geometry.json').write_text(json.dumps(check,indent=2))

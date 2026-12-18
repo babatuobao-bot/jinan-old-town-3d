@@ -1,0 +1,48 @@
+import * as T from 'three'
+import {architecture} from './architecture.js'
+import {makeLandmark} from './landmarks.js'
+import {landscape} from './landscape.js'
+import {sky,water,featherContext} from './atmosphere.js'
+import {controls} from './controls.js'
+
+const $=id=>document.getElementById(id)
+async function main(){
+ const files=JSON.parse($('files').textContent)
+ $('files').remove()
+ const bytes=b=>{
+  if(Uint8Array.fromBase64)return Uint8Array.fromBase64(b)
+  const raw=atob(b),out=new Uint8Array(raw.length)
+  for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i)
+  return out
+ }
+ const flow=new Blob([bytes(files.scene)]).stream().pipeThrough(new DecompressionStream('gzip'))
+ const city=await new Response(flow).json()
+ const rgb=new Image()
+ rgb.src='data:image/png;base64,'+files.rgb
+ await rgb.decode()
+ const renderer=new T.WebGLRenderer({canvas:$('city'),antialias:true,alpha:false,powerPreference:'high-performance'})
+ renderer.shadowMap.enabled=true
+ renderer.shadowMap.type=T.PCFSoftShadowMap
+ renderer.shadowMap.autoUpdate=false
+ const scene=new T.Scene()
+ const camera=new T.PerspectiveCamera(42,1,1,20000)
+ const air=sky(scene,bytes(files.sky).buffer,new Int16Array(bytes(files.hill).buffer))
+ const {base,trees}=landscape(city,rgb,scene)
+ const blocks=architecture(city,scene)
+ featherContext(scene)
+ const landmarks={}
+ for(const [id,[x,z,angle]] of Object.entries(city.landmarks)){
+   const group=makeLandmark(id)
+   group.position.set(x,.02,z);group.rotation.y=angle
+   landmarks[id]=group;scene.add(group)
+ }
+ const lake=water(city,scene,renderer,base,air)
+ delete files.sky;delete files.hill;delete files.scene;delete files.rgb
+ const ctx={files,renderer,scene,camera,city,air,base,trees,blocks,landmarks,lake}
+ controls(ctx)
+ $('loading').remove()
+}
+main().catch(e=>{
+ console.error(e)
+ $('loading').innerText='场景加载失败，请用支持 WebGL 2 的新版 Chrome 或 Safari 打开。\n'+e.message
+})

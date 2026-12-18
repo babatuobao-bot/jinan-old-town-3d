@@ -1,0 +1,150 @@
+import {createIcons, Sun, Sunset, Moon, Image, MapPin, ChevronDown, Layers, Info, Maximize, Minimize, Plus, Minus, Box, LocateFixed, Ruler, Trees, Building2, Droplets, Play, Pause, Mouse, X} from 'lucide'
+const $=id=>document.getElementById(id)
+const icons={Sun,Sunset,Moon,Image,MapPin,ChevronDown,Layers,Info,Maximize,Minimize,Plus,Minus,Box,LocateFixed,Ruler,Trees,Building2,Droplets,Play,Pause,Mouse,X}
+function icon(el,name){
+ el.innerHTML='<i data-lucide="'+name+'"></i>'
+ createIcons({icons,root:el})
+}
+export function initUI({city,files,renderer,scene,camera},events){
+ createIcons({icons})
+ const close=()=>{
+  $('times').hidden=$('choices').hidden=true
+  for(const id of ['lighting','layers'])$(id).setAttribute('aria-expanded','false')
+ }
+ for(const button of document.querySelectorAll('[aria-controls]')){
+  const menu=$(button.getAttribute('aria-controls'))
+  button.onclick=()=>{
+   const show=menu.hidden
+   close()
+   menu.hidden=!show;button.setAttribute('aria-expanded',String(show))
+  }
+ }
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('header'))close()})
+ const setTime=mode=>{
+  close()
+  const btn=$('lighting')
+  btn.innerHTML='<i data-lucide="'+['sun','sunset','moon'][mode]+'"></i><span>'+['日间','黄昏','夜景'][mode]+'</span><i data-lucide="chevron-down"></i>'
+  createIcons({icons,root:btn})
+  btn.setAttribute('aria-label','光照时段，当前'+btn.innerText)
+  document.querySelectorAll('[data-time]').forEach(el=>el.setAttribute('aria-checked',String(+el.dataset.time===mode)))
+  events.light(mode)
+ }
+ for(const el of document.querySelectorAll('[data-time]'))el.onclick=()=>setTime(+el.dataset.time)
+ for(const btn of document.querySelectorAll('[data-scene]'))btn.onclick=()=>events.go(+btn.dataset.scene)
+ for(const input of document.querySelectorAll('.menu input'))input.onchange=events.layers
+ const player=$('play')
+ player.onclick=events.play
+ for(const [id,cb] of Object.entries(events.buttons))$(id).onclick=cb
+ for(const link of document.querySelectorAll('dialog a')){link.target='_blank';link.rel='noopener noreferrer'}
+ $('about').onclick=()=>{events.stop();close();$('guide').showModal()}
+ function download(data,name,type){
+  const blob=new Blob([JSON.stringify(data)],{type})
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+ }
+ $('download').onclick=()=>download(city,'jinan-scene.json','application/json')
+ $('extent').onclick=()=>download(files.outline,'jinan-old-town.geojson','application/geo+json')
+ // Some embedded and file viewers decline fullscreen. A focus view still
+ // exposes the scene and a dedicated exit, without trapping the user.
+ const focus=on=>{
+  document.body.classList.toggle('immersive',on)
+  $('leave').hidden=!on
+  const text=on?'退出全屏':'全屏浏览'
+  $('full').setAttribute('aria-label',text);$('full').title=text
+ }
+ const leave=async()=>{
+  if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{})
+  focus(false)
+ }
+ $('leave').onclick=leave
+ $('full').onclick=async()=>{
+  close()
+  if(document.fullscreenElement)return leave()
+  if(document.fullscreenEnabled){
+   try{await document.documentElement.requestFullscreen()}catch{/* focus view below */}
+  }
+  focus(true)
+ }
+ document.addEventListener('fullscreenchange',()=>focus(!!document.fullscreenElement))
+ $('photo').onclick=()=>{
+  events.stop()
+  const key=$('photo').dataset.key
+  const item=files.photos[key]
+  renderer.render(scene,camera)
+  const actual=renderer.domElement.toDataURL('image/jpeg',.93)
+  const aligned=events.reference(key)
+  const update=showAligned=>{
+   $('render').src=showAligned?aligned:actual
+   $('compareMode').textContent=showAligned?'看当前视角':'看参考视角'
+   $('render').nextElementSibling.textContent=showAligned?'三维场景 · 参考视角':'三维场景 · 当前视角'
+   $('compareMode').onclick=()=>update(!showAligned)
+  }
+  update(true)
+  $('reference').src='data:image/jpeg;base64,'+item.source
+  $('compare').querySelector('h2').textContent=$('name').textContent+' · 实景对照'
+  const link=(label,url)=>{
+   const a=document.createElement('a')
+   a.href=url;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer'
+   return a
+  }
+  $('credit').replaceChildren(item.note||'拍摄角度、日期与模拟光照可能不同。',document.createElement('br'),link(item.title,item.url),' · '+item.author+' / Wikimedia Commons · ',link(item.license,item.licenseUrl))
+  $('compare').showModal()
+ }
+ for(const btn of document.querySelectorAll('[data-close]'))btn.onclick=()=>btn.closest('dialog').close()
+ for(const dialog of document.querySelectorAll('dialog'))dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+ return {setTime,close,playing(value){
+  player.setAttribute('aria-pressed',String(value))
+  icon(player.querySelector('span'),value?'pause':'play')
+  const text=value?'暂停巡游':'自动巡游'
+  player.title=text;player.setAttribute('aria-label',text);player.querySelector('small').textContent=text
+ },select(i,view){
+  $('name').textContent=view?.[0]||'自由漫游'
+  $('district').textContent=view?.[7]||'济南 · 明府城'
+  $('photo').hidden=!view?.[8]
+  $('photo').dataset.key=view?.[8]||''
+  const rail=$('rail')
+  for(const btn of rail.children){
+   const selected=+btn.dataset.scene===i
+   btn.setAttribute('aria-current',String(selected))
+   if(selected&&rail.scrollWidth>rail.clientWidth)rail.scrollTo({left:btn.offsetLeft-rail.clientWidth/2+btn.offsetWidth/2,behavior:'smooth'})
+  }
+ }}
+}
+
+export function inspector({city,blocks,landmarks,camera,boundary},ray){
+ const card=$('details')
+ const info={
+   dacheng:['府学文庙 · 大成殿',13.86,'修缮资料 · 九开间，柱网约 34.46 × 13.78 米'],
+   wangfu:['王府池子西岸老楼',11.54,'保护图则 · 二层，约 23 × 4.9 米。含石台，楼高按照片估算'],
+   chaoran:['超然楼',51.7,'公开资料 · 楼高 51.7 米，细部按照片估算'],
+   lixia:['历下亭',9,'山东地方志 · 基座边长 4 米'],
+   jiefang:['解放阁',30,'山东地方志 · 含 10 米台基，另有 34.1 米记载']
+ }
+ const heights={estate:'按小区五至六层估算',district:'按历史街区低层民居估算',reported:'公开报道尺寸',sheet:'据图则鸟瞰图估算',type:'按建筑类型估算',osm:'OSM 高度或楼层换算',cmab:'CMAB 模型估算',overture:'Overture 高度或楼层换算'}
+ const sources={sheet:'保护图则推定',osm:'OpenStreetMap',cmab:'CMAB',overture:'Overture'}
+ card.onclick=()=>{card.hidden=true}
+ return function inspect(x,y){
+  card.hidden=true
+  ray.setFromCamera({x:x/innerWidth*2-1,y:1-y/innerHeight*2},camera)
+  const candidates=Object.values(landmarks)
+  if(blocks.group.visible)candidates.push(blocks.group)
+  const hit=ray.intersectObjects(candidates,true)[0]
+  if(!hit||!boundary.inside(hit.point.x,hit.point.z))return
+  const [name,height,desc]=info[hit.object.parent.name]||[]
+  if(name){
+   card.firstElementChild.textContent=name
+   card.children[1].textContent=hit.object.parent.name==='wangfu'?'估算总高约 11.5 米':'建模高度 '+height+' 米'
+   card.lastElementChild.textContent=desc
+  }else{
+   const entry=hit.object.userData.indexes.find(([t,end])=>end>hit.faceIndex)
+   if(!entry)return
+   const [,h,,src,ht,title]=city.buildings[entry[2]]
+   card.firstElementChild.textContent=title||'普通建筑'
+   card.children[1].textContent='建模高度约 '+(ht==='reported'?h:h.toFixed(1))+' 米'
+   card.lastElementChild.textContent=sources[src]+' 轮廓 · '+heights[ht]
+  }
+  card.hidden=false
+  card.style.left=Math.max(10,Math.min(x+12,innerWidth-card.offsetWidth-12))+'px'
+  card.style.top=Math.max(10,Math.min(y-card.offsetHeight-16,innerHeight-card.offsetHeight-10))+'px'
+ }
+}

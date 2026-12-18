@@ -1,0 +1,15 @@
+import {build} from 'esbuild'
+import * as fs from 'node:fs'
+import {gzipSync} from 'node:zlib'
+const read=(f)=>fs.readFileSync(f,'utf8')
+const base=f=>fs.readFileSync(f).toString('base64')
+const js=await build({entryPoints:['src/main.js'],bundle:true,format:'iife',write:false,target:'es2022',minify:true,legalComments:'inline'})
+const files={sky:base('data/sky.hdr'),hill:base('data/horizon.bin'),rgb:base('data/imagery-rgb.png'),scene:gzipSync(fs.readFileSync('data/scene.json'),{level:9}).toString('base64')}
+files.outline=JSON.parse(read('data/old-town.geojson'))
+files.licenses=['three','lucide'].map(id=>id+'\n'+read('node_modules/'+id+'/LICENSE')).join('\n')
+files.photos=JSON.parse(read('data/photos/credits.json'))
+for(const [id,item] of Object.entries(files.photos))item.source=base('data/photos/'+id+'.jpg')
+const doc=read('src/index.html').replace('/*style*/',()=>read('src/style.css')).replace('/*files*/',()=>JSON.stringify(files)).replace('/*code*/',()=>js.outputFiles[0].text.replaceAll('</script','<\\/script')).replace(/@thumb(\d)/g,(_,id)=>fs.existsSync('data/thumb'+id+'.jpg')?'data:image/jpeg;base64,'+base('data/thumb'+id+'.jpg'):'')
+fs.mkdirSync('dist',{recursive:true})
+fs.writeFileSync('dist/index.html',doc)
+console.log('Standalone offline viewer: '+(doc.length/1048576).toFixed(2)+' MiB')

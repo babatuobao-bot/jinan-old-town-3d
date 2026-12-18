@@ -1,0 +1,25 @@
+{
+  "views": [
+    "超然楼",
+    "大明湖",
+    "历下亭",
+    "百花洲",
+    "解放阁",
+    "古城全景",
+    "大成殿",
+    "王府池子"
+  ],
+  "errors": [],
+  "network": [],
+  "chrome": "159.0.8154.110",
+  "source_layer": true,
+  "measurement": {
+    "display_m": 225.6,
+    "perspective_check_m": 225.5721
+  },
+  "outline_download": true,
+  "fullscreen": false,
+  "focus_mode": true,
+  "frames_in_1s": 60,
+  "touch": true
+}

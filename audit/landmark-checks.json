@@ -1,0 +1,27 @@
+{
+  "chaoran": {
+    "height": 51.70000076293945,
+    "triangles": 51830,
+    "degenerate": 0
+  },
+  "lixia": {
+    "height": 9,
+    "triangles": 14854,
+    "degenerate": 0
+  },
+  "jiefang": {
+    "height": 30,
+    "triangles": 26130,
+    "degenerate": 0
+  },
+  "dacheng": {
+    "height": 13.859999656677246,
+    "triangles": 14632,
+    "degenerate": 0
+  },
+  "wangfu": {
+    "height": 11.539999961853027,
+    "triangles": 7700,
+    "degenerate": 0
+  }
+}

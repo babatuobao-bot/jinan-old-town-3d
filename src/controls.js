@@ -1,0 +1,252 @@
+import * as T from 'three'
+import {photoAngle} from "./comparison.js"
+import {views,navigation,makeBoundary} from './navigation.js'
+import {initUI,inspector} from './interface.js'
+const RAD=Math.PI/180
+const $=id=>document.getElementById(id)
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
+const center=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2})
+const clamp=T.MathUtils.clamp
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+export function controls(ctx){
+ const {renderer,scene,camera,air,lake,landmarks,blocks,trees}=ctx
+ const target=new T.Vector3(),canvas=renderer.domElement
+ const url=new URLSearchParams(location.search)
+ const bare=url.has('clean')
+ document.body.classList.toggle('clean',bare)
+ $('licenses').textContent=ctx.files.licenses
+ ctx.boundary=makeBoundary(ctx.city.navigationRing)
+ const {inside,restrict}=ctx.boundary
+ const inspect=inspector(ctx,new T.Raycaster())
+ const pointer=new Map(),marks=[]
+ const nav=navigation(ctx,go)
+ let current=clamp(parseInt(url.get('s'))||0,0,views.length-1),p=preset(current)
+ let animation,playing=false,nextStop=0,dirty=true,measuring=false,frame=0,down,activeTime=0
+ function preset(i){
+  const a=views[i].slice(1,7)
+  if(innerWidth/innerHeight<.95){
+   if(i===0)return [631,-531,14,216,13,71]
+   if(i===5)return [50,175,0,Math.min(5550,2590*innerHeight/innerWidth),82,0]
+   if(i===6)return [-155,-58,5.4,Math.max(74,64*innerHeight/innerWidth),19,14]
+   if(i===7)return [-101,300,4,Math.max(31,33*innerHeight/innerWidth),19,53]
+   a[3]*=1.38
+  }
+  return a
+ }
+ const ui=initUI(ctx,{go,reference:id=>photoAngle(ctx,id,light,activeTime),light,layers,play,stop,buttons:{
+  home:()=>go(0),reset:()=>go(current<0?5:current),
+  north:()=>move([...p.slice(0,5),0]),
+  topdown:()=>move([p[0],p[1],p[2],p[3],p[4]>80?30:89.97,p[5]]),
+  minus:()=>zoom(1.38),plus:()=>zoom(1/1.38),measure:()=>measure(!measuring),toast:()=>measure(false)
+ }})
+ function light(mode){
+
+  activeTime=mode
+  air.light(mode)
+  lake.uniforms.base.value.set(['#357f7d','#667975','#153548'][mode])
+  for(const m of blocks.materials)m.emissiveIntensity=[0,.12,.72][mode]
+  for(const g of Object.values(landmarks))g.traverse(o=>{if(o.isMesh)o.material.emissiveIntensity=[0,.18,1][mode]})
+  dirty=true
+ }
+ $('sourceKey').onclick=()=>{ $('sourceLayer').checked=false;layers() }
+ function layers(event){
+  $('details').hidden=true
+  trees.visible=$('green').checked
+  if(event?.target===$('sourceLayer')&&$('sourceLayer').checked)$('building').checked=true
+  blocks.group.visible=$('building').checked
+  if(!blocks.group.visible)$('sourceLayer').checked=false
+  $('sourceKey').hidden=!$('sourceLayer').checked
+  blocks.sources($('sourceLayer').checked)
+  renderer.shadowMap.needsUpdate=true
+  dirty=true
+ }
+ function select(i){current=i;ui.select(i,views[i])}
+ function stop(){
+  animation=null
+  $('details').hidden=true
+  if(playing){playing=false;ui.playing(false)}
+ }
+ const tour=[...document.querySelectorAll('#rail button')].map(b=>Number(b.dataset.scene))
+ const nextView=()=>tour[(tour.indexOf(current)+1)%tour.length]
+ function play(){
+  if(playing){stop();return}
+  measure(false)
+  playing=true;ui.playing(true)
+  go(nextView(),null,true)
+ }
+ function move(to,duration=500,auto=false){
+  if(!auto)stop()
+  const start=performance.now()
+  to=restrict(to)
+  to[5]=p[5]+T.MathUtils.euclideanModulo(to[5]-p[5]+180,360)-180
+  const length=Math.hypot(to[0]-p[0],to[1]-p[1])
+  const ms=reduce.matches?0:duration
+  animation={from:p.slice(),to,start,ms,lift:Math.min(670,length*.52)}
+  nextStop=start+ms+5400
+ }
+ function go(i,other,auto=false){
+  if(measuring)measure(false)
+  select(i)
+  move(i<0?other:preset(i),auto?2600:1400,auto)
+  ui.close()
+ }
+ function zoom(multiple,instant=false){
+  const next=p.slice()
+  next[3]*=multiple
+  if(current===0&&multiple<1){
+   const k=Math.min(1,(1-multiple)*1.5)
+   next[0]+=(635.4-p[0])*k;next[1]+=(-533.86-p[1])*k
+   next[2]+=(24-p[2])*k
+   next[3]=Math.max(39,next[3])
+  }
+  if(current===4)next[3]=Math.max(49,next[3])
+  if(instant){stop();p=restrict(next);dirty=true}
+  else move(next,300)
+ }
+ function pan(dx,dy){
+  const k=2*Math.tan(camera.fov*RAD/2)*p[3]/innerHeight
+  const a=p[5]*RAD,c=Math.cos(a),s=Math.sin(a)
+  const x=dx*k,z=dy*k/Math.max(.4,Math.sin(p[4]*RAD))
+  p[0]-=x*c+z*s;p[1]-=z*c-x*s
+  if(current>=0&&Math.hypot(p[0]-views[current][1],p[1]-views[current][2])>Math.max(55,preset(current)[3]*.48)){
+   select(-1)
+  }
+  if(current<0)p[2]=0
+  restrict(p);dirty=true
+ }
+ function ground(x,y){
+  const v=new T.Vector3(2*x/innerWidth-1,1-2*y/innerHeight,.5).unproject(camera).sub(camera.position).normalize()
+  if(v.y>-.001)return null
+  const hit=camera.position.clone().addScaledVector(v,-camera.position.y/v.y)
+  return inside(hit.x,hit.z)?hit:null
+ }
+ function measure(on){
+  stop();marks.length=0;measuring=on
+  $('measure').setAttribute('aria-pressed',String(on))
+  $('line').toggleAttribute('hidden',true);$('toast').hidden=!on
+  canvas.classList.toggle('measuring',on)
+  $('toast').textContent='点选地面起点　×'
+  $('pins').hidden=on
+ }
+ function measureMark(e){
+  const at=ground(e.clientX,e.clientY)
+  if(!at){$('toast').textContent='请在古城范围内选择地面　×';return}
+  if(marks.length===2)marks.length=0
+  marks.push(at)
+  $('toast').textContent=marks.length===1?'请选择终点　×':'水平距离约 '+marks[0].distanceTo(marks[1]).toFixed(1)+' 米　·　再选起点　×'
+  dirty=true
+ }
+ function drawMeasure(){
+  if(!marks.length)return
+  const line=$('line'),circles=line.querySelectorAll('circle')
+  const projected=[marks[0],marks[1]||marks[0]].map(q=>q.clone().project(camera))
+  line.toggleAttribute('hidden',projected.some(q=>q.z>1||q.z<0))
+  projected.forEach((v,i)=>{
+   const x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2
+   circles[i].setAttribute('cx',x);circles[i].setAttribute('cy',y)
+   line.firstElementChild.setAttribute('x'+(i+1),x);line.firstElementChild.setAttribute('y'+(i+1),y)
+  })
+ }
+ canvas.addEventListener('contextmenu',e=>e.preventDefault())
+ canvas.addEventListener('wheel',e=>{
+  e.preventDefault()
+  zoom(Math.exp(clamp(e.deltaY*(e.deltaMode===1?.045:.0013),-.5,.5)),true)
+ },{passive:false})
+ canvas.onpointerdown=e=>{
+  stop();canvas.setPointerCapture(e.pointerId)
+  down={x:e.clientX,y:e.clientY}
+  pointer.set(e.pointerId,down)
+  if(pointer.size>1)down=null
+ }
+ canvas.onpointermove=e=>{
+  const a=pointer.get(e.pointerId)
+  if(!a)return
+  const old=[...pointer.values()],b={x:e.clientX,y:e.clientY}
+  pointer.set(e.pointerId,b)
+  if(down&&dist(down,b)>4)down=null
+  if(pointer.size===2){
+   const now=[...pointer.values()]
+   const c=center(...old),d=center(...now)
+   zoom(Math.max(1,dist(...old))/Math.max(1,dist(...now)),true)
+   pan(d.x-c.x,d.y-c.y)
+  }else if(e.buttons!==1||e.shiftKey)pan(b.x-a.x,b.y-a.y)
+  else{
+   p[5]-=(b.x-a.x)*.28
+   p[4]+=(b.y-a.y)*.21
+   restrict(p);dirty=true
+  }
+ }
+ canvas.onpointerup=e=>{
+  if(down&&e.button===0){
+   if(measuring)measureMark(e)
+   else inspect(e.clientX,e.clientY)
+  }
+  down=null;pointer.delete(e.pointerId)
+ }
+ canvas.onlostpointercapture=canvas.onpointercancel=e=>pointer.delete(e.pointerId)
+ canvas.ondblclick=e=>{
+  if(measuring)return
+  const at=ground(e.clientX,e.clientY)
+  if(at)go(-1,[at.x,at.z,0,Math.max(58,p[3]*.56),Math.max(p[4],28),p[5]])
+ }
+ addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]'))return
+  if(e.key==='Escape'){
+   if(document.body.classList.contains('immersive'))$('leave').click()
+   ui.close();measure(false);return
+  }
+  if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();play()}
+  if(e.key==='+'||e.key==='=')zoom(.8)
+  if(e.key==='-')zoom(1.25)
+  const arrows={ArrowUp:[0,36],ArrowDown:[0,-36],ArrowLeft:[36,0],ArrowRight:[-36]}
+  if(arrows[e.key]){stop();pan(...arrows[e.key]);e.preventDefault()}
+ })
+ function resize(){
+  $('details').hidden=true
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.6,Math.sqrt(4200000/(innerWidth*innerHeight))))
+  renderer.setSize(innerWidth,innerHeight,false)
+  camera.aspect=innerWidth/innerHeight
+  camera.updateProjectionMatrix()
+  dirty=true
+ }
+ addEventListener('resize',resize)
+ function draw(){
+  const [x,z,y,r,pitch,theta]=p
+  const v=pitch*RAD,h=theta*RAD
+  target.set(x,y,z)
+  camera.position.set(Math.sin(h)*Math.cos(v),Math.sin(v),Math.cos(h)*Math.cos(v)).multiplyScalar(r).add(target)
+  camera.near=Math.max(.55,r*.029);camera.updateProjectionMatrix();camera.lookAt(target);camera.updateMatrixWorld()
+  scene.fog.density=.97/Math.max(1180,r*2.15)
+  lake.uniforms.fogDensity.value=scene.fog.density
+  if(air.updateShadows(target,r))renderer.shadowMap.needsUpdate=true
+  lake.reflect(camera)
+  nav(p,current);drawMeasure()
+ }
+ function tick(time){
+  if(playing&&!animation&&time>nextStop)go(nextView(),null,true)
+  if(animation){
+   const {start,ms,lift,from,to}=animation
+   const t=ms===0?1:clamp((time-start)/ms,0,1)
+   const f=t*t*(3-2*t)
+   p=from.map((a,i)=>a+(to[i]-a)*f)
+   const arc=Math.sin(f*Math.PI)
+   p[3]+=arc*lift;p[4]+=arc*Math.min(lift*.055,Math.max(0,74-p[4]))
+   restrict(p)
+   if(t===1)animation=null
+   dirty=true
+  }else if(playing&&!reduce.matches){
+   p[5]+=Math.min(60,time-frame)*.0017;dirty=true
+  }
+  if(dirty||(!reduce.matches&&!bare&&time-frame>62&&!document.querySelector('dialog[open]'))){
+   lake.uniforms.time.value=bare?0:time/1000
+   if(dirty)draw()
+   renderer.render(scene,camera)
+   dirty=false;frame=time
+  }
+  requestAnimationFrame(tick)
+ }
+ resize()
+ select(current)
+ ui.setTime(clamp(parseInt(url.get('m'))||0,0,2))
+ tick(performance.now())
+}

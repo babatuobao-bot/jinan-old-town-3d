@@ -1,0 +1,108 @@
+{
+  "source": "wangfu.jpg",
+  "width_from_sheet_m": 23,
+  "clicks_px": [
+    [
+      103,
+      53
+    ],
+    [
+      728,
+      245
+    ],
+    [
+      92,
+      304
+    ],
+    [
+      728,
+      377
+    ],
+    [
+      90,
+      487
+    ],
+    [
+      728,
+      470
+    ],
+    [
+      728,
+      499
+    ]
+  ],
+  "trials": [
+    {
+      "focal_mm": 19,
+      "radial_k1": -0.1,
+      "eave_m": 8.869,
+      "belt_m": 4.259,
+      "plinth_m": 0.997,
+      "component_rms_px": 0.307
+    },
+    {
+      "focal_mm": 19,
+      "radial_k1": 0,
+      "eave_m": 9.062,
+      "belt_m": 4.369,
+      "plinth_m": 0.994,
+      "component_rms_px": 1.298
+    },
+    {
+      "focal_mm": 19,
+      "radial_k1": 0.1,
+      "eave_m": 9.23,
+      "belt_m": 4.466,
+      "plinth_m": 0.993,
+      "component_rms_px": 2.147
+    },
+    {
+      "focal_mm": 21,
+      "radial_k1": -0.1,
+      "eave_m": 8.299,
+      "belt_m": 3.992,
+      "plinth_m": 0.928,
+      "component_rms_px": 0.55
+    },
+    {
+      "focal_mm": 21,
+      "radial_k1": 0,
+      "eave_m": 8.455,
+      "belt_m": 4.081,
+      "plinth_m": 0.93,
+      "component_rms_px": 1.369
+    },
+    {
+      "focal_mm": 21,
+      "radial_k1": 0.1,
+      "eave_m": 8.594,
+      "belt_m": 4.161,
+      "plinth_m": 0.934,
+      "component_rms_px": 2.059
+    },
+    {
+      "focal_mm": 23,
+      "radial_k1": -0.1,
+      "eave_m": 7.784,
+      "belt_m": 3.748,
+      "plinth_m": 0.869,
+      "component_rms_px": 0.754
+    },
+    {
+      "focal_mm": 23,
+      "radial_k1": 0,
+      "eave_m": 7.91,
+      "belt_m": 3.821,
+      "plinth_m": 0.873,
+      "component_rms_px": 1.418
+    },
+    {
+      "focal_mm": 23,
+      "radial_k1": 0.1,
+      "eave_m": 8.025,
+      "belt_m": 3.888,
+      "plinth_m": 0.878,
+      "component_rms_px": 1.988
+    }
+  ]
+}

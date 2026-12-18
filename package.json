@@ -1,0 +1,17 @@
+{
+  "name": "jinan-old-town",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/build.js && python3 -m http.server 8137 --bind 127.0.0.1 --directory dist",
+    "test": "npm run build && node scripts/validate.js && python3 scripts/verify.py",
+    "thumbnails": "npm run build && python3 scripts/thumbnails.py && npm run build"
+  },
+  "dependencies": {
+    "esbuild": "0.25.11",
+    "lucide": "0.552.0",
+    "three": "0.180.0"
+  }
+}
