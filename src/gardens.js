@@ -46,6 +46,7 @@ function signRect(i){
  if(i<24)return [8+Math.floor(i/5),i%5/5,.2]
  return [12,.8+(i-24)/15,1/15]
 }
+import {couplets} from './furong-temple.js'
 export function gardensAtlas(source,night){
  if(!source)return null
  if(cache[+night])return cache[+night]
@@ -72,6 +73,7 @@ export function gardensAtlas(source,night){
    }else c.fillText(name,0,2,427)
    c.restore()
  })
+ couplets(c,night)
  const t=new source.constructor(el)
  t.colorSpace=source.colorSpace;t.anisotropy=4
  return cache[+night]=t

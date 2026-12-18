@@ -8,6 +8,7 @@ import {Timber,makeLandmark} from './landmarks.js'
 import {landscape} from './landscape.js'
 import {sky,water,featherContext} from './atmosphere.js'
 import {prepareGate} from './streets.js'
+import {streetFinish} from './furong-finish.js'
 import {controls} from './controls.js'
 
 const $=id=>document.getElementById(id)
@@ -47,10 +48,12 @@ async function main(){
  const blocks=architecture(city,scene)
  blocks.materials.push(boulevard.children[0].material)
  featherContext(scene)
+ const finish=streetFinish()
  const landmarks={}
  for(const [id,[x,z,angle]] of Object.entries(city.landmarks)){
    const group=makeLandmark(id)
    group.position.set(x,.02,z);group.rotation.y=angle
+   if(id==='court331'||id==='furong')finish.finish(group.children[0].material,id)
    landmarks[id]=group;scene.add(group)
  }
  blocks.shops=new T.Group()
@@ -62,6 +65,8 @@ async function main(){
   assemble(g,city)
   const ensemble=g.build(name)
   ensemble.position.y=.02
+  if(name==='furongMarkerWalk')finish.finish(ensemble.children[0].material,'rock')
+  if(name==='furongWalk')finish.finish(ensemble.children[0].material,'shops')
   if(name==='kuanhouWalk')ensemble.children[0].material.alphaTest=.38
   // Street detailing follows the building and height-source layers.
   if(name.endsWith('Walk'))blocks.shops.add(ensemble)
@@ -84,7 +89,7 @@ async function main(){
  springs(scene,lake)
  swimming(scene,school,lake)
  delete files.sky;delete files.hill;delete files.scene;delete files.rgb
- const ctx={files,renderer,scene,camera,city,air,base,trees,blocks,landmarks,lake}
+ const ctx={finish,files,renderer,scene,camera,city,air,base,trees,blocks,landmarks,lake}
  controls(ctx)
  $('loading').remove()
 }

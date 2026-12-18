@@ -122,6 +122,7 @@ export function catalogue(data,events){
   else e.target.nextElementSibling?.focus()
  }
  document.addEventListener('keydown',e=>{
+  if(document.body.classList.contains('onFoot'))return
   if((e.key==='/'||(e.key==='k'&&(e.metaKey||e.ctrlKey)))&&!document.querySelector('dialog[open]')){
    e.preventDefault();$('explore').click()
   }

@@ -17,6 +17,10 @@
     }
   },
   "streetGeometry": {
+    "furongMarkerWalk": {
+      "triangles": 11928,
+      "degenerate": 0
+    },
     "waterfrontWalk": {
       "triangles": 165958,
       "degenerate": 0
@@ -30,7 +34,7 @@
       "degenerate": 0
     },
     "furongWalk": {
-      "triangles": 147350,
+      "triangles": 433193,
       "degenerate": 0
     },
     "market": {

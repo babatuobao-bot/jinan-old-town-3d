@@ -80,6 +80,7 @@ function tiledRoof(roof,mesh,tint,eave,h){
 export const shopEave=h=>h-Math.min(h*.25,2.2)
 // These footprints are retained in the public inventory and minimap.
 // The street mesh supplies the actual elevations and open courtyards.
+const customFurong=new Set(['芙蓉街原济南教育图书社','芙蓉街162号近现代建筑'])
 const customKuanhou=new Set(['大戏台','舜帝庙','秋风鱼酒','金家大院','浙闽会馆'])
 export function buildingBatches(city){
  setSeed(2913)
@@ -92,7 +93,8 @@ export function buildingBatches(city){
  const segments=[],custom=[]
  for(let index=0;index<city.buildings.length;index++){
   const [poly,h,t,source]=city.buildings[index],r=poly[0]
-  if(city.buildings[index][6]==='kuanhou'&&customKuanhou.has(city.buildings[index][5])){
+  const district=city.buildings[index][6],name=city.buildings[index][5]
+  if((district==='kuanhou'&&customKuanhou.has(name))||(district==='furong'&&customFurong.has(name))){
    custom.push(index);continue
   }
   const annex=source==='sheet',flat=annex&&(h===5.5||h===4.3||h===4.5)

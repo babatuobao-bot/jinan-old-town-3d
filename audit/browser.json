@@ -50,6 +50,6 @@
   "outline_download": true,
   "fullscreen": false,
   "focus_mode": true,
-  "frames_in_1s": 60,
+  "frames_in_1s": 13,
   "touch": true
 }

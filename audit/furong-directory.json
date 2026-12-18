@@ -1,0 +1,1462 @@
+{
+  "from_m": -10,
+  "to_m": 346,
+  "collision_samples": 14241,
+  "min_clear_span_after_body_allowance_m": 2.19,
+  "rows": 49,
+  "bays": 146,
+  "frontage_m": 645.9,
+  "items": 145,
+  "entries": [
+    {
+      "name": "沪上阿姨",
+      "side": -1,
+      "a": -0.4,
+      "b": 0,
+      "d": -0.2,
+      "evidence": "2024 年 · 南口照片",
+      "url": "https://m.thepaper.cn/newsDetail_forward_27482637",
+      "group": "南口"
+    },
+    {
+      "name": "老济南烤肉",
+      "side": -1,
+      "a": 0,
+      "b": 4,
+      "d": 2,
+      "evidence": "街口照片",
+      "url": "https://commons.wikimedia.org/wiki/File:濟南芙蓉街.jpg",
+      "group": "F01"
+    },
+    {
+      "name": "冰糖葫芦",
+      "side": 1,
+      "a": 0,
+      "b": 4,
+      "d": 2,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F02"
+    },
+    {
+      "name": "铁板鱿鱼",
+      "side": -1,
+      "a": 4,
+      "b": 8,
+      "d": 6,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F01"
+    },
+    {
+      "name": "手工卷饼",
+      "side": 1,
+      "a": 4,
+      "b": 8,
+      "d": 6,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F02"
+    },
+    {
+      "name": "爆肚王",
+      "side": -1,
+      "a": 8,
+      "b": 12,
+      "d": 10,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F01"
+    },
+    {
+      "name": "酸梅汤",
+      "side": 1,
+      "a": 8,
+      "b": 12,
+      "d": 10,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F02"
+    },
+    {
+      "name": "绝味鸭脖",
+      "side": -1,
+      "a": 12,
+      "b": 16,
+      "d": 14,
+      "evidence": "历史图集 · 铺位推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F03"
+    },
+    {
+      "name": "鲜榨果汁",
+      "side": 1,
+      "a": 12,
+      "b": 16,
+      "d": 14,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F04"
+    },
+    {
+      "name": "老济南甜沫",
+      "side": -1,
+      "a": 16,
+      "b": 20,
+      "d": 18,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F03"
+    },
+    {
+      "name": "济南油旋",
+      "side": 1,
+      "a": 16,
+      "b": 20,
+      "d": 18,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F04"
+    },
+    {
+      "name": "桂花糕",
+      "side": -1,
+      "a": 20,
+      "b": 24,
+      "d": 22,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F03"
+    },
+    {
+      "name": "楠楠章鱼小丸子",
+      "side": 1,
+      "a": 20,
+      "b": 24,
+      "d": 22,
+      "evidence": "历史图集 · 铺位推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F04"
+    },
+    {
+      "name": "老济南油璇",
+      "side": -1,
+      "a": 24,
+      "b": 27.45,
+      "d": 25.73,
+      "evidence": "历史图集 · 铺位推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F05"
+    },
+    {
+      "name": "老济南甜沫",
+      "side": 1,
+      "a": 24,
+      "b": 27.8,
+      "d": 25.9,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F06"
+    },
+    {
+      "name": "烤生蚝",
+      "side": -1,
+      "a": 27.45,
+      "b": 30.9,
+      "d": 29.17,
+      "evidence": "历史图集 · 铺位推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F05"
+    },
+    {
+      "name": "干锅辣鸭头",
+      "side": 1,
+      "a": 27.8,
+      "b": 31.6,
+      "d": 29.7,
+      "evidence": "2008 年街景 · 位置推估",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-ref.md",
+      "group": "F06"
+    },
+    {
+      "name": "手工卷饼",
+      "side": -1,
+      "a": 30.9,
+      "b": 34.35,
+      "d": 32.63,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F05"
+    },
+    {
+      "name": "酸梅汤",
+      "side": 1,
+      "a": 31.6,
+      "b": 35.4,
+      "d": 33.5,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F06"
+    },
+    {
+      "name": "冰糖葫芦",
+      "side": -1,
+      "a": 34.35,
+      "b": 37.8,
+      "d": 36.07,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F05"
+    },
+    {
+      "name": "桂花糕",
+      "side": 1,
+      "a": 35.4,
+      "b": 39.2,
+      "d": 37.3,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F06"
+    },
+    {
+      "name": "手工卷饼",
+      "side": -1,
+      "a": 37.8,
+      "b": 41.6,
+      "d": 39.7,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F07"
+    },
+    {
+      "name": "糖炒栗子",
+      "side": 1,
+      "a": 39.2,
+      "b": 43,
+      "d": 41.1,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F06"
+    },
+    {
+      "name": "鲜榨果汁",
+      "side": -1,
+      "a": 41.6,
+      "b": 45.4,
+      "d": 43.5,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F07"
+    },
+    {
+      "name": "桂花糕",
+      "side": 1,
+      "a": 43,
+      "b": 47.5,
+      "d": 45.25,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F08"
+    },
+    {
+      "name": "济南油旋",
+      "side": -1,
+      "a": 45.4,
+      "b": 49.2,
+      "d": 47.3,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F07"
+    },
+    {
+      "name": "手工卷饼",
+      "side": 1,
+      "a": 47.5,
+      "b": 52,
+      "d": 49.75,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F08"
+    },
+    {
+      "name": "酸梅汤",
+      "side": -1,
+      "a": 49.2,
+      "b": 53,
+      "d": 51.1,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F07"
+    },
+    {
+      "name": "老济南甜沫",
+      "side": 1,
+      "a": 52,
+      "b": 56.5,
+      "d": 54.25,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F08"
+    },
+    {
+      "name": "铁板鱿鱼",
+      "side": -1,
+      "a": 53,
+      "b": 57.47,
+      "d": 55.24,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F09"
+    },
+    {
+      "name": "冰糖葫芦",
+      "side": 1,
+      "a": 56.5,
+      "b": 61,
+      "d": 58.75,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F08"
+    },
+    {
+      "name": "糖炒栗子",
+      "side": -1,
+      "a": 57.47,
+      "b": 61.94,
+      "d": 59.71,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F09"
+    },
+    {
+      "name": "糯米糕",
+      "side": 1,
+      "a": 61,
+      "b": 64.67,
+      "d": 62.83,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F11"
+    },
+    {
+      "name": "韩国炒年糕 · 泰式菠萝饭",
+      "side": -1,
+      "a": 61.94,
+      "b": 67.18,
+      "d": 64.56,
+      "evidence": "2015 年实拍 · 位置推估",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-ref.md",
+      "group": "F10"
+    },
+    {
+      "name": "鲜榨果汁",
+      "side": 1,
+      "a": 64.67,
+      "b": 68.33,
+      "d": 66.5,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F11"
+    },
+    {
+      "name": "桂花酥",
+      "side": -1,
+      "a": 67.18,
+      "b": 70.93,
+      "d": 69.05,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F12"
+    },
+    {
+      "name": "虎头猫盖浇小栈",
+      "side": 1,
+      "a": 68.33,
+      "b": 72,
+      "d": 70.16,
+      "evidence": "170 号二楼 · 名录推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "二楼"
+    },
+    {
+      "name": "铁板鱿鱼",
+      "side": 1,
+      "a": 68.33,
+      "b": 72,
+      "d": 70.17,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F11"
+    },
+    {
+      "name": "百家姓",
+      "side": -1,
+      "a": 70.93,
+      "b": 74.67,
+      "d": 72.8,
+      "evidence": "125 号南邻 · 修缮照",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F12"
+    },
+    {
+      "name": "桂花糕",
+      "side": 1,
+      "a": 78,
+      "b": 80.8,
+      "d": 79.4,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F13"
+    },
+    {
+      "name": "教育图书社 · 巧克玩家",
+      "side": -1,
+      "a": 74.67,
+      "b": 87.17,
+      "d": 80.92,
+      "evidence": "125 号 · 2025 年门面",
+      "url": "https://sd.ifeng.com/c/8n5ggNBnPzI",
+      "group": "125 号"
+    },
+    {
+      "name": "蜜雪冰城",
+      "side": 1,
+      "a": 80.8,
+      "b": 83.6,
+      "d": 82.2,
+      "evidence": "地图点位",
+      "url": "https://www.openstreetmap.org/node/9472522329",
+      "group": "F13"
+    },
+    {
+      "name": "望鱿岛烧烤店",
+      "side": 1,
+      "a": 83.6,
+      "b": 86.4,
+      "d": 85,
+      "evidence": "166 号 · 2013 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md#历史名录",
+      "group": "F13"
+    },
+    {
+      "name": "手工卷饼",
+      "side": 1,
+      "a": 86.4,
+      "b": 90.53,
+      "d": 88.47,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F14"
+    },
+    {
+      "name": "糯米糕",
+      "side": -1,
+      "a": 87.17,
+      "b": 91.88,
+      "d": 89.52,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F15"
+    },
+    {
+      "name": "酸梅汤",
+      "side": 1,
+      "a": 90.53,
+      "b": 94.66,
+      "d": 92.6,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F14"
+    },
+    {
+      "name": "鲜榨果汁",
+      "side": -1,
+      "a": 91.88,
+      "b": 96.59,
+      "d": 94.23,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F15"
+    },
+    {
+      "name": "铁板鱿鱼",
+      "side": 1,
+      "a": 94.67,
+      "b": 98.56,
+      "d": 96.61,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F16"
+    },
+    {
+      "name": "手工卷饼",
+      "side": -1,
+      "a": 96.59,
+      "b": 101.29,
+      "d": 98.94,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F15"
+    },
+    {
+      "name": "城隍庙生煎",
+      "side": 1,
+      "a": 98.56,
+      "b": 102.44,
+      "d": 100.5,
+      "evidence": "162 号 · 店招推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F16"
+    },
+    {
+      "name": "桂花糕",
+      "side": -1,
+      "a": 101.29,
+      "b": 106,
+      "d": 103.65,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F15"
+    },
+    {
+      "name": "济南油旋",
+      "side": 1,
+      "a": 102.44,
+      "b": 106.33,
+      "d": 104.39,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F16"
+    },
+    {
+      "name": "新月拉面",
+      "side": 1,
+      "a": 106.34,
+      "b": 109.76,
+      "d": 108.05,
+      "evidence": "160 号 · 2013 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md#历史名录",
+      "group": "F18"
+    },
+    {
+      "name": "吉拿果",
+      "side": -1,
+      "a": 106,
+      "b": 110.33,
+      "d": 108.17,
+      "evidence": "115 号 · 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F17"
+    },
+    {
+      "name": "红焖鸡",
+      "side": 1,
+      "a": 109.76,
+      "b": 113.17,
+      "d": 111.46,
+      "evidence": "158 号 · 2013 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md#历史名录",
+      "group": "F18"
+    },
+    {
+      "name": "湧哥麻辣香锅",
+      "side": -1,
+      "a": 110.33,
+      "b": 114.67,
+      "d": 112.5,
+      "evidence": "113 号 · 店名与门牌 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F17"
+    },
+    {
+      "name": "新渝菜馆",
+      "side": 1,
+      "a": 113.17,
+      "b": 116.59,
+      "d": 114.88,
+      "evidence": "156 号 · 2013 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md#历史名录",
+      "group": "F18"
+    },
+    {
+      "name": "疯狂烤翅",
+      "side": -1,
+      "a": 114.67,
+      "b": 119,
+      "d": 116.83,
+      "evidence": "历史图集 · 铺位推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F17"
+    },
+    {
+      "name": "鱼酷活鱼现烤",
+      "side": 1,
+      "a": 116.59,
+      "b": 120,
+      "d": 118.29,
+      "evidence": "154 号 · 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F18"
+    },
+    {
+      "name": "芙蓉烤翅",
+      "side": -1,
+      "a": 119,
+      "b": 123,
+      "d": 121,
+      "evidence": "历史图集 · 铺位推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F20"
+    },
+    {
+      "name": "爆香锅老北京爆肚",
+      "side": 1,
+      "a": 120,
+      "b": 124,
+      "d": 122,
+      "evidence": "150 号 · 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F19"
+    },
+    {
+      "name": "苓记鸭血粉丝",
+      "side": -1,
+      "a": 123,
+      "b": 127,
+      "d": 125,
+      "evidence": "111 号 · 历史图集 · 铺位推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F20"
+    },
+    {
+      "name": "嘻唰唰火锅店",
+      "side": 1,
+      "a": 124,
+      "b": 128,
+      "d": 126,
+      "evidence": "142 号 · 2013 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md#历史名录",
+      "group": "F19"
+    },
+    {
+      "name": "榴莲酥",
+      "side": -1,
+      "a": 127,
+      "b": 131,
+      "d": 129,
+      "evidence": "历史图集 · 铺位推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F20"
+    },
+    {
+      "name": "花筑·芙蓉精品客栈",
+      "side": 1,
+      "a": 128,
+      "b": 132,
+      "d": 130,
+      "evidence": "140 号 · 客栈门面推定",
+      "url": "https://m.ctrip.com/html5/hotel/hoteldetail/70656932.html",
+      "group": "F19"
+    },
+    {
+      "name": "手工卷饼",
+      "side": -1,
+      "a": 131,
+      "b": 135,
+      "d": 133,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F20"
+    },
+    {
+      "name": "宽巷传奇",
+      "side": 1,
+      "a": 132,
+      "b": 136,
+      "d": 134,
+      "evidence": "136 号 · 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F19"
+    },
+    {
+      "name": "手工卷饼",
+      "side": -1,
+      "a": 135,
+      "b": 139.5,
+      "d": 137.25,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F22"
+    },
+    {
+      "name": "冰糖葫芦",
+      "side": -1,
+      "a": 139.5,
+      "b": 144,
+      "d": 141.75,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F22"
+    },
+    {
+      "name": "吉记南京鸭血粉丝",
+      "side": 1,
+      "a": 141,
+      "b": 145,
+      "d": 143,
+      "evidence": "134 号 · 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F21"
+    },
+    {
+      "name": "榴莲小王子",
+      "side": 1,
+      "a": 145,
+      "b": 149,
+      "d": 147,
+      "evidence": "122 号 · 历史图集 · 铺位推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F21"
+    },
+    {
+      "name": "会仙楼饭庄",
+      "side": -1,
+      "a": 144,
+      "b": 152,
+      "d": 148,
+      "evidence": "103 号 · 店照",
+      "url": "https://gs.ctrip.com/html5/you/foods/fooddetail/128/179902.html",
+      "group": "F23"
+    },
+    {
+      "name": "胖哥炸鲜奶",
+      "side": 1,
+      "a": 149,
+      "b": 153,
+      "d": 151,
+      "evidence": "122 号 · 历史图集 · 铺位推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F21"
+    },
+    {
+      "name": "麻酱爆肚",
+      "side": -1,
+      "a": 152,
+      "b": 156.5,
+      "d": 154.25,
+      "evidence": "历史图集 · 铺位推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F24"
+    },
+    {
+      "name": "铁板鱿鱼",
+      "side": 1,
+      "a": 153,
+      "b": 157,
+      "d": 155,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F21"
+    },
+    {
+      "name": "鸭血粉丝",
+      "side": -1,
+      "a": 156.5,
+      "b": 161,
+      "d": 158.75,
+      "evidence": "历史图集 · 铺位推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F24"
+    },
+    {
+      "name": "格调浓汤面",
+      "side": 1,
+      "a": 157,
+      "b": 161,
+      "d": 159,
+      "evidence": "120 号 · 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F21"
+    },
+    {
+      "name": "大长今",
+      "side": -1,
+      "a": 161,
+      "b": 165.5,
+      "d": 163.25,
+      "evidence": "99 号 · 2013 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md#历史名录",
+      "group": "F24"
+    },
+    {
+      "name": "济南油旋",
+      "side": 1,
+      "a": 165,
+      "b": 169,
+      "d": 167,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F25"
+    },
+    {
+      "name": "苏记臭豆腐",
+      "side": -1,
+      "a": 165.5,
+      "b": 170,
+      "d": 167.75,
+      "evidence": "97 号 · 2013 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md#历史名录",
+      "group": "F24"
+    },
+    {
+      "name": "老济南甜沫",
+      "side": 1,
+      "a": 169,
+      "b": 173,
+      "d": 171,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F25"
+    },
+    {
+      "name": "芙蓉居菜馆",
+      "side": -1,
+      "a": 170,
+      "b": 175,
+      "d": 172.5,
+      "evidence": "95 号 · 2013 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md#历史名录",
+      "group": "F26"
+    },
+    {
+      "name": "手工卷饼",
+      "side": 1,
+      "a": 173,
+      "b": 177,
+      "d": 175,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F25"
+    },
+    {
+      "name": "益香霏美食店",
+      "side": -1,
+      "a": 175,
+      "b": 180,
+      "d": 177.5,
+      "evidence": "93 号 · 2013 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md#历史名录",
+      "group": "F26"
+    },
+    {
+      "name": "酸梅汤",
+      "side": 1,
+      "a": 177,
+      "b": 181,
+      "d": 179,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F25"
+    },
+    {
+      "name": "手工卷饼",
+      "side": -1,
+      "a": 180,
+      "b": 185,
+      "d": 182.5,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F26"
+    },
+    {
+      "name": "民居窗间",
+      "side": 1,
+      "a": 181,
+      "b": 186,
+      "d": 183.5,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F27"
+    },
+    {
+      "name": "永亮饭庄",
+      "side": -1,
+      "a": 185,
+      "b": 190,
+      "d": 187.5,
+      "evidence": "91 号 · 2013 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md#历史名录",
+      "group": "F26"
+    },
+    {
+      "name": "民居窗间",
+      "side": 1,
+      "a": 186,
+      "b": 191,
+      "d": 188.5,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F27"
+    },
+    {
+      "name": "老济南甜沫",
+      "side": -1,
+      "a": 190,
+      "b": 193.17,
+      "d": 191.59,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F28"
+    },
+    {
+      "name": "院门",
+      "side": 1,
+      "a": 191,
+      "b": 196,
+      "d": 193.5,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F27"
+    },
+    {
+      "name": "品味小厨",
+      "side": -1,
+      "a": 193.17,
+      "b": 196.34,
+      "d": 194.76,
+      "evidence": "91-1 号 · 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F28"
+    },
+    {
+      "name": "89 号侧窗",
+      "side": -1,
+      "a": 196.34,
+      "b": 199.88,
+      "d": 198.11,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F29"
+    },
+    {
+      "name": "民居窗间",
+      "side": 1,
+      "a": 196,
+      "b": 201,
+      "d": 198.5,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F27"
+    },
+    {
+      "name": "分子车间",
+      "side": -1,
+      "a": 199.88,
+      "b": 203.43,
+      "d": 201.65,
+      "evidence": "89 号 · 菜单与陈设",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F29"
+    },
+    {
+      "name": "民居窗间",
+      "side": 1,
+      "a": 201,
+      "b": 206,
+      "d": 203.5,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F27"
+    },
+    {
+      "name": "89 号侧窗",
+      "side": -1,
+      "a": 203.43,
+      "b": 206.97,
+      "d": 205.2,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F29"
+    },
+    {
+      "name": "民居窗间",
+      "side": 1,
+      "a": 206,
+      "b": 211,
+      "d": 208.5,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F27"
+    },
+    {
+      "name": "民居窗间",
+      "side": -1,
+      "a": 206.97,
+      "b": 210.99,
+      "d": 208.98,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F30"
+    },
+    {
+      "name": "院门",
+      "side": -1,
+      "a": 210.99,
+      "b": 215,
+      "d": 212.99,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F30"
+    },
+    {
+      "name": "民居窗间",
+      "side": 1,
+      "a": 211,
+      "b": 216.25,
+      "d": 213.63,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F31"
+    },
+    {
+      "name": "吉祥馄饨",
+      "side": -1,
+      "a": 215,
+      "b": 219.5,
+      "d": 217.25,
+      "evidence": "87 号 · 2013 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md#历史名录",
+      "group": "F32"
+    },
+    {
+      "name": "院门",
+      "side": 1,
+      "a": 216.25,
+      "b": 221.5,
+      "d": 218.88,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F31"
+    },
+    {
+      "name": "芙蓉记马蹄烧饼",
+      "side": -1,
+      "a": 219.5,
+      "b": 224,
+      "d": 221.75,
+      "evidence": "81 号 · 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F32"
+    },
+    {
+      "name": "民居窗间",
+      "side": 1,
+      "a": 221.5,
+      "b": 226.75,
+      "d": 224.13,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F31"
+    },
+    {
+      "name": "小格调",
+      "side": -1,
+      "a": 224,
+      "b": 228.5,
+      "d": 226.25,
+      "evidence": "79 号 · 2013 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md#历史名录",
+      "group": "F32"
+    },
+    {
+      "name": "民居窗间",
+      "side": 1,
+      "a": 226.75,
+      "b": 232,
+      "d": 229.38,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F31"
+    },
+    {
+      "name": "玉鱼鲜浓鱼汤粉",
+      "side": -1,
+      "a": 228.5,
+      "b": 233,
+      "d": 230.75,
+      "evidence": "75 号 · 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F32"
+    },
+    {
+      "name": "院门",
+      "side": -1,
+      "a": 233,
+      "b": 238.7,
+      "d": 235.85,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F33"
+    },
+    {
+      "name": "秦食明月",
+      "side": 1,
+      "a": 237.5,
+      "b": 241.35,
+      "d": 239.43,
+      "evidence": "84 号 · 2013 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md#历史名录",
+      "group": "F35"
+    },
+    {
+      "name": "芙蓉泉烤鸡爪",
+      "side": -1,
+      "a": 238.7,
+      "b": 246.9,
+      "d": 242.8,
+      "evidence": "历史图集 · 铺位推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F34"
+    },
+    {
+      "name": "元震东玉器店",
+      "side": 1,
+      "a": 241.35,
+      "b": 245.2,
+      "d": 243.27,
+      "evidence": "82 号 · 2013 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md#历史名录",
+      "group": "F35"
+    },
+    {
+      "name": "玉谦旗袍店",
+      "side": 1,
+      "a": 245.2,
+      "b": 253.2,
+      "d": 249.2,
+      "evidence": "历史店面",
+      "url": "https://www.chinanews.com/cul/2012/01-18/3613910.shtml",
+      "group": "F36"
+    },
+    {
+      "name": "国足臭豆腐",
+      "side": -1,
+      "a": 251.68,
+      "b": 256.4,
+      "d": 254.04,
+      "evidence": "历史图集 · 铺位推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F37"
+    },
+    {
+      "name": "爆肚王",
+      "side": -1,
+      "a": 257.2,
+      "b": 261.7,
+      "d": 259.45,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F38"
+    },
+    {
+      "name": "民居窗间",
+      "side": 1,
+      "a": 257.9,
+      "b": 262.17,
+      "d": 260.03,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F40"
+    },
+    {
+      "name": "胥记面馆",
+      "side": -1,
+      "a": 261.7,
+      "b": 266.2,
+      "d": 263.95,
+      "evidence": "65 号 · 历史图集 · 铺位推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F38"
+    },
+    {
+      "name": "龙神庙通道",
+      "side": 1,
+      "a": 262.17,
+      "b": 266.43,
+      "d": 264.3,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F40"
+    },
+    {
+      "name": "民居窗间",
+      "side": 1,
+      "a": 266.43,
+      "b": 270.7,
+      "d": 268.57,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F40"
+    },
+    {
+      "name": "民居窗间",
+      "side": -1,
+      "a": 266.2,
+      "b": 271.3,
+      "d": 268.75,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F39"
+    },
+    {
+      "name": "民居窗间",
+      "side": 1,
+      "a": 271,
+      "b": 276.67,
+      "d": 273.83,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F41"
+    },
+    {
+      "name": "院门",
+      "side": -1,
+      "a": 271.3,
+      "b": 276.4,
+      "d": 273.85,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F39"
+    },
+    {
+      "name": "无名缘米线",
+      "side": -1,
+      "a": 276.4,
+      "b": 281.92,
+      "d": 279.16,
+      "evidence": "63 号 · 2013 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md#历史名录",
+      "group": "F42"
+    },
+    {
+      "name": "院门",
+      "side": 1,
+      "a": 276.67,
+      "b": 282.33,
+      "d": 279.5,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F41"
+    },
+    {
+      "name": "霍氏秘制香肠",
+      "side": -1,
+      "a": 281.92,
+      "b": 287.45,
+      "d": 284.69,
+      "evidence": "名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F42"
+    },
+    {
+      "name": "民居窗间",
+      "side": 1,
+      "a": 282.33,
+      "b": 288,
+      "d": 285.17,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F41"
+    },
+    {
+      "name": "锅盖面",
+      "side": -1,
+      "a": 287.45,
+      "b": 292.98,
+      "d": 290.21,
+      "evidence": "61 号 · 2013 名录 · 门面推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md#历史名录",
+      "group": "F42"
+    },
+    {
+      "name": "鲜榨果汁",
+      "side": 1,
+      "a": 288,
+      "b": 292.68,
+      "d": 290.34,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F43"
+    },
+    {
+      "name": "老济南甜沫",
+      "side": 1,
+      "a": 292.68,
+      "b": 297.35,
+      "d": 295.01,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F43"
+    },
+    {
+      "name": "酸梅汤",
+      "side": -1,
+      "a": 292.98,
+      "b": 298.5,
+      "d": 295.74,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F42"
+    },
+    {
+      "name": "济南油旋",
+      "side": 1,
+      "a": 297.35,
+      "b": 302.03,
+      "d": 299.69,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F43"
+    },
+    {
+      "name": "民居窗间",
+      "side": -1,
+      "a": 298.5,
+      "b": 303.67,
+      "d": 301.08,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F44"
+    },
+    {
+      "name": "桂花糕",
+      "side": 1,
+      "a": 302.02,
+      "b": 306.7,
+      "d": 304.36,
+      "evidence": "业态示意 · 未核定店名",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-walk.md",
+      "group": "F43"
+    },
+    {
+      "name": "院门",
+      "side": -1,
+      "a": 303.67,
+      "b": 308.83,
+      "d": 306.25,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F44"
+    },
+    {
+      "name": "老济南民间小吃",
+      "side": 1,
+      "a": 306.7,
+      "b": 315,
+      "d": 310.85,
+      "evidence": "关帝庙南侧 · 店照",
+      "url": "https://gs.ctrip.com/html5/you/foods/fooddetail/128/5278610.html",
+      "group": "F45"
+    },
+    {
+      "name": "民居窗间",
+      "side": -1,
+      "a": 308.83,
+      "b": 314,
+      "d": 311.42,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F44"
+    },
+    {
+      "name": "民居窗间",
+      "side": -1,
+      "a": 314,
+      "b": 319.16,
+      "d": 316.58,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F47"
+    },
+    {
+      "name": "民居窗间",
+      "side": 1,
+      "a": 315,
+      "b": 320,
+      "d": 317.5,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F46"
+    },
+    {
+      "name": "民居窗间",
+      "side": -1,
+      "a": 319.16,
+      "b": 324.32,
+      "d": 321.74,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F47"
+    },
+    {
+      "name": "院门",
+      "side": 1,
+      "a": 320,
+      "b": 325,
+      "d": 322.5,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F46"
+    },
+    {
+      "name": "院门",
+      "side": -1,
+      "a": 324.32,
+      "b": 329.48,
+      "d": 326.9,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F47"
+    },
+    {
+      "name": "民居窗间",
+      "side": 1,
+      "a": 325,
+      "b": 330,
+      "d": 327.5,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F46"
+    },
+    {
+      "name": "民居窗间",
+      "side": -1,
+      "a": 329.48,
+      "b": 334.64,
+      "d": 332.06,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F47"
+    },
+    {
+      "name": "民居窗间",
+      "side": -1,
+      "a": 334.64,
+      "b": 339.8,
+      "d": 337.22,
+      "evidence": "街段推定",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-shops.md",
+      "group": "F47"
+    },
+    {
+      "name": "关帝庙山门",
+      "side": 1,
+      "a": 342,
+      "b": 346,
+      "d": 344,
+      "evidence": "38 号 · 历史照片",
+      "url": "https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/furong-ref.md",
+      "group": "庙门"
+    }
+  ]
+}

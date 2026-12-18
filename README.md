@@ -2,27 +2,43 @@
 
 [在线漫游](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/)　·　[下载离线网页](https://github.com/babatuobao-bot/jinan-old-town-3d/releases/latest/download/jinan-old-town-3d.html)　·　[完整项目与校验值](https://github.com/babatuobao-bot/jinan-old-town-3d/releases/latest)　·　[建模与审核记录](审核记录.md)　·　[数据许可](NOTICE.md)
 
-![网页实机画面，世茂连桥、宽厚里、芙蓉街、会仙楼、曲水亭街与百花洲](audit/five-walks.jpg)
+## 徒步芙蓉街
 
-从大明湖穿过明府城的街巷，沿护城河游览泉群，再到泉城路与泉城广场。网页提供 **36 个古城巡游视角、43 个沿街近景、30 个园内近景、20 组离线实景对照、292 组独立模型**。可在 605 条地点记录中搜索泉池、街巷、园林、古迹、桥梁和商业建筑。
+[从南口牌楼出发](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?walk=furong&v=3.3.0)　·　[灯笼下的夜街](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?walk=furong&d=5&m=2&v=3.3.0)　·　[125 号](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?walk=furong&front=41&v=3.3.0)　·　[会仙楼](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?walk=furong&front=72&v=3.3.0)　·　[关帝庙](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?walk=furong&front=145&v=3.3.0)
 
-在线版首次访问需加载约 24.5 MiB，建议开启浏览器硬件加速。下载后用 Chrome 或 Safari 打开 HTML。已下载完整工程时，请打开 [dist/index.html](dist/index.html)。网页内置引擎、模型、贴图与照片，使用系统中文字体，支持离线浏览，无需安装或注册。
+![网页运行画面，南口、内街夜景、菠萝饭摊、原教育图书社、89 号和关帝庙](audit/furong-walk.jpg)
+
+从「分区导览」进入「徒步芙蓉街」，点脚印即可自动走到关帝庙。南口牌楼下记作 0 米，庙门在北面约 345 米，连同两端过渡，全程约 356 米。步行范围限于主街，可在街面上前后左右移动、转身看店。两侧院内、店铺室内及支巷深处未开放步行。
+
+- **手动走。** 用 W A S D 移动，按住 Shift 快走，拖动画面环视，空格切换自动步行，Esc 退出。手机用左侧摇杆，另一只手可同时拖动视角。[手机画面](audit/furong-phone.jpg)
+- **找一家店。** 点底栏地名从 20 处停靠点跳转，或拖动进度条。打开「沿街门面」，输入「113 号」「冰城」或「西侧」定位。上方光照按钮依次切换日间、黄昏和夜景。[沿街门面索引](audit/furong-index.md)也可逐项打开对应机位。
+- **看复原依据。** 「实拍对照」可选 7 组现场照片与模型构图，含全城图集中的南口照片和 6 张街区专用历史照片。可对照[菠萝饭摊](audit/furong-pair-3.jpg)、[芙蓉泉旧泉标](audit/furong-pair-4.jpg)和[山门](audit/furong-pair-5.jpg)。[拍摄年代与出处](audit/furong-ref.md)
+
+145 个条目按门面和开间列出，含侧窗、院门与通道。其中 57 项有照片、地图、门牌或历史名录等线索，54 项仅作业态示意，34 项按街段推定。资料跨越多个年代，部分商户只确认了旧店名和地址，招牌与位置仍为估计。详见[逐段依据](audit/furong-shops.md)和[验收范围](审核记录.md)。
+
+## 古城漫游
+
+从大明湖穿过明府城的街巷，沿护城河游览泉群，再到泉城路与泉城广场。网页提供 **36 个古城巡游视角、43 个沿街近景、30 个园内近景、20 组全城实拍对照、292 组独立模型**。可在 605 条地点记录中搜索泉池、街巷、园林、古迹、桥梁和商业建筑。
+
+在线版首次访问需加载约 26.3 MiB，建议开启浏览器硬件加速。下载后用 Chrome 或 Safari 打开 HTML。已下载完整工程时，请打开 [dist/index.html](dist/index.html)。网页内置引擎、模型、贴图与照片，使用系统中文字体，支持离线浏览，无需安装或注册。
 
 场景采用米制坐标，游览范围约 3.50 平方公里。公开资料只能支撑部分位置和尺寸的核对。楼高、内院、店招、树木与材质包含估算，市区地面简化为平面。这个版本适合游览展示，无法证明全区逐栋一比一实景精度，不能用于工程量算。
 
 ## 五条街区路线
 
+![网页实机画面，世茂连桥、宽厚里、芙蓉街、会仙楼、曲水亭街与百花洲](audit/five-walks.jpg)
+
 打开[分区导览](audit/parks-menu.jpg)即可选线。五条路线共 48 站，含 5 个原有视角。点击「建模依据」查看[当前画面的资料和估算说明](audit/street-evidence.jpg)。外部链接需要联网。可搜索「沪上阿姨」「玉谦旗袍」「阡陌书店」等店名，历史铺面会在说明中标明。
 
 | 入口 | 站数 | 沿街看点 | 资料与估算 |
 | --- | ---: | --- | --- |
-| [泉城路商圈](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?street=quancheng&v=3.2.0) | 11 | 恒隆的弧形幕墙、贵和南北入口、世茂连桥与店招 | [建模记录](audit/quancheng-walk.md) |
-| [宽厚里](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?street=kuanhou&v=3.2.0) | 11 | 东坊、灯市、金家大院、浙闽会馆、舜帝庙和戏台 | [建模记录](audit/kuanhou-walk.md) |
-| [芙蓉街](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?street=furong&v=3.2.0) | 12 | 南口牌楼、教育图书社、会仙楼、芙蓉泉与巷口 | [建模记录](audit/furong-walk.md) |
-| [曲水亭街](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?street=qushui&v=3.2.0) | 7 | 柳岸茶座、花藤壁画、沿河小铺和十五号院门 | [建模记录](audit/waterfront-walk.md) |
-| [百花洲](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?street=baihua&v=3.2.0) | 7 | 茶舫、扎染铺、东岸木屋、书院与茶铺花窗 | [建模记录](audit/waterfront-walk.md) |
+| [泉城路商圈](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?street=quancheng&v=3.3.0) | 11 | 恒隆的弧形幕墙、贵和南北入口、世茂连桥与店招 | [建模记录](audit/quancheng-walk.md) |
+| [宽厚里](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?street=kuanhou&v=3.3.0) | 11 | 东坊、灯市、金家大院、浙闽会馆、舜帝庙和戏台 | [建模记录](audit/kuanhou-walk.md) |
+| [芙蓉街](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?street=furong&v=3.3.0) | 12 | 南口牌楼、教育图书社、会仙楼、芙蓉泉与巷口 | [建模记录](audit/furong-walk.md) |
+| [曲水亭街](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?street=qushui&v=3.3.0) | 7 | 柳岸茶座、花藤壁画、沿河小铺和十五号院门 | [建模记录](audit/waterfront-walk.md) |
+| [百花洲](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?street=baihua&v=3.3.0) | 7 | 茶舫、扎染铺、东岸木屋、书院与茶铺花窗 | [建模记录](audit/waterfront-walk.md) |
 
-想先看夜景，可直接打开[世茂连桥](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?street=quancheng&stop=8&m=2&v=3.2.0)或[黄昏的宽厚所街](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?street=kuanhou&stop=5&m=1&v=3.2.0)。[43 个近景的参考清单](audit/street-sources.json)逐项标明取自实拍、地图或推定的细节。资料拍摄年份不同，不能据此判断商户当前是否营业。
+想先看夜景，可直接打开[世茂连桥](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?street=quancheng&stop=8&m=2&v=3.3.0)或[黄昏的宽厚所街](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?street=kuanhou&stop=5&m=1&v=3.3.0)。[43 个近景的参考清单](audit/street-sources.json)逐项标明取自实拍、地图或推定的细节。资料拍摄年份不同，不能据此判断商户当前是否营业。
 
 ## 四园导览
 
@@ -32,16 +48,16 @@
 
 | 入口 | 站数 | 园内近景 | 资料与估算 |
 | --- | ---: | --- | --- |
-| [趵突泉](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=baotu&v=3.2.0) | 9 | [观澜亭和三股泉](audit/park-baotu.jpg)、来鹤桥、泺源堂、李清照纪念堂、万竹园 | [趵突泉公园](audit/baotu-park.md) |
-| [大明湖](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=lake&v=3.2.0) | 11 | [湖心画舫](audit/park-lake.jpg)、历下亭岛南门、名士轩、码头、超然楼前场 | [大明湖景区](audit/lake-park.md) |
-| [五龙潭](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=wulong&v=3.2.0) | 10 | 五龙壁、[潭西精舍](audit/park-wulong.jpg)、曲桥观鱼、月牙飞瀑、秦琼祠 | [五龙潭公园](audit/wulong-park.md) |
-| [护城河](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=moat&v=3.2.0) | 14 | [黑虎泉和虎泉阁](audit/park-moat.jpg)、九女泉、玛瑙泉、琵琶泉、清音阁、五莲轩 | [环城公园](audit/moat-park.md) |
+| [趵突泉](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=baotu&v=3.3.0) | 9 | [观澜亭和三股泉](audit/park-baotu.jpg)、来鹤桥、泺源堂、李清照纪念堂、万竹园 | [趵突泉公园](audit/baotu-park.md) |
+| [大明湖](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=lake&v=3.3.0) | 11 | [湖心画舫](audit/park-lake.jpg)、历下亭岛南门、名士轩、码头、超然楼前场 | [大明湖景区](audit/lake-park.md) |
+| [五龙潭](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=wulong&v=3.3.0) | 10 | 五龙壁、[潭西精舍](audit/park-wulong.jpg)、曲桥观鱼、月牙飞瀑、秦琼祠 | [五龙潭公园](audit/wulong-park.md) |
+| [护城河](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=moat&v=3.3.0) | 14 | [黑虎泉和虎泉阁](audit/park-moat.jpg)、九女泉、玛瑙泉、琵琶泉、清音阁、五莲轩 | [环城公园](audit/moat-park.md) |
 
 可直接搜索「漱玉堂」「名士轩」等新增镜头，搜索结果标为「园内视角」。回到分区导览后选择「返回古城巡游」即可切换到全城路线。[导览清单](audit/itineraries.json)按播放顺序列出每一站。
 
 ## 全城索引
 
-全城保留 605 条索引。街区近景、同一地点的不同构图、楼下的商铺和街具不另计地点。宽厚里的五处专门重建仍按原建筑轮廓分类。这里按地点的主要建模方式计数，每条只计一次。各处的模型精度不同。
+全城保留 605 条索引。街区近景、同一地点的不同构图、楼下的商铺和街具不另计地点。宽厚里的五处专门重建和芙蓉街的两处专门重建仍按原建筑轮廓分类。这里按地点的主要建模方式计数，每条只计一次。各处的模型精度不同。
 
 | 建模方式 | 条目 | 场景内容 |
 | --- | ---: | --- |
@@ -105,10 +121,16 @@ node scripts/validate.js
 npm run build
 .venv/bin/python scripts/verify.py
 .venv/bin/python scripts/park_review.py
+.venv/bin/python scripts/furong_review.py
+.venv/bin/python scripts/furong_pass.py
+.venv/bin/python scripts/furong_fronts.py
 .venv/bin/python scripts/review.py /tmp/jinan-frames
 .venv/bin/python -m playwright install webkit
 .venv/bin/python scripts/webkit_test.py
+.venv/bin/python scripts/package.py
 ```
+
+- scripts/furong_review.py 检查停靠点、目录取景、直达链接、照片及操控。scripts/furong_pass.py 按网页实际步速走到终点。scripts/furong_fronts.py 重生成沿街索引及门面截图。修改源文件或缩略图后，请先完成最终构建再复测，打包时会核对两份步行报告中的网页摘要。
 
 - scripts/scene.py 读取 scripts/heritage.py 中的历史街区取样范围，调用 scripts/perimeter.py 生成 data/old-town.geojson，并将米制边界写入 data/scene.json 的 navigationRing。以东经 117.0188°、北纬 36.6700° 为原点建立 WGS84 方位等距投影。x 向东，z 向南，y 表示相对于简化地面的高度。1 单位等于 1 米。
 - buildings 每项依次为多边形、主体高度、样式编号、轮廓来源、高度来源、名称及街区样式。高度来源 type 表示按类型推定，district 表示按街区风貌估算，estate 表示按住宅区楼层范围估算，sheet 表示按保护图则鸟瞰图估算，reported 表示报道中的高度，cmab 表示模型估算，osm 表示 OSM 高度或层数属性。每个环用交替的 x 和 z 数值编码，首环为外环，其余为孔洞。样式编号 0 至 3 对应普通低层、传统、普通多层及玻璃立面。树木按 x、z、树冠估计高度存储。landmarks 储存地标的 x、z 和绕 y 轴的旋转弧度。

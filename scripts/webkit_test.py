@@ -31,7 +31,17 @@ with sync_playwright() as pw:
   p.wait_for_timeout(1600)
   assert p.inner_text('#name')==expected,(route,p.inner_text('#name'))
   assert p.locator('#city').evaluate('c=>!c.getContext("webgl2").isContextLost()')
+ p.click('#parks');p.click('#walkBanner')
+ p.locator('#walkUI').wait_for(state='visible')
+ p.click('#walkNext');p.click('#walkShop')
+ p.fill('#walkFind','冰城');p.press('#walkFind','Enter')
+ assert p.inner_text('#walkEntry strong')=='蜜雪冰城'
+ p.click('#walkAlbum')
+ p.wait_for_function("()=>['archiveView','modelView'].every(id=>document.getElementById(id).naturalWidth>500)")
+ p.keyboard.press('Escape')
+ p.click('#walkExit')
+ assert not p.is_visible('#walkUI')
  print('WebKit',b.version,issues)
  assert not issues
- Path('audit/webkit.json').write_text(json.dumps({'engine':b.version,'issues':issues}))
+ Path('audit/webkit.json').write_text(json.dumps({'engine':b.version,'issues':issues,'furongWalk':True}))
  b.close()

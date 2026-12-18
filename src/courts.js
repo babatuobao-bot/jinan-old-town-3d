@@ -1,3 +1,4 @@
+import {shrineGate} from './furong-temple.js'
 import {hall,roof,tablet,base,stair,lamp,arch} from './gardens.js'
 const {PI,sin,cos}=Math,deg=PI/180,sign=[-1,1]
 const gold=0xedaa45, red=0xb53323, blue=0x2c506a, creamy=0xe3ddd0, stone=0xc1b8a7, iron=0x3b3835
@@ -155,12 +156,9 @@ function guandi(g){
  })
  g.local(-3.63,13.64,0,()=>{
   base(g,5.5,4.92,.265)
-  hall(g,5.41,4.75,.265,3.52,1,331,{post:red,rise:1.51,open:true})
+  shrineGate(g)
   stair(g,0,2.46,3.39,.265,2)
   for(const k of sign){
-   g.box(k*1.875,1.77,.13,1.35,3.54,.27,red)
-   g.box(k*1.237,1.745,.34,.12,3.49,.48,0x6b2419)
-   lamp(g,k*1.8,3.19,2.02)
    const width=k>0?9.62:2.56
    g.local(k*(2.86+width/2),-.21,0,()=>hall(g,width,4.63,.08,3.19,k>0?3:1,0,{simple:true,rise:1.45,wall:0x7b7671}))
   }

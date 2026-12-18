@@ -12,7 +12,7 @@ for f in paths:
  if f.suffix=='.md':
   for href in re.findall(r'\]\(([^)]+)\)',f.read_text()):
    if not href.startswith(('https://','http://','#')):
-    target=(f.parent/href).resolve().relative_to(root)
+    target=(f.parent/href.partition('#')[0]).resolve().relative_to(root)
     assert target in paths,(f,href)
 html=Path('dist/index.html').read_text()
 assets=json.loads(re.search('<script[^>]+id="files"[^>]*>(.*?)</script>', html,re.S).group(1))
@@ -20,6 +20,18 @@ assert assets['outline']==json.loads(Path('data/old-town.geojson').read_text())
 assert gzip.decompress(base64.b64decode(assets['scene']))==Path('data/scene.json').read_bytes()
 assert all(base64.b64decode(photo['source'])==Path('data/photos',key+'.jpg').read_bytes() for key,photo in assets['photos'].items())
 assert len(assets['photos'])==len(list(Path('data/photos').glob('*.jpg'))) and len(re.findall('data-scene="',html))==36 and '@thumb' not in html
+references=json.loads(Path('data/furong-ref/credits.json').read_text())
+assert len(assets['furongRefs'])==len(references)==6
+for item,src in zip(assets['furongRefs'],references):
+ assert base64.b64decode(item.pop('source'))==Path('data/furong-ref',src['file']).read_bytes()
+ assert item==src and src['author'] and src['licenseUrl'].startswith('https://creativecommons.org/')
+digest=hashlib.sha256(Path('dist/index.html').read_bytes()).hexdigest()
+for report in ('furong-pass','furong-review'):
+ result=json.loads(Path('audit',report+'.json').read_text())
+ assert result['file_sha256']==digest and not result['errors'],report
+entries=json.loads(Path('audit/furong-directory.json').read_text())['entries']
+assert result['directory_frames']==len(entries) and result['photo_pairs']==len(references)+1
+assert Path('audit/furong-index.md').read_text().count('?walk=furong&front=')==len(entries)
 counts=json.loads(Path('audit/core.json').read_text())
 geometry=json.loads(Path('audit/geometry.json').read_text())
 assert sum(counts['height'].values())==sum(counts['footprint'].values())==counts['total']

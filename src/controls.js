@@ -1,3 +1,5 @@
+import {walking} from './furong-foot.js'
+import {local,south} from './furong-axis.js'
 import {streetLight} from './street-light.js'
 import {routes,parkViews,parkFor,streetView} from './park-routes.js'
 import {indexPlaces} from './catalogue.js'
@@ -30,7 +32,8 @@ export function controls(ctx){
  const named=ctx.places.find(r=>r.name===targetName)
  const detail=parkViews.findIndex(v=>v[0]===targetName)
  const town=[...$('rail').children].map(b=>Number(b.dataset.scene))
- const requested=url.get('street')||url.get('park')
+ const footStart=url.get('walk')==='furong'
+ const requested=footStart?'furong':url.get('street')||url.get('park')
  let route=Object.hasOwn(routes,requested)?requested:''
  const itinerary=()=>routes[route]?.stops||town
  const initialStop=clamp((parseInt(url.get('stop'))||1)-1,0,itinerary().length-1)
@@ -61,10 +64,39 @@ export function controls(ctx){
   topdown:()=>move([p[0],p[1],p[2],p[3],p[4]>80?30:89.97,p[5]]),
   minus:()=>zoom(1.38),plus:()=>zoom(1/1.38),measure:()=>measure(!measuring),toast:()=>measure(false)
  }})
+ let prior,resume
+ const walk=walking(ctx,{
+  reduced:()=>reduce.matches,changed:()=>{dirty=true},
+  light:()=>ui.setTime((activeTime+1)%3),
+  shot:pose=>photoAngle(ctx,pose,light,activeTime),
+  leave:d=>{
+   const nearest=routes.furong.stops.reduce((a,b)=>Math.abs(station(b)-d)<Math.abs(station(a)-d)?b:a)
+   route='furong'
+   select(nearest);p=preset(nearest);resume={nearest,d}
+   for(const id of ['building','green','sourceLayer'])$(id).checked=prior[id]
+   layers();resize();$('enterWalk').focus({preventScroll:true})
+  }
+ })
+ function station(i){
+  if(!views[i])return south
+  const [,x,z]=views[i]
+  return i===18?south:local(x,z)[1]
+ }
+ function stroll(dist,align=false){
+  stop();measure(false);ui.close();pointer.clear();down=null
+  prior=Object.fromEntries(['building','green','sourceLayer'].map(id=>[id,$(id).checked]))
+  $('building').checked=$('green').checked=true
+  $('sourceLayer').checked=false;layers()
+  walk.enter(dist,align);resize()
+ }
+ $('enterWalk').onclick=()=>resume?.nearest===current?stroll(resume.d):stroll(station(current),current!==18)
+ $('walkBanner').onclick=()=>{$('routes').close();stroll(south)}
  function light(mode){
+  $('walkLight').dataset.mode=mode
 
   activeTime=mode
   air.light(mode)
+  ctx.finish.mode(mode)
   lake.uniforms.base.value.set(['#267f79','#627775','#153548'][mode])
   for(const m of blocks.materials)m.emissiveIntensity=[0,.12,.72][mode]
   for(const g of Object.values(landmarks))g.traverse(o=>{if(o.isMesh)o.material.emissiveIntensity=[0,.18,1][mode]})
@@ -85,7 +117,7 @@ export function controls(ctx){
  }
  function select(i){
   if(i>=0&&route&&!itinerary().includes(i))route=''
-  current=i;ui.select(i,views[i],route)
+  resume=null;current=i;ui.select(i,views[i],route)
  }
  function stop(){
   animation=null
@@ -182,9 +214,11 @@ export function controls(ctx){
  canvas.addEventListener('contextmenu',e=>e.preventDefault())
  canvas.addEventListener('wheel',e=>{
   e.preventDefault()
+  if(walk.active)return
   zoom(Math.exp(clamp(e.deltaY*(e.deltaMode===1?.045:.0013),-.5,.5)),true)
  },{passive:false})
  canvas.onpointerdown=e=>{
+  if(walk.active)return
   stop();canvas.setPointerCapture(e.pointerId)
   down={x:e.clientX,y:e.clientY}
   pointer.set(e.pointerId,down)
@@ -217,12 +251,12 @@ export function controls(ctx){
  }
  canvas.onlostpointercapture=canvas.onpointercancel=e=>pointer.delete(e.pointerId)
  canvas.ondblclick=e=>{
-  if(measuring)return
+  if(measuring||walk.active)return
   const at=ground(e.clientX,e.clientY)
   if(at)go(-1,[at.x,at.z,0,Math.max(58,p[3]*.56),Math.max(p[4],28),p[5]])
  }
  addEventListener('keydown',e=>{
-  if(document.querySelector('dialog[open]'))return
+  if(walk.active||document.querySelector('dialog[open]'))return
   if(e.key==='Escape'){
    if(document.body.classList.contains('immersive'))$('leave').click()
    ui.close();measure(false);return
@@ -235,7 +269,8 @@ export function controls(ctx){
  })
  function resize(){
   $('details').hidden=true
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.6,Math.sqrt(4200000/(innerWidth*innerHeight))))
+  const pixels=walk.active?1820000:4200000
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.6,Math.sqrt(pixels/(innerWidth*innerHeight))))
   renderer.setSize(innerWidth,innerHeight,false)
   camera.aspect=innerWidth/innerHeight
   camera.updateProjectionMatrix()
@@ -243,20 +278,22 @@ export function controls(ctx){
  }
  addEventListener('resize',resize)
  function draw(){
-  const [x,z,y,r,pitch,theta]=p
+  const [x,z,y,r,pitch,theta]=walk.active?walk.pose():p
   const v=pitch*RAD,h=theta*RAD
   target.set(x,y,z)
   camera.position.set(Math.sin(h)*Math.cos(v),Math.sin(v),Math.cos(h)*Math.cos(v)).multiplyScalar(r).add(target)
   // Keep short courtyard cameras in front of the eaves on portrait screens.
-  camera.fov=streetView(current)?(camera.aspect<.95?70:52):camera.aspect<.95&&tightCourt(current)?55:42
-  camera.near=Math.max(.12,r*.013);camera.updateProjectionMatrix();camera.lookAt(target);camera.updateMatrixWorld()
+  camera.fov=walk.active?(camera.aspect<.95?82:64):streetView(current)?(camera.aspect<.95?70:52):camera.aspect<.95&&tightCourt(current)?55:42
+  camera.near=walk.active?.075:Math.max(.12,r*.013);camera.updateProjectionMatrix();camera.lookAt(target);camera.updateMatrixWorld()
   scene.fog.density=.97/Math.max(1180,r*2.15)
   lake.uniforms.fogDensity.value=scene.fog.density
   if(air.updateShadows(target,r))renderer.shadowMap.needsUpdate=true
-  lake.reflect(camera)
-  nav(p,current);drawMeasure()
+  // No water crosses the lane. Recompute reflections near the spring only.
+  if(!walk.active||z>329&&z<362)lake.reflect(camera)
+  if(!walk.active){nav(p,current);drawMeasure()}
  }
  function tick(time){
+  walk.tick(time)
   if(playing&&!animation&&time>nextStop)go(nextView(),null,true)
   if(animation){
    const {start,ms,lift,from,to}=animation
@@ -271,10 +308,10 @@ export function controls(ctx){
   }else if(playing&&!reduce.matches&&!streetView(current)){
    p[5]+=Math.min(60,time-frame)*.0017;dirty=true
   }
-  if(dirty||(!reduce.matches&&!bare&&time-frame>62&&!document.querySelector('dialog[open]'))){
+  if(dirty||(!walk.active&&!reduce.matches&&!bare&&time-frame>62&&!document.querySelector('dialog[open]'))){
    lake.uniforms.time.value=bare?0:time/1000
    if(dirty)draw()
-   if(routes[route]?.street||streetView(current))renderStreet(scene,camera)
+   if(walk.active||routes[route]?.street||streetView(current))renderStreet(scene,camera)
    else renderer.render(scene,camera)
    dirty=false;frame=time
   }
@@ -283,5 +320,9 @@ export function controls(ctx){
  resize()
  select(current)
  ui.setTime(clamp(parseInt(url.get('m'))||0,0,2))
+ if(footStart){
+  stroll(url.has('d')&&Number.isFinite(+url.get('d'))?+url.get('d'):station(current),url.has('stop')&&!url.has('d'))
+  if(url.has('front'))walk.frontage(Number(url.get('front')))
+ }
  tick(performance.now())
 }

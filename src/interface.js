@@ -2,9 +2,9 @@ import {streetEvidence} from './street-evidence.js'
 import {parkSelector,parkFor,routes} from './park-routes.js'
 import {catalogue} from './catalogue.js'
 import {sites} from './sites.js'
-import {createIcons, Search, Route, ChevronLeft, ChevronRight, Sun, Sunset, Moon, Image, MapPin, ChevronDown, Layers, Info, Maximize, Minimize, Plus, Minus, Box, LocateFixed, Ruler, Trees, Building2, Droplets, Play, Pause, Mouse, X} from 'lucide'
+import {createIcons, Footprints,ArrowLeft,Store,ChevronUp,CircleHelp,Search, Route, ChevronLeft, ChevronRight, Sun, Sunset, Moon, Image, MapPin, ChevronDown, Layers, Info, Maximize, Minimize, Plus, Minus, Box, LocateFixed, Ruler, Trees, Building2, Droplets, Play, Pause, Mouse, X} from 'lucide'
 const $=id=>document.getElementById(id)
-const icons={Search,Route,ChevronLeft,ChevronRight,Sun,Sunset,Moon,Image,MapPin,ChevronDown,Layers,Info,Maximize,Minimize,Plus,Minus,Box,LocateFixed,Ruler,Trees,Building2,Droplets,Play,Pause,Mouse,X}
+const icons={Footprints,ArrowLeft,Store,ChevronUp,CircleHelp,Search,Route,ChevronLeft,ChevronRight,Sun,Sunset,Moon,Image,MapPin,ChevronDown,Layers,Info,Maximize,Minimize,Plus,Minus,Box,LocateFixed,Ruler,Trees,Building2,Droplets,Play,Pause,Mouse,X}
 function icon(el,name){
  el.innerHTML='<i data-lucide="'+name+'"></i>'
  createIcons({icons,root:el})
@@ -105,6 +105,7 @@ export function initUI({places,city,files,renderer,scene,camera},events){
   player.title=text;player.setAttribute('aria-label',text);player.querySelector('small').textContent=text
  },select(i,view,route){
   showRoute(route,i)
+  $('enterWalk').hidden=i<0||route!=='furong'&&i!==18&&parkFor(i)!=='furong'
   const rows=places.filter(p=>p.id===i)
   const row=i===26?places.find(p=>p.name==='宽厚里'):rows.find(p=>p.name===view?.[0])||rows.find(p=>p.model)||rows[0]
   const park=parkFor(i),walk=routes[park]?.record

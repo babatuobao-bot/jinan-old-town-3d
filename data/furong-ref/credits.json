@@ -1,0 +1,74 @@
+[
+  {
+    "file": "arch.jpg",
+    "title": "南口旧牌楼",
+    "original": "芙蓉街 - Furong Ancient Street - 2011.12 - panoramio.jpg",
+    "author": "rheins",
+    "url": "https://commons.wikimedia.org/wiki/File:%E8%8A%99%E8%93%89%E8%A1%97_-_Furong_Ancient_Street_-_2011.12_-_panoramio.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "date": "2011-12-01",
+    "station": 0,
+    "description": "从泉城路斜望牌楼，画面有铜塑、垂柳和旧店招。模型南口取 2024 年店面，保留此图对照街角变化。"
+  },
+  {
+    "file": "trade.jpg",
+    "title": "灯笼下的老街",
+    "original": "Furongjie 2008 11 11.jpg",
+    "author": "Rolfmueller",
+    "url": "https://commons.wikimedia.org/wiki/File:Furongjie_2008_11_11.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "date": "2008-11-11",
+    "station": 39,
+    "description": "按日照与街道走向推测向北。左侧可辨燕喜堂介绍牌，右侧有干锅辣鸭头竖旗。燕喜堂芙蓉街店于 2009 年摘牌。取景点仅示意。"
+  },
+  {
+    "file": "stall.jpg",
+    "title": "菠萝饭摊",
+    "original": "Jinan Markt Speise-20150519-RM-190215.jpg",
+    "author": "Reinhold Möller (Ermell)",
+    "url": "https://commons.wikimedia.org/wiki/File:Jinan_Markt_Speise-20150519-RM-190215.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "date": "2015-05-19",
+    "station": 64,
+    "description": "正对青砖摊窗，可见蓝底正招、黄底侧招和烤架。拍摄坐标投影约在 79 米处，模型借用附近西侧铺位，朝向和现状未核实。"
+  },
+  {
+    "file": "marker.jpg",
+    "title": "芙蓉泉旧泉标",
+    "original": "Furong Spring 2009-07.JPG",
+    "author": "猫猫的日记本",
+    "url": "https://commons.wikimedia.org/wiki/File:Furong_Spring_2009-07.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "date": "2009-07-04",
+    "station": 249,
+    "description": "69 号院附近的太湖石，题字面右上有一处穿孔。2018 年泉标移至池南侧，旧照仅用于比对石形，机位不详。"
+  },
+  {
+    "file": "temple.jpg",
+    "title": "关帝庙山门",
+    "original": "Temple of Lord Guan in Furong Street 2010-05.JPG",
+    "author": "猫猫的日记本",
+    "url": "https://commons.wikimedia.org/wiki/File:Temple_of_Lord_Guan_in_Furong_Street_2010-05.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "date": "2010-05-13",
+    "station": 345,
+    "description": "从街西向东正对 38 号山门，红柱、成对宫灯和门内香炉可辨。门前告示、盆景和临时陈设为旧景，现状未核实。"
+  },
+  {
+    "file": "north.jpg",
+    "title": "庙北街巷",
+    "original": "Jinan Furong Fußgängerzone-20150519-RM-191555.jpg",
+    "author": "Reinhold Möller (Ermell)",
+    "url": "https://commons.wikimedia.org/wiki/File:Jinan_Furong_Fu%C3%9Fg%C3%A4ngerzone-20150519-RM-191555.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "date": "2015-05-19",
+    "station": 360,
+    "description": "关帝庙以北约 15 米，推测朝茶巷方向。灰瓦、折棚、架空线和条石地面为改造前旧貌。此处只作相邻街段参照。"
+  }
+]

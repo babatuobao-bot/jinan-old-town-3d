@@ -1,10 +1,13 @@
+import {blade,laneWindow,halfPanel,portico} from './furong-details.js'
+import {stoneTexture} from './furong-ground.js'
+import {extraSigns,paintSign,inset,shopType,shopCounter,upperBay,residence,brickHouse,coffee,services,hiddenCourt,chocolate,valance} from './furong-shops.js'
 // Local origin at the south gate of Furong. +X east, -Z north.
 // Stationing follows OSM 40190304. Individual tenancies and setbacks
 // are estimates. See audit/furong-walk.md for the dated street studies.
 const {PI,sin,cos,abs,floor,ceil}=Math
 const C=0xfffbf2,tile=0x65676a,gold=0xd5ad66,oak=0x53352a,iron=0x373536,red=0x93362a
 const hash=i=>{const t=sin(i*329.145)*1457;return t-floor(t)}
-const signs=[
+export const signs=[
  ['老济南烤肉','#a12318','#ffe5a5'],['莊 飯 樓 仙 會','#171e1e','#ebbd68'],
  ['老济南民间小吃','#2f2623','#eab979'],['玉谦旗袍店','#4a2924','#fed485'],
  ['东方摩登茶生活','#eee6d9','#523b31'],['芙 蓉 街','#145a6d','#fbf5e8'],
@@ -19,9 +22,9 @@ const signs=[
  ['传统鲁菜','#181516','#fac860'],['芙 蓉 巷','#2d5f80','#f3f5f6'],
  ['金 菊 巷','#2d5f80','#f3f5f6'],['芙 蓉 泉','#385753','#f6eac1'],
  ['老字号','#8f2518','#ffda74'],['小 吃','#9c291f','#ffe0ac'],
- ['糕 点','#543326','#e7c790'],['茶 饮','#14443c','#e7dcbc']
+ ['糕 点','#543326','#e7c790'],['茶 饮','#14443c','#e7dcbc'],...extraSigns
 ]
-const cells=[8,9,10,11,12,15]
+const cells=[8,9,10,11,12,15,13,5,3]
 export function furongAtlas(source,night){
  const canvas=document.createElement('canvas')
  canvas.width=canvas.height=night?1024:2048
@@ -33,25 +36,11 @@ export function furongAtlas(source,night){
   c.beginPath();c.rect(0,0,512,512);c.clip()
   draw();c.restore()
  }
- signs.forEach(([name,bg,ink],i)=>at(cells[floor(i/5)],()=>{
-  const y=8+(i%5)*99.2
-  c.fillStyle=night?'#31190d':bg;c.fillRect(0,y-5,512,108)
-  c.font=(i===19?'bold 55px Arial':'bold 69px "Kaiti SC","STKaiti",KaiTi,serif')
-  c.textAlign='center';c.textBaseline='middle'
-  if(![4,18,19].includes(i)){
-   c.strokeStyle=night?'#be772a':ink;c.lineWidth=1.4
-   c.strokeRect(20,y+9,472,80);c.strokeRect(24,y+13,464,72)
-  }
-  if(i===20||i===21){
-   c.fillStyle=night?'#ffd88d':ink;c.font='bold 58px STKaiti,KaiTi,serif'
-   Array.from(name).forEach((ch,k)=>c.fillText(ch,67+k*63.1,y+52))
-   return
-  }
-  c.shadowColor='rgba(15,6,4,.64)';c.shadowOffsetY=2;c.shadowBlur=4
-  c.fillStyle=night?'#ffd88d':ink;c.fillText(name,256,y+52,430)
- }))
+ at(7,()=>stoneTexture(c,night))
+ // Reserve the left half of the three shared cells for the original art.
  // Recessed shop interiors with shelving and a reflected upper transom.
  at(3,()=>{
+  c.scale(.5,1)
   const rect=(x,y,w,h,v)=>{c.fillStyle=v;c.fillRect(x,y,w,h)}
   const bg=c.createLinearGradient(0,0,0,512)
   bg.addColorStop(0,night?'#160e08':'#1d1917');bg.addColorStop(.47,night?'#ae5a24':'#654435');bg.addColorStop(1,'#181412')
@@ -89,6 +78,7 @@ export function furongAtlas(source,night){
  // A cut-out circular face mark at the tea counter is drawn here only
  // as a silhouette. No third-party photographs are baked into the atlas.
  at(5,()=>{
+  c.scale(.5,1)
   c.fillStyle=night?'#2e170a':'#eae1d3';c.fillRect(0,0,512,512)
   const circle=(x,y,r,color)=>{c.beginPath();c.arc(x,y,r,0,2*PI);c.fillStyle=color;c.fill()}
   const orange=night?'#e76d25':'#ed5625'
@@ -106,6 +96,7 @@ export function furongAtlas(source,night){
  // A separate low-contrast, stone-coloured cell for the inset relief
  // on the pool wall. Roof and plinths keep the original masonry atlas.
  at(13,()=>{
+  c.scale(.5,1)
   c.fillStyle=night?'#332317':'#938f86';c.fillRect(0,0,512,512)
   c.textAlign='center';c.textBaseline='middle';c.font='bold 128px "Kaiti SC",STKaiti,KaiTi,serif'
   c.strokeStyle=night?'#89622f':'#bbb6aa';c.lineWidth=7;c.strokeRect(22,27,468,455)
@@ -114,12 +105,12 @@ export function furongAtlas(source,night){
    c.fillStyle=night?'#583621':'#504e48';c.fillText('芙蓉泉'[i],255,115+143*i)
   }
  })
+ signs.forEach((_,i)=>at(i>=72?cells[6+floor((i-72)/6)]:cells[floor(i/12)],()=>paintSign(c,signs,i,night)))
  const t=new source.constructor(canvas);t.colorSpace=source.colorSpace;t.anisotropy=6
  return t
 }
 function sign(g,id,x,y,z,w,h){
- const v=(4-id%5)/5
- g.quad([x-w/2,y-h/2,z],[x+w/2,y-h/2,z],[x+w/2,y+h/2,z],[x-w/2,y+h/2,z],0xffffff,cells[floor(id/5)],.006,v+.008,.994,v+.192)
+ inset(g,id,cells,x,y,z,w,h)
 }
 function lamp(g,x,y,z,r=.18){
  const levels=[[-1,.45],[-.81,.75],[-.38,.974],[.38,.974],[.81,.75],[1,.45]]
@@ -183,30 +174,6 @@ function eave(g,w,y,d=.66){
   g.panel(x,y-.011,d+.014,.107,.095,0x77746e)
  }
 }
-function snacks(g,w,k,id){
- const tone=[0x863c25,0xb79c6b,0x44332b,0x796550,0x763930][k%5]
- g.box(0,.514,.27,w-.17,.84,.636,tone)
- g.box(0,.944,.294,w-.09,.071,.685,0xc5beb2)
- g.panel(0,.55,.598,w-.43,.54,0x342823)
- sign(g,id,0,.55,.603,w-.49,.5)
- for(const i of [-1,1]){
-  g.box((w*.5-.117)*i,1.22,.58,.041,.61,.04,0x9d988e)
-  g.box(i*w*.22,1.003,.349,w*.4,.047,.49,0x7b6a51)
-  for(let j=0;j<4;j++){
-   const x=w*(i*.22+(j-1.5)*.082)
-   if([9,12,13].includes(id)){
-    g.pillar(x,.305,1,.22,.055,0xecdfca,.075,7)
-    g.pillar(x,.305,1.215,.023,.081,gold)
-   }else{
-    const u=[10,0,16].includes(id)?.082:.233
-    g.box(x,1.049,.32,u,.073,.348,u>.2?0xe2b875:0x9c4826,0,u*.74,.309)
-    if(u<.2)g.box(x,1.049,.555,.018,.016,.206,0xcba565)
-   }
-  }
- }
- g.box(0,1.53,.46,w-.17,.03,.35,0xc1b8a3)
- g.box(0,2.29,.384,w-.24,.046,.082,0xffebb1)
-}
 function doorway(g,silk){
  // An inset vestibule instead of the food stalls' service hatch. The
  // folded panels stand on the sill, leaving the centre sightline clear.
@@ -243,72 +210,93 @@ function doorway(g,silk){
   }
  }
 }
-// Span lengths are measured along the projected axis. Leave the junctions
-// at Furong Lane, Jinju Lane, Furong Spring and the Guandi gate open.
+// Entries are aligned in reading order as seen from across the street.
+// West rows run south to north; east rows run north to south. At 89 the
+// shallow facade meets an independently modelled courtyard (court17).
 export const runs=[
- // bank, start, end, heights (eaves), finish, selected signs by bay
+ // side, start, end, eave height, finish, sign slots or residential bays
  [-1,0,12,6.45,'red',[0,10,16]], [1,0,12,6.45,'ash',[9,11,8]],
- [-1,12,24,6.2,'ash',[16,17,7]], [1,12,24,5.9,'ochre',[10,6,13]],
- [1,24,43,6.45,'red',[14,7,9,11,12]], [-1,37.8,53,6.7,'ochre',[11,13,6,9]],
- [1,43,61,6.2,'ash',[8,12,11,7]], [-1,53,68,3.72,'ash',[10,14,15,6]],
- [1,61,72,6.46,'ochre',[10,13,15]], [-1,68,86,6.54,'red',[6,7,12,9]],
- [1,78,99,6.34,'white',[9,7,14,10,8]], [-1,86,106,6.15,'white',[15,13,11,7]],
- [-1,106,119,6.72,'ash',[12,14,6]], [1,99,120,4.13,'ash',[8,11,13,12,6]],
- [1,120,136,6.4,'red',[10,7,9,14]], [-1,119,135,6.43,'red',[6,9,15,11]],
- [1,141,161,6.15,'ash',[6,10,12,13,14]], [-1,135,144,6.24,'white',[11,8]],
- [-1,144,152,6.94,'hall',[1]],[-1,152,170,6.3,'red',[14,15,12,7]],
- [1,165,181,6.04,'white',[9,11,12,6]], [-1,170,190,3.85,'ash',[7,13,11,14]],
- [1,181,211,6.5,'house',6],[-1,190,199,5.85,'white',[12,8]],
- [-1,199,215,4.35,'house',3], [1,211,232,4.15,'house',4],
- [-1,215,233,6.15,'ash',[10,12,6,14]],[-1,233,242,3.86,'house',2],
- [1,237.5,245.2,4.32,'white',[9,12]], [1,245.2,253.2,6.2,'silk',[3]],
- [-1,257.2,276.4,4.2,'house',4], [1,257.9,270.7,6.34,'house',3],
- [1,271,288,4.14,'house',3],[-1,276.4,298.5,6.1,'white',[6,12,15,9]],
+ [-1,12,24,6.2,'ash',[56,12,7]], [1,12,24,5.9,'ochre',[47,6,13]],
+ [-1,24,37.8,6.24,'white',[54,55,11,8]], [1,24,43,6.45,'red',[14,7,9,68,12]],
+ [-1,37.8,53,6.7,'ochre',[11,13,6,9]], [1,43,61,6.2,'ash',[8,12,11,7]],
+ [-1,53,61.94,3.72,'ash',[10,14]],[-1,61.94,67.18,3.91,'ash',[30]], [1,61,72,6.46,'ochre',[10,13,15]],
+ [-1,67.18,74.67,3.84,'ash',[57,17]], [1,78,86.4,6.34,'white',[72,32,7]], [1,86.4,94.66,6.18,'ash',[9,11]],
+ [-1,87.17,106,6.15,'white',[15,13,11,7]], [1,94.67,106.33,10.8,'brick',[6,37,10]],
+ [-1,106,119,6.72,'ash',[48,76,33]], [1,106.34,120,4.13,'ash',[51,75,74,73]],
+ [1,120,136,6.4,'red',[50,78,77,70]], [-1,119,135,6.43,'red',[34,35,36,11]],
+ [1,141,161,6.15,'ash',[71,10,42,43,67]], [-1,135,144,6.24,'white',[11,8]],
+ [-1,144,152,6.94,'hall',[1]],[-1,152,170,6.3,'red',[46,45,82,83]],
+ [1,165,181,6.04,'white',[9,11,12,6]], [-1,170,190,3.85,'ash',[79,80,11,81]],
+ [1,181,211,6.5,'house',6],[-1,190,196.34,5.85,'white',[12,49]],
+ [-1,196.34,206.97,4.12,'cafe',[38,38,38]], [-1,206.97,215,4.35,'house',2],
+ [1,211,232,4.15,'house',4],[-1,215,233,6.15,'ash',[84,44,85,53]],
+ [-1,233,238.7,3.86,'house',1],[-1,238.7,246.9,6.19,'white',[39]],
+ [1,237.5,245.2,4.32,'white',[86,87]], [1,245.2,253.2,6.2,'silk',[3]],
+ [-1,251.68,256.4,4.2,'ash',[40]],[-1,257.2,266.2,4.2,'red',[16,41]],
+ [-1,266.2,276.4,4.2,'house',2],[1,257.9,270.7,6.34,'passage',3],
+ [1,271,288,4.14,'house',3],[-1,276.4,298.5,6.1,'white',[88,52,89,9]],
  [1,288,306.7,6.25,'ash',[7,6,12,13]],[-1,298.5,314,4.25,'house',3],
  [1,306.7,315,6.4,'hall',[2]], [1,315,330,4.13,'house',3],
  [-1,314,339.8,4.4,'house',5],[-1,350.7,363,4.15,'house',3],[1,354,361.4,4.13,'house',2]
 ]
 function shop(g,[side,a,b,h,style,labels],seed){
  const w=b-a,n=Array.isArray(labels)?labels.length:labels,span=w/n
- const restaurant=style==='hall',silk=style==='silk',house=style==='house'
+ const restaurant=style==='hall',silk=style==='silk',house=style==='house'||style==='passage'
+ const brick=style==='brick',cafe=style==='cafe'
  const frame=style==='red'||restaurant?red:style==='ochre'?0x714835:oak
- const masonry=style==='white'||house?0xe6e0ce:style==='ochre'?0xc8a886:style==='red'?0xaf6555:0xa8a49e
- const d=seed<=1?7.2:seed===30?1.5:4.25+hash(seed)*1.9
+ const masonry=brick?0xac674a:style==='white'||house?0xe6e0ce:style==='ochre'?0xc8a886:style==='red'?0xaf6555:0xa8a49e
+ const d=seed<=1?7.2:brick?10.35:cafe?.72:style==='passage'?1.81:4.25+hash(seed)*1.9
  const gable=seed<2
- g.local(side*(gable?2.54:3.08+.24*hash(seed)),-(a+b)*.5,-side*PI/2,()=>{
+ const offset=brick?4.605:cafe?4.22:gable?2.54:3.08+.24*hash(seed)
+ g.local(side*offset,-(a+b)*.5,-side*PI/2,()=>{
   g.box(0,h/2,-d/2,w-.021,h,d,masonry,2)
-  const rise=gable?1.23:1.0
-  for(const end of [-1,1]){
-   const x=w*.5*end
-   g.triangle([x,h,-d],[x,h,0],[x,h+rise,-d/2],masonry,2)
-   g.quad([-w/2,h,-d/2+end*(d/2+.12)],[w/2,h,-d/2+end*(d/2+.12)],[w/2,h+rise,-d/2],[-w/2,h+rise,-d/2],tile,1)
+  if(brick)brickHouse(g,w,d,h)
+  else{
+   const rise=gable?1.23:cafe?.38:1.0
+   for(const end of [-1,1]){
+    const x=w*.5*end
+    g.triangle([x,h,-d],[x,h,0],[x,h+rise,-d/2],masonry,2)
+    g.quad([-w/2,h,-d/2+end*(d/2+.12)],[w/2,h,-d/2+end*(d/2+.12)],[w/2,h+rise,-d/2],[-w/2,h+rise,-d/2],tile,1)
+   }
+   g.box(0,h+rise,-d/2,w,.145,.17,tile)
+   eave(g,w,h,.56)
+   if(h>5.2)eave(g,w,3.53)
+   services(g,w,h,seed)
   }
-  g.box(0,h+rise,-d/2,w,.145,.17,tile)
   g.box(0,.211,.13,w,.29,.36,0x89847e,7)
-  eave(g,w,h,.56)
-  if(h>5.2)eave(g,w,3.53)
   for(let j=0;j<n;j++){
    const k=seed*13+j+2,x=(j+.5)*span-w/2
    g.local(x,0,0,()=>{
     const bar=span-.26
-    g.box(-span*.5+.09,h*.5,.089,.18,h,.2,frame)
-    if(h>5.2){
-     const high=h-4.4
-     const uw=bar*.88
-     g.panel(0,4+high*.5,.032,uw,high,0xb8aaa0,k%4===2?4:6)
-     for(const r of [-.5,-.25,0,.25,.5])g.box(r*uw,4+high*.5,.066,.071,high+.12,.11,frame)
-     for(const r of [3.96,h-.375])g.box(0,r,.1,uw+.16,.097,.17,frame)
-     if(k%4===1||seed===0)cooling(g,-bar*.43,4.13)
-     if(k%4===3||restaurant){
-      for(let l=0;l<14;l++)g.box((l/13-.5)*uw,4.31,.298,.038,.68,.04,frame)
-      for(const v of [4,4.47,4.66])g.box(0,v,.301,uw+.1,.068,.08,frame)
+    g.box(-span*.5+.09,brick?1.76:h*.5,.089,.18,brick?3.52:h,.2,frame)
+    if(h>5.2&&!brick){
+     upperBay(g,bar,h,k,style,frame)
+     if(side===1&&a===61&&j===0){
+      g.box(0,4.371,.357,bar,.594,.127,oak)
+      sign(g,69,0,4.371,.428,bar-.063,.55)
      }
+     if(k%4===1||seed===0)cooling(g,-bar*.413,4.252)
+    }
+    if(style==='passage'&&j===1){hiddenCourt(g);return}
+    if(cafe){
+     if(j===1){
+      coffee(g,bar,sign)
+      g.box(0,2.894,.234,bar,.653,.128,0x463428)
+      sign(g,38,0,2.894,.304,bar-.11,.598)
+      canopy(g,bar+.17,3.636,0x5e5340)
+     }else{
+      residence(g,2.66,false,frame,k)
+      pot(g,j===0?1.17:-1.17,.665,.159,1.235)
+      pot(g,j===0?.51:-.51,.478,.151,.746)
+     }
+     return
     }
     if(house){
      const door=j===floor(n/2),u=door?2.05:Math.min(bar-.5,2.7)
      const lo=door?.3:1.14,hi=door?2.76:2.69
      g.box(0,(lo+hi)/2,.06,u+.22,hi-lo+.2,.183,frame)
-     g.panel(0,(lo+hi)/2,.16,u,hi-lo,door?0xb76350:0xefeadd,door?3:6)
+     residence(g,u,door,frame,k)
+     laneWindow(g,u,k,door)
      g.box(0,lo-.059,.184,u+.31,.115,.49,0xbcb19e)
      if(door){
       eave(g,2.96,3.11,.85)
@@ -318,10 +306,37 @@ function shop(g,[side,a,b,h,style,labels],seed){
      return
     }
     const id=labels[j],bw=restaurant?4.16:Math.min(3.6,bar-.08)
-    g.panel(0,1.44,.025,bar,2.37,k%3?C:0xc6d4da,house?6:k%5===1?4:3)
+    const service=shopType(id)!=='stall'
+    const glass=!service&&k%5===1?4:[35,40,41,45,46,47,50,70,71].includes(id)?6:3
+    const interior=[0xc0a384,0xecceb6,0x877869,0x928580,0x998a86,0xa2a6ac][k%6]
+    if(glass===3)halfPanel(g,0,1.44,.025,bar,2.37,interior,glass)
+    else g.panel(0,1.44,.025,bar,2.37,interior,glass)
+    if((k%3===0||glass===6)&&!restaurant&&!silk){
+     for(let i=0;i<4;i++)g.box((i-1.5)*bar*.243,1.33,.088,.041,2.224,.037,k%2?0x351b18:0x514239)
+     g.box(0,2.22,.082,bar,.044,.093,0x693b2c)
+    }
     g.box(0,2.878,.153,bar+.06,.812,.309,restaurant?0x322521:frame)
     const signHeight=restaurant?.896:.71
-    sign(g,id,0,2.9,.371,bw,signHeight)
+    const board=id===39?bar-.252:service?bar-.086:bw
+    g.box(0,2.89,.325,board+.074,signHeight+.044,.067,[32,47,56].includes(id)?0xa52b20:iron)
+    if(id!==39&&id!==40)sign(g,id,0,2.9,.371,board,signHeight)
+    if(id===17){
+     g.box(0,.548,.214,bar-.287,.83,.327,0x613e29)
+     g.box(0,.978,.247,bar-.186,.076,.424,0xba9465)
+     for(let l=0;l<11;l++){
+      const u=bar*(l-5)*.074
+      g.box(u,1.176,.286,bar*.064,.318,.144,l%2?0xf0c88c:0xb99969)
+      for(let r=0;r<3;r++)g.panel(u,1.247-r*.093,.359,.046,.042,0x5a3429)
+     }
+    }
+    if([33,34,35,36].includes(id)){
+     g.pillar(-bar*.47,.379,.135,2.31,.081,0xab3824)
+     g.box(bar*.47,3.949,.473,.177,.813,.196,0xb6b4a0)
+    }
+    if(shopType(id)==='entry'){
+     portico(g,bar,id,lamp,pot)
+     return
+    }
     if(restaurant||silk){
      for(const s of [-1,1]){
       const xx=s*2.35
@@ -330,10 +345,10 @@ function shop(g,[side,a,b,h,style,labels],seed){
       for(const v of [1.4,3.23])g.pillar(s*v,.23,.118,2.358,.119,restaurant?red:oak)
       if(silk){
        // Two vertical strips, cropped from horizontal letter cells.
-       const row=s>0?20:21,v=(4-row%5)/5
+       const row=s>0?20:21
        for(let i=0;i<7;i++){
-        const cx=s*1.41,y=2.426-i*.298
-        g.quad([cx-.143,y-.146,.42],[cx+.143,y-.146,.42],[cx+.143,y+.146,.42],[cx-.143,y+.146,.42],C,12,.057+i*.127,v+.016,.057+(i+1)*.127,v+.186)
+        const cx=s*1.552,y=2.305-i*.279
+        inset(g,row,cells,cx,y,.42,.26,.278,.027+i*.139,.163+i*.139)
        }
       }else{
        for(let i=0;i<2;i++)g.box(xx,1.211+.59*i,.234,1.12,.45,.053,i===0?0xead690:0xffe0aa)
@@ -344,20 +359,23 @@ function shop(g,[side,a,b,h,style,labels],seed){
      doorway(g,silk)
      g.box(0,.148,.42,3.38,.185,.9,0xbab1a5,7)
      g.box(0,.261,.303,3.17,.103,.653,0xd5c8ac,7)
-     if(id===1)sign(g,22,2.6,1.86,.269,1.27,.32)
+     if(id===1)sign(g,22,2.352,1.86,.302,1.27,.32)
     }else{
-     if(k%5!==1)snacks(g,bar,k,id)
+     valance(g,id,bar,k,sign)
+     if(id!==17&&(k%5!==1||service))shopCounter(g,id,bar,k,sign)
      else{
       for(const s of [-1,1])g.box(.46*s,1.39,.087,.07,2.25,.115,0x6a5140)
       pot(g,bar*.36,.48)
      }
-     if(k%4===1||seed===0)lamp(g,-bar*.43,2.325,.49,.19)
-     if(k%5===4)canopy(g,bar,2.56,k%2?0x97362b:0xc69b66)
-     if(k%3===0){
+     if((k%4===1&&!service)||seed===0)lamp(g,-bar*.43,2.325,.49,.19)
+     if(k%5===4&&id<30)canopy(g,bar,2.56,k%2?0x97362b:0xc69b66)
+     if([68,73,74,84,89].includes(id)||[6,7,10,11,12,14,16].includes(id)&&k%3===1){
+      blade(g,bar*.388,id,signs[id][0],(g,i,x,y,z,w,h,lo,hi)=>inset(g,i,cells,x,y,z,w,h,lo,hi))
+     }else if(k%3===0&&id<30&&id!==17){
       // Projecting signs read correctly from either approach.
       g.box(bar*.405,3.347,.693,.048,.061,1.29,iron)
       g.box(bar*.405,2.961,1.025,.085,.612,.74,oak)
-      for(const s of [-1,1])g.local(bar*.405,1.025,s*PI/2,()=>sign(g,27+(seed+j)%3,0,2.96,.047,.71,.472))
+      for(const s of [-1,1])g.local(bar*.405,1.025,s*PI/2,()=>sign(g,[9,13].includes(id)?29:[6,7,14,15].includes(id)?28:27,0,2.96,.047,.71,.472))
      }
     }
    })
@@ -368,7 +386,7 @@ function shop(g,[side,a,b,h,style,labels],seed){
 // third-storey balcony in the May 2025 restoration photographs.
 function bookshop(g){
  const limestone=0xe8e1d2,stone=0xf4eee5,brown=0x6c3427
- g.local(-3.24,-30.9,PI/2,()=>{
+ g.local(-4.93,-80.92,PI/2,()=>{
   g.box(0,6.035,-5.2,13.8,12.07,10.4,limestone)
   for(const s of [-1,1]){
    for(const x of [1.67,6.58])g.box(x*s,6,.138,.33,11.97,.345,stone)
@@ -392,6 +410,7 @@ function bookshop(g){
     }
    }
   }
+  chocolate(g,sign)
   for(let j=0;j<36;j++)g.box((j-17.5)*.382,11.75,.31,.152,.22,.23,stone)
   for(let i=0;i<8;i++)for(const s of [-1,1])g.box(s*1.17,7.15+i*.104,.125+i*.072,.243,.101,.36+i*.097,stone)
   g.box(0,8.03,.751,2.83,.298,1.59,stone)
@@ -402,14 +421,15 @@ function bookshop(g){
    const s=j?1:-1
    g.quad([-7,12.078,-5+s*5.1],[7,12.078,-5+s*5.1],[7,13.88,-5],[-7,13.88,-5],0x815243,1)
   }
- })
+ },12.5/13.8,8.3/10.4)
 }
 function forecourt(g){
  // The gate's two neighbours have deliberately different silhouettes.
  for(const side of [-1,1]){
   const x=side*6.14,b=side<0
   g.box(x,1.69,.076,7.16,3.38,.22,b?0xece0d1:0xc6ae94)
-  g.panel(x,1.51,.205,6.92,2.52,b?C:0xc6bcb4,b?3:4)
+  if(b)halfPanel(g,x,1.51,.205,6.92,2.52,C,3)
+  else g.panel(x,1.51,.205,6.92,2.52,0xc6bcb4,4)
   if(b)for(let j=-2;j<=2;j++){
    g.box(x+1.33*j,2.26,.326,1.09,.545,.046,0xffdfad)
    for(let k=0;k<5;k++){
@@ -427,7 +447,7 @@ function forecourt(g){
   if(b){
    g.box(x,4.797,.094,7.16,3.52,.414,0xeee6da)
    g.panel(x-1.517,5.365,.312,3.359,1.732,C,4)
-   g.panel(x+2.041,5.4,.328,1.844,1.844,C,5)
+   halfPanel(g,x+2.041,5.4,.328,1.844,1.844,C,5)
    sign(g,19,x-1.23,4.07,.339,4.65,.647)
    sign(g,18,x-1.23,3.56,.341,2.762,.53)
    sign(g,4,x+2.05,3.38,.344,2.492,.463)
@@ -447,7 +467,7 @@ function forecourt(g){
    for(let i=-3;i<=3;i++)g.box(x,6.336+i*.066,.038,.486,.027,.031,0x794536)
   }
   for(let i=0;i<2;i++){
-   const u=side*(i*.98+.61)
+   const u=side*(i*.669+1.426)
    g.pillar(u,-.921,.133,.54,.071,0xa39985)
    g.pillar(u,-.921,.668,.053,.081,0xe0c69c)
   }
@@ -468,25 +488,10 @@ function forecourt(g){
  })
 }
 function stone(g){
- // Slightly staggered courses and dark edge channels run through the
- // junctions, interrupted only for the Guandi gate and the spring court.
- for(let k=0;k<97;k++){
-  const end=k===96?2:3.8,z=-k*3.8
-  const u=k>85?-1.01:0
-  g.quad([u-3.7,.112,z],[u+3.7,.112,z],[u+3.7,.112,z-end],[u-3.7,.112,z-end],k%3===0?0xbbb3aa:0xb3ada7,7)
-  for(const s of [-1,1]){
-   const x=u+2.02*s
-   g.box(x,.108,z-end/2,.158,.024,end,0x6e6762)
-   g.box(x+.157*s,.111,z-end/2,.083,.024,end,0xc7bdae)
-   if(k%3===0){
-    g.box(x,.124,z-.76,.254,.019,.64,0x393738)
-    for(let j=0;j<9;j++)g.box(x,.138,z-.503-.064*j,.255,.014,.019,0x938d86)
-   }
-  }
- }
- for(const [dist,id] of [[74,23],[163,24],[249,25],[1.6,5]]){
+ // The continuous stone courses and drains live in furong-ground.js.
+ for(const [dist,id] of [[74,23],[163,24],[249,25],[3.1,5]]){
   const s=id===25||id===5?-1:1
-  g.local(s*2.34,-dist+.905,0,()=>{
+  g.local(s*2.14,-dist+.905,0,()=>{
    g.pillar(0,0,.114,2.382,.039,0x685c4d)
    g.box(0,2.329,0,1.185,.364,.08,0xbbb5ae)
    sign(g,id,0,2.329,.044,1.162,.335)
@@ -527,7 +532,7 @@ export function furongWalk(g){
    for(let i=0;i<2;i++)g.box(s*(1.74+i*2),2.273,-2.613,1.38,.107,.089,0x664d44)
   }
   g.box(0,1.52,-2.598,1.15,1.389,.119,0x752e21)
-  g.panel(0,1.5,-2.521,.813,1.361,C,13)
+  halfPanel(g,0,1.5,-2.521,.813,1.361,C,13)
   g.box(0,2.418,-2.758,10.39,.146,.59,tile)
   g.box(0,.371,0,.928,.19,5.251,0xafa699,7)
   for(let i=-2;i<=2;i++)g.box(0,.465,i*1.03,.918,.036,1.019,0xc7bfac,2)

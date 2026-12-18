@@ -64,6 +64,7 @@ export function paintSigns(c,night,arch){
   c.fillStyle='#efbe64';c.beginPath();c.arc(0,0,7,0,6.3);c.fill();c.restore()
  }
  c.restore()
+ if(arch&&night)c.drawImage(c.canvas,0,c.canvas.height*.25,c.canvas.width*.25,c.canvas.height*.25,1024,1024,512,512)
  if(arch&&!night&&gatePhoto){
   beam(c,4,349,893,683,650,732,708)
   beam(c,10,340,899,783,757,827,805)

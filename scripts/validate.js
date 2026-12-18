@@ -84,7 +84,7 @@ for(const [k,batch] of [...walls,roof,trim].entries()){
  assert.equal(start*3,xyz.count)
  triangles+=start
 }
-assert.equal(custom.length,5)
+assert.equal(custom.length,7)
 const maxError=Math.max(...city.buildings.map((b,i)=>custom.includes(i)?0:Math.abs(tops[i]-b[1])))
 assert(maxError<.00002)
 assert(bottoms.every((v,i)=>custom.includes(i)?v===Infinity:v===0))
@@ -193,3 +193,41 @@ const routesAudit={routes:Object.fromEntries(Object.entries(routes).map(([k,r])=
  park_stops:Object.values(routes).filter(r=>!r.street).reduce((n,r)=>n+r.stops.length,0),
  fish_triangles:school.index.length/3,school_vertices:school.motion.length/4}
 writeFileSync('audit/itineraries.json',JSON.stringify(routesAudit,null,2)+'\n')
+
+// Check the actual assembled corridor, not just nominal building setbacks.
+import {passage,north,south,local,frame} from '../src/furong-axis.js'
+import {directory} from '../src/furong-directory.js'
+import {runs} from '../src/furong-walk.js'
+const lane=new Timber()
+ensembles.furongWalk(lane,city)
+const laneScene=lane.build('furongWalk')
+laneScene.position.y=.02;laneScene.updateMatrixWorld(true)
+const collision=[laneScene.children[0]]
+for(const [id,[x,z,angle]] of Object.entries(city.landmarks)){
+ const [u,d]=local(x,z)
+ if(Math.abs(u)>=26||d<=-14||d>=366)continue
+ const landmark=makeLandmark(id)
+ landmark.position.set(x,.02,z);landmark.rotation.y=angle;landmark.updateMatrixWorld(true)
+ collision.push(landmark.children[0])
+}
+const bounds=passage(collision)
+let minGap=Infinity,samples=0
+for(let i=south*40;i<=north*40;i++){
+ const d=i/40,[a,b]=bounds(d)
+ assert(a<0&&b>0,'Walking path closed at '+d)
+ assert(Math.abs(local(...frame(.12,d))[1]-d)<1e-9)
+ minGap=Math.min(minGap,b-a)
+ samples++
+}
+const sections=runs.reduce((n,r)=>n+(r[5].length||r[5]),0)
+const frontage=+runs.reduce((n,r)=>n+r[2]-r[1],0).toFixed(2)
+const entries=directory()
+for(const row of entries){
+ assert(row.name&&row.a<=row.d&&row.d<=row.b&&row.d>=south&&row.d<=north)
+ assert(new URL(row.url).protocol==='https:')
+}
+const walkInfo={from_m:south,to_m:north,collision_samples:samples,min_clear_span_after_body_allowance_m:+minGap.toFixed(3),
+ rows:runs.length,bays:sections,frontage_m:frontage,items:entries.length,entries}
+assert.deepEqual([runs.length,sections,frontage,entries.length],[49,146,645.9,145])
+writeFileSync('audit/furong-directory.json',JSON.stringify(walkInfo,null,2)+'\n')
+console.log('Walking path',samples,'samples, minimum passage for camera',minGap)
