@@ -5,6 +5,7 @@ import {indexPlaces} from '../src/catalogue.js'
 import {views} from '../src/navigation.js'
 import {nearby} from '../src/nearby.js'
 import {routes} from '../src/park-routes.js'
+import {sights} from '../src/sights.js'
 import {sounds} from '../src/pinyin.js'
 import {directory} from '../src/furong-directory.js'
 import {local} from '../src/furong-axis.js'
@@ -23,7 +24,7 @@ export function buildGuide(urls,version){
  const rows=places.map(({id,name,type,category,record,otherNames,origin,primary,aliases},i)=>{
   const trip=nearby(places,id)
   if(!byId.has(id)||name===views[id][0])byId.set(id,i)
-  return {id,name,type,category,detail:record.detail,origin,otherNames,
+  return {id,name,type,category,detail:record.detail,story:sights[views[id][0]]||sights[name]||record.story,origin,otherNames,
    keys:[...new Set(primary.concat(aliases))],frame:frames[i],near:trip.stops}
  })
  // Some preset views have their own names but share the camera of a
@@ -33,7 +34,7 @@ export function buildGuide(urls,version){
   if(point?.name===name){point.area=area;continue}
   const frame=point?.frame||extras[id]
   byId.set(id,rows.length)
-  rows.push({id,name,area,frame,type:'巡游视角',category:'导览',keys:sounds(name),otherNames:[]})
+  rows.push({id,name,area,story:sights[name],frame,type:'巡游视角',category:'导览',keys:sounds(name),otherNames:[]})
  }
  for(const row of rows){
   if(!/^[\da-f]{16}\.jpg$/.test(row.frame)||!existsSync('dist/guide/'+row.frame))throw Error('Missing guide frame for '+row.name)

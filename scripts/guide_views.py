@@ -52,6 +52,8 @@ if __name__=='__main__':
    }""",item)
    assert not errors,errors
    frames[item[0]]=save_frame(page)
+  page.close()
+  assert len(frames)==len(spec) and not errors,errors
+  save_manifest('data/guide-views.json',frames)
+  print('Supplemental guide views',len(frames),flush=True)
   browser.close()
- save_manifest('data/guide-views.json',frames)
- print('Supplemental guide views',len(frames))

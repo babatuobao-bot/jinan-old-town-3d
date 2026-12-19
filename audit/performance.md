@@ -1,5 +1,16 @@
 # 首屏与步行性能
 
+## v3.11.0 · 重启与跨标签页恢复
+
+[西城根街44号门楼](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?place=西城根街44号门楼&v=3.11.0) · [直接打开轻量图览](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/guide.html?place=西城根街44号门楼&v=3.11.0)
+
+用 Playwright WebKit 26.4 的 iPhone 15 Pro 配置访问原始门楼链接。首帧后等待约 2.4 秒，累计 WebGL 申请量估算为 90,456,486 字节，和 v3.10.1 持平。桌面 WebKit 无法模拟手机进程的内存上限，旧版在这里也能运行，无法推断截图中进程退出的具体原因。
+
+- [恢复测试](mobile-review.json)包含新建无原会话的浏览器上下文，只保留上次启动时的持久记录。相同路径和查询参数会回到原地点图览，改变参数后能进入三维。独立图览的 HTML 为 277,666 字节，每次另取一张相应的图片。
+- 正常离开或启动计时 30 秒后清理记录。进程被中断时可能没有清理机会，两分钟内再次访问可触发恢复。持久记录只留最近一次启动的路径和查询参数指纹、时间及随机标识，不保存地名原文。新标签页在这段时间内打开同一链接，也可能直接看到图览。两个存储接口均不可写时，默认手机入口优先显示图览，点「进入三维」可手动再试。
+- [首屏记录](online-review.json)为本机 HTTP 服务响应体总量。超然楼入口在两种尺寸下均为 11 次请求、2,943,665 字节，其中只有一张缩略图。模拟手机加载提示在 819 毫秒后消失，最长一次主线程任务约 330 毫秒。用户端还受网络、设备和当时负载影响。
+- [连续切站](mobile-tour.json)在同一 Chrome 标签页强制使用手机渲染路径，检查 621 个地点，定期回收 JS 垃圾后记录缓冲区占用。此项不代表 iOS 的峰值内存或帧率。
+
 ## v3.10.1 · 手机启动与异常恢复
 
 [手机三维](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?quality=mobile&place=西城根街44号门楼&v=3.10.1) · [同地点图览](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/guide.html?place=西城根街44号门楼&v=3.10.1) · [WebKit 测试](mobile-review.json) · [连续切站](mobile-tour.json)

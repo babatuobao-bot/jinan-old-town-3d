@@ -72,7 +72,7 @@ assert tour['file_sha256']==digest and not tour['errors'] and tour['visits']==le
 mobile=json.loads(Path('audit/mobile-review.json').read_text())
 assert mobile['file_sha256']==onlineDigest and mobile['guide_sha256']==hashlib.sha256(guide).hexdigest()
 assert not mobile['errors'] and mobile['startup_requests_bytes']['total']<145000000
-assert all(mobile[key] for key in ('context_loss','no_webgl','no_context','no_decompression','interrupted_boot','reload_and_back','standalone','guide_search_and_return'))
+assert all(mobile[key] for key in ('context_loss','no_webgl','no_context','no_decompression','interrupted_boot','storage_disabled','restarted_browser','unrelated_link','reload_and_back','standalone','guide_search_and_return'))
 print('Mobile recovery and guide verified',len(images),'images')
 online=json.loads(Path('audit/online-review.json').read_text())
 walk=json.loads(Path('audit/walk-culling.json').read_text())
@@ -91,9 +91,16 @@ for layer,spec in zip(assets['materials']['layers'],library['specs']):
 assert online['desktop']['thumbnails']==online['mobile']['thumbnails']==1
 roof=json.loads(Path('audit/roof-heights.json').read_text())
 assert roof['degenerate']==0 and 0<roof['facades']['gables']<=roof['vernacular']
-for report in ('chart-review','nearby-review','explore-review','well-review','street-review','water-review','furong-pass','furong-review'):
+for report in ('baihua-review','find-review','chart-review','nearby-review','explore-review','well-review','street-review','water-review','furong-pass','furong-review'):
  result=json.loads(Path('audit',report+'.json').read_text())
  assert result['file_sha256']==digest and not result['errors'],report
+ if report=='find-review':
+  assert result['widths']==[320,390,1280]
+ if report=='baihua-review':
+  scene=json.loads(Path('data/scene.json').read_text())
+  names={p[0] for p,r in zip(scene['places'],scene['features']) if r.get('eastBank')}
+  assert len(names)==22 and set(result['frames'])=={'full0','mobile0','mobile2'}
+  assert all(len(run)==22 and set(run)==names for run in result['frames'].values())
  if report=='nearby-review':
   assert result['touch'] and result['history'] and result['map'] and result['walk'] and result['autoplay']
   assert len(result['names'])==9 and len(result['campus'])==20

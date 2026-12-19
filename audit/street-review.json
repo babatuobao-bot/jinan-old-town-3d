@@ -1,5 +1,5 @@
 {
-  "file_sha256": "4985c56d9d9400b0a581fde729a7cd502cb430759bae0a0bc3d0666327b690ca",
+  "file_sha256": "99e980ae4743432a993e8039d1b4f4c88d25ccbde6586564d639333523e4d36e",
   "errors": [],
   "frames": {
     "恒隆北广场": {
@@ -238,13 +238,13 @@
       "scene": 104,
       "wet_delta": 5.0705,
       "restore_delta": 0.0,
-      "night_delta": 67.5642
+      "night_delta": 67.564
     },
     "百花洲东岸": {
       "scene": 105,
       "wet_delta": 2.2863,
       "restore_delta": 0.0,
-      "night_delta": 64.0485
+      "night_delta": 64.0486
     },
     "百花书院": {
       "scene": 106,
@@ -257,7 +257,7 @@
       "scene": 107,
       "wet_delta": 5.9504,
       "restore_delta": 0.0,
-      "night_delta": 59.1237
+      "night_delta": 59.1267
     },
     "百花洲南街": {
       "scene": 108,

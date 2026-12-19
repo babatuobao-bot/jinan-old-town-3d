@@ -79,6 +79,7 @@ export function journal(ctx,read,restore){
   clearTimeout(timer);timer=0
   const key=query()
   if(key===last)return
+  window.clearBootHistory?.()
   const url=(file?'#?':'?')+key
   try{
    history[push?'pushState':'replaceState']({returnTo:read().returnTo,trail:read().trail},'',url)

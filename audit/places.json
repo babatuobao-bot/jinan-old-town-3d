@@ -19,14 +19,15 @@
     "街巷建模": 131,
     "轮廓建模": 71
   },
-  "with_photo_references": 246,
+  "with_photo_references": 247,
   "photo_references_by_method": {
     "独立模型": 224,
     "水岸园林": 2,
     "共用场景": 5,
-    "街巷建模": 15
+    "街巷建模": 15,
+    "轮廓建模": 1
   },
-  "unique_photo_links": 181,
+  "unique_photo_links": 182,
   "categories_by_method": {
     "胜迹": {
       "独立模型": 63,

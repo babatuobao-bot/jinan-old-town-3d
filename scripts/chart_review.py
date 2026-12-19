@@ -106,6 +106,8 @@ with sync_playwright() as pw:
    std=ImageStat.Stat(image.crop((w//4,h//4,3*w//4,2*h//3))).stddev
    assert max(std)>19,(name,std)
    press('#basis')
+   if not p.locator('#sourcesPanel').evaluate('el=>el.open'):press('#sourcesPanel summary')
+   assert p.is_visible('#evidenceText')
    assert '征求意见稿' in p.inner_text('#evidenceText') and p.locator('#citations a[href*="nrp.jinan.gov.cn"]').count()==2
    press('#evidence [data-close]');press('#returnTour');assert query(p)==saved
    out['gates'].append([w,name,round(max(std),1)])

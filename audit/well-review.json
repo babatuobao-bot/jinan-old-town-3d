@@ -1,13 +1,13 @@
 {
-  "file_sha256": "4985c56d9d9400b0a581fde729a7cd502cb430759bae0a0bc3d0666327b690ca",
+  "file_sha256": "99e980ae4743432a993e8039d1b4f4c88d25ccbde6586564d639333523e4d36e",
   "stations": {
     "青萝泉": {
       "references": 3,
-      "detail_change": 30.306
+      "detail_change": 30.308
     },
     "让水泉": {
       "references": 3,
-      "detail_change": 54.567
+      "detail_change": 54.566
     },
     "院后泉": {
       "references": 3,
@@ -55,7 +55,7 @@
     },
     "银珠泉": {
       "references": 4,
-      "detail_change": 29.727
+      "detail_change": 29.726
     },
     "昇仙泉": {
       "references": 3,

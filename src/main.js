@@ -79,6 +79,7 @@ async function main(){
   littoral(city,trees,wind)
   await stage('正在建造古城街区')
   const blocks=architecture(city,scene)
+  featherContext(scene)
   blocks.shops=new T.Group()
   scene.add(blocks.shops)
   lamps(city,scene,blocks.materials)

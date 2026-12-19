@@ -1,6 +1,7 @@
+import {shortcuts} from './shortcuts.js'
 import {sounds,soundScore} from './pinyin.js'
 import {streetEvidence} from './street-evidence.js'
-import {parkViews,parkFor,streetView} from './park-routes.js'
+import {routes,parkViews,parkFor,streetView} from './park-routes.js'
 import {sites} from './sites.js'
 import {views} from './navigation.js'
 import {visitorMap} from './visitor-map.js'
@@ -46,7 +47,8 @@ export function indexPlaces(city){
    const angle=model?a[2]*180/Math.PI+14:-17
    id=views.length
    views.push([name,...(record.view||sites[origin.slice(6)]?.view||poses[origin.slice(6)]||[x,z,y,distance,pitch,angle]),category+' · '+type,''])
-   views[id][4]=Math.max(5,views[id][4])
+   views[id][4]=Math.max(record.eastBank?1.6:5,views[id][4])
+   if(record.eastBank)views[id][7]='百花洲 · 东岸院落'
   }
   if(type==='地图定位')views[id][9]=[x,z]
   data.push({x,z,record,origin,name,category,model,id,type,...keywords(name,alt,id<36?views[id][0]:''),img:views[id][8]})
@@ -72,7 +74,14 @@ export function catalogue(data,events,city){
   recent.unshift(id)
   if(recent.length>16)recent.pop()
  }
+ let saved
+ function rememberSearch(){
+  if(field.value.trim()||filterBy.value||photos.checked||category!=='全部'||mode==='all'){
+   saved={query:field.value,work:filterBy.value,verified:photos.checked,category,mode,limit,top:scroll.scrollTop}
+  }
+ }
  const choose=row=>{
+  if(menu.open)rememberSearch()
   menu.close()
   const here=events.position()
   const route=row.route??(here.stops.includes(row.id)?here.route:row.id>=36&&parkFor(row.id))
@@ -91,10 +100,28 @@ export function catalogue(data,events,city){
  })
  const map=visitorMap(city,events.position,choose)
  $('cityMap').onclick=()=>map($('routes'),data,'古城游览图')
- $('resultsMap').onclick=()=>map(menu,shown,'地点分布')
+ $('resultsMap').onclick=()=>{rememberSearch();map(menu,shown,'地点分布')}
  $('stopsMap').onclick=()=>{
   const {route,stops}=events.position()
   map($('stations'),stops.map((id,i)=>({id,name:views[id][0],route,number:i+1,...route?.rows?.[i]})),$('tourName').textContent)
+ }
+ const quick=$('quick'),resume=$('resumeFind')
+ function eastCourts(){
+  field.value='东岸院落'
+  update()
+  scroll.scrollTop=0
+ }
+ $('visitEast').onclick=()=>{
+  $('evidence').close()
+  $('explore').click()
+  eastCourts()
+ }
+ function run(action){
+  if(action.east)return eastCourts()
+  rememberSearch();menu.close()
+  if(action.walk||action.door)events.startWalk(action.door)
+  else if(action.view!=null)events.locate(action.view,'')
+  else events.locate(routes[action.route]?.stops[0]??0,action.route)
  }
  function update(){
   const q=normalize(field.value)
@@ -105,6 +132,7 @@ export function catalogue(data,events,city){
    const key=normalize(name)
    return key===q?200:key.startsWith(q)?85:key.includes(q)?45:0
   }
+  const east=q==='东岸院落'||q==='百花洲东岸院落'
   const narrowed=category!=='全部'||filterBy.value||photos.checked
   const reach=q||narrowed?'all':mode
   $('findTabs').hidden=!!(q||narrowed)
@@ -117,6 +145,7 @@ export function catalogue(data,events,city){
   shown=rows.filter(r=>{
    if(category!=='全部'&&!(category==='地标'?r.model:r.category===category)
      ||filterBy.value&&r.type!==filterBy.value||photos.checked&&!r.record.photos?.length)return false
+   if(east)return !!r.record.eastBank
    const primary=soundScore(r.primary,q),alias=soundScore(r.aliases,q)
    if(!r.match.includes(q)&&!primary&&!alias)return false
    const main=rank(r.name)
@@ -133,7 +162,24 @@ export function catalogue(data,events,city){
   }else if(reach==='recent')shown=recent.map(i=>byId.get(i)).filter(Boolean)
   $('total').textContent=reach==='near'?'距画面中心 · 直线距离':reach==='recent'?'本次漫游':'找到 '+shown.length+' 处'
   $('empty').textContent=reach==='recent'?'浏览过的地点会出现在这里':'没有匹配的地点，换个关键词或重置筛选。'
-  $('empty').hidden=!!shown.length
+  const hits=q&&!east&&!narrowed?shortcuts(q):[]
+  quick.replaceChildren(...hits.map(({title,tag,action,score})=>{
+   const btn=document.createElement('button'),label=document.createElement('strong'),desc=document.createElement('small')
+   btn.type='button';label.textContent=title;desc.textContent=tag
+   btn.append(label,desc)
+   btn.onclick=()=>run(action)
+   if(action.door&&score>=174)btn.dataset.direct='true'
+   if(action.east)btn.dataset.east='true'
+   else if(action.door)btn.dataset.door=action.door
+   else if(action.route!=null)btn.dataset.trip=action.route
+   else if(action.walk)btn.dataset.walk='furong'
+   else btn.dataset.view=action.view
+   return btn
+  }))
+  if(hits.length)$('total').textContent=(shown.length?shown.length+' 个地点 · ':'')+hits.length+' 个直达入口'
+  resume.hidden=!saved||reach!=='near'
+  if(!resume.hidden)resume.textContent='继续查找 · '+(saved.query||saved.work||(saved.verified?'有实拍资料':saved.category+'地点'))
+  $('empty').hidden=!!(shown.length||hits.length)
   $('resultsMap').disabled=!shown.length
   results.replaceChildren()
   scroll.scrollTop=0
@@ -158,6 +204,14 @@ export function catalogue(data,events,city){
   }
   limit=next
   $('loadMore').hidden=limit>=shown.length
+ }
+ resume.onclick=()=>{
+  const s=saved
+  mode=s.mode;field.value=s.query;filterBy.value=s.work;photos.checked=s.verified
+  filters(false);filter(s.category)
+  while(limit<Math.min(shown.length,s.limit))append()
+  scroll.scrollTop=s.top
+  field.focus({preventScroll:true})
  }
  $('loadMore').onclick=()=>{
   const start=limit
@@ -195,14 +249,15 @@ export function catalogue(data,events,city){
  field.onkeydown=e=>{
   if(e.isComposing)return
   if(e.key==='Escape'){e.preventDefault();menu.close();return}
-  if(e.key==='Enter'&&shown[0]){e.preventDefault();choose(shown[0])}
-  if(e.key==='ArrowDown'){e.preventDefault();results.firstChild?.focus()}
+  if(e.key==='Enter'&&shown[0]&&!quick.firstChild?.dataset.direct){e.preventDefault();choose(shown[0])}
+  else if(e.key==='Enter'&&quick.firstChild){e.preventDefault();quick.firstChild.click()}
+  if(e.key==='ArrowDown'){e.preventDefault();(quick.firstChild||results.firstChild)?.focus()}
  }
- results.onkeydown=e=>{
+ quick.onkeydown=results.onkeydown=e=>{
   if(!['ArrowUp','ArrowDown'].includes(e.key))return
   e.preventDefault()
-  if(e.key==='ArrowUp')(e.target.previousElementSibling||field).focus()
-  else e.target.nextElementSibling?.focus()
+  if(e.key==='ArrowUp')(e.target.previousElementSibling||(results.contains(e.target)&&quick.lastChild)||field).focus()
+  else (e.target.nextElementSibling||(quick.contains(e.target)?results.firstChild:null))?.focus()
  }
  document.addEventListener('keydown',e=>{
   if(document.body.classList.contains('onFoot'))return

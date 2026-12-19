@@ -289,6 +289,8 @@ from parkland import gardens
 gardens(city,osm,local,lake,accepted,land,parts,polygons)
 from cameras import frame
 frame(city,accepted,sites)
+from baihua import east_bank
+east_bank(city)
 from ledger import report as write_report
 write_report(city)
 Path('data/scene.json').write_text(json.dumps(city,ensure_ascii=False,separators=(',',':')))

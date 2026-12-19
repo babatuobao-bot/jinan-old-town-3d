@@ -120,8 +120,34 @@ with sync_playwright() as pw:
  picture(p)
  p.close()
  report['guide_search_and_return']=True
+ # Recreate this origin in a new browser context, keeping only the
+ # persistent record. There is no sessionStorage in the new tab.
+ p=phone()
+ p.goto(base+query)
+ city(p)
+ saved=p.context.storage_state()
+ assert any(s['name']=='jinan-3d-boot-last' for origin in saved['origins'] for s in origin['localStorage'])
+ p.close()
+ for suffix,crash in [('',True),('&m=2',False)]:
+  ctx=b.new_context(**pw.devices['iPhone 15 Pro'],storage_state=saved,reduced_motion='reduce')
+  p=ctx.new_page()
+  p.set_default_timeout(65000)
+  p.on('pageerror',lambda e:report['errors'].append(str(e)))
+  try:p.goto(base+query+suffix,wait_until='commit')
+  except Exception:
+   if 'guide.html' not in p.url:raise
+  if crash:
+   p.wait_for_url('**/guide.html?*')
+   picture(p)
+   assert p.evaluate("!localStorage.getItem('jinan-3d-boot-last')")
+   p.tap('#enter3d')
+  city(p)
+  ctx.close()
+ report['restarted_browser']=True
+ report['unrelated_link']=True
  for reason,script in [
   ('interrupted_boot',"if(!location.pathname.endsWith('guide.html'))sessionStorage.setItem('jinan-3d-boot',Date.now())"),
+  ('storage_disabled',"""for(const key of ['localStorage','sessionStorage'])Object.defineProperty(window,key,{get(){throw Error('private')}})"""),
   ('no_decompression','window.DecompressionStream=undefined'),
   ('no_webgl','window.WebGL2RenderingContext=undefined'),
   ('no_context',"""const get=HTMLCanvasElement.prototype.getContext
@@ -133,6 +159,12 @@ with sync_playwright() as pw:
   p.wait_for_url('**/guide.html?*')
   picture(p)
   assert p.is_visible('#notice')
+  if reason=='storage_disabled':
+   p.tap('#enter3d')
+   city(p)
+   assert p.evaluate('!!history.state.jinanBoot')
+   p.reload()
+   city(p)
   p.close()
   report[reason]=True
   print(reason,'ok',flush=True)

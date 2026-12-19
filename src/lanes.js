@@ -190,7 +190,9 @@ export function elevations(city,g=new Timber()){
    }
   })
  }
+ const tailored=new Set((city.eastBank||[]).map(([i,j])=>i+'-'+j))
  for(const [index,j,style] of city.fronts){
+  if(tailored.has(index+'-'+j))continue
   const [poly,height]=city.buildings[index],p=poly[0],k=(j+2)%p.length
   if(g.outside?.(p[j],p[j+1],34)||hasWaterfrontFront(p,j))continue
   const x=(p[j]+p[k])/2,z=(p[j+1]+p[k+1])/2

@@ -98,7 +98,7 @@
    <button id="basis" aria-haspopup="dialog" aria-label="景点详情与建模依据" title="查看景点详情与建模依据" hidden>详情<i data-lucide="chevron-right"></i></button>
    <button id="enterWalk" hidden><i data-lucide="footprints"></i>步行</button>
    <button id="wellLook" class="glass" aria-pressed="false" hidden><i data-lucide="search"></i><span>细看井口</span></button>
-   <button id="photo" class="glass"><i data-lucide="image"></i>实景对照</button>
+   <button id="photo" class="glass" aria-label="实景对照" title="实景对照"><i data-lucide="image"></i>实景对照</button>
   </div>
  </div>
  <div class="destinations glass" role="group" aria-label="巡游控制">
@@ -211,9 +211,17 @@
 </footer>
 <dialog id="evidence" aria-labelledby="spot">
  <div class="dialogTitle"><h2 id="spot"></h2><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>
- <div class="contents"><span id="method"></span><p id="wellStory" hidden></p><p id="evidenceText"></p>
+ <div class="contents">
+ <p id="visitStory" hidden></p><p id="wellStory" hidden></p>
+ <div id="visitActions">
+  <button id="followTrip" hidden><i data-lucide="route"></i><span></span><i data-lucide="chevron-right"></i></button>
+  <button id="visitEast" hidden><i data-lucide="map-pin"></i>东岸院落 · 22 处</button>
+  <button id="seePhoto" hidden><i data-lucide="image"></i>实景对照</button>
+ </div>
+ <details id="sourcesPanel"><summary>建模依据与资料</summary>
+ <span id="method"></span><p id="evidenceText"></p>
  <div id="citations"></div>
- <p class="fine">场景按米建模。实拍参考可能是局部、同院、周边或历史照片。细部和植物含估计。查看外部原始资料需要联网。</p></div>
+ <p class="fine">场景按米建模。实拍参考可能是局部、同院、周边或历史照片。细部和植物含估计。查看外部原始资料需要联网。</p></details></div>
 </dialog>
 <dialog id="routes" class="atlas" aria-labelledby="routeTitle">
  <div class="dialogTitle"><h2 id="routeTitle">古城导览</h2><button id="cityMap" class="openChart"><i data-lucide="map"></i>游览图</button><button id="toSearch" aria-label="搜索地点"><i data-lucide="search"></i></button><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>
@@ -230,7 +238,7 @@
 </dialog>
 <dialog id="guidebook" class="atlas" aria-labelledby="indexTitle">
  <div class="dialogTitle"><h2 id="indexTitle">找地点</h2><button id="resultsMap" class="openChart" aria-label="在地图上查看当前结果"><i data-lucide="map"></i>地图</button><button id="toRoutes" aria-label="导览路线"><i data-lucide="route"></i></button><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>
- <label class="find"><i data-lucide="search"></i><input type="search" id="query" placeholder="输入地点、拼音或首字母" aria-label="搜索地点" autocomplete="off"></label>
+ <label class="find"><i data-lucide="search"></i><input type="search" id="query" placeholder="搜景点、路线、店名或拼音" aria-label="搜索地点" autocomplete="off"></label>
  <div id="findTabs" class="switches" role="group" aria-label="地点列表">
   <button data-list="near" aria-pressed="true">附近</button>
   <button data-list="recent" aria-pressed="false">最近浏览</button>
@@ -242,7 +250,7 @@
   <div class="filters"><select id="work" aria-label="建模方式"><option value="">全部建模方式</option></select>
   <label><input type="checkbox" id="verified"> 有实拍资料</label><button id="clearFilters">重置</button></div>
  </div>
- <div id="placeScroll"><div id="places"></div><button id="loadMore" hidden>显示更多</button><p id="empty" hidden></p></div>
+ <div id="placeScroll"><button id="resumeFind" hidden></button><div id="quick"></div><div id="places"></div><button id="loadMore" hidden>显示更多</button><p id="empty" hidden></p></div>
 </dialog>
 <dialog id="chart" class="atlas" aria-labelledby="chartTitle">
  <div class="dialogTitle"><h2 id="chartTitle"></h2><button id="chartFit">看全图</button><button data-close aria-label="返回列表"><i data-lucide="x"></i></button></div>

@@ -1,3 +1,4 @@
+import {sights} from './sights.js'
 import {streetEvidence} from './street-evidence.js'
 import {parkSelector,parkFor,routes,wellAt} from './park-routes.js'
 import {catalogue} from './catalogue.js'
@@ -123,13 +124,34 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
    $('wellLook').querySelector('span').textContent=yard.key==='yardYongan'?'细看泉池':'细看井口'
   }
   const source=walk&&streetEvidence[view?.[0]]
-  $('basis').hidden=!row&&!park
+  const story=sights[view?.[0]]||row?.record.story
+  $('basis').hidden=!row&&!park&&!story
   $('basis').onclick=()=>{
-   if(!row&&!park)return
+   if(!row&&!park&&!story)return
    events.pause();close()
-   const {record:r,name,category}=row||{record:{kind:'共用场景',detail:walk?'沿街立面按实拍与街道走向重建。部分店招沿用照片拍摄时的样貌，铺位、开间、绿化与陈设含估算。':'见园内建模记录。建筑外观据公开影像和文字资料推定，尺寸、花木和陈设未经现场测绘。'},name:view[0],category:view[7].split(' · ')[0]}
+   const {record:r,name,category}=row||{record:{kind:'共用场景',detail:i===5?'老城全景由建筑轮廓、道路、水系和地形数据组合。建筑高度和植被分布含推定，远山为背景。':walk?'沿街立面按实拍与街道走向重建。部分店招沿用照片拍摄时的样貌，铺位、开间、绿化与陈设含估算。':'见园内建模记录。建筑外观据公开影像和文字资料推定，尺寸、花木和陈设未经现场测绘。'},name:view[0],category:view[7].split(' · ')[0]}
    const links=$('citations')
    $('spot').textContent=source||park==='water'?view[0]:name
+   $('visitStory').hidden=!story||!!yard
+   $('visitStory').textContent=story||''
+   $('sourcesPanel').open=!story&&!yard
+   const related=routes[route]?route:parkFor(i)||
+    (row?.record.eastBank?'baihua':({13:'kuanhou',14:'quancheng',15:'quancheng',16:'quancheng',26:'kuanhou',35:'furong'})[i])
+   const trip=$('followTrip')
+   trip.hidden=!related
+   if(related){
+    const {name,stops}=routes[related]
+    const current=route===related
+    trip.querySelector('span').textContent=(current?'查看':'游览')+name+' · '+stops.length+' 站'
+    trip.onclick=()=>{
+     $('evidence').close()
+     if(current)$('stops').click()
+     else events.locate(stops.includes(i)?i:stops[0],related)
+    }
+   }
+   $('visitEast').hidden=i!==3&&park!=='baihua'&&!row?.record.eastBank
+   $('seePhoto').hidden=!view[8]
+   $('seePhoto').onclick=()=>{$('evidence').close();$('photo').click()}
    $('wellStory').hidden=!yard
    $('wellStory').textContent=yard?.story||''
    $('method').textContent=yard?yard.address+' · '+yard.period:category+'　·　'+r.kind
@@ -139,7 +161,7 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
     if(!/^https?:\/\//.test(url))return
     const a=document.createElement('a')
     const site=new URL(url).hostname.replace(/^www\./,'')
-    const label=({'commons.wikimedia.org':'维基共享资源','jinan.gov.cn':'济南市政府','openstreetmap.org':'开放街图','jinan.dzwww.com':'大众网济南','news.e23.cn':'舜网','lixia.gov.cn':'历下区政府','meipian.cn':'美篇','paper.dzwww.com':'大众报业','shandong-chorography.org':'山东省情资料库','jnwater.jinan.gov.cn':'济南市水务局','mp.weixin.qq.com':'微信公众号','news.sina.cn':'新浪新闻','sd.dzwww.com':'大众网','dzrb.dzng.com':'大众日报','github.com':'GitHub','jn.gov.cn':'济南市政府'})[site]||site
+    const label=({'news.ifeng.com':'凤凰网','news.iqilu.com':'齐鲁网','m.thepaper.cn':'澎湃新闻','commons.wikimedia.org':'维基共享资源','jinan.gov.cn':'济南市政府','openstreetmap.org':'开放街图','jinan.dzwww.com':'大众网济南','news.e23.cn':'舜网','lixia.gov.cn':'历下区政府','meipian.cn':'美篇','paper.dzwww.com':'大众报业','shandong-chorography.org':'山东省情资料库','jnwater.jinan.gov.cn':'济南市水务局','mp.weixin.qq.com':'微信公众号','news.sina.cn':'新浪新闻','sd.dzwww.com':'大众网','dzrb.dzng.com':'大众日报','github.com':'GitHub','jn.gov.cn':'济南市政府'})[site]||site
     a.href=url;a.textContent=text+' · '+label+'　↗';a.target='_blank';a.rel='noopener noreferrer'
     links.append(a)
    }
@@ -151,6 +173,7 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
    else if(park)add(park==='water'?'水岸实景与渲染说明':yard?'泉井图录与建模记录':'园内建模记录','https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/'+park+'-park.md')
    if(!links.children.length)add('项目核对记录','https://github.com/babatuobao-bot/jinan-old-town-3d/tree/main/audit')
    $('evidence').showModal()
+   $('evidence').scrollTop=0
   }
   $('name').classList.toggle('long',(view?.[0]?.length||0)>6)
   $('name').textContent=view?.[0]||'自由漫游'

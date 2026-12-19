@@ -28,7 +28,8 @@ export function controls(ctx){
  ctx.places=indexPlaces(ctx.city)
  ctx.boundary=makeBoundary(ctx.city.navigationRing)
  const {inside}=ctx.boundary
- const restrict=p=>ctx.boundary.restrict(p,streetView(current)||nearWater(current))
+ const eastBank=new Set(ctx.places.filter(p=>p.record.eastBank).map(p=>p.id))
+ const restrict=p=>ctx.boundary.restrict(p,eastBank.has(current)||streetView(current)||nearWater(current))
  const inspect=inspector(ctx,new T.Raycaster())
  const pointer=new Map(),marks=[]
  const nav=navigation(ctx,go)
@@ -44,7 +45,7 @@ export function controls(ctx){
  // Keep the lens inside small courtyards while framing narrow well collars.
  const detailLens=new Set(ctx.places.filter(p=>['太平井','孟家井','太极泉','王庙泉','佐泉','兴隆泉'].includes(p.name)&&p.model).map(p=>p.id))
  const gates=new Set(ctx.places.filter(p=>p.origin==='model/gate35'||p.origin==='model/gate44').map(p=>p.id))
- const tightCourt=i=>streetView(i)||nearWater(i)||[2,25,37,38,41,45,48,49,55,56,61].includes(i)
+ const tightCourt=i=>eastBank.has(i)||streetView(i)||nearWater(i)||[2,25,37,38,41,45,48,49,55,56,61].includes(i)
  let current=initial.current,p=preset(0)
  let animation,playing=false,nextStop=0,dirty=true,measuring=false,frame=0,down,activeTime=0
  function preset(i){
@@ -68,6 +69,10 @@ export function controls(ctx){
  }
  const ui=initUI(ctx,{go,route:(key,id)=>go(id??(routes[key]?.stops||town)[0],null,false,null,key),reference:id=>photoAngle(ctx,id,light,activeTime),light:mode=>{light(mode);links?.save()},layers,play,pause,
   locate:(id,key)=>go(id,null,false,null,key,true),
+  startWalk:door=>{
+   stroll(south)
+   if(door){walk.frontage(door);links?.save()}
+  },
   position:()=>{
    const [x,z,,,,bearing]=animation?.to||p
    return {x,z,bearing,id:current,route,stops:itinerary()}
@@ -229,7 +234,7 @@ export function controls(ctx){
   if(!auto&&custom)links?.save()
   const targetRoute=wellAt(i)?'wells':tourFor(i,newRoute)
   if(!fromSearch&&!targetRoute&&town.includes(i))trail=[]
-  else if(i!==current&&i>=0&&(fromSearch||targetRoute!==route||!targetRoute&&!town.includes(i))){
+  else if(i>=0&&(i!==current||fromSearch&&targetRoute!==route)&&(fromSearch||targetRoute!==route||!targetRoute&&!town.includes(i))){
    trail.push({route,current,pose:(animation?.to||p).slice(),custom})
    if(trail.length>8)trail.shift()
   }
@@ -389,6 +394,7 @@ export function controls(ctx){
   const portrait=camera.aspect<.95
   let fov=42
   if(walk.active)fov=portrait?82:64
+  else if(eastBank.has(current))fov=portrait?clamp(2*Math.atan(.465/camera.aspect)/RAD,69,99):56
   else if(streetView(current))fov=portrait?70:52
   else if(campusView(current))fov=portrait?clamp(2*Math.atan(.488/camera.aspect)/RAD,62,98):54
   else if(gates.has(current))fov=portrait?clamp(2*Math.atan(.264/camera.aspect)/RAD,61,83):49
@@ -424,12 +430,17 @@ export function controls(ctx){
    const t=clamp((time-start)/ms,0,1)
    const f=t*t*(3-2*t)
    p=from.map((a,i)=>a+(to[i]-a)*f)
+   // Switch detail once, while the flight is still high above the roofs.
+   if(ctx.mobile&&!animation.prepared&&t>=(lift>70?.46:.25)){
+    animation.prepared=true
+    ctx.mobile.update({x:to[0],z:to[1]},current,activeTime,false,to[3])
+   }
    const arc=Math.sin(f*Math.PI)
    p[3]+=arc*lift;p[4]+=arc*Math.min(lift*.055,Math.max(0,74-p[4]))
    restrict(p)
    if(t===1)animation=null
    dirty=true
-  }else if(playing&&!reduce.matches&&!streetView(current)&&!wellAt(current)){
+  }else if(playing&&!reduce.matches&&!eastBank.has(current)&&!streetView(current)&&!wellAt(current)){
    p[5]+=Math.min(60,time-frame)*.0017;dirty=true
   }
   const moving=motion.checked&&!bare&&!document.hidden&&!document.querySelector('dialog[open]')

@@ -29,15 +29,16 @@ import {furongGround} from './furong-ground.js'
 import {furongWalk as frontages,furongAtlas} from './furong-walk.js'
 import {quanchengWalk,quanchengWalkAtlas} from './quancheng-walk.js'
 import {kuanhouWalk,kuanhouWalkAtlas} from './kuanhou-walk.js'
+import {baihuaWalk,baihuaAtlas} from './baihua.js'
 import {waterfrontWalk,waterfrontAtlas} from './waterfront-walk.js'
 function furongWalk(g,city){
  frontages(g)
  furongGround(g,city)
 }
-export const ensembles={furongMarkerWalk,waterfrontWalk,kuanhouWalk,quanchengWalk,furongWalk,baotuPark,wulongPark,lakePark}
+export const ensembles={baihuaWalk,furongMarkerWalk,waterfrontWalk,kuanhouWalk,quanchengWalk,furongWalk,baotuPark,wulongPark,lakePark}
 import {springYards} from './spring-yards.js'
 import {springAtlas} from './spring-atlas.js'
-const parkMaps={furongMarkerWalk:markerAtlas,waterfrontWalk:waterfrontAtlas,kuanhouWalk:kuanhouWalkAtlas,quanchengWalk:quanchengWalkAtlas,furongWalk:furongAtlas,baotuPark:baotuParkAtlas,wulongPark:wulongParkAtlas,lakePark:lakeParkAtlas}
+const parkMaps={baihuaWalk:baihuaAtlas,furongMarkerWalk:markerAtlas,waterfrontWalk:waterfrontAtlas,kuanhouWalk:kuanhouWalkAtlas,quanchengWalk:quanchengWalkAtlas,furongWalk:furongAtlas,baotuPark:baotuParkAtlas,wulongPark:wulongParkAtlas,lakePark:lakeParkAtlas}
 export const sites={...moatSites,...stones,...wells,...lotusLight,...memorials,...courts,...houses,...retail,...gardens,...fountains,...bridges,...canal,...pearl,...pavilions,...plaza,...west,...east,...malls,...streets,...springYards,...laneGates,...academy}
 const cache=new Map()
 

@@ -47,6 +47,8 @@ writeFileSync('audit/landmark-checks.json',JSON.stringify(data,null,2))
 
 // Check which samples lie in the browsable area, separate from the skyline.
 import {makeBoundary,views} from '../src/navigation.js'
+import {sights} from '../src/sights.js'
+for(const [name] of views.slice(0,36))assert(sights[name]?.length>=15,name)
 import {readFileSync} from 'node:fs'
 const city=JSON.parse(readFileSync('data/scene.json','utf8'))
 const {inside,restrict}=makeBoundary(city.navigationRing)
@@ -201,10 +203,21 @@ for(const place of points){
  }
  assert([x,z,y,r,pitch,theta].every(Number.isFinite))
  assert(inside(x,z),place.name)
- assert(streetView(place.id)||nearWater(place.id)?validStreetPose(y,r,pitch):r>=5&&pitch>0&&pitch<=90,place.name)
+ assert(place.record.eastBank||streetView(place.id)||nearWater(place.id)?validStreetPose(y,r,pitch):r>=5&&pitch>0&&pitch<=90,place.name)
  if(place.model)review.modeled++
 }
 assert.equal(review.modeled,Object.keys(city.landmarks).length)
+assert.equal(points.filter(p=>p.record.eastBank).length,22)
+assert.equal(new Set(city.eastBank.map(([i,j])=>i+'/'+j)).size,24)
+const fronts=JSON.parse(readFileSync('data/baihua.json'))
+for(const [k,[i,j,style]] of city.eastBank.entries()){
+ const [[ring]]=city.buildings[i],next=(j+2)%ring.length
+ assert.deepEqual([ring[j],ring[j+1],ring[next],ring[next+1]],fronts[k].edge)
+ assert.equal(style,fronts[k].style)
+ const spot=points.find(p=>p.name===fronts[k].name)
+ assert(spot.record.eastBank&&spot.record.story&&spot.record.sources.length)
+ assert((spot.record.blocks||[spot.record.block]).includes(i))
+}
 // Cast five eye-level rays out from each doorway. Include the dedicated
 // street meshes which are absent from the map footprint clearance test.
 const approaches=city.doorways.flatMap(([i,j])=>{
@@ -245,7 +258,7 @@ for(const [name,make] of Object.entries({...ensembles,market:nightMarket,square:
 const specs=JSON.parse(readFileSync('data/materials/credits.json')).specs
 assert.deepEqual(specs.map(m=>m.role),layers.filter(k=>k!=='glass'&&k!=='paint'))
 for(const {metres} of specs)assert(metres.length===2&&metres.every(n=>Number.isFinite(n)&&n>0))
-for(const key of ['waterfrontWalk','kuanhouWalk','quanchengWalk','furongWalk','fronts']){
+for(const key of ['baihuaWalk','waterfrontWalk','kuanhouWalk','quanchengWalk','furongWalk','fronts']){
  for(const layer of ['wood','metal','glass'])assert(surfaces[key][layer]>0,key+' / '+layer)
 }
 assert(surfaces.boulevard.granite>0)

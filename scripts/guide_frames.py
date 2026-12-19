@@ -40,6 +40,8 @@ with sync_playwright() as pw:
   assert not errors and title and title!='自由漫游',(i,errors)
   images.append(save_frame(p))
   if i%50==0:print(i,name,flush=True)
+ p.close()
+ assert len(images)==len(city['places']) and not errors,errors
+ save_manifest('data/guide-frames.json',images)
+ print('Guide frames',len(images),len(set(images)),flush=True)
  browser.close()
-save_manifest('data/guide-frames.json',images)
-print('Guide frames',len(images),len(set(images)))

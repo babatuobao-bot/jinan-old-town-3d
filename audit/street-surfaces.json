@@ -806,16 +806,29 @@
     "granite": 0
   },
   "fronts": {
-    "paint": 63840,
-    "wood": 141612,
-    "brick": 10890,
-    "plaster": 3974,
-    "stone": 26294,
-    "metal": 66528,
-    "paving": 7758,
+    "paint": 63180,
+    "wood": 138300,
+    "brick": 10698,
+    "plaster": 3860,
+    "stone": 25850,
+    "metal": 65076,
+    "paving": 7614,
     "asphalt": 0,
     "blocks": 0,
-    "glass": 6050,
+    "glass": 5936,
+    "granite": 0
+  },
+  "baihuaWalk": {
+    "paint": 8404,
+    "wood": 38304,
+    "brick": 220,
+    "plaster": 54,
+    "stone": 1566,
+    "metal": 6252,
+    "paving": 5264,
+    "asphalt": 0,
+    "blocks": 0,
+    "glass": 128,
     "granite": 0
   },
   "furongMarkerWalk": {

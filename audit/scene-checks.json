@@ -1,7 +1,7 @@
 {
   "views": 621,
   "modeled": 324,
-  "frontageTriangles": 326946,
+  "frontageTriangles": 320514,
   "parkGeometry": {
     "baotuPark": {
       "triangles": 85549,
@@ -17,6 +17,10 @@
     }
   },
   "streetGeometry": {
+    "baihuaWalk": {
+      "triangles": 60192,
+      "degenerate": 0
+    },
     "furongMarkerWalk": {
       "triangles": 11928,
       "degenerate": 0

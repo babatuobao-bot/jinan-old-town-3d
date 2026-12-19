@@ -34,6 +34,7 @@ if(window.stopScene){
    report(value.length)
   }
   if(i!==size)throw Error(path+' incomplete')
+  if(id==='scene')window.markSceneBoot?.()
   if(id==='hill'||id==='scene'){
    const body=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))
    return [id==='scene'?'city':id,id==='hill'?new Int16Array(await new Response(body).arrayBuffer()):await new Response(body).json()]

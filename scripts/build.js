@@ -1,3 +1,4 @@
+import {footprints} from './visibility.js'
 import {buildGuide} from './guide.js'
 import {bakePassage} from './passage.js'
 import {parkViews} from '../src/park-routes.js'
@@ -36,8 +37,9 @@ const icon=width=>sharp(Buffer.from(seal),{density:384}).resize(width,width).png
 const small=await icon(64),large=await icon(180)
 const js=await bundle('src/main.js')
 const sources=json('data/materials/credits.json')
+const city=json('data/scene.json')
 const common={
- walkBounds:bakePassage(json('data/scene.json')),
+ footprints:footprints(city),walkBounds:bakePassage(city),
  outline:json('data/old-town.geojson'),
  licenses:['three','lucide'].map(id=>id+'\n'+read('node_modules/'+id+'/LICENSE')).join('\n'),
  publicURL:origin,version:json('package.json').version

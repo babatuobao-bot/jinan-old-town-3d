@@ -51,6 +51,8 @@ footer a{text-underline-offset:3px}
 summary{min-height:44px;padding-top:8px;cursor:pointer}
 @media(max-width:360px){main{padding-left:10px;padding-right:10px}#chooser{flex-basis:116px}select{padding-left:6px}h1{font-size:24px}}
 @media(min-width:650px){main{padding-top:24px}#chooser{flex-basis:170px}nav{float:right;width:266px;margin:-44px 0 0}h1{max-width:calc(100% - 280px)}#detail{clear:both;padding-top:8px}}
+#story{line-height:1.8;font-size:16px;color:#254841;margin:14px 0 0}
+#story:not([hidden])+#detail{font-size:13px}
 </style>
 </head>
 <body>
@@ -71,7 +73,7 @@ summary{min-height:44px;padding-top:8px;cursor:pointer}
 <button id="prev"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m13 4-6 6 6 6"/></svg>上一站</button>
 <button id="next">下一站<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button>
 </nav>
-<p id="detail"></p>
+<p id="story" hidden></p><p id="detail"></p>
 <footer>轻量图览 · 三维模型静态渲染，部分细节为推定。<br>
 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://docs.overturemaps.org/attribution/">Overture Maps</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>
 <details><summary>图像与数据来源</summary>
@@ -125,6 +127,8 @@ summary{min-height:44px;padding-top:8px;cursor:pointer}
   document.title=row.name+' · 济南古城轻量图览'
   $('status').textContent=(position+1)+' / '+stops.length
   $('area').textContent=row.area||row.category+' · '+(row.type==='地图定位'?'位置待核':row.type)
+  $('story').hidden=!row.story
+  $('story').textContent=row.story||''
   $('detail').textContent=row.detail||tours[key].name+' · '+row.type
   $('retry').hidden=true
   picture.alt=row.name+'的模型渲染图'

@@ -272,3 +272,35 @@ main{right:var(--edge);display:flex;align-items:flex-end;justify-content:space-b
 @media(max-width:375px){
  #nearSymbol:not([hidden]){width:31px;height:31px}
 }
+
+/* Keep the scene title readable even when an action is available on both sides. */
+#name{white-space:normal;overflow:visible;overflow-wrap:anywhere;text-wrap:balance}
+#quick button,#resumeFind{width:100%;text-align:left;min-height:48px;background:#e6efe7;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;margin-top:6px;color:var(--teal)}
+#quick button:last-child,#resumeFind{margin-bottom:6px}
+#quick button:hover,#resumeFind:hover{background:#d5e6dd}
+#quick strong{font-size:15px;font-weight:600}
+#quick small{font-size:12px;color:#406458;text-align:right}
+#resumeFind{font-size:14px;overflow-wrap:anywhere}
+#resumeFind:after{content:'↗'}
+#visitStory{color:#f7edd7;font:17px/1.85 var(--serif);margin:8px 0 20px;text-align:justify}
+#visitActions{display:flex;gap:8px;flex-wrap:wrap}
+#visitActions button{background:#ccefe810;color:#f9e2b9;border-radius:10px;gap:8px;font-size:14px;min-height:46px;padding:0 14px;margin-bottom:12px}
+#visitActions button:hover{background:#b7e9e32b}
+#visitActions svg{width:17px;height:17px}
+#followTrip{flex:auto;justify-content:start}
+#followTrip svg:last-child{margin-left:auto}
+#sourcesPanel{border-top:1px solid #ecfff822;margin-top:6px}
+#sourcesPanel summary{cursor:pointer;line-height:48px;color:#bbd7ce;font-size:14px}
+#evidence{overflow-y:auto;overscroll-behavior:contain}
+#evidence h2{line-height:1.3;text-wrap:balance}
+#citations a{font-size:14px;min-height:34px;display:flex;align-items:center}
+@media(max-width:570px){
+ #evidence .contents{padding:0 18px 12px}
+ #evidence h2{font-size:22px}
+ #name.long{font-size:clamp(18px,4.8vw,25px);line-height:1.25}
+ .headline:has(#enterWalk:not([hidden])) #photo{width:44px;height:44px;font-size:0;justify-content:center;gap:0;padding:0}
+ #photo svg{width:18px;height:18px}
+ #quick button{padding:10px 8px}
+ #quick small{max-width:50%}
+}
+@media(max-width:355px){.headline #name:not(.long){font-size:23px}}

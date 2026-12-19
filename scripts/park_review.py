@@ -91,13 +91,30 @@ with sync_playwright() as pw:
   assert p.inner_text('#tourName')=='古城巡游'
   for query in ['名士轩','李清照纪念堂','月牙飞瀑','黑虎泉兽首','贵和北门','金宅内院','会仙楼饭庄','薄荷绿檐','茶铺花窗']:
    press('#explore')
-   p.fill('#query',query);p.press('#query','Enter')
-   assert p.inner_text('#name')==query and p.is_visible('#routeProgress')
+   p.fill('#query',query)
+   if query=='会仙楼饭庄':
+    # A matching door and a tour camera are independent destinations.
+    assert p.is_visible('#quick [data-door="72"]')
+    p.press('#query','Enter')
+    assert p.inner_text('#walkEntry strong')==query
+    press('#walkExit')
+    press('#explore');p.fill('#query',query)
+    press('#places [data-place="会仙楼饭庄"]')
+   else:p.press('#query','Enter')
+   assert p.inner_text('#name')==query and p.is_visible('#routeProgress'),(query,p.inner_text('#name'))
    press('#home')
    assert p.inner_text('#name')=='超然楼' and p.locator('#rail button').count()==36
   for query,title in [('阡陌书店','百花书院'),('玉谦旗袍','泉畔旗袍店'),('沪上阿姨','南口茶铺'),('SEPHORA','丝芙兰转角')]:
    press('#explore')
-   p.fill('#query',query);p.press('#query','Enter')
+   p.fill('#query',query)
+   if query=='沪上阿姨':
+    assert p.is_visible('#quick [data-door="1"]')
+    p.press('#query','Enter')
+    assert p.inner_text('#walkEntry strong')==query
+    press('#walkExit')
+    press('#explore');p.fill('#query',query)
+    press('#places [data-place="南口茶铺"]')
+   else:p.press('#query','Enter')
    assert p.inner_text('#name')==title,(query,p.inner_text('#name'))
   summary['viewports'].append(dict(width=w,height=h,stops=count))
   print(w,h,count,flush=True)
