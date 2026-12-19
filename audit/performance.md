@@ -1,5 +1,22 @@
 # 首屏与步行性能
 
+## v3.10.1 · 手机启动与异常恢复
+
+[手机三维](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?quality=mobile&place=西城根街44号门楼&v=3.10.1) · [同地点图览](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/guide.html?place=西城根街44号门楼&v=3.10.1) · [WebKit 测试](mobile-review.json) · [连续切站](mobile-tour.json)
+
+同一台 Mac 上以 Playwright WebKit 26.4 的 iPhone 15 Pro 配置访问本地 HTTP 服务，视口 393 × 659，原始链接带 `v=3.9.0`。分别测试 v3.10.0 和 v3.10.1，等待首帧后约 2.4 秒，在操作前读取 WebGL 存储请求。
+
+| 西城根街44号门楼 | 纹理估算 | 渲染缓冲估算 | 顶点等缓冲 | 累计申请估算 |
+| --- | ---: | ---: | ---: | ---: |
+| v3.10.0 | 773,274,260 B | 51,720,928 B | 283,314,149 B | 1,108,309,337 B |
+| v3.10.1 | 50,954,012 B | 5,178,664 B | 34,323,810 B | 90,456,486 B |
+
+统计 `texStorage2D/3D` 的各级纹理、`renderbufferStorage` 和多采样分配、`bufferData` 的请求量。RGBA16F 按每像素 8 字节，其他格式近似按 4 字节。重复申请累加，未计浏览器合成、驱动开销或 CPU 端画布。累计估计值减少约 92%，不能据此判断峰值、设备内存消耗或 iOS 退出原因。
+
+在本地 Chrome 的[首屏测试](online-review.json)中，超然楼入口首次请求约 2.90 MB，手机配置下进入芙蓉街不再追加 18 张街面贴图。图览 HTML 约 267 KB，每次打开另取一张 JPEG，三维首屏不会预取图览。图览使用原模型渲染，光照和视角固定。
+
+手机用较低分辨率的材质和阴影，按观察位置生成局部街景，切换到其他分区会释放旧网格。首帧仍有长任务，机型、网络与显卡驱动可能影响实际体验。线上版在启动三维前记录本标签页的时间，正常离开或 30 秒后清除。若两分钟内发现上次启动未完成，优先显示图览。隐私设置可能禁用该记录，仍可直接使用图览链接。
+
 ## v3.10.0 · 文庙与附近漫游
 
 [在线入口](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?v=3.10.0) · [本地加载记录](online-review.json) · [附近路线检查](nearby-review.json) · [步行渲染记录](walk-culling.json)

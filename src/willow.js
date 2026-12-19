@@ -6,7 +6,8 @@ import * as T from 'three'
 import {Batch,rand,setSeed,paint,texture} from './geometry.js'
 const {sin,cos,PI}=Math
 function mask(){
- const c=paint(1536,1024)
+ const scale=globalThis.mobileViewer?.5:1,c=paint(1536*scale,1024*scale)
+ c.scale(scale,scale)
  for(let variant=0;variant<4;variant++){
   c.save()
   c.translate(variant*384,0)

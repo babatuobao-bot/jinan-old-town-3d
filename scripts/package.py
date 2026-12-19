@@ -52,9 +52,32 @@ for photo in manifest['furongRefs']:
 for layer in manifest['street']['layers']:
  for kind in ('base','surface'):
   assert local(layer[kind])==Path('data/materials',layer['role']+'-'+kind+'.webp').read_bytes()
+# The independent guide must still work with no renderer and no scene data.
+guide=Path('dist/guide.html').read_bytes()
+book=json.loads(re.search(r'id="guide">(.*?)</script>',guide.decode(),re.S).group(1))
+assert book['version']==manifest['version']
+frames=json.loads(Path('data/guide-frames.json').read_text())
+extras=json.loads(Path('data/guide-views.json').read_text())
+places=json.loads(Path('data/scene.json').read_text())['places']
+assert len(frames)==len(places)
+assert [row['name'] for row in book['rows'][:len(frames)]]==[p[0] for p in places]
+assert [row['frame'] for row in book['rows'][:len(frames)]]==frames
+images=set(frames)|set(extras.values())
+assert images=={r['frame'] for r in book['rows']}=={f.name for f in Path('dist/guide').glob('*.jpg')}
+for image in images:
+ data=local('guide/'+image)
+ assert hashlib.sha256(data).hexdigest()[:16]+'.jpg'==image and data.startswith(bytes.fromhex('ffd8')),image
+tour=json.loads(Path('audit/mobile-tour.json').read_text())
+assert tour['file_sha256']==digest and not tour['errors'] and tour['visits']==len(places)
+mobile=json.loads(Path('audit/mobile-review.json').read_text())
+assert mobile['file_sha256']==onlineDigest and mobile['guide_sha256']==hashlib.sha256(guide).hexdigest()
+assert not mobile['errors'] and mobile['startup_requests_bytes']['total']<145000000
+assert all(mobile[key] for key in ('context_loss','no_webgl','no_context','no_decompression','interrupted_boot','reload_and_back','standalone','guide_search_and_return'))
+print('Mobile recovery and guide verified',len(images),'images')
 online=json.loads(Path('audit/online-review.json').read_text())
 walk=json.loads(Path('audit/walk-culling.json').read_text())
 assert online['file_sha256']==onlineDigest and not online['errors']
+assert online['mobile']['detail_bytes']==0
 assert all(online[k]['bytes']<3000000 for k in ['desktop','mobile'])
 assert walk['current']['file_sha256']==digest and not walk['errors']
 print('Online build verified',len(urls),'assets',onlineDigest)

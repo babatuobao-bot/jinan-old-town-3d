@@ -1,3 +1,5 @@
+import {buildGuide} from './guide.js'
+import {bakePassage} from './passage.js'
 import {parkViews} from '../src/park-routes.js'
 import {build} from 'esbuild'
 import * as fs from 'node:fs'
@@ -28,13 +30,14 @@ async function bundle(entry){
  const js=await build({entryPoints:[entry],bundle:true,format:'iife',write:false,target:'es2022',minify:true,legalComments:'inline'})
  return js.outputFiles[0].text.replaceAll('</script','<\\/script')
 }
-const template=read('src/index.html').replace('/*style*/',()=>['style','walk','explore','start'].map(id=>read('src/'+id+'.css')).join('\n'))
+const template=read('src/index.html').replace('/*guard*/',()=>read('src/guard.js')).replace('/*style*/',()=>['style','walk','explore','start'].map(id=>read('src/'+id+'.css')).join('\n'))
 const seal=template.match(/<svg class="seal".*?<\/svg>/s)[0].replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" color="#fff4d9" ')
 const icon=width=>sharp(Buffer.from(seal),{density:384}).resize(width,width).png().toBuffer()
 const small=await icon(64),large=await icon(180)
 const js=await bundle('src/main.js')
 const sources=json('data/materials/credits.json')
 const common={
+ walkBounds:bakePassage(json('data/scene.json')),
  outline:json('data/old-town.geojson'),
  licenses:['three','lucide'].map(id=>id+'\n'+read('node_modules/'+id+'/LICENSE')).join('\n'),
  publicURL:origin,version:json('package.json').version
@@ -108,6 +111,7 @@ async function online(cover){
  files.compact={size:512,layers:compact}
  files.previewSize=size
  const urls=await Promise.all(thumbs.map(async(img,i)=>asset('view-'+i,'webp',await sharp(img).resize(240).webp({quality:80}).toBuffer())))
+ buildGuide(urls,common.version)
  files.parkThumbs=urls.slice(36)
  const entry=asset('town','js',Buffer.from(js))
  const code='<script>'+await bundle('src/start.js')+'</script><script src="'+entry+'" defer onerror="window.loadFailure()"></script>'

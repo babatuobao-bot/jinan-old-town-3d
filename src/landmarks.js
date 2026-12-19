@@ -181,6 +181,28 @@ function getAtlas() {
   return atlas
 }
 
+// Keep only the reduced canvas for generated site maps. The original two
+// painting templates are still needed when another district is visited.
+const scaled=new WeakMap()
+function mobileMap(source,limit){
+ if(!globalThis.mobileViewer||!source||source.image.width<=limit)return source
+ if(scaled.has(source))return scaled.get(source)
+ const image=source.image,canvas=document.createElement('canvas')
+ canvas.width=limit;canvas.height=Math.round(limit*image.height/image.width)
+ const c=canvas.getContext('2d')
+ c.imageSmoothingQuality='high'
+ c.drawImage(image,0,0,canvas.width,canvas.height)
+ if(source===atlas||source===illumination){
+  const copy=new THREE.CanvasTexture(canvas)
+  copy.colorSpace=source.colorSpace;copy.anisotropy=2
+  scaled.set(source,copy)
+  return copy
+ }
+ source.image=canvas;source.needsUpdate=true
+ image.width=image.height=1
+ return source
+}
+
 export class Timber {
   constructor(){
     this.surfaceRanges=[]
@@ -431,8 +453,8 @@ export class Timber {
     }
     const [map,emissiveMap]=siteMaps(name,day,illumination)
     const mat=new THREE.MeshStandardMaterial({
-      vertexColors:true,map:historic?heritageDay||null:map,roughness:.8,side:THREE.DoubleSide,
-      emissiveMap:(historic?heritageNight:emissiveMap)||null,emissive:WHITE,emissiveIntensity:0
+      vertexColors:true,map:mobileMap(historic?heritageDay:map,name.endsWith('Walk')||name.startsWith('gate')?768:512)||null,roughness:.8,side:THREE.DoubleSide,
+      emissiveMap:mobileMap(historic?heritageNight:emissiveMap,256)||null,emissive:WHITE,emissiveIntensity:0
     })
     const mesh=new THREE.Mesh(geo,mat)
     mesh.castShadow=mesh.receiveShadow=true

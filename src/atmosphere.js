@@ -38,14 +38,15 @@ export function sky(scene,raw,elev){
   }`
  }))
  dome.frustumCulled=false;dome.renderOrder=-10;scene.add(dome)
- const hills=new T.PlaneGeometry(24000,24000,400,400)
+ const step=globalThis.mobileViewer?4:1,cols=400/step+1
+ const hills=new T.PlaneGeometry(24000,24000,cols-1,cols-1)
  hills.rotateX(-Math.PI/2)
  const pos=hills.attributes.position
- if(elev.length!==pos.count)throw new Error('地形高程样本数量与网格不匹配')
+ if(elev.length!==401*401)throw new Error('地形高程样本数量与网格不匹配')
  for(let i=0;i<pos.count;i++){
   const dist=Math.hypot(pos.getX(i),pos.getZ(i))
   const m=T.MathUtils.smoothstep(dist,1200,2700)
-  pos.setY(i,Math.max(-4,(elev[i]-29)*m-5))
+  pos.setY(i,Math.max(-4,(elev[(Math.floor(i/cols)*401+i%cols)*step]-29)*m-5))
  }
  hills.computeVertexNormals()
  const mountains=new T.Mesh(hills,new T.ShaderMaterial({
@@ -66,7 +67,7 @@ export function sky(scene,raw,elev){
  const ambient=new T.HemisphereLight(0xe0edff,0xedddce,1.8)
  const key=new T.DirectionalLight(0xffebc3,2.25)
  key.castShadow=true
- const n=innerWidth<760?2048:4096
+ const n=globalThis.mobileViewer?1024:innerWidth<760?2048:4096
  key.shadow.mapSize.set(n,n)
  key.shadow.bias=-.00009;key.shadow.normalBias=.056;key.shadow.radius=2
  scene.add(key,key.target,ambient)

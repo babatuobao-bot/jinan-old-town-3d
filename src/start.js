@@ -5,7 +5,9 @@ window.loadFailure=()=>{
  $('loadText').textContent='场景下载中断，请检查网络后重试'
  $('retry').hidden=false
 }
-if(location.protocol==='file:'){
+if(window.stopScene){
+ // The independent guide has already been requested.
+}else if(location.protocol==='file:'){
  location.replace('offline.html'+location.search+location.hash)
 }else{
  const files=JSON.parse($('files').textContent)

@@ -174,9 +174,9 @@ function door(g,p,j,i){
   for(let k=-6;k<=6;k++)g.box(k*.182,2.759,.219,.074,.063,.63,0x595956)
  })
 }
-export function elevations(city){
- const g=new Timber()
+export function elevations(city,g=new Timber()){
  for(const [x,z,u,v] of city.yardScreens){
+  if(g.outside?.((x+u)/2,(z+v)/2,20))continue
   const w=hypot(u-x,v-z),height=w<3.2?1.74:1.98
   g.local((x+u)/2,(z+v)/2,-Math.atan2(v-z,u-x),()=>{
    g.surface('stone',()=>g.box(0,.205,0,w,.41,.31,0x887e70,2))
@@ -192,7 +192,7 @@ export function elevations(city){
  }
  for(const [index,j,style] of city.fronts){
   const [poly,height]=city.buildings[index],p=poly[0],k=(j+2)%p.length
-  if(hasWaterfrontFront(p,j))continue
+  if(g.outside?.(p[j],p[j+1],34)||hasWaterfrontFront(p,j))continue
   const x=(p[j]+p[k])/2,z=(p[j+1]+p[k+1])/2
   const dx=p[k]-p[j],dz=p[k+1]-p[j+1],w=hypot(dx,dz)
   const a=-Math.atan2(dz,dx)+(ringArea(p)>0?PI:0)

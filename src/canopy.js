@@ -9,7 +9,9 @@ const shapeCount=6
 // Each patch represents a cluster of twigs. Smaller near-view sprays use
 // the last two columns, with larger individual leaves and open edges.
 function atlas(){
- const ctx=paint(2048,1024),S=512
+ const k=globalThis.mobileViewer?.5:1
+ const ctx=paint(2048*k,1024*k),S=512
+ ctx.scale(k,k)
  for(let i=0;i<8;i++){
   ctx.save();ctx.translate(i%4*S,Math.floor(i/4)*S)
   ctx.beginPath();ctx.rect(4,4,S-8,S-8);ctx.clip()

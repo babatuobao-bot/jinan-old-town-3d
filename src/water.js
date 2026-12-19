@@ -5,7 +5,8 @@ import {Batch,paint} from './geometry.js'
 // optical estimates, not bathymetry. Distances below are model metres.
 const level=.18
 function bankMap(city){
- const ctx=paint(2048),cx=1072,cz=896,k=.866
+ const ctx=paint(globalThis.mobileViewer?768:2048),cx=1072,cz=896,k=.866
+ if(globalThis.mobileViewer)ctx.scale(.375,.375)
  ctx.fillStyle='#000';ctx.fillRect(0,0,2048,2048)
  ctx.translate(cx,cz);ctx.scale(k,k);ctx.lineJoin='round'
  ctx.beginPath()
@@ -212,7 +213,7 @@ export function water(city,scene,renderer,base,sky,wind){
  const batch=new Batch()
  for(const p of city.water)batch.cap(p,level,'white')
  const mirror=new T.PerspectiveCamera(),size=new T.Vector2()
- const rt=new T.WebGLRenderTarget(1,1,{type:renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType})
+ const rt=new T.WebGLRenderTarget(1,1,{type:!globalThis.mobileViewer&&renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType})
  const uniforms={...T.UniformsUtils.clone(T.UniformsLib.lights),shores:{value:bankMap(city)},reflection:{value:rt.texture},
   relief:{value:relief()},lanternMap:{value:null},...wind,base:{value:new T.Color('#397c7a')},fogColor:sky.uniforms.horizon,
   fogDensity:{value:scene.fog.density},evening:sky.uniforms.evening,night:sky.uniforms.night}
@@ -241,7 +242,7 @@ export function water(city,scene,renderer,base,sky,wind){
  }
  function pass(camera,target,altitude){
   renderer.getDrawingBufferSize(size)
-  const scale=Math.min(1,Math.sqrt(850000/(size.x*size.y)))
+  const scale=Math.min(1,Math.sqrt((globalThis.mobileViewer?115000:850000)/(size.x*size.y)))
   target.setSize(Math.round(size.x*scale),Math.round(size.y*scale))
   mirror.copy(camera)
   camera.getWorldDirection(look)

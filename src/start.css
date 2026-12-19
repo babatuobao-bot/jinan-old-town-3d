@@ -11,3 +11,8 @@
 #notice{position:fixed;z-index:22;top:16%;left:50%;transform:translateX(-50%);background:#11272deb;box-shadow:0 4px 22px #09141935;border-radius:24px;padding:10px 19px;font-size:14px;text-align:center;width:max-content;max-width:85vw}
 #copyDialog{width:min(440px,90vw)}
 #copyDialog input{display:block;margin:2px 18px 18px;width:calc(100% - 36px);font:16px/44px sans-serif;color:#fff;background:#122428;border:1px solid #fff4;border-radius:9px;padding:0 12px}
+#lightGuide{color:#eed8a9;text-decoration:none;line-height:44px;font-size:14px;padding:0 18px;border:1px solid #eed8a957;border-radius:32px}
+#lightGuide:focus-visible,#lightGuide:hover{background:#fffae31c}
+#openGuide{display:flex;align-items:center;justify-content:space-between;width:100%;height:44px;margin-top:8px;border-radius:10px;padding:0 10px;background:#fce2ab12;color:var(--gold);font-size:14px}
+#openGuide span{font-size:12px;color:#ccdfda}
+#openGuide:hover{background:#ffe9c025}

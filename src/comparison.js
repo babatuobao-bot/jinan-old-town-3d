@@ -34,7 +34,9 @@ export function photoAngle(ctx,id,light,mode){
  const density=scene.fog.density
  try{
   renderer.setPixelRatio(1)
-  renderer.setSize(1280,Math.round(1280/aspect),false)
+  const width=ctx.mobile?704:1280
+  renderer.setSize(width,Math.round(width/aspect),false)
+  ctx.mobile?.update(new T.Vector3(...aim),-1,lighting,false,20)
   light(lighting)
   scene.fog.density=lake.uniforms.fogDensity.value=.00081
   air.updateShadows(new T.Vector3(...aim),id==='daming'?760:110)
@@ -44,7 +46,7 @@ export function photoAngle(ctx,id,light,mode){
   ctx.render(scene,shot)
   return renderer.domElement.toDataURL('image/jpeg',.94)
  }finally{
-  renderer.setPixelRatio(ratio);renderer.setSize(size.x,size.y,false)
+  renderer.setSize(size.x,size.y,false);renderer.setPixelRatio(ratio)
   light(mode)
   scene.fog.density=lake.uniforms.fogDensity.value=density
   // The controls will rebuild both shadow and reflection maps with

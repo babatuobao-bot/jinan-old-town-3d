@@ -5,7 +5,7 @@ import {tagSurfaces,hasFinish,layers} from './street-surfaces.js'
 // WebP files locally; normals and roughness remain in linear data space.
 export async function readFinishes({size:sourceSize,layers:sets,atlas,external=false}){
  const compact=matchMedia('(pointer: coarse), (max-width: 760px)').matches
- const size=Math.min(sourceSize,compact?512:768)
+ const size=Math.min(sourceSize,globalThis.mobileViewer?96:compact?512:768)
  const total=sets.length,step=size*size*4
  const canvas=document.createElement('canvas')
  canvas.width=canvas.height=size
@@ -177,12 +177,13 @@ export async function streetFinish(scene,renderer,air,library,lake,stage){
   ambientNight:air.uniforms.night,eveningLight:air.uniforms.evening,wetRoad:lake.wetRoad,
   streetMirror:lake.streetMirror,streetPass:lake.streetPass
  }
- const jobs=[]
- scene.traverse(mesh=>{
+ let jobs=[]
+ function prepare(mesh){
   if(!mesh.isMesh||!mesh.material.isMeshStandardMaterial)return
   const name=mesh.name||mesh.parent.name
   if(!hasFinish(name))return
-  jobs.push([mesh.geometry,name])
+  if(jobs)jobs.push([mesh.geometry,name])
+  else {tagSurfaces(mesh.geometry,name);delete mesh.geometry.userData.surfaceRanges}
   const mat=mesh.material
   const lane=name==='furongWalk'||name==='furong'
   mat.customProgramCacheKey=()=>lane?'street-food':'street-pbr'
@@ -211,12 +212,14 @@ export async function streetFinish(scene,renderer,air,library,lake,stage){
     .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>'+(lane?market:''))
     .replace('#include <opaque_fragment>',sheen+'\n#include <opaque_fragment>')
   }
- })
+ }
+ scene.traverse(prepare)
  for(const [geo,name] of jobs){
   tagSurfaces(geo,name)
   delete geo.userData.surfaceRanges
   await stage()
  }
+ jobs=null
  const back=new T.Vector3(),last=new T.Vector3(),aim=new T.Vector3()
  let dirty=true
  function capture(camera){
@@ -247,7 +250,7 @@ export async function streetFinish(scene,renderer,air,library,lake,stage){
  }
  function invalidate(){dirty=true;uniforms.rearValid.value=0}
  return {
-  capture,invalidate,
+  prepare,capture,invalidate,
   upgrade(detail){
    for(const key of ['base','surface','mean']){
     if(key!=='mean')library[key].value.dispose()

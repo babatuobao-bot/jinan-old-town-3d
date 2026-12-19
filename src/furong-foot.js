@@ -1,5 +1,5 @@
 import {register} from './furong-directory.js'
-import {frame,local,passage,yaw,north,south} from './furong-axis.js'
+import {frame,local,passage,restorePassage,yaw,north,south} from './furong-axis.js'
 
 const $=id=>document.getElementById(id),rad=Math.PI/180
 const limit=(x,a,b)=>Math.min(b,Math.max(a,x))
@@ -106,6 +106,7 @@ export function walking({renderer,city,landmarks,blocks,files},events){
   steps=sway=0;update()
  }
  function enter(m,align=false){
+  if(!bounds&&globalThis.mobileViewer)bounds=restorePassage(files.walkBounds)
   if(!bounds){
    const meshes=[]
    const take=o=>{o.updateMatrixWorld(true);o.traverse(t=>{if(t.isMesh&&t.geometry.index)meshes.push(t)})}

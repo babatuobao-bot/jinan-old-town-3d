@@ -69,6 +69,7 @@ export function journal(ctx,read,restore){
   if(wind!==1)q.set('wind',wind)
   if(still)q.set('still','1')
   if($('rain').checked)q.set('wet','1')
+  if(!share&&params().has('quality'))q.set('quality',params().get('quality'))
   if(share)q.set('v',ctx.files.version)
   else if(params().has('v'))q.set('v',params().get('v'))
   return q.toString()

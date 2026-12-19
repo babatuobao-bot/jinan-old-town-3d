@@ -1,0 +1,21 @@
+{
+  "file_sha256": "471fe3025fa8945c32a8bf885313491bf9f3774a87212e08f17af0fa2731e569",
+  "guide_sha256": "ba8cd54af02b082069c52cf9a577fa3390288ce1feb658c9ab08c2d76e113e26",
+  "profile": "WebKit desktop, iPhone 15 Pro emulation",
+  "errors": [],
+  "engine": "26.4",
+  "startup_requests_bytes": {
+    "texture": 50954012,
+    "targets": 5178664,
+    "buffers": 34323810,
+    "total": 90456486
+  },
+  "reload_and_back": true,
+  "context_loss": true,
+  "guide_search_and_return": true,
+  "interrupted_boot": true,
+  "no_decompression": true,
+  "no_webgl": true,
+  "no_context": true,
+  "standalone": true
+}

@@ -19,8 +19,8 @@ const clamp=T.MathUtils.clamp
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 export function controls(ctx){
  const {renderer,scene,camera,air,lake,landmarks,blocks,trees}=ctx
- const culling=ctx.culling=walkCulling(ctx)
- const render=ctx.render=streetLight(renderer,air)
+ const culling=ctx.culling=ctx.mobile?null:walkCulling(ctx)
+ const render=ctx.render=ctx.mobile?((scene,camera)=>renderer.render(scene,camera)):streetLight(renderer,air)
  const target=new T.Vector3(),canvas=renderer.domElement
  const bare=new URLSearchParams(location.search).has('clean')
  document.body.classList.toggle('clean',bare)
@@ -354,8 +354,8 @@ export function controls(ctx){
  })
  function resize(){
   $('details').hidden=true
-  const pixels=walk.active?1820000:2500000
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.6,Math.sqrt(pixels/(innerWidth*innerHeight))))
+  const pixels=ctx.mobile?(walk.active?420000:570000):walk.active?1820000:2500000
+  renderer.setPixelRatio(Math.min(devicePixelRatio,ctx.mobile?1.25:1.6,Math.sqrt(pixels/(innerWidth*innerHeight))))
   renderer.setSize(innerWidth,innerHeight,false)
   camera.aspect=innerWidth/innerHeight
   camera.updateProjectionMatrix()
@@ -364,7 +364,8 @@ export function controls(ctx){
  addEventListener('resize',resize)
  // Keep the small texture array during aerial tours. A street approach
  // progressively refines the same mesh without blocking the first frame.
- let materialState=ctx.files.core?'preview':'ready'
+ let materialState=!ctx.mobile&&ctx.files.core?'preview':'ready'
+ if(ctx.mobile)document.body.dataset.textures='preview'
  function loadDetail(){
   if(materialState!=='preview'||camera.position.y>52)return
   materialState='loading'
@@ -403,7 +404,8 @@ export function controls(ctx){
   else if(portrait&&tightCourt(current))fov=55
   camera.fov=fov
   camera.near=walk.active?.075:Math.max(.12,r*.013);camera.updateProjectionMatrix();camera.lookAt(target);camera.updateMatrixWorld()
-  culling.update(walk.active,camera)
+  if(ctx.mobile&&!animation)ctx.mobile.update(target,current,activeTime,walk.active,r)
+  culling?.update(walk.active,camera)
   loadDetail()
   scene.fog.density=.97/Math.max(1180,r*2.15)
   lake.uniforms.fogDensity.value=scene.fog.density

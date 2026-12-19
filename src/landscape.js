@@ -5,7 +5,7 @@ import * as T from 'three'
 import {Batch,rand,paint,texture,strip} from './geometry.js'
 
 function ground(city,satellite,scene){
- const res=innerWidth<760?2048:4096
+ const res=globalThis.mobileViewer?1024:innerWidth<760?2048:4096
  const ctx=paint(res)
  const [x0,z0,x1,z1]=city.bounds
  const w=x1-x0,d=z1-z0
@@ -110,7 +110,8 @@ function ground(city,satellite,scene){
  scene.add(ground,bridge.mesh())
  return ground
 }
-function shoreline(city,scene){
+export function shoreline(city,scene,focus){
+ const far=(x,z)=>focus&&(Math.abs(x-focus.x)>155||Math.abs(z-focus.z)>155)
  const pools=['qushui','baotu','wulong','heihu','baishi','qifeng'].map(key=>sites[key])
  for(const site of Object.values(sites))if(site.water&&!pools.includes(site))pools.push(site)
  const bank=(x,z)=>pools.some(p=>{
@@ -122,6 +123,7 @@ function shoreline(city,scene){
  const rim=new Batch()
  for(const [r,height,fence] of city.walls){
   for(let j=2;j<r.length;j+=2){
+   if(far(r[j-2],r[j-1])&&far(r[j],r[j+1]))continue
    const coords=[r[j-2],r[j-1],r[j],r[j+1]]
    const top=Math.max(.8,height)
    if(!fence){
@@ -138,6 +140,7 @@ function shoreline(city,scene){
   }
  }
  for(const p of city.piers){
+  if(far(p[0][0],p[0][1]))continue
   rim.walls(p,.08,.95,'#87715c')
   rim.cap(p,.95,'#aa957b')
  }
@@ -152,6 +155,7 @@ function shoreline(city,scene){
  }
  for(const area of city.water)for(const r of area.map(coping))for(let i=0;i<r.length;i+=2){
   const j=(i+2)%r.length
+  if(far(r[i],r[i+1])&&far(r[j],r[j+1]))continue
   if((r[i]===753.99&&r[j]===744.28||r[j]===753.99&&r[i]===744.28)&&Math.abs(r[i+1]-866)<.5)continue
   if(bank((r[i]+r[j])/2,(r[i+1]+r[j+1])/2))continue
   if(r[i]>-830&&r[i]<-818&&r[i+1]>608&&r[i+1]<616)continue
@@ -170,17 +174,21 @@ function shoreline(city,scene){
  // At the Beixi inlet lay individual coping blocks along the mapped bends.
  for(const [x,z,a,b] of [[7.25,-136.8,15.3,-136.91],[7.35,-134.68,15.2,-134.78],
   [7.25,-136.8,7.55,-138.9],[7.55,-138.9,9.07,-139.82],[7.35,-134.68,7.49,-131.22]]){
+  if(far(x,z))continue
   const dx=a-x,dz=b-z,n=Math.ceil(Math.hypot(dx,dz)/.9)
   for(let i=0;i<n;i++){
    const k=i/n,t=(i+.983)/n
    rim.solid(strip(x+dx*k,z+dz*k,x+dx*t,z+dz*t,.927),.434,.575+.012*Math.cos(i),'#817666',i%3?'#b4a889':'#c6bbac')
   }
  }
- scene.add(rim.mesh())
+ if(!rim.p.length)return
+ const mesh=rim.mesh()
+ scene.add(mesh)
+ return mesh
 }
 export function landscape(city,satellite,scene,wind){
  const base=ground(city,satellite,scene)
- shoreline(city,scene)
+ if(!globalThis.mobileViewer)shoreline(city,scene)
  const trees=new T.Group()
  for(const s of Object.values(sites))for(const [x,z,h] of s.plants||[]){
   const a=Math.cos(s.angle),b=Math.sin(s.angle)

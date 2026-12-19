@@ -16,6 +16,7 @@ import {controls} from './controls.js'
 const $=id=>document.getElementById(id)
 import {paving as pavedRoutes,greenery,elevations,lamps} from './lanes.js'
 import {surfaces} from './surfaces.js'
+import {localDetail} from './mobile.js'
 import {nightMarket} from './bazaar.js'
 function bytes(b){
  if(Uint8Array.fromBase64)return Uint8Array.fromBase64(b)
@@ -51,6 +52,7 @@ async function main(){
  if(!data)return
  const {files,city,rgb,gate}=data
  $('loadProgress').removeAttribute('value')
+ window.markSceneBoot?.()
  await stage('正在准备地形与材质')
  const materials=files.core?{size:files.previewSize,layers:files.street.layers,atlas:data}:files.materials
  const [library]=await Promise.all([readFinishes(materials),prepareGate(gate)])
@@ -58,7 +60,8 @@ async function main(){
  if(files.core){
   delete materials.atlas;delete data.base;delete data.surface
  }
- const renderer=new T.WebGLRenderer({canvas:$('city'),antialias:true,alpha:false,powerPreference:'high-performance'})
+ const mobile=window.mobileViewer
+ const renderer=new T.WebGLRenderer({canvas:$('city'),antialias:!mobile,alpha:false,powerPreference:mobile?'low-power':'high-performance'})
  renderer.shadowMap.enabled=true
  renderer.shadowMap.type=T.PCFSoftShadowMap
  renderer.shadowMap.autoUpdate=false
@@ -66,12 +69,30 @@ async function main(){
  const camera=new T.PerspectiveCamera(42,1,1,20000)
  const air=sky(scene,data.sky,data.hill)
  const wind={time:{value:0},breeze:{value:1},sunDir:air.uniforms.direction,sunCol:air.uniforms.sun}
- const garden={...city,trees:city.trees.slice()}
+ const garden={...city,trees:mobile?city.trees.filter(([, ,h],i)=>h>=5&&i%2===0):city.trees.slice()}
  streetTrees(garden)
  await stage('正在铺设水系与街巷')
  const {base,trees}=landscape(garden,rgb,scene,wind)
  await stage()
  pavedRoutes(city,scene)
+ if(mobile){
+  littoral(city,trees,wind)
+  await stage('正在建造古城街区')
+  const blocks=architecture(city,scene)
+  blocks.shops=new T.Group()
+  scene.add(blocks.shops)
+  lamps(city,scene,blocks.materials)
+  const lake=water(city,scene,renderer,base,air,wind)
+  const finish=await streetFinish(scene,renderer,air,library,lake,stage)
+  lake.uniforms.lanternMap.value=surfaces(scene,city,air)
+  springs(scene,lake)
+  const ctx={wind,finish,files,renderer,scene,camera,city,air,base,trees,blocks,landmarks:{},lake}
+  ctx.mobile=localDetail(ctx)
+  await stage('正在绘制附近景点')
+  controls(ctx)
+  $('loading').remove()
+  return
+ }
  greenery(city,trees)
  littoral(city,trees,wind)
  const paving=new Timber()
@@ -128,8 +149,9 @@ async function main(){
  controls(ctx)
  $('loading').remove()
 }
-if(window.sceneAssets||document.getElementById('files')&&!window.loadFailure)main().catch(e=>{
+if(!window.stopScene&&(window.sceneAssets||document.getElementById('files')&&!window.loadFailure))main().catch(e=>{
  console.error(e)
+ if(window.mobileViewer&&location.protocol!=='file:')return window.recoverScene()
  $('loadProgress').hidden=true;$('retry').hidden=false
  $('loadText').innerText='场景加载失败，请用支持 WebGL 2 的新版 Chrome 或 Safari 打开。\n'+e.message
 })

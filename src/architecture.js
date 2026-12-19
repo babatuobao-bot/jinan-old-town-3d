@@ -2,8 +2,9 @@ import * as T from 'three'
 import {Batch,setSeed,rand,paint,texture,strip,ringArea} from './geometry.js'
 
 function siding(type){
- const ctx=paint(1024,1536),glow=paint(512,768)
- ctx.scale(4,4);glow.scale(2,2)
+ const k=globalThis.mobileViewer?1:2
+ const ctx=paint(k*512,k*768),glow=paint(k*256,k*384)
+ ctx.scale(2*k,2*k);glow.scale(k,k)
  const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
  glow.fillStyle='black';glow.fillRect(0,0,256,384)
  const glass=type===3,old=type===1
@@ -285,7 +286,7 @@ export function buildingBatches(city){
   }else{
    // Preserve the recess below the parapet and the holes in the roof.
    counts.flat++
-   const inset=t>1&&area>130,offset=concrete.uv.length
+   const inset=!globalThis.mobileViewer&&t>1&&area>130,offset=concrete.uv.length
    concrete.cap(poly,inset?h-.155:h,tile,12)
    const [x,,z]=p(0,0,0),[X,,Z]=p(1,0,0),c=X-x,s=Z-z
    for(let i=offset;i<concrete.uv.length;i+=2){

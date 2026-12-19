@@ -54,6 +54,7 @@
   <button id="measure" aria-label="水平测距" aria-pressed="false"><i data-lucide="ruler"></i>测距</button>
   <button id="about" aria-label="漫游帮助与数据来源"><i data-lucide="circle-help"></i>帮助</button>
  </div>
+ <button id="openGuide">轻量图览 <span>用图片浏览当前地点</span></button>
  <h3>地图与图层</h3>
  <label><i data-lucide="map"></i>方位图<input id="mapToggle" type="checkbox"></label>
  <label><i data-lucide="map-pin"></i>地标名称<input id="labels" type="checkbox" checked></label>
@@ -293,7 +294,9 @@
 <div id="notice" hidden role="status"></div>
 <dialog id="copyDialog"><div class="dialogTitle"><h2>复制当前链接</h2><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div><input readonly aria-label="当前链接"></dialog>
 <div id="loading" role="status"><strong>济南古城</strong><progress id="loadProgress" aria-label="下载场景数据" max="1"></progress><span id="loadText">正在载入三维场景</span>
-<button id="retry" hidden onclick="location.reload()">重新加载</button></div>
+<button id="retry" hidden onclick="location.reload()">重新加载</button>
+<a id="lightGuide" href="guide.html">打开轻量图览</a></div>
+<script>/*guard*/</script>
 <script id="files" type="application/json">/*files*/</script>
 <script>/*code*/</script>
 </body>

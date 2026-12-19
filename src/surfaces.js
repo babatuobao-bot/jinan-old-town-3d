@@ -9,7 +9,7 @@ import {paint,texture,setSeed,rand} from './geometry.js'
 function lanterns(city,mask){
  const size=mask.canvas.width
  mask.resetTransform();mask.clearRect(0,0,size,size)
- mask.translate(1024,817);mask.scale(.84,.84)
+ mask.scale(size/2048,size/2048);mask.translate(1024,817);mask.scale(.84,.84)
  mask.globalCompositeOperation='lighter'
  function pool(x,z,r,k){
   const lamp=mask.createRadialGradient(x,z,0,x,z,r)
@@ -29,8 +29,8 @@ function lanterns(city,mask){
   pool(x,z,r,.65)
 }
 function openness(city){
- const size=2048,mask=paint(size),c=paint(size)
- mask.translate(1024,817);mask.scale(.84,.84)
+ const size=globalThis.mobileViewer?768:2048,mask=paint(size),c=paint(size)
+ mask.scale(size/2048,size/2048);mask.translate(1024,817);mask.scale(.84,.84)
  mask.fillStyle='black'
  for(const [rings] of city.buildings){
   mask.beginPath()
@@ -43,7 +43,7 @@ function openness(city){
  }
  c.fillStyle='#fff';c.fillRect(0,0,size,size)
  for(const [width,alpha] of [[7,.35],[1.3,.56]]){
-  c.filter='blur('+width+'px)';c.globalAlpha=alpha
+  c.filter='blur('+(width*size/2048)+'px)';c.globalAlpha=alpha
   c.drawImage(mask.canvas,0,0)
  }
  lanterns(city,mask)

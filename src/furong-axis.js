@@ -11,7 +11,7 @@ const spacing=.05
 // Project actual walls, shop counters and street furniture at body height
 // into successive cross sections. Keep the connected central passage.
 // Rails at open alleys mark the limit of the surveyed section.
-export function passage(meshes){
+export function passage(meshes,snapshot){
  const slices=Math.round((north-south)/spacing)+1
  const left=new Float32Array(slices).fill(-2.48),right=new Float32Array(slices).fill(2.48)
  // The west side opens into Shengfu East Street opposite the shrine.
@@ -53,9 +53,27 @@ export function passage(meshes){
   L[i]=Math.max(L[i],left[j]+margin)
   R[i]=Math.min(R[i],right[j]-margin)
  }
+ snapshot?.(L,R)
+ return lookup(L,R)
+}
+function lookup(L,R){
+ const slices=L.length
  return (d)=>{
   const t=Math.max(0,Math.min(slices-1,(d-south)/spacing))
   const i=Math.floor(t),j=Math.ceil(t)
   return [Math.max(L[i],L[j]),Math.min(R[i],R[j])]
  }
+}
+
+// Millimetre bounds are rounded toward the centre of the clear passage.
+// A phone can use the full collision survey without building all shops.
+export function restorePassage(runs){
+ const slices=Math.round((north-south)/spacing)+1
+ const l=new Float32Array(slices),r=new Float32Array(slices)
+ for(let i=0;i<runs.length;i+=3){
+  const end=runs[i+3]??slices
+  l.fill(runs[i+1]/1000,runs[i],end)
+  r.fill(runs[i+2]/1000,runs[i],end)
+ }
+ return lookup(l,r)
 }

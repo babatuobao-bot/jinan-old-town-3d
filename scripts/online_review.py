@@ -30,7 +30,8 @@ def ready(p):
  p.wait_for_timeout(850)
 def start(b,key,mobile=False,base=url):
  p=b.new_page(viewport=dict(width=375,height=812) if mobile else dict(width=1280,height=800),
-     has_touch=mobile,is_mobile=mobile,reduced_motion='reduce')
+     has_touch=mobile,is_mobile=mobile,reduced_motion='reduce',
+     user_agent='Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Mobile Safari/537.36' if mobile else None)
  p.set_default_timeout(22000)
  p.on('pageerror',lambda e:report['errors'].append(str(e)))
  p.on('requestfailed',lambda r:print(key,r.failure,r.url[:170],flush=True))
@@ -69,9 +70,12 @@ def start(b,key,mobile=False,base=url):
 def checkWalk(p,key):
  p.click('#parks');p.click('#walkBanner')
  assert params(p)['walk']=='furong'
- p.wait_for_function("document.body.dataset.textures==='ready'")
+ if key=='mobile':
+  assert p.get_attribute('body','data-quality')=='mobile'
+  assert p.get_attribute('body','data-textures')=='preview'
+ else:p.wait_for_function("document.body.dataset.textures==='ready'")
  requests=p.evaluate("performance.getEntriesByType('resource').map(r=>r.name).filter(n=>/-(base|surface)-/.test(n))")
- assert len(requests)==18 and all(('-mobile-' in r)==(key=='mobile') for r in requests)
+ assert len(requests)==(0 if key=='mobile' else 18) and all('-mobile-' not in r for r in requests)
  report[key]['detail_bytes']=p.evaluate("performance.getEntriesByType('resource').filter(r=>/-(base|surface)-/.test(r.name)).reduce((n,r)=>n+r.encodedBodySize,0)")
  p.click('#walkNext')
  p.wait_for_function("location.search.includes('d=6&')")

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ed">
+<title>济南古城 · 轻量图览</title>
+<meta name="description" content="用静态渲染图浏览大明湖、趵突泉和济南老街，搜索地点、选择游览路线。">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f7f5ed;color:#173e3b;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:752px;margin:auto;padding:12px 16px 30px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+button,select,input,a{font:inherit;color:inherit;touch-action:manipulation}
+button,select,input{cursor:pointer;min-height:46px;border:0;background:none;border-radius:12px}
+select,input{-webkit-appearance:none;appearance:none;min-width:0;width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ba7133;outline-offset:2px}
+header,section,nav,.brand,button,#enter3d,.caption{display:flex;align-items:center;justify-content:space-between}
+.brand,h1{font-family:"Songti SC","STSong","SimSun",serif;font-weight:700}
+.brand{font-size:21px;letter-spacing:2px}
+.seal{color:#fff4d9;width:32px;margin-right:9px}
+#enter3d{justify-content:center;min-height:44px;font-size:14px;text-decoration:none;border:1px solid #b2c4ba;border-radius:24px;padding:0 14px}
+svg{width:20px;flex:none}
+#enter3d svg{margin-left:4px;width:16px}
+section{margin:12px 0 16px;position:relative}
+section label{display:block;position:relative;flex:auto}
+section label>svg{position:absolute;top:13px;left:12px;pointer-events:none}
+input{cursor:text;background:#fffdf9;border:1px solid #dedfd6;padding:0 10px 0 38px}
+#chooser{flex:0 0 126px;margin-left:8px;background:#e3eae2;border-radius:12px}
+#chooser svg{left:auto;right:7px}
+select{padding:0 24px 0 10px;font-weight:500}
+#results{position:absolute;top:52px;left:0;right:0;z-index:2;background:white;box-shadow:0 9px 32px #183f3c33;border-radius:12px;max-height:42vh;overflow-y:auto;padding:5px;overscroll-behavior:contain}
+#results button{width:100%;text-align:left;padding:6px 10px}
+#results button:focus,#results button:hover{background:#e3eae2}
+#results small{flex:none;color:#61716a;margin-left:10px}
+#notice{font-size:14px;line-height:1.55;color:#5a645b;margin:-4px 0 12px}
+figure{margin:0;background:#d9e1d7;border-radius:16px;position:relative;overflow:hidden}
+figure:before{display:block;content:"";padding-top:68.75%}
+#picture,#retry{position:absolute;top:0;left:0;width:100%;height:100%}
+#retry{justify-content:center;background:#e3eae2}
+.caption{margin:17px 0 4px;color:#806035;letter-spacing:1px;font-size:13px}
+#status{font:15px Georgia,serif;letter-spacing:2px;flex:none;margin-left:8px}
+h1{font-size:28px;line-height:1.32;letter-spacing:1px;margin:0}
+nav{margin:17px 0}
+nav button{position:relative;width:49%;justify-content:center;padding:0 15px;border:1px solid #b8c6bb}
+nav button svg{position:absolute;top:12px}#prev svg{left:10px}#next svg{right:10px}
+#next{background:#16594f;color:#fffdf4;border-color:#16594f}
+#detail{font-size:15px;line-height:1.85;color:#415a53;margin:15px 0 24px}
+footer{padding:15px 0;color:#68736a;font-size:12px;border-top:1px solid #d9ddd2;line-height:1.9;overflow-wrap:anywhere}
+footer a{text-underline-offset:3px}
+summary{min-height:44px;padding-top:8px;cursor:pointer}
+@media(max-width:360px){main{padding-left:10px;padding-right:10px}#chooser{flex-basis:116px}select{padding-left:6px}h1{font-size:24px}}
+@media(min-width:650px){main{padding-top:24px}#chooser{flex-basis:170px}nav{float:right;width:266px;margin:-44px 0 0}h1{max-width:calc(100% - 280px)}#detail{clear:both;padding-top:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><!--seal-->济南古城</div>
+<a id="enter3d" href="./?quality=mobile">进入三维<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></header>
+<section aria-label="查找地点">
+<label><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
+<input id="search" type="search" aria-label="搜索地点或拼音" placeholder="搜索地点" autocomplete="off" autocapitalize="off" aria-controls="results" enterkeyhint="search"></label>
+<label id="chooser"><select id="route" aria-label="选择路线"></select><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></label>
+<div id="results" hidden></div>
+</section>
+<p id="notice" hidden></p>
+<figure><img id="picture" alt=""><button id="retry" hidden>图片未载入，点此重试</button></figure>
+<div class="caption"><span id="area"></span><span id="status"></span></div>
+<h1 id="name" aria-live="polite"></h1>
+<nav aria-label="站点">
+<button id="prev"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m13 4-6 6 6 6"/></svg>上一站</button>
+<button id="next">下一站<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button>
+</nav>
+<p id="detail"></p>
+<footer>轻量图览 · 三维模型静态渲染，部分细节为推定。<br>
+<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://docs.overturemaps.org/attribution/">Overture Maps</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>
+<details><summary>图像与数据来源</summary>
+建筑匹配与高度筛选采用 Yecheng Zhang、Huimin Zhao、Ying Long 的 <a href="https://doi.org/10.6084/m9.figshare.27992417.v7">CMAB v7</a>。树冠高度按 Meta &amp; WRI 的 <a href="https://registry.opendata.aws/dataforgood-fb-forestsv2/">CHMv2 (2026)</a> 重采样。两者采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。Source imagery for CHM © 2016 Vantor. Accessed 18 December 2026. Contains modified Copernicus Sentinel data 2026. 远山取自 Mapzen Terrain Tiles。天空、材质与门楼局部纹理取自 Greg Zaal、Jarod Guest、Poly Haven 和 Vitsuha 的 CC0 素材。<a href="https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/NOTICE.md">完整署名与许可</a>
+</details></footer>
+</main>
+<script type="application/json" id="guide">/*guide*/</script>
+<script>
+(function(){
+ 'use strict'
+ const $=id=>document.getElementById(id)
+ const book=JSON.parse($('guide').textContent)
+ $('guide').remove()
+ const viewer=location.protocol==='file:'?'offline.html':'./'
+ const rows=book.rows,tours=book.tours,route=$('route'),picture=$('picture'),field=$('search'),results=$('results')
+ let index,key,stops,anchor,position
+ const local=new Option('附近漫游','near')
+ route.add(local)
+ Object.keys(tours).forEach(k=>route.add(new Option(tours[k].name,k)))
+ function path(row,k,a){
+  const q=new URLSearchParams()
+  if(k==='near'||k==='town'&&row!==rows[book.presets[row.id]]){
+   q.set('place',row.name)
+   if(rows.some(r=>r.name===row.name&&r.origin!==row.origin))q.set('ref',row.origin)
+   if(a&&row!==rows[a-1])q.set('near',a)
+  }else if(k==='town')q.set('s',row.id)
+  else{
+   q.set(tours[k].street?'street':'park',k)
+   q.set('stop',tours[k].stops.indexOf(row.id)+1)
+  }
+  q.set('v',book.version)
+  return q
+ }
+ function show(i,k,a,push){
+  const row=rows[i]
+  index=i
+  key=k||(row.near?'near':Object.keys(tours).find(t=>tours[t].stops.includes(row.id)))
+  local.hidden=local.disabled=key!=='near'
+  route.value=key
+  if(key==='near'){
+   anchor=rows[a-1]&&rows[a-1].near&&rows[a-1].near.includes(row.id)?a:i+1
+   stops=rows[anchor-1].near
+  }else{anchor=0;stops=tours[key].stops}
+  position=stops.indexOf(row.id)
+  const q=path(row,key,anchor)
+  if(push){
+   try{history.pushState(null,'','?'+q)}catch(e){location.search=q.toString();return}
+  }
+  if(push)$('notice').hidden=true
+  $('name').textContent=row.name
+  document.title=row.name+' · 济南古城轻量图览'
+  $('status').textContent=(position+1)+' / '+stops.length
+  $('area').textContent=row.area||row.category+' · '+(row.type==='地图定位'?'位置待核':row.type)
+  $('detail').textContent=row.detail||tours[key].name+' · '+row.type
+  $('retry').hidden=true
+  picture.alt=row.name+'的模型渲染图'
+  picture.src='guide/'+row.frame
+  q.set('quality','mobile')
+  $('enter3d').href=viewer+'?'+q
+ }
+ function restore(){
+  closeResults()
+  const q=new URLSearchParams(location.search),walking=q.get('walk')==='furong'
+  const tour=walking?'furong':q.get('street')||q.get('park')
+  const k=Object.prototype.hasOwnProperty.call(tours,tour)?tour:''
+  const name=q.get('place')
+  let i=rows.findIndex(r=>r.name===name&&r.origin===q.get('ref'))
+  if(i<0)i=rows.findIndex(r=>r.name===name)
+  if(i<0)i=rows.findIndex(r=>r.otherNames.includes(name))
+  const notice=$('notice')
+  notice.hidden=!(q.get('recovery')==='1'||walking)
+  notice.textContent=walking?'已切换到芙蓉街沿途图览，可逐站浏览。':'已切换到轻量图览，浏览图片无需开启三维。'
+  if(walking||k&&i<0){
+   const list=tours[k].stops
+   let stop=Math.max(0,Math.min(list.length-1,(parseInt(q.get('stop'),10)||1)-1))
+   // A tour image approximates the nearest camera along the street.
+   const door=book.doors[Number(q.get('front'))-1]
+   const d=door===undefined?(q.has('d')?Number(q.get('d')):null):door
+   if(walking&&Number.isFinite(d)){
+    stop=book.walk.reduce((best,x,j)=>Math.abs(x-d)<Math.abs(book.walk[best]-d)?j:best,0)
+   }
+   i=book.presets[list[stop]]
+  }
+  if(i<0)i=book.presets[Number(q.get('s'))]
+  if(i===undefined)i=book.presets[0]
+  show(i,k&&tours[k].stops.includes(rows[i].id)?k:'',Number(q.get('near')))
+  // Only an explicit request to return to 3D resumes the precise walking pose.
+  if(walking){
+   const retry=new URLSearchParams('walk=furong&quality=mobile')
+   retry.set('v',book.version)
+   for(const param of ['d','front','stop','look'])if(q.has(param))retry.set(param,q.get(param))
+   $('enter3d').href=viewer+'?'+retry
+  }
+ }
+ function step(delta){
+  const id=stops[(position+delta+stops.length)%stops.length]
+  show(book.presets[id],key,anchor,true)
+ }
+ $('prev').onclick=()=>step(-1)
+ $('next').onclick=()=>step(1)
+ route.onchange=()=>{
+  if(route.value!=='near')show(book.presets[tours[route.value].stops[0]],route.value,0,true)
+ }
+ picture.onerror=()=>{$('retry').hidden=false}
+ picture.onload=()=>{$('retry').hidden=true}
+ $('retry').onclick=()=>{picture.src='guide/'+rows[index].frame+'?retry='+Date.now()}
+ $('enter3d').onclick=()=>{try{sessionStorage.removeItem('jinan-3d-boot')}catch(e){}}
+ function normalize(text){
+  return text.toLowerCase().replace(/[\s·（）()，、。]/g,'').replace(/起风/g,'起凤').replace(/ü/g,'v')
+ }
+ function closeResults(){
+  field.value=''
+  results.hidden=true
+  results.textContent=''
+ }
+ function search(){
+  const q=normalize(field.value)
+  results.textContent=''
+  results.hidden=!q
+  if(!q)return
+  const matches=[]
+  rows.forEach((row,i)=>{
+   const title=normalize(row.name)
+   let score=title===q?100:title.indexOf(q)===0?60:title.includes(q)?40:0
+   for(const alt of row.otherNames){
+    const label=normalize(alt)
+    if(label.includes(q))score=Math.max(score,label===q?80:25)
+   }
+   for(const p of row.keys)if(p.includes(q))score=Math.max(score,p===q?90:p.indexOf(q)===0?45:20)
+   if(score)matches.push({i,score})
+  })
+  matches.sort((a,b)=>b.score-a.score||a.i-b.i)
+  if(!matches.length)results.textContent='没有找到匹配的地点'
+  matches.forEach(({i})=>{
+   const row=rows[i],b=document.createElement('button'),kind=document.createElement('small')
+   b.textContent=row.name
+   kind.textContent=row.category+' · '+row.type
+   b.appendChild(kind)
+   b.onclick=()=>{closeResults();field.blur();show(i,'',0,true)}
+   results.appendChild(b)
+  })
+  results.scrollTop=0
+ }
+ field.oninput=search
+ field.onkeydown=e=>{
+  if(e.isComposing||e.keyCode===229)return
+  if(e.key==='Enter'&&results.firstElementChild){e.preventDefault();results.firstElementChild.click()}
+  if(e.key==='ArrowDown'&&results.firstElementChild){e.preventDefault();results.firstElementChild.focus()}
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeResults()})
+ document.addEventListener('click',e=>{if(e.target!==field&&!results.contains(e.target))closeResults()})
+ window.addEventListener('popstate',restore)
+ restore()
+})()
+</script>
+</body>
+</html>
