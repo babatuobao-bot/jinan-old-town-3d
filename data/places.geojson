@@ -15046,6 +15046,414 @@
           36.66608591
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "文庙大门",
+        "category": "人文",
+        "source": "model/academyEntrance",
+        "alias": "府学文庙南门 孔庙南门",
+        "method": "独立模型",
+        "original": "plan/F12-academyEntrance",
+        "photoReferences": [
+          "https://mt.sohu.com/20170220/n481163829.shtml"
+        ],
+        "references": [
+          "https://nrp.jinan.gov.cn/col43841/art/2018/art_43841_3510798.html",
+          "https://www.cactch.org.cn/webfile/upload/2021/02-09/18-09-460991-1017068946.pdf",
+          "https://www.people.com.cn/24hour/n/2013/0531/c25408-21690685.html"
+        ],
+        "limitations": "万仞宫墙后的第一道门。灰砖券洞上承彩绘梁枋，三间朱门饰金钉。按建筑图文取面阔 10.08 米、进深 5.74 米、通高 9.12 米。门扇开合、券高和台阶按照片拟合。",
+        "frame": 608,
+        "shiftMetres": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.01739837,
+          36.66896459
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "棂星门",
+        "category": "人文",
+        "source": "model/academyLing",
+        "alias": "欞星門 灵星门 棱星门",
+        "method": "独立模型",
+        "original": "plan/F12-academyLing",
+        "photoReferences": [
+          "https://mt.sohu.com/20170220/n481163829.shtml",
+          "https://commons.wikimedia.org/wiki/File:Jinan_Confucian_Temple_2009-09_01.JPG"
+        ],
+        "references": [
+          "https://nrp.jinan.gov.cn/col43841/art/2018/art_43841_3510798.html",
+          "https://www.cactch.org.cn/webfile/upload/2021/02-09/18-09-460991-1017068946.pdf",
+          "https://www.people.com.cn/24hour/n/2013/0531/c25408-21690685.html"
+        ],
+        "limitations": "冲天式石坊由四根高柱分出三间。柱顶雕像取风雨雷电四将的意象。对照南北两面照片。石刻、木栅、柱距和高度均为估计。",
+        "frame": 609,
+        "shiftMetres": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.01741593,
+          36.66915113
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "中规亭",
+        "category": "人文",
+        "source": "model/academyCircle",
+        "alias": "规矩亭 圆亭",
+        "method": "独立模型",
+        "original": "plan/F12-academyCircle",
+        "photoReferences": [
+          "https://mt.sohu.com/20170220/n481163829.shtml"
+        ],
+        "references": [
+          "https://nrp.jinan.gov.cn/col43841/art/2018/art_43841_3510798.html",
+          "https://www.cactch.org.cn/webfile/upload/2021/02-09/18-09-460991-1017068946.pdf",
+          "https://www.people.com.cn/24hour/n/2013/0531/c25408-21690685.html"
+        ],
+        "limitations": "外泮池西南的圆亭，圆顶下有红柱、彩绘和石凳。与对面的方亭合为规矩二亭。按资料取高 5.95 米。平面以西侧轮廓和桥侧照片定位。柱径、桌凳及屋面曲率为推定。",
+        "frame": 610,
+        "shiftMetres": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.01733695,
+          36.66927999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "中矩亭",
+        "category": "人文",
+        "source": "model/academySquare",
+        "alias": "规矩亭 方亭",
+        "method": "独立模型",
+        "original": "plan/F12-academySquare",
+        "photoReferences": [
+          "https://mt.sohu.com/20170220/n481163829.shtml"
+        ],
+        "references": [
+          "https://nrp.jinan.gov.cn/col43841/art/2018/art_43841_3510798.html",
+          "https://www.cactch.org.cn/webfile/upload/2021/02-09/18-09-460991-1017068946.pdf",
+          "https://www.people.com.cn/24hour/n/2013/0531/c25408-21690685.html"
+        ],
+        "limitations": "池南东侧的方亭，黄瓦四角攒尖。隔着甬路可以看到另一座圆形的中规亭。按资料取高 5.65 米。由外泮池与棂星门之间的轴线和照片推定亭址、台面及出檐。",
+        "frame": 611,
+        "shiftMetres": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.01749625,
+          36.66928287
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "钟英坊",
+        "category": "人文",
+        "source": "model/academyEastArch",
+        "alias": "鍾英坊",
+        "method": "独立模型",
+        "original": "plan/F12-academyEastArch",
+        "photoReferences": [
+          "https://mt.sohu.com/20170220/n481163829.shtml"
+        ],
+        "references": [
+          "https://nrp.jinan.gov.cn/col43841/art/2018/art_43841_3510798.html",
+          "https://www.cactch.org.cn/webfile/upload/2021/02-09/18-09-460991-1017068946.pdf",
+          "https://www.people.com.cn/24hour/n/2013/0531/c25408-21690685.html"
+        ],
+        "limitations": "东侧四柱三间木坊，红栅门上方有三座黄瓦小屋顶。图文记载两坊面阔 7.72 米、进深 3.74 米、高 7.5 米。横枋和斜撑按照片拟合，位置参照规划图。",
+        "frame": 612,
+        "shiftMetres": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.01752532,
+          36.66973128
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "毓秀坊",
+        "category": "人文",
+        "source": "model/academyWestArch",
+        "alias": "旗秀坊",
+        "method": "独立模型",
+        "original": "plan/F12-academyWestArch",
+        "photoReferences": [
+          "https://mt.sohu.com/20170220/n481163829.shtml"
+        ],
+        "references": [
+          "https://nrp.jinan.gov.cn/col43841/art/2018/art_43841_3510798.html",
+          "https://www.cactch.org.cn/webfile/upload/2021/02-09/18-09-460991-1017068946.pdf",
+          "https://www.people.com.cn/24hour/n/2013/0531/c25408-21690685.html"
+        ],
+        "limitations": "西侧木坊与钟英坊隔院相对，南临泮池。以钟灵毓秀的含义合读两座坊名。与东坊采用同一组尺寸。依两坊图文采用毓秀坊之名，部分文献作旗秀坊。",
+        "frame": 613,
+        "shiftMetres": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.01716345,
+          36.66966468
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "屏门",
+        "category": "人文",
+        "source": "model/academyScreen",
+        "alias": "海岱文枢 海岱文樞 五楼牌坊",
+        "method": "独立模型",
+        "original": "plan/F12-academyScreen",
+        "photoReferences": [
+          "https://mt.sohu.com/20170220/n481163829.shtml"
+        ],
+        "references": [
+          "https://nrp.jinan.gov.cn/col43841/art/2018/art_43841_3510798.html",
+          "https://www.cactch.org.cn/webfile/upload/2021/02-09/18-09-460991-1017068946.pdf",
+          "https://www.people.com.cn/24hour/n/2013/0531/c25408-21690685.html"
+        ],
+        "limitations": "外泮与内泮之间的海岱文枢坊。五座黄瓦屋顶逐层升高，红柱前后有斜撑。面阔 14.92 米、进深 5.16 米、高约 8.48 米。参照彩绘、石鼓和斗拱照片复建，题额用简化字。",
+        "frame": 614,
+        "shiftMetres": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.01733314,
+          36.6697611
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "更衣所",
+        "category": "人文",
+        "source": "model/academyChange",
+        "alias": "",
+        "method": "独立模型",
+        "original": "plan/F12-academyChange",
+        "photoReferences": [
+          "https://mt.sohu.com/20170220/n481163829.shtml"
+        ],
+        "references": [
+          "https://nrp.jinan.gov.cn/col43841/art/2018/art_43841_3510798.html",
+          "https://www.cactch.org.cn/webfile/upload/2021/02-09/18-09-460991-1017068946.pdf",
+          "https://www.people.com.cn/24hour/n/2013/0531/c25408-21690685.html"
+        ],
+        "limitations": "内泮池东南侧。祭孔前，主祭官在这里更衣。硬山灰瓦下有一列红柱和檐廊。按建筑介绍取面阔 10.48 米、进深 6.49 米、高 6.29 米。门窗按照片估计。两所方位与朝向按图上内池南侧两座横向建筑推定。",
+        "frame": 615,
+        "shiftMetres": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.01748986,
+          36.66984211
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "牺牲所",
+        "category": "人文",
+        "source": "model/academySacrifice",
+        "alias": "",
+        "method": "独立模型",
+        "original": "plan/F12-academySacrifice",
+        "photoReferences": [
+          "https://mt.sohu.com/20170220/n481163829.shtml"
+        ],
+        "references": [
+          "https://nrp.jinan.gov.cn/col43841/art/2018/art_43841_3510798.html",
+          "https://www.cactch.org.cn/webfile/upload/2021/02-09/18-09-460991-1017068946.pdf",
+          "https://www.people.com.cn/24hour/n/2013/0531/c25408-21690685.html"
+        ],
+        "limitations": "内泮池西南侧，旧时准备祭品的场所。与东侧更衣所相对。沿用资料所列 10.48 × 6.49 米和 6.29 米总高。檐廊、墙角与屋面颜色按图文推定。",
+        "frame": 616,
+        "shiftMetres": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.01718313,
+          36.66976822
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "内泮池",
+        "category": "园林",
+        "source": "model/academyPond",
+        "alias": "小泮池",
+        "method": "独立模型",
+        "original": "plan/F12-academyPond",
+        "photoReferences": [
+          "https://www.people.com.cn/24hour/n/2013/0531/c25408-21690685.html",
+          "https://mt.sohu.com/20170220/n481163829.shtml"
+        ],
+        "references": [
+          "https://nrp.jinan.gov.cn/col43841/art/2018/art_43841_3510798.html",
+          "https://www.cactch.org.cn/webfile/upload/2021/02-09/18-09-460991-1017068946.pdf",
+          "https://www.people.com.cn/24hour/n/2013/0531/c25408-21690685.html"
+        ],
+        "limitations": "屏门以北的小泮池和外泮池相映。小池北岸平直，弧岸朝向屏门。沿地图水面布置栏板，内池两侧设通道。石阶和驳岸高为推定。",
+        "frame": 617,
+        "shiftMetres": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.01727531,
+          36.66991195
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "戟门",
+        "category": "人文",
+        "source": "model/academyJi",
+        "alias": "大成门 大成門 东掖门 西掖门",
+        "method": "独立模型",
+        "original": "plan/F12-academyJi",
+        "photoReferences": [
+          "https://mt.sohu.com/20170220/n481163829.shtml"
+        ],
+        "references": [
+          "https://nrp.jinan.gov.cn/col43841/art/2018/art_43841_3510798.html",
+          "https://www.cactch.org.cn/webfile/upload/2021/02-09/18-09-460991-1017068946.pdf",
+          "https://www.people.com.cn/24hour/n/2013/0531/c25408-21690685.html"
+        ],
+        "limitations": "门额题大成门。两侧有较低的掖门，从中央的门洞能望见大成殿的月台。主门按照片设三开间歇山顶。宽深按保护规划图与两廊位置推定，通高按门洞比例估算。",
+        "frame": 618,
+        "shiftMetres": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.01720058,
+          36.6700755
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "西庑",
+        "category": "人文",
+        "source": "model/academyWest",
+        "alias": "西廊庑 西廡",
+        "method": "独立模型",
+        "original": "plan/F12-academyWest",
+        "photoReferences": [
+          "https://mt.sohu.com/20170220/n481163829.shtml"
+        ],
+        "references": [
+          "https://nrp.jinan.gov.cn/col43841/art/2018/art_43841_3510798.html",
+          "https://www.cactch.org.cn/webfile/upload/2021/02-09/18-09-460991-1017068946.pdf",
+          "https://www.people.com.cn/24hour/n/2013/0531/c25408-21690685.html"
+        ],
+        "limitations": "大成殿和戟门间的祭祀廊庑。柱间彩枋承托檐口，廊内是成排的红色格扇。据资料取长 68.76 米、进深 6.30 米、高 6.85 米。按院墙间距布置。分间、两端连接与窗格为推定。",
+        "frame": 619,
+        "shiftMetres": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.01684943,
+          36.67031529
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "东庑",
+        "category": "人文",
+        "source": "model/academyEast",
+        "alias": "东廊庑 東廡",
+        "method": "独立模型",
+        "original": "plan/F12-academyEast",
+        "photoReferences": [
+          "https://mt.sohu.com/20170220/n481163829.shtml"
+        ],
+        "references": [
+          "https://nrp.jinan.gov.cn/col43841/art/2018/art_43841_3510798.html",
+          "https://www.cactch.org.cn/webfile/upload/2021/02-09/18-09-460991-1017068946.pdf",
+          "https://www.people.com.cn/24hour/n/2013/0531/c25408-21690685.html"
+        ],
+        "limitations": "大成殿和戟门间的祭祀廊庑。柱间彩枋承托檐口，廊内是成排的红色格扇。据资料取长 68.76 米、进深 6.30 米、高 6.85 米。按院墙间距布置。分间、两端连接与窗格为推定。",
+        "frame": 620,
+        "shiftMetres": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.01733335,
+          36.6704283
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "明伦堂四斋",
+        "category": "人文",
+        "source": "model/academyStudy",
+        "alias": "志道斋 据德斋 依仁斋 游艺斋 四斋室",
+        "method": "独立模型",
+        "original": "plan/F12-academyStudy",
+        "photoReferences": [
+          "https://mt.sohu.com/20170220/n481163829.shtml"
+        ],
+        "references": [
+          "https://nrp.jinan.gov.cn/col43841/art/2018/art_43841_3510798.html",
+          "https://www.cactch.org.cn/webfile/upload/2021/02-09/18-09-460991-1017068946.pdf",
+          "https://www.people.com.cn/24hour/n/2013/0531/c25408-21690685.html"
+        ],
+        "limitations": "旧时学子自修的志道、据德、依仁、游艺四斋，分列明伦堂两旁。以四个地图轮廓为中心。三座取面阔 10.2 米，一座 9 米，进深 6.67 米，高 5.8 米。四个斋名对应方位未核实。",
+        "frame": 621,
+        "shiftMetres": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.01709865,
+          36.67091851
+        ]
+      }
     }
   ]
 }

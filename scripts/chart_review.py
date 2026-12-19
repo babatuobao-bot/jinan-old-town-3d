@@ -42,7 +42,7 @@ with sync_playwright() as pw:
   sizes=[(320,568),(375,812),(812,375),(768,1024)] if touch else [(1280,800)]
   for w,h in sizes:
    p.set_viewport_size(dict(width=w,height=h));check(p)
-   assert '/ 607' in p.inner_text('#chartInfo')
+   assert '/ 621' in p.inner_text('#chartInfo')
    if w==1280:shot(p,'visitor-map')
    if w==375:shot(p,'visitor-map-mobile')
    out['layouts'].append([w,h])

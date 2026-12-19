@@ -84,7 +84,26 @@ def rebuild(city,blocks,poly,parts,land,water,steps,build):
   assert not r[5] and r[4] in ('type','cmab')
   adjusted.append(dict(id=i,from_m=r[1],to_m=h))
   r[1:3]=[h,1];r[4]='district'
+ # Review only these unlabelled secondary outlines. Keep the original
+ # height and matching area in the input so that a new extraction fails
+ # explicitly instead of reusing a stale correction on a different building.
  report['heights']=adjusted
+ review=[]
+ for block in json.loads(Path('data/height-review.json').read_text()):
+  i=match(block['cx'],block['cz'],block['area'],block['source'])
+  r=records[i]
+  assert not r[5] and not r[6] and r[4]==block['original_ht'] and r[1]==block['prior_h']
+  if 'N07_35' in block:
+   assert block['N04_heritage']>=50 and block['N04_modern_or_addition']<=15 and block['N07_35']>=55
+   assert block['N04_min_margin']>12 and block['plan2018_min']>30
+   h=round(3.36+min(1.89,.254*block['short']),2)
+  else:
+   assert block['prior_h']==39.95
+   h=7.2
+  assert block['new_h']==h
+  review.append(i)
+  r[1:3]=[h,1];r[4]='district'
+ report['reviewed']=review
  # Check both footprint sources independently. These two layers often
  # overlap landmark reserves and cannot be used as entire extrusions.
  pair=[s.STRtree([g for g,*_,src in build if src==name]) for name in ('overture','cmab')]

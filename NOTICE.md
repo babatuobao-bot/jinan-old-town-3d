@@ -3,6 +3,7 @@
 仓库的原创程序、建模代码和文档采用 [MIT](LICENSE) 许可。场景数据库、图片、第三方库与外部素材各自适用下列条款。独立网页和截图中也包含这些内容，分发时请保留署名和适用许可。
 
 - 街道、水域、建筑、景点和游览范围采用 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，原始区域提取来自 [Geofabrik](https://download.geofabrik.de/asia/china/shandong.html)。补充建筑来自 [Overture Maps Foundation](https://docs.overturemaps.org/attribution/)。经裁剪、配准、去重、轮廓简化和手工修订，融合后的 [场景数据库](data/scene.json)、[地点索引](data/places.geojson)、[原地点记录](data/registry.json)、[桥梁轴线](data/crossings.json)、[院落参数](data/courtyards.json)与[游览范围](data/old-town.geojson)按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 共享。
+- 府学文庙的复建参考保护要素分布图、明府城图文、齐鲁晚报报道和研究论文。建筑形制、尺度出处与街区楼高校核见[文庙与街区建模记录](audit/wenmiao-park.md)。未打包这些文章、图版和照片。
 - 两座门楼及院落参照济南市自然资源和规划局公布的保护规划与征求意见稿。详见[图件、出处和推定范围](audit/courtyards.md)。本项目只提供模型参数和出处链接，未随包分发这些规划原图和图则照片。
 - 部分建筑轮廓与高度采用 [CMAB v7](https://doi.org/10.6084/m9.figshare.27992417.v7)，Yecheng Zhang、Huimin Zhao、Ying Long，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本项目裁剪、平移、匹配并筛选了原数据。
 - Contains modified Copernicus Sentinel data 2026. Meta and WRI, 2026, [CHMv2](https://registry.opendata.aws/dataforgood-fb-forestsv2/), CC BY 4.0. Source imagery for CHM © 2016 Vantor. Accessed 18 December 2026. 影像裁剪、重投影与处理见[遥感记录](audit/imagery.md)。

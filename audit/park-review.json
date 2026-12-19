@@ -4,12 +4,12 @@
     {
       "width": 1320,
       "height": 824,
-      "stops": 118
+      "stops": 138
     },
     {
       "width": 390,
       "height": 844,
-      "stops": 118
+      "stops": 138
     }
   ],
   "links": [
@@ -23,7 +23,8 @@
     "?street=qushui&stop=2",
     "?street=baihua&stop=2",
     "?park=water&stop=2",
-    "?park=wells&stop=2"
+    "?park=wells&stop=2",
+    "?park=wenmiao&stop=2"
   ],
   "loop_checks": [
     [
@@ -71,6 +72,10 @@
       1320
     ],
     [
+      "wenmiao",
+      1320
+    ],
+    [
       "baotu",
       390
     ],
@@ -112,6 +117,10 @@
     ],
     [
       "wells",
+      390
+    ],
+    [
+      "wenmiao",
       390
     ]
   ]

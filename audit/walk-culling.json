@@ -6,155 +6,48 @@
   "errors": [],
   "chrome": "159.0.8154.110",
   "baseline": {
-    "file_sha256": "52839e40586973ab6e7227ea03e22d424639fe80b33baab10e066e3a5eb4ec08",
-    "dry": {
-      "frames": [
-        {
-          "calls": 51,
-          "triangles": 492012,
-          "station": 0
-        },
-        {
-          "calls": 51,
-          "triangles": 547082,
-          "station": 42
-        },
-        {
-          "calls": 53,
-          "triangles": 574610,
-          "station": 81
-        },
-        {
-          "calls": 55,
-          "triangles": 571989,
-          "station": 148
-        },
-        {
-          "calls": 57,
-          "triangles": 580909,
-          "station": 202
-        },
-        {
-          "calls": 94,
-          "triangles": 1068061,
-          "station": 250
-        },
-        {
-          "calls": 47,
-          "triangles": 465980,
-          "station": 310
-        },
-        {
-          "calls": 73,
-          "triangles": 459002,
-          "station": 345
-        }
-      ],
-      "median": {
-        "triangles": 559535.5,
-        "calls": 54.0
-      }
-    },
-    "wet": {
-      "frames": [
-        {
-          "calls": 96,
-          "triangles": 980705,
-          "station": 0
-        },
-        {
-          "calls": 97,
-          "triangles": 1098333,
-          "station": 42
-        },
-        {
-          "calls": 100,
-          "triangles": 1145901,
-          "station": 81
-        },
-        {
-          "calls": 104,
-          "triangles": 1140659,
-          "station": 148
-        },
-        {
-          "calls": 108,
-          "triangles": 1158499,
-          "station": 202
-        },
-        {
-          "calls": 94,
-          "triangles": 1068061,
-          "station": 250
-        },
-        {
-          "calls": 88,
-          "triangles": 928641,
-          "station": 310
-        },
-        {
-          "calls": 140,
-          "triangles": 914685,
-          "station": 345
-        }
-      ],
-      "median": {
-        "triangles": 1083197.0,
-        "calls": 98.5
-      }
-    }
-  },
-  "current": {
     "file_sha256": "68ac5a8b9468cb51cb845dc00a998ed376f584e187c58ec908fa9c8cd5b8578c",
     "dry": {
       "frames": [
         {
           "calls": 51,
           "triangles": 495198,
-          "station": 0,
-          "rgb_delta": 0.9936
+          "station": 0
         },
         {
           "calls": 51,
           "triangles": 550296,
-          "station": 42,
-          "rgb_delta": 7.9343
+          "station": 42
         },
         {
           "calls": 53,
           "triangles": 577750,
-          "station": 81,
-          "rgb_delta": 0.0391
+          "station": 81
         },
         {
           "calls": 55,
           "triangles": 578284,
-          "station": 148,
-          "rgb_delta": 0.0421
+          "station": 148
         },
         {
           "calls": 59,
           "triangles": 592203,
-          "station": 202,
-          "rgb_delta": 0.1052
+          "station": 202
         },
         {
           "calls": 96,
           "triangles": 1097917,
-          "station": 250,
-          "rgb_delta": 0.177
+          "station": 250
         },
         {
           "calls": 48,
           "triangles": 479495,
-          "station": 310,
-          "rgb_delta": 0.6509
+          "station": 310
         },
         {
           "calls": 73,
           "triangles": 473041,
-          "station": 345,
-          "rgb_delta": 0.5863
+          "station": 345
         }
       ],
       "median": {
@@ -167,55 +60,162 @@
         {
           "calls": 96,
           "triangles": 987077,
-          "station": 0,
-          "rgb_delta": 1.0596
+          "station": 0
         },
         {
           "calls": 97,
           "triangles": 1104761,
-          "station": 42,
-          "rgb_delta": 6.32
+          "station": 42
         },
         {
           "calls": 100,
           "triangles": 1152181,
-          "station": 81,
-          "rgb_delta": 0.0429
+          "station": 81
         },
         {
           "calls": 104,
           "triangles": 1153249,
-          "station": 148,
-          "rgb_delta": 0.057
+          "station": 148
         },
         {
           "calls": 112,
           "triangles": 1181087,
-          "station": 202,
-          "rgb_delta": 0.1269
+          "station": 202
         },
         {
           "calls": 96,
           "triangles": 1097917,
-          "station": 250,
-          "rgb_delta": 0.1935
+          "station": 250
         },
         {
           "calls": 90,
           "triangles": 955671,
-          "station": 310,
-          "rgb_delta": 0.7507
+          "station": 310
         },
         {
           "calls": 140,
           "triangles": 942763,
-          "station": 345,
-          "rgb_delta": 0.6194
+          "station": 345
         }
       ],
       "median": {
         "triangles": 1101339.0,
         "calls": 98.5
+      }
+    }
+  },
+  "current": {
+    "file_sha256": "774b12798ddf0d82307f5a5a5b72704a1ab8d3356f3f17d6e3bbe2575ce88a94",
+    "dry": {
+      "frames": [
+        {
+          "calls": 52,
+          "triangles": 507720,
+          "station": 0,
+          "rgb_delta": 0.426
+        },
+        {
+          "calls": 52,
+          "triangles": 562833,
+          "station": 42,
+          "rgb_delta": 1.0601
+        },
+        {
+          "calls": 53,
+          "triangles": 590379,
+          "station": 81,
+          "rgb_delta": 0.0025
+        },
+        {
+          "calls": 55,
+          "triangles": 590825,
+          "station": 148,
+          "rgb_delta": 0.0036
+        },
+        {
+          "calls": 60,
+          "triangles": 604641,
+          "station": 202,
+          "rgb_delta": 0.0059
+        },
+        {
+          "calls": 98,
+          "triangles": 1122825,
+          "station": 250,
+          "rgb_delta": 0.0099
+        },
+        {
+          "calls": 49,
+          "triangles": 491030,
+          "station": 310,
+          "rgb_delta": 0.0568
+        },
+        {
+          "calls": 73,
+          "triangles": 484306,
+          "station": 345,
+          "rgb_delta": 0.1487
+        }
+      ],
+      "median": {
+        "triangles": 576606.0,
+        "calls": 54.0
+      }
+    },
+    "wet": {
+      "frames": [
+        {
+          "calls": 98,
+          "triangles": 1012121,
+          "station": 0,
+          "rgb_delta": 0.4733
+        },
+        {
+          "calls": 99,
+          "triangles": 1129835,
+          "station": 42,
+          "rgb_delta": 1.1077
+        },
+        {
+          "calls": 100,
+          "triangles": 1177439,
+          "station": 81,
+          "rgb_delta": 0.0028
+        },
+        {
+          "calls": 104,
+          "triangles": 1178331,
+          "station": 148,
+          "rgb_delta": 0.0044
+        },
+        {
+          "calls": 114,
+          "triangles": 1205963,
+          "station": 202,
+          "rgb_delta": 0.008
+        },
+        {
+          "calls": 98,
+          "triangles": 1122825,
+          "station": 250,
+          "rgb_delta": 0.0126
+        },
+        {
+          "calls": 92,
+          "triangles": 978741,
+          "station": 310,
+          "rgb_delta": 0.0641
+        },
+        {
+          "calls": 140,
+          "triangles": 965293,
+          "station": 345,
+          "rgb_delta": 0.1604
+        }
+      ],
+      "median": {
+        "triangles": 1126330.0,
+        "calls": 99.5
       }
     }
   }

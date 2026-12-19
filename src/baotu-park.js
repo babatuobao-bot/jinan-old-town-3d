@@ -142,7 +142,7 @@ function canopy(g,x,y,z,r,seed,flat=.79){
   }
  }
 }
-function shrub(g,x,y,z,r,seed){
+export function shrub(g,x,y,z,r,seed){
  canopy(g,x,y+r*.712,z,r*.913,seed,.778)
  for(let j=0;j<4;j++){
   const a=j*1.57+seed

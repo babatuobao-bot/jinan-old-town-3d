@@ -141,15 +141,16 @@ export function dacheng(g){
    g.box(0,.3,0,5.5,.6,5.5,STONE,BLOCK)
    g.box(0,2.91,0,1.68,4.68,.71,0x928878,BLOCK)
    g.box(0,.84,0,2.02,.51,1.14,STONE)
-   g.around(4,()=>{
-    g.pillar(2.1,2.1,.6,5.46,.192,RED,.167,12)
-    g.box(0,5.4,2.1,4.5,.66,.42,TEAL)
-    g.panel(0,5.45,2.33,4.1,.49,WHITE,BEAM)
-    g.corbel(2.1,6,2.26,TEAL,0x255476,.77)
-    g.rail(0,.62,2.09,4,RED)
+   g.around(6,i=>{
+    const r=2.03,u=r*Math.tan(PI/6)
+    g.pillar(u,r,.6,4.41,.166,RED,.144,10)
+    g.box(0,4.65,r,u*2,.45,.33,TEAL)
+    g.panel(0,4.65,r+.175,u*2-.04,.38,WHITE,BEAM)
+    g.corbel(u,5.18,r+.12,TEAL,0x255476,.57)
+    if(i)g.rail(0,.62,r,u*2-.18,STONE,true)
    })
-   g.roof(6.33,3.16,.12,2.06,GOLD,0xb36c22,4,0,.63)
-   g.cap(8.39,.42,GOLD)
+   g.roof(5.43,2.92,.13,1.77,GOLD,0xb36c22,6,0,.58)
+   g.cap(7.2,.375,GOLD)
   })
  }
 }

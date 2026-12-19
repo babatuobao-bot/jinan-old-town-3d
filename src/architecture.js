@@ -202,16 +202,54 @@ export const shopEave=h=>h-Math.min(h*.25,2.2)
 // The street mesh supplies the actual elevations and open courtyards.
 const customFurong=new Set(['芙蓉街原济南教育图书社','芙蓉街162号近现代建筑'])
 const customKuanhou=new Set(['大戏台','舜帝庙','秋风鱼酒','金家大院','浙闽会馆'])
+// A repeating 12 m field aligned with each building's main edge, including
+// courtyards. Keep this seed local so other procedural materials stay stable.
+function weatheredRoof(){
+ const ctx=paint(512)
+ let seed=75129
+ const roll=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ ctx.fillStyle='#dad9d6';ctx.fillRect(0,0,512,512)
+ for(let j=0;j<12;j++){
+  const y=j*512/12
+  ctx.fillStyle='rgba(50,49,46,'+(.018+roll()*.088)+')'
+  ctx.fillRect(0,y,512,512/12)
+  ctx.fillStyle='#38342e61';ctx.fillRect(0,y,512,1.41)
+  ctx.fillStyle='#fffef296';ctx.fillRect(0,y+1.5,512,.93)
+  const x=roll()*512
+  ctx.fillStyle='#4139323a';ctx.fillRect(x,y,1.7,512/12)
+  if(j%4===0){
+   ctx.fillStyle='#605c522a';ctx.fillRect(x-12,y+4,34,21)
+  }
+ }
+ // Wrap the damp patches at both edges of the texture.
+ for(let i=0;i<43;i++){
+  const u=roll()*512,v=roll()*512,r=11+roll()*60
+  for(const x of [u-512,u,u+512])for(const y of [v-512,v,v+512]){
+   if(x+r<0||x-r>512||y+r<0||y-r>512)continue
+   const stain=ctx.createRadialGradient(x,y,0,x,y,r)
+   stain.addColorStop(0,i%2?'#564d3c38':'#fffcdd58');stain.addColorStop(1,'#877d6300')
+   ctx.fillStyle=stain;ctx.fillRect(x-r,y-r,2*r,2*r)
+  }
+ }
+ const image=ctx.getImageData(0,0,512,512)
+ for(let i=0;i<image.data.length;i+=4){
+  const grain=(roll()-.5)*33
+  for(let j=0;j<3;j++)image.data[i+j]+=grain
+ }
+ ctx.putImageData(image,0,0)
+ return texture(ctx,true)
+}
+
 export function buildingBatches(city){
  setSeed(2913)
- const walls=[0,1,2,3].map(()=>new Batch()),roof=new Batch(),trim=new Batch()
+ const walls=[0,1,2,3].map(()=>new Batch()),roof=new Batch(),trim=new Batch(),concrete=new Batch()
 
  const pick=a=>a[Math.floor(rand()*a.length)]
  const gray=['#53595d','#606366','#6a7172','#545f62','#747574','#50575b']
  const modern=['#c0bcb1','#a9a9a2','#d3cec5','#9c9fa0','#d0c2bb','#bebdb7']
  const facade=['#dfd9ca','#f5ede2','#dbcbbb','#f5f1df','#e7d7c1','#c6c2bb','#dbcdc7']
  const doors=new Map(city.doorways)
- const segments=[],custom=[],homes=new Set(city.vernacular),counts={blank:0,gables:0,hips:0}
+ const segments=[],custom=[],homes=new Set(city.vernacular),counts={blank:0,gables:0,hips:0,flat:0}
  for(let index=0;index<city.buildings.length;index++){
   const [poly,h,t,source]=city.buildings[index],r=poly[0]
   const district=city.buildings[index][6],name=city.buildings[index][5]
@@ -245,10 +283,16 @@ export function buildingBatches(city){
     })
    }
   }else{
-   // Flat concrete roofs share the untextured trim batch. Leave a real
-   // recess below the parapet instead of two overlapping surfaces at h.
-   const inset=t>1&&area>130
-   trim.cap(poly,inset?h-.155:h,tile)
+   // Preserve the recess below the parapet and the holes in the roof.
+   counts.flat++
+   const inset=t>1&&area>130,offset=concrete.uv.length
+   concrete.cap(poly,inset?h-.155:h,tile,12)
+   const [x,,z]=p(0,0,0),[X,,Z]=p(1,0,0),c=X-x,s=Z-z
+   for(let i=offset;i<concrete.uv.length;i+=2){
+    const u=concrete.uv[i]-x/12,v=concrete.uv[i+1]-z/12
+    concrete.uv[i]=u*c+v*s+x%1
+    concrete.uv[i+1]=v*c-u*s+z%1
+   }
    if(inset){
     trim.walls(poly,eave-.12,eave,'#716e64')
     for(let i=0;i<r.length;i+=2){
@@ -265,14 +309,14 @@ export function buildingBatches(city){
    trim.walls(poly,eave,h,t<=1?'#514b45':'#d1cabc')
 
   }
-  segments.push([t,walls[t].p.length/9,index],[4,roof.p.length/9,index],[5,trim.p.length/9,index])
+  segments.push([t,walls[t].p.length/9,index],[4,roof.p.length/9,index],[5,trim.p.length/9,index],[6,concrete.p.length/9,index])
  }
- return {walls,roof,trim,segments,custom,counts}
+ return {walls,roof,trim,concrete,segments,custom,counts}
 }
 export function architecture(city,scene){
  setSeed(2913)
  const materials=[0,1,2,3].map(siding)
- const {walls,roof,trim,segments}=buildingBatches(city)
+ const {walls,roof,trim,concrete,segments}=buildingBatches(city)
  const group=new T.Group()
  walls.forEach((batch,i)=>{
   const m=batch.mesh(materials[i]);m.userData.indexes=segments.filter(s=>s[0]===i);group.add(m)
@@ -290,7 +334,8 @@ export function architecture(city,scene){
   }
  }
  group.add(roof.mesh(new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,map:texture(tile,true)})),trim.mesh())
- for(const i of [4,5])group.children[i].userData.indexes=segments.filter(s=>s[0]===i)
+ group.add(concrete.mesh(new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,map:weatheredRoof()})))
+ for(const i of [4,5,6])group.children[i].userData.indexes=segments.filter(s=>s[0]===i)
  scene.add(group)
  // The audit view uses the same triangle ranges as picking. Retain the
  // original attributes so switching back restores the original appearance.

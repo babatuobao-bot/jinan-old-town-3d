@@ -42,7 +42,7 @@ with sync_playwright() as pw:
    group='streets' if key in walks else 'featured' if key in ('water','wells') else 'parks'
    if group!='featured':press(f'#routeTabs [data-group="{group}"]')
    assert p.get_attribute('#routeTabs [aria-pressed="true"]','data-group')==group
-   assert p.locator('#routeList button:visible').count()==(5 if group=='streets' else 4)
+   assert p.locator('#routeList button:visible').count()==(4 if group=='featured' else 5)
    if key=='baotu':capture(p,'parks-mobile' if mobile else 'parks-menu')
    label=p.inner_text(f'[data-park="{key}"] strong')
    press(f'[data-park="{key}"]')

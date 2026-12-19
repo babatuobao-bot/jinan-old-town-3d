@@ -8,14 +8,16 @@ const surfaces={}
 function checkFinish(name,geo){
  assert(hasFinish(name),name)
  const counts=tagSurfaces(geo,name)
- const face=geo.getAttribute('streetFace')
+ const face=geo.getAttribute('streetFace'),kind=geo.getAttribute('streetKind')
+ assert(face.itemSize===2&&kind.itemSize===1&&kind.count===face.count&&kind.array instanceof Uint8Array)
+ assert(kind.array.every(k=>k<layers.length))
  assert(face.count===geo.getAttribute('position').count&&face.array.every(Number.isFinite),name)
  assert.equal(Object.values(counts).reduce((a,b)=>a+b),geo.index.count/3)
  const index=geo.index.array
  for(let i=0;i<index.length;i+=3){
   const a=index[i],b=index[i+1],c=index[i+2]
-  assert.equal(face.getZ(a),face.getZ(b))
-  assert.equal(face.getZ(a),face.getZ(c))
+  assert.equal(kind.getX(a),kind.getX(b))
+  assert.equal(kind.getX(a),kind.getX(c))
  }
  surfaces[name]=counts
 }
@@ -81,7 +83,7 @@ writeFileSync('audit/core.json',JSON.stringify(stats,null,2))
 // Reuse the production batches and the picking ranges, including roof trim.
 // Heights refer to the rendered maximum above the common ground plane.
 import {buildingBatches} from '../src/architecture.js'
-const {walls,roof,trim,segments,custom,counts:facades}=buildingBatches(city)
+const {walls,roof,trim,concrete,segments,custom,counts:facades}=buildingBatches(city)
 const count=city.buildings.length
 const tops=new Float64Array(count).fill(-Infinity), bottoms=new Float64Array(count).fill(Infinity)
 const landscapeSample=readFileSync('data/horizon.bin')
@@ -98,10 +100,12 @@ for(const [i,j] of city.doorways){
  const r=city.buildings[i][0][0],k=(j+2)%r.length
  assert(Math.hypot(r[j]-r[k],r[j+1]-r[k+1])>=3.5)
 }
+assert(facades.flat>0&&facades.flat+facades.hips+facades.gables+custom.length+Object.keys(city.roofs).filter(i=>!custom.includes(+i)).length===count)
 assert(facades.gables>0&&facades.gables<=city.vernacular.length)
 let triangles=0,degenerate=0
-for(const [k,batch] of [...walls,roof,trim].entries()){
- const geo=batch.mesh().geometry
+for(const [k,batch] of [...walls,roof,trim,concrete].entries()){
+ const geo=batch.mesh(batch===trim?null:new T.MeshLambertMaterial()).geometry
+ assert.equal(geo.hasAttribute('uv'),batch!==trim)
  for(const attr of Object.values(geo.attributes))assert(attr.array.every(Number.isFinite))
  const xyz=geo.attributes.position
  const A=new T.Vector3(),B=new T.Vector3(),C=new T.Vector3()
@@ -136,9 +140,32 @@ import {streetscape} from '../src/paving.js'
 import {Timber} from '../src/landmarks.js'
 import {elevations,doorBay} from '../src/lanes.js'
 import {nightMarket} from '../src/bazaar.js'
+import {nearby} from '../src/nearby.js'
 const points=indexPlaces(city)
-assert.equal(points.length,607)
-assert.deepEqual(points.slice(605).map(p=>p.name),['西城根街44号门楼','鞭指巷35号门楼'])
+const localStats={origins:0,checks:0,maxRadius:0,maxJump:0,distant:0}
+for(const [i,place] of points.entries()){
+ const circuit=nearby(points,place.id)
+ if(place.id<36+parkViews.length){assert.equal(circuit,'');continue}
+ localStats.origins++
+ assert(circuit.anchor===i+1&&new Set(circuit.stops).size===9&&circuit.stops[0]===place.id)
+ assert.equal(nearby(points,place.id,-1),circuit)
+ const dist=q=>Math.hypot(q.x-place.x,q.z-place.z)
+ const radii=points.filter(p=>p.id!==place.id&&p.id>=36+parkViews.length&&p.type!=='地图定位').map(dist).sort((a,b)=>a-b)
+ assert.deepEqual(circuit.rows.slice(1).map(dist).sort((a,b)=>a-b),radii.slice(0,8))
+ for(const [k,id] of circuit.stops.entries()){
+  const p=circuit.rows[k],q=circuit.rows[(k+1)%9]
+  assert.equal(nearby(points,id,circuit.anchor),circuit)
+  assert.equal(views[id][0],p.name)
+  const d=Math.hypot(q.x-p.x,q.z-p.z)
+  localStats.checks++
+  localStats.maxRadius=Math.max(localStats.maxRadius,Math.round(dist(p)))
+  localStats.maxJump=Math.max(localStats.maxJump,Math.round(d))
+  if(d>500)localStats.distant++
+ }
+}
+writeFileSync('audit/nearby.json',JSON.stringify(localStats,null,2)+'\n')
+assert.equal(points.length,621)
+assert.deepEqual(points.slice(605,607).map(p=>p.name),['西城根街44号门楼','鞭指巷35号门楼'])
 assert.equal(city.features.length,points.length)
 const f=elevations(city).children[0].geometry
 checkFinish('fronts',f)
@@ -272,8 +299,8 @@ assert(school.index.every(i=>i<school.vertices.length/3))
 const routesAudit={routes:Object.fromEntries(Object.entries(routes).map(([k,r])=>[k,r.stops.map(i=>views[i][0])])),
  distinct_cameras:36+parkViews.length,street_stops:Object.values(routes).filter(r=>r.street).reduce((n,r)=>n+r.stops.length,0),
  water_stops:routes.water.stops.length,
- well_stops:routes.wells.stops.length,
- park_stops:Object.values(routes).filter(r=>!r.street&&r!==routes.water&&r!==routes.wells).reduce((n,r)=>n+r.stops.length,0),
+ well_stops:routes.wells.stops.length,academy_stops:routes.wenmiao.stops.length,
+ park_stops:Object.values(routes).filter(r=>!r.street&&r!==routes.water&&r!==routes.wells&&r!==routes.wenmiao).reduce((n,r)=>n+r.stops.length,0),
  fish_triangles:school.index.length/3,school_vertices:school.motion.length/4}
 writeFileSync('audit/itineraries.json',JSON.stringify(routesAudit,null,2)+'\n')
 

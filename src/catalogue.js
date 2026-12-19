@@ -16,7 +16,7 @@ function keywords(name,alt='',title=''){
 // The dictionary is generated from the same clipped geometry as the minimap.
 export function indexPlaces(city){
  const byName=new Map(views.map(([n],i)=>[n,i]))
- const redirect={'济南恒隆广场':14,'泉标':17,'五龙喷泉':9,'五龙潭':22,'泉城路商圈':21,'济南府学文庙':6,'鲁能贵和洲际酒店':16}
+ const redirect={'济南恒隆广场':14,'泉标':17,'五龙喷泉':9,'五龙潭':22,'泉城路商圈':21,'鲁能贵和洲际酒店':16}
  // Jump from the original footprint name to the corresponding entrance.
  // The map feature and its source remain unchanged in the inventory.
  for(const [place,view] of Object.entries({'金家大院':'金宅外廊','浙闽会馆':'浙闽会馆南门','舜帝庙':'舜帝庙南门','大戏台':'舜庙戏台','秋风鱼酒':'三坡顶展厅'})){
@@ -94,7 +94,7 @@ export function catalogue(data,events,city){
  $('resultsMap').onclick=()=>map(menu,shown,'地点分布')
  $('stopsMap').onclick=()=>{
   const {route,stops}=events.position()
-  map($('stations'),stops.map((id,i)=>({id,name:views[id][0],route,number:i+1})),$('tourName').textContent)
+  map($('stations'),stops.map((id,i)=>({id,name:views[id][0],route,number:i+1,...route?.rows?.[i]})),$('tourName').textContent)
  }
  function update(){
   const q=normalize(field.value)

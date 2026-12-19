@@ -49,6 +49,8 @@ def street_doors(city,footprints,lake):
   if i in existing:continue
   # Faces the dedicated shop wall across a gap behind Furong Street.
   if footprints[i].contains(Point(-134,345.5)):continue
+  # Behind the bookshop the mapped lane is separated by its dedicated facade.
+  if footprints[i].contains(Point(-151.64,505.11)):continue
   poly,h,*_=city['buildings'][i]
   if h<4:continue
   r=poly[0]

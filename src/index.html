@@ -102,7 +102,7 @@
  </div>
  <div class="destinations glass" role="group" aria-label="巡游控制">
   <button id="stops" aria-label="查看巡游站点" aria-haspopup="dialog">
-   <img alt="" id="stopThumb" hidden>
+   <img alt="" id="stopThumb" hidden><span id="nearSymbol" hidden aria-hidden="true"><i data-lucide="map-pin"></i></span>
    <span><b id="tourName"></b><small id="routeProgress"></small></span><i data-lucide="chevron-up"></i>
   </button>
   <button id="previousStop" aria-label="上一站" title="上一站"><i data-lucide="chevron-left"></i></button>
@@ -218,7 +218,7 @@
  <div class="dialogTitle"><h2 id="routeTitle">古城导览</h2><button id="cityMap" class="openChart"><i data-lucide="map"></i>游览图</button><button id="toSearch" aria-label="搜索地点"><i data-lucide="search"></i></button><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>
  <div id="routeTabs" class="switches" role="group" aria-label="导览主题">
   <button data-group="featured" aria-pressed="true">精选</button>
-  <button data-group="parks" aria-pressed="false">泉湖园林</button>
+  <button data-group="parks" aria-pressed="false">泉湖古迹</button>
   <button data-group="streets" aria-pressed="false">街巷商圈</button>
  </div>
  <div id="routeList">

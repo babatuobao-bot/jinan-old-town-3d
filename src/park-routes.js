@@ -4,6 +4,7 @@ import {qushuiViews,baihuaViews} from './waterfront-views.js'
 import {furongViews} from './furong-views.js'
 // The first 36 camera numbers belong to the city-wide tour. Keep them stable
 // for existing links and the independent comparison photographs.
+import {academy} from './academy.js'
 import {yards} from './spring-book.js'
 export const parkViews=[
  ['李清照纪念堂',-718.517,978.17,2.85,13.9,7,-5,'趵突泉公园 · 柳絮泉北',''],
@@ -77,7 +78,32 @@ const wells=Object.values(yards)
 for(const {label,address,period,view} of wells)parkViews.push([label,...view,address.split(' · ')[0]+' · '+period,''])
 routes.wells={name:'泉巷寻踪',sub:'从百花洲到泺苑的十六口泉井',image:firstWell,stops:wells.map((_,j)=>firstWell+j)}
 export const wellAt=i=>wells[i-firstWell]
-export const nearWater=i=>i>=waterside&&i<36+parkViews.length
+const firstSchool=36+parkViews.length
+export const nearWater=i=>i>=waterside&&i<firstSchool
+const school=[]
+function stop(label,pose,hint){
+ school.push(36+parkViews.length)
+ parkViews.push([label,...pose,'府学文庙 · '+hint,''])
+}
+function campus(keys,hint){
+ for(const key of keys.split(' ')){
+  const {label,view}=academy['academy'+key]
+  stop(label,view,hint)
+ }
+}
+stop('济南府学文庙',[-148,-3,3.5,251,53,11],'从南门到北院')
+stop('影壁',[-123.7,138.3,2.72,12.8,8,172],'万仞宫墙')
+campus('Entrance Ling Circle Square','南门与规矩二亭')
+stop('泮池',[-125.36,54.67,1.07,16.73,12,82],'外泮 · 五孔石桥')
+campus('EastArch WestArch Screen','两坊与海岱文枢')
+campus('Change Sacrifice Pond Ji','内泮与戟门')
+campus('West East','东西廊庑')
+school.push(6)
+stop('明伦堂',[-173.05,-102.82,4.63,25.9,11,6],'学宫正殿')
+campus('Study','学宫四斋')
+school.push(28)
+routes.wenmiao={name:'府学文庙',sub:'过泮桥，穿戟门，访学宫',image:school[9],stops:school}
+export const campusView=i=>i>=firstSchool&&i<36+parkViews.length||i===6||i===28
 export const streetView=i=>i>=streetStart&&i<waterside
 export const parkFor=i=>Object.keys(routes).find(k=>routes[k].stops.includes(i))
 
@@ -145,12 +171,23 @@ export function parkSelector(files,events){
   rail.scrollTop=selected.offsetTop-(rail.clientHeight-selected.offsetHeight)/2
   selected.focus({preventScroll:true})
  }
+ function localCard(route,id,k){
+  const row=route.rows[k],btn=document.createElement('button')
+  btn.dataset.scene=id
+  btn.innerHTML='<b></b><span></span><small></small>'
+  btn.firstChild.textContent=String(k+1).padStart(2,'0')
+  btn.children[1].textContent=row.name
+  btn.lastChild.textContent=row.category+' · '+(k?'距起点 '+row.metres+' 米':'起点')
+  btn.onclick=()=>{picker.close();events.go(id)}
+  return btn
+ }
  let active
  return (key,i)=>{
-  const route=routes[key]
+  const route=key?.local?key:routes[key]
   if(active!==key){
    active=key
-   rail.replaceChildren(...(route?route.stops.map(n=>scenes.get(n)):all))
+   rail.classList.toggle('local',!!route?.local)
+   rail.replaceChildren(...(route?route.stops.map((n,k)=>route.local?localCard(route,n,k):scenes.get(n)):all))
    for(const [b] of covers)b.setAttribute('aria-pressed',String(b.dataset.park?b.dataset.park===key:b===$('townTour')&&!route))
    $('parks').classList.toggle('active',!!route)
   }
@@ -161,8 +198,9 @@ export function parkSelector(files,events){
   $('stationTitle').textContent=tour+' · '+list.length+' 站'
   $('stops').setAttribute('aria-label',tour+'，查看全部 '+list.length+' 站')
   $('routeProgress').textContent=step<0?'查看站点':(step+1)+' / '+list.length
-  $('stopThumb').src=image(list[Math.max(0,step)])
-  $('stopThumb').hidden=false
+  $('nearSymbol').hidden=!route?.local
+  $('stopThumb').hidden=!!route?.local
+  if(!route?.local)$('stopThumb').src=image(list[Math.max(0,step)])
   for(const btn of rail.children)btn.setAttribute('aria-current',String(+btn.dataset.scene===i))
  }
 }

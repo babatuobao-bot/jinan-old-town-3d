@@ -1,10 +1,11 @@
+import {nearby} from './nearby.js'
 import {readVisit,restoreToggles,journal,touchGuide} from './visit.js'
 import {walkCulling} from './walk-culling.js'
 import {readFinishes} from './street-finish.js'
 import {walking} from './furong-foot.js'
 import {local,south} from './furong-axis.js'
 import {streetLight} from './street-light.js'
-import {routes,streetView,nearWater,wellAt} from './park-routes.js'
+import {routes,streetView,nearWater,wellAt,campusView} from './park-routes.js'
 import {indexPlaces} from './catalogue.js'
 import * as T from 'three'
 import {photoAngle} from "./comparison.js"
@@ -34,7 +35,12 @@ export function controls(ctx){
  const town=[...$('rail').children].map(b=>Number(b.dataset.scene))
  const initial=readVisit(ctx.places,views)
  let trail=[],links,custom=false,route=initial.route
- const itinerary=()=>routes[route]?.stops||town
+ const itinerary=()=>route?.local?route.stops:routes[route]?.stops||town
+ function tourFor(i,key){
+  if(key?.local)return nearby(ctx.places,i,key.anchor)
+  if(key&&(i<0||routes[key]?.stops.includes(i)))return key
+  return nearby(ctx.places,i)
+ }
  // Keep the lens inside small courtyards while framing narrow well collars.
  const detailLens=new Set(ctx.places.filter(p=>['太平井','孟家井','太极泉','王庙泉','佐泉','兴隆泉'].includes(p.name)&&p.model).map(p=>p.id))
  const gates=new Set(ctx.places.filter(p=>p.origin==='model/gate35'||p.origin==='model/gate44').map(p=>p.id))
@@ -44,7 +50,7 @@ export function controls(ctx){
  function preset(i){
   const a=views[i].slice(1,7)
   if(innerWidth/innerHeight<.95){
-   if(views[i][0]==='明代城墙遗址'||gates.has(i))return a
+   if(views[i][0]==='明代城墙遗址'||gates.has(i)||campusView(i))return a
    if(i===25)return [11.5,325,2.15,18.6,17,176]
    if(tightCourt(i))return a
    if(i===24)return [-30.34,50,2.78,22.35,5.5,-7.75]
@@ -54,7 +60,6 @@ export function controls(ctx){
    if(i===12)return [-96.4,231.8,1.78,9.6,13,175]
    if(i===0)return [631,-531,14,216,13,71]
    if(i===5)return [116,236,0,Math.max(4080,3600*innerHeight/innerWidth),85,0]
-   if(i===6)return [-155,-58,5.4,Math.max(74,64*innerHeight/innerWidth),19,14]
    if(i===7)return [-101,300,4,Math.max(31,33*innerHeight/innerWidth),19,53]
    if(i===27||i===31||i===26||i===33||i===35)return a
    a[3]*=1.38
@@ -164,7 +169,7 @@ export function controls(ctx){
   dirty=true
  }
  function select(i){
-  if(i>=0&&route&&!itinerary().includes(i))route=''
+  route=tourFor(i,route)
   resume=null;current=i;ui.select(i,views[i],route)
   const back=$('returnTour')
   back.hidden=!trail.length&&!route&&town.includes(i)
@@ -222,7 +227,7 @@ export function controls(ctx){
   }
   if(measuring)measure(false)
   if(!auto&&custom)links?.save()
-  const targetRoute=wellAt(i)?'wells':newRoute&&i>=0&&!routes[newRoute].stops.includes(i)?'':newRoute
+  const targetRoute=wellAt(i)?'wells':tourFor(i,newRoute)
   if(!fromSearch&&!targetRoute&&town.includes(i))trail=[]
   else if(i!==current&&i>=0&&(fromSearch||targetRoute!==route||!targetRoute&&!town.includes(i))){
    trail.push({route,current,pose:(animation?.to||p).slice(),custom})
@@ -384,6 +389,7 @@ export function controls(ctx){
   let fov=42
   if(walk.active)fov=portrait?82:64
   else if(streetView(current))fov=portrait?70:52
+  else if(campusView(current))fov=portrait?clamp(2*Math.atan(.488/camera.aspect)/RAD,62,98):54
   else if(gates.has(current))fov=portrait?clamp(2*Math.atan(.264/camera.aspect)/RAD,61,83):49
   else if(detailLens.has(current))fov=portrait?37:24
   else if(portrait&&views[current]?.[0]==='明代城墙遗址')fov=62

@@ -40,7 +40,7 @@
   "errors": [],
   "network": [],
   "chrome": "159.0.8154.110",
-  "catalogue": 607,
+  "catalogue": 621,
   "filters_and_references": true,
   "source_layer": true,
   "measurement": {
@@ -50,6 +50,6 @@
   "outline_download": true,
   "fullscreen": false,
   "focus_mode": true,
-  "frames_in_1s": 32,
+  "frames_in_1s": 33,
   "touch": true
 }

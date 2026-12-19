@@ -16,7 +16,7 @@
   },
   "dacheng": {
     "height": 13.859999656677246,
-    "triangles": 14632,
+    "triangles": 15200,
     "degenerate": 0
   },
   "wangfu": {
@@ -1547,6 +1547,76 @@
   "gate35": {
     "height": 5.739999771118164,
     "triangles": 4527,
+    "degenerate": 0
+  },
+  "academyEntrance": {
+    "height": 9.119999885559082,
+    "triangles": 8266,
+    "degenerate": 0
+  },
+  "academyLing": {
+    "height": 7.650000095367432,
+    "triangles": 4810,
+    "degenerate": 0
+  },
+  "academyCircle": {
+    "height": 5.949999809265137,
+    "triangles": 2662,
+    "degenerate": 0
+  },
+  "academySquare": {
+    "height": 5.650000095367432,
+    "triangles": 2602,
+    "degenerate": 0
+  },
+  "academyEastArch": {
+    "height": 7.5,
+    "triangles": 2726,
+    "degenerate": 0
+  },
+  "academyWestArch": {
+    "height": 7.5,
+    "triangles": 2726,
+    "degenerate": 0
+  },
+  "academyScreen": {
+    "height": 8.479999542236328,
+    "triangles": 6422,
+    "degenerate": 0
+  },
+  "academyChange": {
+    "height": 6.289999961853027,
+    "triangles": 600,
+    "degenerate": 0
+  },
+  "academySacrifice": {
+    "height": 6.289999961853027,
+    "triangles": 600,
+    "degenerate": 0
+  },
+  "academyPond": {
+    "height": 1.4600000381469727,
+    "triangles": 1512,
+    "degenerate": 0
+  },
+  "academyJi": {
+    "height": 9.180000305175781,
+    "triangles": 17862,
+    "degenerate": 0
+  },
+  "academyWest": {
+    "height": 6.849999904632568,
+    "triangles": 4042,
+    "degenerate": 0
+  },
+  "academyEast": {
+    "height": 6.849999904632568,
+    "triangles": 4042,
+    "degenerate": 0
+  },
+  "academyStudy": {
+    "height": 5.800000190734863,
+    "triangles": 5668,
     "degenerate": 0
   }
 }

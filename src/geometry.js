@@ -71,7 +71,7 @@ export class Batch{
   const geo=new T.BufferGeometry()
   geo.setAttribute('position',new T.Float32BufferAttribute(this.p,3))
   geo.setAttribute('color',unitAttribute(this.c,3))
-  geo.setAttribute('uv',unitAttribute(this.uv,2))
+  if(mat)geo.setAttribute('uv',unitAttribute(this.uv,2))
   normals(geo)
   this.p=this.c=this.uv=null
   const obj=new T.Mesh(geo,mat||new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}))

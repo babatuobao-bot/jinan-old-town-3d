@@ -283,7 +283,7 @@ fieldwork(city,osm,local,sites,accepted,lake,land,parts,polygons)
 city['vernacular']=[i for i,g in enumerate(accepted)
                     for _,h,style,src,_,name,district in [city['buildings'][i]]
                     if i not in city['roofs'] and style==1 and h<=9 and g.area<475 and src!='sheet' and
-                    not (name or district) and lowrise.contains(g.centroid)]
+                    not (name or district) and (lowrise.contains(g.centroid) or i in yards['reviewed'])]
 city['doorways']=list(street_doors(city,accepted,lake))
 from parkland import gardens
 gardens(city,osm,local,lake,accepted,land,parts,polygons)

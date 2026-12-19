@@ -6,7 +6,7 @@ import {retail} from './retail.js'
 export const layers=['paint','wood','brick','plaster','stone','metal','paving','asphalt','blocks','glass','granite']
 const street=new Set(['quanchengWalk','kuanhouWalk','waterfrontWalk','furongWalk','furongMarkerWalk',
  'fronts','bazaar','boulevard','furongquan','furong','kuanhou','qushui','court331','gate44','gate35','path-stone','path-asphalt'])
-export const hasFinish=k=>k?.startsWith('yard')||street.has(k)||Object.hasOwn(malls,k)||Object.hasOwn(retail,k)
+export const hasFinish=k=>k?.startsWith('academy')||k?.startsWith('yard')||street.has(k)||Object.hasOwn(malls,k)||Object.hasOwn(retail,k)
 
 // Each atlas has its own meanings. Protect the overprinted half-cells on
 // Furong Street and the transparent leaf cut-outs in Kuanhouli.
@@ -25,7 +25,7 @@ function atlas(k){
 export function tagSurfaces(geo,name){
  const {position,uv,color,normal}=geo.attributes
  const tags=new Uint8Array(position.count)
- const planes=new Float32Array(position.count*3)
+ const planes=new Float32Array(position.count*2),ids=new Uint8Array(position.count)
  for(const [key,a,b] of geo.userData.surfaceRanges||[]){
   const kind=layers.indexOf(key)
   if(kind<0||b<a||b>position.count)throw Error(name+' / '+key)
@@ -80,11 +80,12 @@ export function tagSurfaces(geo,name){
   for(let p=j;p<j+n;p++){
    a.fromBufferAttribute(position,p)
    const x=axis.dot(a),y=across.dot(a)
-   planes[p*3]=turn?-y:x
-   planes[p*3+1]=turn?x:y
-   planes[p*3+2]=kind
+   planes[p*2]=turn?-y:x
+   planes[p*2+1]=turn?x:y
+   ids[p]=kind
   }
  }
- geo.setAttribute('streetFace',new T.BufferAttribute(planes,3))
+ geo.setAttribute('streetFace',new T.BufferAttribute(planes,2))
+ geo.setAttribute('streetKind',new T.BufferAttribute(ids,1))
  return Object.fromEntries(layers.map((k,i)=>[k,summary[i]]))
 }

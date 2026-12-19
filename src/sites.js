@@ -13,6 +13,7 @@ import {gardens,gardensAtlas} from './gardens.js'
 import {fountains,fountainAtlas} from './fountains.js'
 import {houses} from './houses.js'
 import {courts} from './courts.js'
+import {academy,academyAtlas} from './academy.js'
 import {laneGates,gateAtlas} from './lane-gates.js'
 import {memorials,memorialsAtlas} from './memorials.js'
 import {wells,wellAtlas} from './wells.js'
@@ -37,7 +38,7 @@ export const ensembles={furongMarkerWalk,waterfrontWalk,kuanhouWalk,quanchengWal
 import {springYards} from './spring-yards.js'
 import {springAtlas} from './spring-atlas.js'
 const parkMaps={furongMarkerWalk:markerAtlas,waterfrontWalk:waterfrontAtlas,kuanhouWalk:kuanhouWalkAtlas,quanchengWalk:quanchengWalkAtlas,furongWalk:furongAtlas,baotuPark:baotuParkAtlas,wulongPark:wulongParkAtlas,lakePark:lakeParkAtlas}
-export const sites={...moatSites,...stones,...wells,...lotusLight,...memorials,...courts,...houses,...retail,...gardens,...fountains,...bridges,...canal,...pearl,...pavilions,...plaza,...west,...east,...malls,...streets,...springYards,...laneGates}
+export const sites={...moatSites,...stones,...wells,...lotusLight,...memorials,...courts,...houses,...retail,...gardens,...fountains,...bridges,...canal,...pearl,...pavilions,...plaza,...west,...east,...malls,...streets,...springYards,...laneGates,...academy}
 const cache=new Map()
 
 function paint(source,night,kind){
@@ -83,6 +84,10 @@ function paint(source,night,kind){
  return t
 }
 export function siteMaps(name,day,night){
+ if(academy[name]&&day){
+  if(!cache.has('academy'))cache.set('academy',[academyAtlas(day,false),academyAtlas(night,true)])
+  return cache.get('academy')
+ }
  if(laneGates[name]&&day){
   if(!cache.has('gates'))cache.set('gates',[gateAtlas(day,false),gateAtlas(night,true)])
   return cache.get('gates')

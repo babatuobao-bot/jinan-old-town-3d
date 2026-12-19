@@ -1,5 +1,6 @@
 // Shared links contain public viewer options only. Local copies keep their
 // path and search untouched so file viewers can store navigation in a hash.
+import {nearby} from './nearby.js'
 import {routes,parkFor,parkViews} from './park-routes.js'
 const $=id=>document.getElementById(id)
 const file=location.protocol==='file:'
@@ -24,7 +25,7 @@ export function readVisit(places,views){
  const pose=camera?.length===6&&camera.every(v=>Number.isFinite(v)&&Math.abs(v)<50000)&&camera[2]>=0&&camera[2]<=300?camera:null
  const current=walk?stop:pose&&q.get('s')==='-1'?-1:row?.id??(id>=0?id+36:stop)
  const show=route&&(current===-1||stops.includes(current))?route:current>=36?parkFor(current)||'':''
- return {q,walk,pose,current,route:show}
+ return {q,walk,pose,current,route:show||nearby(places,current,Number(q.get('near')))}
 }
 export function restoreToggles(q){
  for(const [key,defaultOn] of Object.entries(toggles))$(key).checked=q.has(key)?q.get(key)==='1':defaultOn
@@ -45,8 +46,8 @@ export function journal(ctx,read,restore){
     q.set('look',angle.map(digits).join(','))
    }
   }else{
-   const stop=route?routes[route].stops.indexOf(current):-1
-   if(current===-1&&route){
+   const stop=route&&!route.local?routes[route].stops.indexOf(current):-1
+   if(current===-1&&route&&!route.local){
     q.set(routes[route].street?'street':'park',route);q.set('s',-1)
    }else if(stop>=0){
     q.set(routes[route].street?'street':'park',route);q.set('stop',stop+1)
@@ -54,6 +55,7 @@ export function journal(ctx,read,restore){
     const place=ctx.places.find(r=>r.id===current)
     if(place){
      q.set('place',place.name)
+     if(route?.local&&current!==route.stops[0])q.set('near',route.anchor)
      if(ctx.places.some(p=>p.name===place.name&&p.id!==current))q.set('ref',place.origin)
     }else q.set('s',current)
    }else q.set('s',current)

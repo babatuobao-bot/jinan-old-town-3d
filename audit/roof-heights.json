@@ -1,6 +1,6 @@
 {
   "scope": "including background",
-  "buildings": 4984,
+  "buildings": 4972,
   "custom": [
     "浙闽会馆",
     "大戏台",
@@ -10,15 +10,16 @@
     "芙蓉街原济南教育图书社",
     "芙蓉街162号近现代建筑"
   ],
-  "triangles": 385432,
+  "triangles": 384983,
   "degenerate": 0,
   "doorways": 37,
-  "vernacular": 273,
+  "vernacular": 271,
   "facades": {
-    "blank": 1198,
-    "gables": 158,
-    "hips": 1604
+    "blank": 1201,
+    "gables": 159,
+    "hips": 1597,
+    "flat": 3120
   },
   "maxHeightError_m": 0.0000018310546892053026,
-  "grounded": 4977
+  "grounded": 4965
 }

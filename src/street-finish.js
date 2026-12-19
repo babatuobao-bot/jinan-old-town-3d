@@ -188,9 +188,9 @@ export async function streetFinish(scene,renderer,air,library,lake,stage){
   mat.customProgramCacheKey=()=>lane?'street-food':'street-pbr'
   mat.onBeforeCompile=s=>{
    Object.assign(s.uniforms,uniforms)
-   s.vertexShader='attribute vec3 streetFace; varying vec3 faceUV,streetPosition;\n'+s.vertexShader.replace('#include <begin_vertex>',`
+   s.vertexShader='attribute vec2 streetFace; attribute float streetKind; varying vec3 faceUV,streetPosition;\n'+s.vertexShader.replace('#include <begin_vertex>',`
     #include <begin_vertex>
-    faceUV=streetFace;
+    faceUV=vec3(streetFace,streetKind);
     streetPosition=(modelMatrix*vec4(position,1.)).xyz;
    `)
    s.fragmentShader=pars+s.fragmentShader.replace('#include <color_fragment>',scans)
