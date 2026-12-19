@@ -7,6 +7,7 @@ summary are distributed. Use --only to update a set of frames after corrections.
 from pathlib import Path
 import base64,json,argparse
 from playwright.sync_api import sync_playwright
+from viewer_ui import expand_places
 parser=argparse.ArgumentParser()
 parser.add_argument('folder',type=Path)
 parser.add_argument('--only',type=int,nargs='+')
@@ -26,7 +27,9 @@ with sync_playwright() as pw:
  p.locator('#loading').wait_for(state='detached')
  assert not errors,errors[:1]
  p.evaluate('''()=>{document.querySelector('#explore').click()
-  window.pick=Array.from(document.querySelectorAll('[data-place]'))
+  document.querySelector('#findTabs [data-list=all]').click()}''')
+ expand_places(p,len(d['places']),clean=True)
+ p.evaluate('''()=>{window.pick=Array.from(document.querySelectorAll('#places [data-place]'))
   document.getElementById('guidebook').close()}''')
  for i,(n,x,z,c,*_) in enumerate(d['places'],1):
   if args.only and i not in args.only:continue

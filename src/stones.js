@@ -1,5 +1,6 @@
 // Inscribed site markers, remaining masonry and the calligraphy corridor.
 // See audit/districts.md for dimensions, source conflicts and omissions.
+import {foliage} from './wulong-park.js'
 const grey=0x928c81,light=0xccc6b9,dark=0x575452
 export function inscriptionAtlas(source,night){
  const el=document.createElement('canvas')
@@ -47,7 +48,7 @@ function rampart(g){
    const w=Math.min(7.5-a,stone?.8+rnd()*.93:.34+rnd()*.38)
    const height=dh-(row===26?rnd()*.157:0)
    const col=stone?[0x948d7d,0xb1a795,0xaaa79b]:[0x94918b,0x898981,0xaba79b,0xa9a496,0x87837d,0x746e66,0x997863]
-   g.box(a+w/2,y+height/2,.191+(rnd()-.5)*.063,w-.01,height-.009,.139,col[Math.floor(rnd()*col.length)])
+   g.box(a+w/2,y+height/2,.191+(rnd()-.5)*.063,w-.012,height-.013,.139,col[Math.floor(rnd()*col.length)],stone?7:0)
    a+=w
   }
  }
@@ -56,11 +57,27 @@ function rampart(g){
   g.box(i,.69,2.16,.065,1.38,.064,0x393834)
   for(let j=0;j<5;j++){
    const x=i-.425+j*.21
-   g.pillar(x,.68+rnd()*.8,0,.57+rnd()*.64,.31,j%2?0x556837:0x6b7f3f,.17,6)
+   const z=.68+rnd()*.8,h=.32+rnd()*.48
+   g.pillar(x,z,0,h,.19,j%2?0x435630:0x596134,.105,6)
+   for(const a of [-.13,.13])foliage(g,x+a,h*.59,z,.34+rnd()*.28,rnd,18)
+   foliage(g,x,.06,1.67,.48,rnd,12)
    g.box(x,.63,2.17,.022,.89,.02,0x393834)
   }
  }
  for(const y of [.19,1.11])g.box(0,y,2.15,15,.053,.05,0x393834)
+ // Old roots along mortar joints, cut back at the top. Positions inferred.
+ const root=(x,y,s,span,r)=>{
+  const at=(t,i)=>{
+   const a=i*Math.PI/3,width=r*(.21+.79*t)
+   return [x+span*Math.sin(t*4+s)*(.75-t)+width*Math.cos(a),y+t*s,.292+Math.sin(8*t)*.015+width*Math.sin(a)]
+  }
+  for(let j=0;j<11;j++)for(let i=0;i<6;i++)
+   g.quad(at(j/11,i),at((j+1)/11,i),at((j+1)/11,i+1),at(j/11,i+1),[0x665444,0x4e453b,0x7b6851][i%3])
+ }
+ for(const [x,y,h,r] of [[-4.72,2.4,2.35,.071],[-.87,1.42,1.9,.059],[3.56,1.9,2.4,.046]]){
+  root(x,y,h,.4,r)
+  root(x-.24,y+.7,h-.83,-.65,r*.53)
+ }
  // One small capstone over the high point of the remaining brickwork.
  g.box(-6.57,5.95,0,1.32,.1,.422,grey)
 }
@@ -90,7 +107,7 @@ function corridor(g){
 }
 export const stones={
  mingwall:{label:'明代城墙遗址',x:-692.94,z:276.7,angle:-Math.atan2(29.98,6.98),height:6,regions:[[-7.5,-.28,7.5,2.2]],remove:[599669784],
-  description:'按 2017 年围栏后可见的约 15 米墙段重建，条石基、混色青砖和绿化隔离带参照报道。两端按地图墙线延伸，未表现地下遗存。',
+  description:'按 2017 年围栏后可见的约 15 米墙段重建，条石基、混色青砖、砖缝树根与绿化隔离带参照报道，位置与细节推定。两端按地图墙线延伸，未表现地下遗存。',
   photos:['https://sd.sina.cn/news/2017-10-11/detail-ifymrcmn0169355.d.html','https://sd.dzwww.com/sdnews/201703/t20170319_15668161.htm'],
   view:[-692.94,276.7,2.75,15,16,-56],build:rampart},
  stele:{label:'金山寺遗址',x:832.24,z:840.71,angle:-.18,height:1.8,regions:[[-.56,-.25,.56,.25]],

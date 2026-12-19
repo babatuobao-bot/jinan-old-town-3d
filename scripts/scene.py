@@ -2,7 +2,7 @@
 import subprocess
 import json,math,random,re
 from perimeter import boundary
-from heritage import lowrise,historic_heights
+from heritage import lowrise,historic_heights,street_doors
 from collections import Counter
 from pathlib import Path
 import numpy as np
@@ -269,6 +269,12 @@ roofs(city)
 catalogue(osm,local,city,sites,project)
 from districts import fieldwork
 fieldwork(city,osm,local,sites,accepted,lake,land,parts,polygons)
+# Broad vernacular cues only. Never replace named, traced or street-specific roofs.
+city['vernacular']=[i for i,g in enumerate(accepted)
+                    for _,h,style,src,_,name,district in [city['buildings'][i]]
+                    if i not in city['roofs'] and style==1 and h<=9 and g.area<475 and src!='sheet' and
+                    not (name or district) and lowrise.contains(g.centroid)]
+city['doorways']=list(street_doors(city,accepted,lake))
 from parkland import gardens
 gardens(city,osm,local,lake,accepted,land,parts,polygons)
 from cameras import frame

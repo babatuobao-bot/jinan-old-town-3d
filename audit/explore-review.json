@@ -1,0 +1,29 @@
+{
+  "file_sha256": "52839e40586973ab6e7227ea03e22d424639fe80b33baab10e066e3a5eb4ec08",
+  "layouts": [
+    [
+      1280,
+      800
+    ],
+    [
+      320,
+      568
+    ],
+    [
+      375,
+      812
+    ],
+    [
+      812,
+      375
+    ],
+    [
+      768,
+      1024
+    ]
+  ],
+  "errors": [],
+  "restore": true,
+  "history": true,
+  "inFlight": true
+}

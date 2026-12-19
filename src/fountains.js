@@ -1,9 +1,10 @@
 // Each entry below is located independently. Coordinates and lengths are metres.
 // Existing pool polygons stay on the map. Only missing basins supply a water mask.
+import {huichi,huichiSurface,huichiInscription} from './huichi.js'
 import {karst,foliage} from './wulong-park.js'
 const {sin,cos,PI,hypot,atan2}=Math
 const cut=0x999688,edge=0xd0caba,stone=0x77746a,moss=0x64694c,light=0xe7e0ca
-const signs=[-1,1], slots=[8,9,10,11,12,15], hues=[0xa7a296,0x96948b,0x858175,0xc3b8a7,0x8e8678]
+const signs=[-1,1], slots=[8,9,10,11,15], hues=[0xa7a296,0x96948b,0x858175,0xc3b8a7,0x8e8678]
 const plaques=[]
 export function fountainAtlas(source,night){
  const c=document.createElement('canvas')
@@ -11,10 +12,12 @@ export function fountainAtlas(source,night){
  const ctx=c.getContext('2d')
  ctx.drawImage(source.image,0,0)
  ctx.scale(c.width/2048,c.height/2048)
+ huichiSurface(ctx,night)
  plaques.forEach(({label,vertical,red},i)=>{
   const k=slots[i>>4]
   const x=(k%4)*512+(i%4)*128,y=(k>>2)*512+((i%16)>>2)*128
   ctx.save();ctx.translate(x,y)
+  if(label==='灰池泉'){huichiInscription(ctx,night);ctx.restore();return}
   ctx.fillStyle=night?'#100e0c':'#b6b4ab'
   ctx.fillRect(0,0,128,128)
   ctx.font='bold 38px KaiTi,STKaiti,serif'
@@ -405,9 +408,6 @@ function details(g,o,p,rnd){
   g.box(0,1.061,-1.727,3.87,2.122,.282,0xd9d0bf)
   g.box(0,2.136,-1.727,4.089,.158,.436,stone)
   ledge(g,ellipse(1.18,1.18,24),0,.328,.191,cut)
- }else if(id===152){
-  g.box(-.708,.823,-.678,.549,1.646,.218,cut)
-  sign(g,plate,-.708,.976,-.522,.36,1.033)
  }else if(id===153)g.box(0,.498,-3.019,w+.45,.996,.365,stone,2)
  else if(id===156){
   for(let i=0;i<12;i++){
@@ -444,6 +444,7 @@ function model(g,o,p){
  let seed=o.id*719
  const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
  const {id,style,plate}=o
+ if(id===152)return huichi(g,rnd,(...args)=>sign(g,plate,...args))
  if(id===142){
   ledge(g,ellipse(1.011,1.011,28),0,.295,.171,stone)
  }else if(style==='rocks'||style==='shore'){
@@ -519,6 +520,7 @@ function model(g,o,p){
 function create(o){
  let {id,label,x,z,w,d,n=4,angle=0,view,style,polygon,description,evidence,photos,sources}=o
  if(o.mark){
+  if(plaques.length>=slots.length*16)throw Error('泉碑图集空间不足')
   o.plate=plaques.length
   plaques.push({label,vertical:o.mark.includes('v'),red:o.mark.includes('r')})
  }
@@ -527,6 +529,7 @@ function create(o){
  const result={label,x,z,angle,height:heights[label],description,evidence,sources,photos,remove:[],
   regions:mask?[[-w/2-.32,-d/2-.32,w/2+.32,d/2+.32]]:[],
   build:g=>model(g,o,p),view:view||[x,z,.55,Math.max(3.25,w*1.56,d*1.78),43,13+angle*180/PI]}
+ if(o.plants)result.plants=o.plants
  if(o.court)result.court=true
  if(o.add)result.water=p
  if(o.bubbles)result.jets=o.bubbles.map(([x,z,height=.093,radius=.143])=>({x,z,height,radius}))
@@ -628,7 +631,15 @@ const entries={
  qishou:{"id":146,"label":"启寿泉","style":"well","description":"启明街47号，八角石井圈内留约0.6米圆口，井壁嵌两根管道。","photos":["https://www.sohu.com/a/115869268_351299","https://jinan.dzwww.com/qcxw/lixiaqu/201911/d20191122_4112796.htm"],"sources":["https://www.openstreetmap.org/node/5693158944","https://jinan.dzwww.com/qcxw/lixiaqu/201911/d20191122_4112796.htm","https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html"],"add":true,"court":true,"n":8,"x":-658.48,"z":169.06,"w":0.97,"d":0.97,"evidence":"启明街47号，八角石井圈内留约0.6米圆口，井壁嵌两根管道。平面、位置和高差结合现场照片与地图估计。"},
  shanmian:{"id":149,"label":"扇面泉","style":"wall","description":"奎虚书藏附近，按旧志长6米宽4米的扇面轮廓示意。","photos":[],"sources":["https://www.openstreetmap.org/node/5693158948","https://shandong-chorography.org/database/b1/section/4/article/203/"],"add":true,"polygon":[[-3.0,1.0],[-2.925,0.332],[-2.703,-0.302],[-2.345,-0.87],[-1.87,-1.345],[-1.302,-1.703],[-0.668,-1.925],[0.0,-2.0],[0.668,-1.925],[1.302,-1.703],[1.87,-1.345],[2.345,-0.87],[2.703,-0.302],[2.925,0.332],[3.0,1.0],[0.893,2],[-0.893,2]],"x":-280.38,"z":-264.12,"w":6.0,"d":4.0,"evidence":"奎虚书藏附近，按旧志长6米宽4米的扇面轮廓示意。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。"},
  banqiao:{"id":151,"label":"板桥泉","style":"thin","description":"依墙而置的小池，石栏围合，池内有圆形井圈。","photos":["https://www.sohu.com/a/290783261_100280025"],"sources":["https://www.openstreetmap.org/node/5693158959","https://www.sohu.com/a/290783261_100280025"],"add":true,"mark":"h","x":-836.26,"z":938.61,"w":2.65,"d":2.65,"evidence":"依墙而置的小池，石栏围合，池内有圆形井圈。平面、位置和高差结合现场照片与地图估计。"},
- huichi:{"id":152,"label":"灰池泉","style":"wall","description":"坤顺桥以南的石砌方井，临水竖泉名石碑。","photos":["https://www.sohu.com/a/290783261_100280025"],"sources":["https://www.openstreetmap.org/node/5693158976","https://shandong-chorography.org/database/b1/section/4/article/202/"],"mark":"vr","x":-592.93,"z":947.6,"w":2.0,"d":1.0,"evidence":"坤顺桥以南的石砌方井，临水竖泉名石碑。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。"},
+ huichi:{id:152,label:'灰池泉',mark:'v',x:-592.93,z:947.6,w:4.3,d:4.95,angle:Math.atan(.381),
+  view:[-592.58,948.56,1.26,12.65,10,149],bubbles:[[0,0,.028,.165]],
+  plants:[[-7.62,-5.18,8.5],[-7.67,3.88,7.86],[-7.74,9.7,6.1],[-7.73,17.63,8.8],[-7.8,23.15,6.2],
+   [-7.82,-3,2.4],[-7.91,-1.4,1.98],[-7.78,.12,2.25],[-7.56,1.57,2.65],[-7.77,5.2,2.35],[-7.73,7.12,2.26],
+   [-7.84,12,2.84],[-7.74,13.83,2.16],[-7.77,15.65,2.95],[-7.71,19.67,2.46],[-7.74,20.86,2.72]],
+  description:'山水沟西岸，景石在泉碑和出水口旁围成十多平方米的泉池。南侧木栈道通往四角亭。',
+  evidence:'参照 2026 年 7 月山水沟改造试开放时的实拍，在原出水点保留河面，补绘青绿竖书泉碑、景石、南侧木栈道和四角亭。泉池约十多平方米。石块布局、泉碑朝向、栈道走向及长度、亭高、水位、涌势和植栽位置均为估算。',
+  photos:['https://news.e23.cn/jnnews/2026-07-29/2026072900207.html','https://news.e23.cn/jnnews/2026-07-22/2026072200300.html'],
+  sources:['https://www.openstreetmap.org/node/5693158976','https://news.e23.cn/jnnews/2026-07-29/2026072900294.html','https://shandong-chorography.org/database/b1/section/4/article/202/']},
  shoukang:{"id":153,"label":"寿康泉","style":"wall","description":"南门桥西南的长方石池，近岸一侧池壁有泉名。","photos":["https://k.sina.cn/article_5328858693_13d9fee4502000gtza.html"],"sources":["https://www.openstreetmap.org/node/5693158979","https://shandong-chorography.org/database/b1/section/4/article/202/"],"add":true,"mark":"h","x":-99.33,"z":898.34,"w":8.0,"d":6.0,"evidence":"南门桥西南的长方石池，近岸一侧池壁有泉名。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。"},
  zhongyi:{"id":154,"label":"忠义泉","style":"well","description":"一方一圆，泉池中间以狭渠相通。","photos":["https://www.sohu.com/a/163072093_803093"],"sources":["https://www.openstreetmap.org/node/5694970870","https://sd.people.com.cn/n2/2022/0216/c166188-35136002.html"],"add":true,"polygon":[[-1.34,-0.547],[-1.34,0.547],[-0.246,0.547],[-0.246,0.13],[0.267,0.13],[0.299,0.237],[0.364,0.341],[0.451,0.428],[0.555,0.493],[0.67,0.533],[0.792,0.547],[0.914,0.533],[1.029,0.493],[1.133,0.428],[1.22,0.341],[1.285,0.237],[1.325,0.122],[1.339,0.0],[1.325,-0.122],[1.285,-0.237],[1.22,-0.341],[1.133,-0.428],[1.029,-0.493],[0.914,-0.533],[0.792,-0.547],[0.67,-0.533],[0.555,-0.493],[0.451,-0.428],[0.364,-0.341],[0.299,-0.237],[0.267,-0.13],[-0.246,-0.13],[-0.246,-0.547]],"x":-42.14,"z":265.1,"w":2.68,"d":1.09,"evidence":"一方一圆，泉池中间以狭渠相通。平面、位置和高差结合现场照片与地图估计。"},
  wangmiao:{"id":155,"label":"王庙泉","style":"brick","description":"旧志中的王庙池，珍池街中段路旁的长方石池，长1.4米宽0.7米。","photos":[],"sources":["https://www.openstreetmap.org/node/5709148703","https://shandong-chorography.org/database/b1/section/4/article/203/"],"add":true,"x":230.51,"z":69.0,"w":1.4,"d":0.7,"evidence":"旧志中的王庙池，珍池街中段路旁的长方石池，长1.4米宽0.7米。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。"},
@@ -639,5 +650,5 @@ const entries={
  zhuoyingchi:{"id":601,"label":"濯缨池","style":"shore","description":"李清照纪念堂北侧，按地图布置南侧弯岸与报道中的石板步道，沿用原有池面。","photos":[],"sources":["https://www.openstreetmap.org/node/6243597247","https://news.e23.cn/jnnews/2025-10-15/2025A1500202.html","https://www.openstreetmap.org/way/666830273"],"polygon":[[-5.62,0.31],[1.01,0.91],[5.61,-0.7]],"view":[-732.95,910.49,0.44,15.393,35,158],"x":-732.95,"z":910.49,"w":12.0,"d":2.25,"evidence":"李清照纪念堂北侧，按地图布置南侧弯岸与报道中的石板步道，沿用原有池面。外形依据地方志，具体尺寸除注明外均为估计，现状未核。"},
  qifuquan:{"id":148,"label":"启福泉","style":"well","description":"启明街35号院，低井沿内可见凹凸砖石，井径按照片估算。","photos":["https://jinan.dzwww.com/qcxw/lixiaqu/201911/d20191122_4112796.htm"],"sources":["https://www.openstreetmap.org/node/5693158946","https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html"],"add":true,"n":18,"view":[-681.94,134.12,0.132,2.346,56,12],"x":-681.94,"z":134.12,"w":0.58,"d":0.58,"evidence":"启明街35号院，低井沿内可见凹凸砖石，井径按照片估算。平面、位置和高差结合现场照片与地图估计。"}
 }
-const heights={"玛瑙泉":1.5965,"汇波泉":8.5776,"胤嗣泉":1.03726,"金虎泉":5.707,"一虎泉":6.31717,"九女泉":1.55856,"琵琶泉":1.5965,"芙蓉泉":2.51,"散水泉":1.3025,"腾蛟泉":2.934,"玉环泉":1.964,"卧牛泉":1.3025,"金线泉":1.3025,"漱玉泉":1.3025,"杜康泉":0.315,"舜井":1.498,"古鉴泉":1.85,"皇华泉":1.3025,"柳絮泉":1.3025,"老金线泉":0.8855,"酒泉":0.97066,"湛露泉":1.04832,"洗钵泉":0.88651,"满井泉":1.3025,"登州泉":0.426,"花墙子泉":1.3025,"马跑泉":1.15875,"东高泉":2.028,"白云泉":0.426,"贤清泉":0.94653,"濂泉":0.79223,"裕宏泉":0.426,"聪耳泉":0.426,"官家池":0.96918,"青泉":0.426,"古温泉":2.855,"玉泉":1.70536,"东流泉":0.315,"月牙泉":2.89,"虬溪泉":1.04044,"七十三泉":1.02465,"饮虎池":2.687,"厚德泉":0.8855,"濋泉":0.315,"溪亭泉":3.61502,"无忧泉":1.69124,"任泉":1.3025,"五莲泉":1.8058,"豆芽泉":1.3025,"存心泉":1.3025,"承运泉":1.3025,"小王府池":2.158,"神庭泉":0.315,"南芙蓉泉":0.315,"雪泉":1.3025,"太极泉":0.315,"太乙泉":3.06,"石湾泉":1.03015,"潭西泉":1.03719,"回马泉":1.2565,"北洗钵泉":1.3025,"五龙潭":1.62118,"螺丝泉":1.02816,"双忠泉":1.983,"东蜜脂泉":0.315,"岱宗泉":0.315,"刘氏泉":0.426,"感应井泉":1.3025,"司家井":0.315,"对波泉":5.8146,"青龙泉":1.7695,"兴隆泉":0.4885,"九角泉":1.3025,"佐泉":0.315,"起凤泉":0.426,"武库泉":0.807,"云楼泉":0.315,"知鱼泉":0.315,"玉枕泉":0.426,"平泉":0.315,"凤翥泉":1.3025,"玉乳泉":0.426,"福德泉":0.741,"孟家井":0.237,"放生池":1.3025,"公界泉":0.4265,"太平井":0.4585,"不匮泉":0.315,"状元井":0.51,"启喜泉":0.315,"华家井":0.5345,"启寿泉":0.372,"扇面泉":0.426,"板桥泉":2.215,"灰池泉":1.646,"寿康泉":0.996,"忠义泉":0.315,"王庙泉":0.315,"龙凤泉":0.315,"芙蓉泉东侧新泉":0.315,"望水泉":1.4535,"启禄泉":0.315,"濯缨池":0.55701,"启福泉":0.254}
+const heights={"玛瑙泉":1.5965,"汇波泉":8.5776,"胤嗣泉":1.03726,"金虎泉":5.707,"一虎泉":6.31717,"九女泉":1.55856,"琵琶泉":1.5965,"芙蓉泉":2.51,"散水泉":1.3025,"腾蛟泉":2.934,"玉环泉":1.964,"卧牛泉":1.3025,"金线泉":1.3025,"漱玉泉":1.3025,"杜康泉":0.315,"舜井":1.498,"古鉴泉":1.85,"皇华泉":1.3025,"柳絮泉":1.3025,"老金线泉":0.8855,"酒泉":0.97066,"湛露泉":1.04832,"洗钵泉":0.88651,"满井泉":1.3025,"登州泉":0.426,"花墙子泉":1.3025,"马跑泉":1.15875,"东高泉":2.028,"白云泉":0.426,"贤清泉":0.94653,"濂泉":0.79223,"裕宏泉":0.426,"聪耳泉":0.426,"官家池":0.96918,"青泉":0.426,"古温泉":2.855,"玉泉":1.70536,"东流泉":0.315,"月牙泉":2.89,"虬溪泉":1.04044,"七十三泉":1.02465,"饮虎池":2.687,"厚德泉":0.8855,"濋泉":0.315,"溪亭泉":3.61502,"无忧泉":1.69124,"任泉":1.3025,"五莲泉":1.8058,"豆芽泉":1.3025,"存心泉":1.3025,"承运泉":1.3025,"小王府池":2.158,"神庭泉":0.315,"南芙蓉泉":0.315,"雪泉":1.3025,"太极泉":0.315,"太乙泉":3.06,"石湾泉":1.03015,"潭西泉":1.03719,"回马泉":1.2565,"北洗钵泉":1.3025,"五龙潭":1.62118,"螺丝泉":1.02816,"双忠泉":1.983,"东蜜脂泉":0.315,"岱宗泉":0.315,"刘氏泉":0.426,"感应井泉":1.3025,"司家井":0.315,"对波泉":5.8146,"青龙泉":1.7695,"兴隆泉":0.4885,"九角泉":1.3025,"佐泉":0.315,"起凤泉":0.426,"武库泉":0.807,"云楼泉":0.315,"知鱼泉":0.315,"玉枕泉":0.426,"平泉":0.315,"凤翥泉":1.3025,"玉乳泉":0.426,"福德泉":0.741,"孟家井":0.237,"放生池":1.3025,"公界泉":0.4265,"太平井":0.4585,"不匮泉":0.315,"状元井":0.51,"启喜泉":0.315,"华家井":0.5345,"启寿泉":0.372,"扇面泉":0.426,"板桥泉":2.215,"灰池泉":5.15,"寿康泉":0.996,"忠义泉":0.315,"王庙泉":0.315,"龙凤泉":0.315,"芙蓉泉东侧新泉":0.315,"望水泉":1.4535,"启禄泉":0.315,"濯缨池":0.55701,"启福泉":0.254}
 export const fountains=Object.fromEntries(Object.entries(entries).map(([key,data])=>[key,create(data)]))

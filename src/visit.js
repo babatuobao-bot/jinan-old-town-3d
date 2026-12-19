@@ -78,7 +78,7 @@ export function journal(ctx,read,restore){
   if(key===last)return
   const url=(file?'#?':'?')+key
   try{
-   history[push?'pushState':'replaceState']({returnTo:read().returnTo},'',url)
+   history[push?'pushState':'replaceState']({returnTo:read().returnTo,trail:read().trail},'',url)
    last=key
   }catch{
    // Some WebViews restrict history writes, notably on local file URLs.

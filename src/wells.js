@@ -1,5 +1,6 @@
 // Local details of courtyard springs. Follow the different dates/levels of
 // certainty in audit/wells.md. No independent measurement of the courtyard walls.
+import {karst,foliage} from './wulong-park.js'
 const ash=0x938e82, chalk=0xd3cab7, iron=0x4b5357
 const list='https://www.jinan.gov.cn/col252/art/2018/art_252_2060278.html'
 const register='https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html'
@@ -58,13 +59,20 @@ function shui(g){
  collar(g,.25,0,.38)
  // Keep the low stone surround distinguishable from the small well itself.
 
+ let seed=387
+ const r=()=>((seed=seed*16807%2147483647)/2147483647)
  for(let i=0;i<23;i++){
   const t=i*Math.PI*2/23
-  g.local(1.41*Math.sin(t),1.126*Math.cos(t),t,()=>{
-   const h=.33+.18*(1+Math.sin(i*5))
-   g.box(0,h/2,0,.448,h,.47,[0x938677,0xb5a287,0x817667][i%3],0,.317,.33)
-   if(i%3)g.box(0,h*.8,.193,.279,.231,.33,ash,0,.122,.19)
+  g.local((1.41+.17*r())*Math.sin(t),(1.06+.13*r())*Math.cos(t),t,()=>{
+   const h=i===6?.675:.21+.41*r()
+   karst(g,0,.031,0,.44+.28*r(),h-.031,.54+.17*r(),[0x938677,0xb5a287,0x817667,0x8e8a81][i%4],i)
+   if(i%3)karst(g,.17,.025,-.223,.31,.16+r()*.095,.34,ash,24+i)
+   if(i%4!==1)foliage(g,.18,.053,-.33,.21+r()*.24,r,18)
   })
+ }
+ for(let i=0;i<15;i++){
+  const a=i*2.399,d=.48+.34*r()
+  karst(g,d*Math.sin(a),.02,d*.77*Math.cos(a),.12+r()*.15,.07+r()*.08,.15,ash,i)
  }
  for(let i=0;i<3;i++)g.box(-1.55,.135,.78+i*.31,1.01,.27,.305,chalk,7)
 }
@@ -175,7 +183,7 @@ export const wells={
   description:'曲水亭街 15 号东屋。按室内照片制作井台、墙裙、四只龙头与祈愿带，仅表现局部开敞剖面，井口和墙面尺寸按人物比例估计。'},
  guangfu:{label:'广福泉',x:-510.15,z:291.5,build:guangfu,angle:.15,height:1.109,water:rect(1.05,.7),regions:[[-.8,-.65,.8,.65]],
   sources:[list,details],photos:[courts],description:'双忠祠街 12 号。旧记录长 1.05 米、宽 0.7 米，栏板和铁栅参照重修后照片。为避让建筑调整了位置，栏杆尺寸未测。'},
- shuizhi:{label:'水芝泉',x:-178.8,z:166.68,build:shui,angle:0,height:.67433,
+ shuizhi:{label:'水芝泉',x:-178.8,z:166.68,build:shui,angle:0,height:.675,
   water:circle(.25),
   regions:[[-2.2,-1.6,2,1.8]],plants:[[-2.9,-1.8,4.6]],
   photos:['https://m.thepaper.cn/newsDetail_forward_31294972'],sources:[survey,'https://www.jnpub.com/article/detail/25-1.html'],

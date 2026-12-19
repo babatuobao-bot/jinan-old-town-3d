@@ -13,6 +13,7 @@ def basis(key):
 problems=[]
 summary=dict(errors=problems,viewports=[],links=[],loop_checks=[])
 def capture(p,name):
+ p.evaluate('()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))')
  p.screenshot(path=f'audit/{name}.jpg',quality=93)
 def loaded(p,query):
  p.goto(entry+query)
@@ -38,17 +39,23 @@ with sync_playwright() as pw:
   count=0
   for key,stops in routes.items():
    press('#parks')
+   group='streets' if key in walks else 'featured' if key in ('water','wells') else 'parks'
+   if group!='featured':press(f'#routeTabs [data-group="{group}"]')
+   assert p.get_attribute('#routeTabs [aria-pressed="true"]','data-group')==group
+   assert p.locator('#routeList button:visible').count()==(5 if group=='streets' else 4)
    if key=='baotu':capture(p,'parks-mobile' if mobile else 'parks-menu')
+   label=p.inner_text(f'[data-park="{key}"] strong')
    press(f'[data-park="{key}"]')
-   assert p.locator('#rail span').all_inner_texts()==stops
-   assert p.locator('#rail img').evaluate_all('items=>items.every(i=>i.complete&&i.naturalWidth>0)')
+   assert p.is_hidden('#routes') and p.inner_text('#tourName')==label
    for i,name in enumerate(stops):
+    press('#stops')
+    if not i:
+     assert p.locator('#rail span').all_inner_texts()==stops
+     p.wait_for_function("Array.from(document.querySelectorAll('#rail img')).every(i=>i.complete&&i.naturalWidth>0)")
     btn=p.locator('#rail button').nth(i)
-    btn.evaluate('''async btn=>{
-     btn.click()
-     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
-    }''')
-    assert btn.get_attribute('aria-current')=='true'
+    if mobile:btn.tap()
+    else:btn.click()
+    assert p.is_hidden('#stations') and btn.get_attribute('aria-current')=='true'
     assert p.inner_text('#name')==name
     assert p.inner_text('#routeProgress')==f'{i+1} / {len(stops)}'
     assert p.is_visible('#basis'),(key,name)
@@ -71,12 +78,17 @@ with sync_playwright() as pw:
    assert p.inner_text('#name')==stops[0] and p.get_attribute('#play','aria-pressed')=='true'
    press('#play')
    assert p.get_attribute('#play','aria-pressed')=='false'
+   press('#previousStop')
+   assert p.inner_text('#name')==stops[-1]
+   press('#nextStop')
+   assert p.inner_text('#name')==stops[0]
    summary['loop_checks'].append([key,w])
    press('#basis')
    assert p.locator('#citations a').last.get_attribute('href').endswith(basis(key))
    press('#evidence [data-close]')
   press('#parks');press('#townTour')
-  assert p.locator('#rail button').count()==36 and p.is_hidden('#routeProgress')
+  assert p.locator('#rail button').count()==36 and p.inner_text('#routeProgress')=='1 / 36'
+  assert p.inner_text('#tourName')=='古城巡游'
   for query in ['名士轩','李清照纪念堂','月牙飞瀑','黑虎泉兽首','贵和北门','金宅内院','会仙楼饭庄','薄荷绿檐','茶铺花窗']:
    press('#explore')
    p.fill('#query',query);p.press('#query','Enter')

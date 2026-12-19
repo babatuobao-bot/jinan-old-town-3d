@@ -12,7 +12,7 @@
 
 ## 核对记录
 
-以项目 Timber 构件生成模型，独立检查 104 个网格，合计 112468 个三角面，未发现退化三角形。核对了独立预览和名称。69 个地点向地图构建程序提供局部水面多边形。预览仅用于核查模型本身，城市整景中仍可能受周边树木、院墙和建筑遮挡。
+以项目 Timber 构件生成模型，独立检查 104 个网格，合计 148,093 个三角面，未发现退化三角形。核对了独立预览和名称。69 个地点向地图构建程序提供局部水面多边形。预览仅用于核查模型本身，城市整景中仍可能受周边树木、院墙和建筑遮挡。
 
 |位置编号|泉名|中心 x、z（米）|形制与限制|图片来源|位置及文字来源|
 |---:|---|---|---|---|---|
@@ -106,7 +106,7 @@
 |148|启福泉|-681.94、134.12|启明街35号院，低井沿内可见凹凸砖石，井径按照片估算。|[图1](https://jinan.dzwww.com/qcxw/lixiaqu/201911/d20191122_4112796.htm)|[据1](https://www.openstreetmap.org/node/5693158946) [据2](https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html)|
 |149|扇面泉|-280.38、-264.12|奎虚书藏附近，按旧志长6米宽4米的扇面轮廓示意。|未核图|[据1](https://www.openstreetmap.org/node/5693158948) [据2](https://shandong-chorography.org/database/b1/section/4/article/203/)|
 |151|板桥泉|-836.26、938.61|依墙而置的小池，石栏围合，池内有圆形井圈。|[图1](https://www.sohu.com/a/290783261_100280025)|[据1](https://www.openstreetmap.org/node/5693158959) [据2](https://www.sohu.com/a/290783261_100280025)|
-|152|灰池泉|-592.93、947.60|坤顺桥以南的石砌方井，临水竖泉名石碑。|[图1](https://www.sohu.com/a/290783261_100280025)|[据1](https://www.openstreetmap.org/node/5693158976) [据2](https://shandong-chorography.org/database/b1/section/4/article/202/)|
+|152|灰池泉|-592.93、947.60|2026 年改造后，景石围池，泉碑临水。栈道、四角亭、柳树和岸灯按照片估算。|[7 月 22 日](https://news.e23.cn/jnnews/2026-07-22/2026072200300.html) [7 月 29 日](https://news.e23.cn/jnnews/2026-07-29/2026072900207.html)|[地图](https://www.openstreetmap.org/node/5693158976) [改造记录](https://news.e23.cn/jnnews/2026-07-29/2026072900294.html) [旧志](https://shandong-chorography.org/database/b1/section/4/article/202/)|
 |153|寿康泉|-99.33、898.34|南门桥西南的长方石池，近岸一侧池壁有泉名。|[图1](https://k.sina.cn/article_5328858693_13d9fee4502000gtza.html)|[据1](https://www.openstreetmap.org/node/5693158979) [据2](https://shandong-chorography.org/database/b1/section/4/article/202/)|
 |154|忠义泉|-42.14、265.10|一方一圆，泉池中间以狭渠相通。|[图1](https://www.sohu.com/a/163072093_803093)|[据1](https://www.openstreetmap.org/node/5694970870) [据2](https://sd.people.com.cn/n2/2022/0216/c166188-35136002.html)|
 |155|王庙泉|230.51、69.00|旧志中的王庙池，珍池街中段路旁的长方石池，长1.4米宽0.7米。|未核图|[据1](https://www.openstreetmap.org/node/5709148703) [据2](https://shandong-chorography.org/database/b1/section/4/article/203/)|

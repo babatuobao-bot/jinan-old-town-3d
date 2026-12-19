@@ -2,9 +2,9 @@ import {streetEvidence} from './street-evidence.js'
 import {parkSelector,parkFor,routes,wellAt} from './park-routes.js'
 import {catalogue} from './catalogue.js'
 import {sites} from './sites.js'
-import {createIcons, Link, Footprints,ArrowLeft,Store,ChevronUp,CircleHelp,Search, Route, ChevronLeft, ChevronRight, Sun, Sunset, Moon, Image, MapPin, ChevronDown, Layers, Info, Maximize, Minimize, Plus, Minus, Box, LocateFixed, Ruler, Trees, Building2, Droplets, Play, Pause, Mouse, X} from 'lucide'
+import {createIcons,Map as MapIcon,Ellipsis,SlidersHorizontal,ArrowUpRight, Link, Footprints,ArrowLeft,Store,ChevronUp,CircleHelp,Search, Route, ChevronLeft, ChevronRight, Sun, Sunset, Moon, Image, MapPin, ChevronDown, Layers, Info, Maximize, Minimize, Plus, Minus, Box, LocateFixed, Ruler, Trees, Building2, Droplets, Play, Pause, Mouse, X} from 'lucide'
 const $=id=>document.getElementById(id)
-const icons={Link,Footprints,ArrowLeft,Store,ChevronUp,CircleHelp,Search,Route,ChevronLeft,ChevronRight,Sun,Sunset,Moon,Image,MapPin,ChevronDown,Layers,Info,Maximize,Minimize,Plus,Minus,Box,LocateFixed,Ruler,Trees,Building2,Droplets,Play,Pause,Mouse,X}
+const icons={Map:MapIcon,Ellipsis,SlidersHorizontal,ArrowUpRight,Link,Footprints,ArrowLeft,Store,ChevronUp,CircleHelp,Search,Route,ChevronLeft,ChevronRight,Sun,Sunset,Moon,Image,MapPin,ChevronDown,Layers,Info,Maximize,Minimize,Plus,Minus,Box,LocateFixed,Ruler,Trees,Building2,Droplets,Play,Pause,Mouse,X}
 function icon(el,name){
  el.innerHTML='<i data-lucide="'+name+'"></i>'
  createIcons({icons,root:el})
@@ -15,7 +15,7 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
   $('times').hidden=$('choices').hidden=true
   for(const id of ['lighting','layers'])$(id).setAttribute('aria-expanded','false')
  }
- for(const button of document.querySelectorAll('[aria-controls]')){
+ for(const button of document.querySelectorAll('nav [aria-controls]')){
   const menu=$(button.getAttribute('aria-controls'))
   button.onclick=()=>{
    const show=menu.hidden
@@ -24,25 +24,25 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
   }
  }
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('header'))close()})
- catalogue(places,{...events,close})
+ const remember=catalogue(places,{...events,close})
  const showRoute=parkSelector(files,{...events,close})
  const setTime=mode=>{
   close()
   const btn=$('lighting')
   btn.innerHTML='<i data-lucide="'+['sun','sunset','moon'][mode]+'"></i><span>'+['日间','黄昏','夜景'][mode]+'</span><i data-lucide="chevron-down"></i>'
   createIcons({icons,root:btn})
-  btn.setAttribute('aria-label','光照时段，当前'+btn.innerText)
+  btn.setAttribute('aria-label','光照时段，当前'+['日间','黄昏','夜景'][mode])
   document.querySelectorAll('[data-time]').forEach(el=>el.setAttribute('aria-checked',String(+el.dataset.time===mode)))
   events.light(mode)
  }
  for(const el of document.querySelectorAll('[data-time]'))el.onclick=()=>setTime(+el.dataset.time)
- for(const btn of document.querySelectorAll('[data-scene]'))btn.onclick=()=>events.go(+btn.dataset.scene)
- for(const input of document.querySelectorAll('#choices input'))input.onchange=events.layers
+ $('mapToggle').onchange=()=>{$('overview').hidden=!$('mapToggle').checked}
+ for(const input of document.querySelectorAll('#choices input:not(#mapToggle)'))input.onchange=events.layers
  const player=$('play')
  player.onclick=events.play
- for(const [id,cb] of Object.entries(events.buttons))$(id).onclick=cb
+ for(const [id,cb] of Object.entries(events.buttons))$(id).onclick=()=>{close();cb()}
  for(const link of document.querySelectorAll('dialog a')){link.target='_blank';link.rel='noopener noreferrer'}
- $('about').onclick=()=>{events.stop();close();$('guide').showModal()}
+ $('about').onclick=()=>{events.pause();close();$('guide').showModal()}
  function download(data,name,type){
   const blob=new Blob([JSON.stringify(data)],{type})
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()
@@ -73,7 +73,7 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
  }
  document.addEventListener('fullscreenchange',()=>focus(!!document.fullscreenElement))
  $('photo').onclick=()=>{
-  events.stop()
+  events.pause()
   const key=$('photo').dataset.key
   const item=files.photos[key]
   render(scene,camera,!$('sourceLayer').checked)
@@ -97,7 +97,10 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
   $('compare').showModal()
  }
  for(const btn of document.querySelectorAll('[data-close]'))btn.onclick=()=>btn.closest('dialog').close()
- for(const dialog of document.querySelectorAll('dialog'))dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+ for(const dialog of document.querySelectorAll('dialog'))dialog.onclick=e=>{if(e.target!==dialog)return
+  const r=dialog.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+ }
  return {setTime,close,playing(value){
   player.setAttribute('aria-pressed',String(value))
   icon(player.querySelector('span'),value?'pause':'play')
@@ -107,6 +110,7 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
   $('wellLook').setAttribute('aria-pressed','true')
   $('wellLook').querySelector('span').textContent='返回原景'
  },select(i,view,route){
+  remember(i)
   showRoute(route,i)
   $('enterWalk').hidden=i<0||route!=='furong'&&i!==18&&parkFor(i)!=='furong'
   const rows=places.filter(p=>p.id===i)
@@ -122,7 +126,7 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
   $('basis').hidden=!row&&!park
   $('basis').onclick=()=>{
    if(!row&&!park)return
-   events.stop();close()
+   events.pause();close()
    const {record:r,name,category}=row||{record:{kind:'共用场景',detail:walk?'沿街立面按实拍与街道走向重建。部分店招沿用照片拍摄时的样貌，铺位、开间、绿化与陈设含估算。':'见园内建模记录。建筑外观据公开影像和文字资料推定，尺寸、花木和陈设未经现场测绘。'},name:view[0],category:view[7].split(' · ')[0]}
    const links=$('citations')
    $('spot').textContent=source||park==='water'?view[0]:name
@@ -153,12 +157,6 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
   $('district').textContent=view?.[7]||'济南 · 明府城'
   $('photo').hidden=!view?.[8]
   $('photo').dataset.key=view?.[8]||''
-  const rail=$('rail')
-  for(const btn of rail.children){
-   const selected=+btn.dataset.scene===i
-   btn.setAttribute('aria-current',String(selected))
-   if(selected&&rail.scrollWidth>rail.clientWidth)rail.scrollTo({left:btn.offsetLeft-rail.clientWidth/2+btn.offsetWidth/2,behavior:'smooth'})
-  }
  }}
 }
 

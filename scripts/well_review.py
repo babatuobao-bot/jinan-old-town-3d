@@ -77,9 +77,10 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
  assert 'view=' not in p.url and p.inner_text('#name')=='步月泉'
  report['restored']=True
  for j,name in enumerate(stops):
+  p.tap('#stops')
   btn=p.locator('#rail button').nth(j)
   btn.tap()
-  assert p.inner_text('#name')==name
+  assert p.is_hidden('#stations') and p.inner_text('#name')==name
   button=p.locator('#wellLook')
   button.wait_for(state='visible')
   # A just-released button is still animating back from its pressed scale.

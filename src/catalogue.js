@@ -48,30 +48,45 @@ export function indexPlaces(city){
    views[id][4]=Math.max(5,views[id][4])
   }
   if(type==='地图定位')views[id][9]=[x,z]
-  data.push({record,origin,name,category,model,id,type,...keywords(name,alt,id<36?views[id][0]:''),img:views[id][8]})
+  data.push({x,z,record,origin,name,category,model,id,type,...keywords(name,alt,id<36?views[id][0]:''),img:views[id][8]})
  }
  return data
 }
 
 export function catalogue(data,events){
- const menu=$('guidebook'),field=$('query'),rail=$('rail'),results=$('places')
+ const menu=$('guidebook'),field=$('query'),results=$('places')
  const filterBy=$('work'),photos=$('verified')
  for(const level of ['独立模型','轮廓建模','街巷建模','水岸园林','共用场景','地图定位']){
   const count=data.filter(p=>p.type===level).length
   if(count)filterBy.add(new Option(level+'  ·  '+count,level))
  }
- let category='全部',shown=[]
+ let category='全部',shown=[],mode='near',limit=24,distance
+ const scroll=$('placeScroll'),box=$('filterBox'),toggle=$('filtersToggle')
+ const tabs=[...$('findTabs').children]
+ const recent=[]
+ const remember=id=>{
+  if(id<0)return
+  const j=recent.indexOf(id)
+  if(j!==-1)recent.splice(j,1)
+  recent.unshift(id)
+  if(recent.length>16)recent.pop()
+ }
  const choose=row=>{
   menu.close()
   const route=row.route||row.id>=36&&parkFor(row.id)
-  if(route)events.route(route,row.id)
-  else events.go(row.id)
+  events.locate(row.id,route||'')
  }
  // The old place register is stable. Include supplemental close-ups only
  // when the visitor searches by name, and distinguish them from new POIs.
  const extra=parkViews.map(([name],i)=>({
   id:i+36,name,route:parkFor(i+36),...keywords(name,streetEvidence[name]?.[2]),type:streetView(i+36)?'街区视角':'园内视角',category:'导览',record:{}
  })).filter(item=>!data.some(r=>r.name===item.name))
+ const byId=new Map()
+ for(const row of [...data,...extra])if(!byId.has(row.id)||views[row.id][0]===row.name)byId.set(row.id,row)
+
+ for(let id=0;id<36+parkViews.length;id++)if(!byId.has(id))byId.set(id,{
+  id,name:views[id][0],category:'导览',type:'巡游视角',record:{}
+ })
  function update(){
   const q=normalize(field.value)
   // Score the city tour's short display title too. A search for 恒隆 should
@@ -81,6 +96,13 @@ export function catalogue(data,events){
    const key=normalize(name)
    return key===q?200:key.startsWith(q)?85:key.includes(q)?45:0
   }
+  const narrowed=category!=='全部'||filterBy.value||photos.checked
+  const reach=q||narrowed?'all':mode
+  $('findTabs').hidden=!!(q||narrowed)
+  $('filtersToggle').classList.toggle('active',!!narrowed)
+  for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab.dataset.list===reach))
+  const {x,z,id}=events.position()
+  distance=r=>Math.hypot(r.x-x,r.z-z)
   const rows=q&&category==='全部'&&!filterBy.value&&!photos.checked?data.concat(extra):data
   const scores=new Map()
   shown=rows.filter(r=>{
@@ -95,21 +117,43 @@ export function catalogue(data,events){
    scores.set(r,base+(r.img?20:0)+(r.model?8:0)+(r.record.photos?.length?4:0)+((main===200||primary===174)&&r.id<36?10:0))
    return true
   }).sort((a,b)=>scores.get(b)-scores.get(a)||a.id-b.id)
-  $('total').textContent=shown.length+' 处'
+  if(reach==='near'){
+   const seen=new Set([id])
+   shown=data.filter(r=>r.type!=='地图定位').sort((a,b)=>distance(a)-distance(b))
+    .filter(r=>!seen.has(r.id)&&seen.add(r.id)).slice(0,8)
+  }else if(reach==='recent')shown=recent.map(i=>byId.get(i)).filter(Boolean)
+  $('total').textContent=reach==='near'?'距画面中心 · 直线距离':reach==='recent'?'本次漫游':'找到 '+shown.length+' 处'
+  $('empty').textContent=reach==='recent'?'浏览过的地点会出现在这里':'没有匹配的地点，换个关键词或重置筛选。'
   $('empty').hidden=!!shown.length
   results.replaceChildren()
-  results.scrollTop=0
-  for(const r of shown){
+  scroll.scrollTop=0
+  limit=0
+  append()
+ }
+ function append(){
+  const next=Math.min(limit+24,shown.length)
+  for(const r of shown.slice(limit,next)){
    const b=document.createElement('button'),title=document.createElement('strong'),kind=document.createElement('span'),tag=document.createElement('small')
    b.type='button';b.dataset.place=r.name
    kind.textContent=r.category
    title.textContent=r.name
-   tag.textContent=r.type+(r.img?' · 对照':r.record.photos?.length?' · 有图':'')
+   if(!normalize(field.value)&&mode==='near'&&category==='全部'&&!filterBy.value&&!photos.checked){
+    const d=distance(r)
+    tag.textContent=d>=1000?(d/1000).toFixed(1)+' 公里':Math.round(d)+' 米'
+   }else tag.textContent=r.type==='地图定位'?'位置待核':r.img?'实景对照':r.record.photos?.length?'有参考图':r.type
    if(r.model)b.className='model'
    b.append(kind,title,tag)
    b.onclick=()=>choose(r)
    results.append(b)
   }
+  limit=next
+  $('loadMore').hidden=limit>=shown.length
+ }
+ $('loadMore').onclick=()=>{
+  const start=limit
+  append()
+  results.children[start]?.focus({preventScroll:true})
+  results.children[start]?.scrollIntoView({block:'nearest'})
  }
  function filter(cat){
   category=cat
@@ -120,9 +164,19 @@ export function catalogue(data,events){
   const b=document.createElement('button')
   b.textContent=name;b.onclick=()=>filter(name);$('categories').append(b)
  }
+ function filters(open){
+  box.hidden=!open
+  toggle.setAttribute('aria-expanded',String(open))
+ }
+ function list(key){
+  mode=key;field.value=filterBy.value='';photos.checked=false
+  filters(false);filter('全部')
+ }
+ for(const tab of tabs)tab.onclick=()=>list(tab.dataset.list)
+ toggle.onclick=()=>filters(box.hidden)
+ $('clearFilters').onclick=()=>{filterBy.value='';photos.checked=false;filter('全部')}
  $('explore').onclick=()=>{
-  events.stop();events.close()
-  field.value=filterBy.value='';photos.checked=false;filter('全部')
+  events.pause();events.close();list('near')
   menu.showModal();field.focus()
  }
  filterBy.onchange=photos.onchange=field.oninput=update
@@ -144,17 +198,5 @@ export function catalogue(data,events){
    e.preventDefault();$('explore').click()
   }
  })
- const arrows=()=>{
-  $('back').disabled=rail.scrollLeft<6
-  $('next').disabled=rail.scrollLeft+rail.clientWidth>rail.scrollWidth-6
- }
- rail.onscroll=arrows
- addEventListener('resize',arrows)
- rail.addEventListener('wheel',e=>{
-  if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){
-   e.preventDefault();rail.scrollLeft+=e.deltaY
-  }
- },{passive:false})
- for(const [id,k] of [['back',-1],['next',1]])$(id).onclick=()=>rail.scrollBy({left:k*rail.clientWidth*.78,behavior:'smooth'})
- arrows()
+ return remember
 }

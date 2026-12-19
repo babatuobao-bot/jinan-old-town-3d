@@ -10,7 +10,15 @@
     "芙蓉街原济南教育图书社",
     "芙蓉街162号近现代建筑"
   ],
-  "triangles": 348346,
+  "triangles": 380633,
+  "degenerate": 0,
+  "doorways": 27,
+  "vernacular": 167,
+  "facades": {
+    "blank": 1012,
+    "gables": 68,
+    "hips": 1590
+  },
   "maxHeightError_m": 0.0000018310546892053026,
   "grounded": 4867
 }

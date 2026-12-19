@@ -1,6 +1,6 @@
 # 街道级建模与表面材质
 
-[体验雨后步行](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?walk=furong&d=42&m=1&wet=1&v=3.7.0) · [网页运行画面](street-materials.jpg) · [五区取景依据](street-sources.json) · [复测记录](street-review.json)
+[体验雨后步行](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?walk=furong&d=42&m=1&wet=1&v=3.8.0) · [网页运行画面](street-materials.jpg) · [五区取景依据](street-sources.json) · [复测记录](street-review.json)
 
 ## 四组同机位对照
 

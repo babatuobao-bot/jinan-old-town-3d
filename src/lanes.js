@@ -138,6 +138,42 @@ function wall(g,w,h,style,seed){
   if(shop||publicHall)g.box(a-b*.5,h*.5,.135,.145,h,.21,oak)
  }
 }
+// Inferred street doors are confined to a clear approach to a mapped lane.
+// The inventory and search results still refer to the original footprints.
+export function doorBay(p,j){
+ const k=(j+2)%p.length
+ const a=-Math.atan2(p[k+1]-p[j+1],p[k]-p[j])+(ringArea(p)>0?PI:0)
+ const x=(p[j]+p[k])/2,z=(p[j+1]+p[k+1])/2
+ // Slide within these two wall spans to clear the return walls of the
+ // separate Furong street mesh. Match coordinates, not inventory order.
+ const offset=hypot(x+146.13,z-476.15)<.05?-1.35:hypot(x+156.31,z-327.65)<.05?1.25:0
+ return [x+cos(a)*offset,z-sin(a)*offset,a]
+}
+function door(g,p,j,i){
+ const timber=[0x986949,0x765343,0xa9634d][i%3],stone=0x9e968a
+ const [x,z,angle]=doorBay(p,j)
+ g.local(x,z,angle,()=>{
+  g.box(0,.102,.305,1.97,.204,.73,stone,7)
+  g.box(0,.22,.204,1.65,.143,.416,0xc0b5a4,7)
+  g.box(0,1.34,.044,1.77,2.17,.112,0x281f18)
+  for(const s of [-1,1]){
+   g.box(.87*s,1.31,.089,.172,2.3,.21,timber,4)
+   g.box(.87*s,.28,.142,.248,.38,.278,stone,2)
+   for(let n=0;n<5;n++)g.box(s*(.08+n*.154),1.32,.113,.151,2.045,.067,timber,4)
+   for(const y of [.52,2.13])g.box(.396*s,y,.15,.75,.073,.073,0x3e3029)
+   g.box(.137*s,1.33,.167,.079,.124,.04,0x95724a)
+   // A small octagonal knocker against the face of the door.
+   for(let j=0;j<8;j++){
+    const at=(k,r)=>[.137*s+sin(k*PI/4)*r,1.292+cos(k*PI/4)*r,.195]
+    g.quad(at(j,.061),at(j+1,.061),at(j+1,.046),at(j,.046),0xc1a171)
+   }
+  }
+  g.box(0,2.425,.11,2.05,.192,.29,timber,4)
+  g.box(0,2.552,.17,2.27,.133,.48,0x706f6a,2)
+  g.box(0,2.682,.21,2.44,.13,.61,0x424646,1)
+  for(let k=-6;k<=6;k++)g.box(k*.182,2.759,.219,.074,.063,.63,0x595956)
+ })
+}
 export function elevations(city){
  const g=new Timber()
  for(const [index,j,style] of city.fronts){
@@ -162,6 +198,7 @@ export function elevations(city){
    }else wall(g,w,h,style,index+j)
   })
  }
+ for(const [i,j] of city.doorways)door(g,city.buildings[i][0][0],j,i)
  return g.build('fronts')
 }
 function replicate(group,model,poses,materials,cast=true){

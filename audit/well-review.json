@@ -1,5 +1,5 @@
 {
-  "file_sha256": "4cd7bb578292bad63a8220c7a4eabf22aca83d6ce08290ff76c23dae249cce31",
+  "file_sha256": "52839e40586973ab6e7227ea03e22d424639fe80b33baab10e066e3a5eb4ec08",
   "stations": {
     "青萝泉": {
       "references": 3,
@@ -7,31 +7,31 @@
     },
     "让水泉": {
       "references": 3,
-      "detail_change": 54.566
+      "detail_change": 54.567
     },
     "院后泉": {
       "references": 3,
-      "detail_change": 50.456
+      "detail_change": 50.461
     },
     "同元井": {
       "references": 2,
-      "detail_change": 16.602
+      "detail_change": 16.266
     },
     "步月泉": {
       "references": 4,
-      "detail_change": 33.67
+      "detail_change": 33.751
     },
     "院北泉": {
       "references": 3,
-      "detail_change": 39.117
+      "detail_change": 39.115
     },
     "永安泉": {
       "references": 4,
-      "detail_change": 22.539
+      "detail_change": 22.137
     },
     "县东泉": {
       "references": 3,
-      "detail_change": 27.571
+      "detail_change": 27.597
     },
     "清泉": {
       "references": 2,
@@ -43,27 +43,27 @@
     },
     "水华泉": {
       "references": 2,
-      "detail_change": 43.401
+      "detail_change": 43.898
     },
     "金波泉": {
       "references": 1,
-      "detail_change": 24.345
+      "detail_change": 24.382
     },
     "源泉": {
       "references": 2,
-      "detail_change": 27.557
+      "detail_change": 27.265
     },
     "银珠泉": {
       "references": 4,
-      "detail_change": 30.261
+      "detail_change": 30.148
     },
     "昇仙泉": {
       "references": 3,
-      "detail_change": 18.264
+      "detail_change": 18.4
     },
     "日月泉": {
       "references": 2,
-      "detail_change": 31.956
+      "detail_change": 34.636
     }
   },
   "errors": [],

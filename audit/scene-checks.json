@@ -1,7 +1,7 @@
 {
   "views": 605,
   "modeled": 308,
-  "frontageTriangles": 289884,
+  "frontageTriangles": 303384,
   "parkGeometry": {
     "baotuPark": {
       "triangles": 85549,
@@ -45,5 +45,6 @@
       "triangles": 131781,
       "degenerate": 0
     }
-  }
+  },
+  "doorwaySightLines": 135
 }

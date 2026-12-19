@@ -40,14 +40,14 @@ export function sky(scene,raw,elev){
  dome.frustumCulled=false;dome.renderOrder=-10;scene.add(dome)
  const hills=new T.PlaneGeometry(24000,24000,400,400)
  hills.rotateX(-Math.PI/2)
- const pos=hills.attributes.position,colors=[]
+ const pos=hills.attributes.position
+ if(elev.length!==pos.count)throw new Error('地形高程样本数量与网格不匹配')
  for(let i=0;i<pos.count;i++){
   const dist=Math.hypot(pos.getX(i),pos.getZ(i))
   const m=T.MathUtils.smoothstep(dist,1200,2700)
   pos.setY(i,Math.max(-4,(elev[i]-29)*m-5))
-  colors.push(.11,.19,.165)
  }
- hills.setAttribute('color',new T.Float32BufferAttribute(colors,3));hills.computeVertexNormals()
+ hills.computeVertexNormals()
  const mountains=new T.Mesh(hills,new T.ShaderMaterial({
   uniforms:{horizon:uniforms.horizon,tint:uniforms.tint,direction:uniforms.direction},
   vertexShader:`varying vec3 n; varying vec3 world;

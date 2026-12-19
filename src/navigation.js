@@ -113,7 +113,7 @@ export function navigation({city,camera,boundary,places},go){
    }
    $('perimeter').setAttribute('d',path.join('')+'Z')
   }
-  const bottom=overview?innerHeight-(innerWidth<760?115:143):innerHeight-(innerHeight<540?114:innerWidth<760?185:220)
+  const bottom=innerHeight-(innerHeight<500?114:innerWidth<760?203:145)
   const drawn=[]
   const selected=views[current]?.[9]
   focus.hidden=true
@@ -132,7 +132,7 @@ export function navigation({city,camera,boundary,places},go){
    }
    v.copy(pos).project(camera)
    const px=(v.x+1)*innerWidth*.5,py=(1-v.y)*innerHeight*.5-24
-   const hide=v.z<0||v.z>1||py<(overview?48:innerWidth<760?88:111)||py>(px>innerWidth*.62?innerHeight-116:bottom)||px<48||px>innerWidth-87||
+   const hide=v.z<0||v.z>1||py<(overview?48:innerWidth<760?88:111)||py>(innerWidth>=760&&px>innerWidth*.62?innerHeight-116:bottom)||px<48||px>innerWidth-87||
        drawn.some(([sx,sy])=>Math.abs(px-sx)<110&&Math.abs(py-sy)<64)
    button.hidden=hide
    if(!hide){shown.add(button.textContent);button.style.left=px+'px';button.style.top=py+'px';drawn.push([px,py])}

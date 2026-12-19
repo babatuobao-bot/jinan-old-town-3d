@@ -196,7 +196,7 @@ export function walking({renderer,city,landmarks,blocks,files},events){
  for(const key of ['pointercancel','pointerup','lostpointercapture'])canvas.addEventListener(key,e=>{if(drag?.id===e.pointerId)drag=null})
  addEventListener('keydown',e=>{
   if(!active||document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey)return
-  if(e.target===$('walkSeek')&&e.code.startsWith('Arrow'))return
+  if(e.target===$('walkSeek')&&e.code.startsWith('Arrow')||e.code==='Space'&&e.target.matches('button:focus-visible,input'))return
   if(!keys.includes(e.code)&&e.code!=='Escape'&&e.code!=='Space')return
   e.preventDefault();e.stopImmediatePropagation()
   if(e.code==='Escape'){leave();return}

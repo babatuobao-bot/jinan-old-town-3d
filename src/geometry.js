@@ -43,9 +43,13 @@ export class Batch{
   const faces=T.ShapeUtils.triangulateShape(points[0],points.slice(1))
   const flat=points.flat()
   color.set(tint)
-  for(const f of faces)for(let i=2;i>=0;i--){
-   const v=flat[f[i]]
-   this.vertex([v.x,h,v.y],v.x/scale,v.y/scale)
+  for(const f of faces){
+   const [a,b,c]=f.map(i=>flat[i]),q=Math.fround
+   if((q(b.x)-q(a.x))*(q(c.y)-q(a.y))===(q(c.x)-q(a.x))*(q(b.y)-q(a.y)))continue
+   for(let i=2;i>=0;i--){
+    const v=flat[f[i]]
+    this.vertex([v.x,h,v.y],v.x/scale,v.y/scale)
+   }
   }
  }
  walls(poly,lo,hi,tint,cell=3.25,ambient=.56){
@@ -55,6 +59,7 @@ export class Batch{
     const j=(i+2)%r.length
     const a=flip?j:i,b=flip?i:j
     const w=Math.hypot(r[i]-r[j],r[i+1]-r[j+1])
+    if(w<.0001)continue
     this.quad(point(r,a,lo),point(r,b,lo),point(r,b,hi),point(r,a,hi),tint,Math.max(1,Math.round(w/cell))/4,Math.max(1,Math.round((hi-lo)/3.25))/4,ambient)
    }
   }

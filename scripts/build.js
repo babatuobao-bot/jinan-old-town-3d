@@ -28,7 +28,7 @@ async function bundle(entry){
  const js=await build({entryPoints:[entry],bundle:true,format:'iife',write:false,target:'es2022',minify:true,legalComments:'inline'})
  return js.outputFiles[0].text.replaceAll('</script','<\\/script')
 }
-const template=read('src/index.html').replace('/*style*/',()=>['style','walk','start'].map(id=>read('src/'+id+'.css')).join('\n'))
+const template=read('src/index.html').replace('/*style*/',()=>['style','walk','explore','start'].map(id=>read('src/'+id+'.css')).join('\n'))
 const seal=template.match(/<svg class="seal".*?<\/svg>/s)[0].replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" color="#fff4d9" ')
 const icon=width=>sharp(Buffer.from(seal),{density:384}).resize(width,width).png().toBuffer()
 const small=await icon(64),large=await icon(180)

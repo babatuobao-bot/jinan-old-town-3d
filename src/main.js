@@ -30,7 +30,7 @@ async function offline(){
  const rgb=new Image()
  rgb.src='data:image/png;base64,'+files.rgb
  const [city]=await Promise.all([new Response(flow).json(),rgb.decode()])
- const data={files,city,rgb,sky:bytes(files.sky).buffer,hill:new Int16Array(bytes(files.hill)),gate:files.photos.furong.source}
+ const data={files,city,rgb,sky:bytes(files.sky).buffer,hill:new Int16Array(bytes(files.hill).buffer),gate:files.photos.furong.source}
  delete files.sky;delete files.hill;delete files.scene;delete files.rgb
  return data
 }

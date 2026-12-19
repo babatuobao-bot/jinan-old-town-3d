@@ -8,11 +8,18 @@ from threading import Thread
 from urllib.parse import urlsplit,parse_qs
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
+from viewer_ui import select_scene
+
+# Serve bursty image and atlas requests over persistent connections like
+# the hosted viewer. Keep failures visible with their originating URL.
+class LocalServer(ThreadingHTTPServer):
+ request_queue_size=64
 
 class Handler(SimpleHTTPRequestHandler):
+ protocol_version='HTTP/1.1'
  def log_message(self,*args):pass
 
-http=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory='dist'))
+http=LocalServer(('127.0.0.1',0),partial(Handler,directory='dist'))
 Thread(target=http.serve_forever,daemon=True).start()
 url='http://127.0.0.1:%d/'%http.server_port
 digest=lambda data:hashlib.sha256(data).hexdigest()
@@ -26,7 +33,8 @@ def start(b,key,mobile=False,base=url):
      has_touch=mobile,is_mobile=mobile,reduced_motion='reduce')
  p.set_default_timeout(22000)
  p.on('pageerror',lambda e:report['errors'].append(str(e)))
- p.on('console',lambda m:report['errors'].append(m.text[:250]) if m.type=='error' else None)
+ p.on('requestfailed',lambda r:print(key,r.failure,r.url[:170],flush=True))
+ p.on('console',lambda m:report['errors'].append([key,m.text[:250],m.location.get('url','')[:170]]) if m.type=='error' else None)
  p.on('request',lambda r:report['errors'].append(r.url) if r.url.startswith('http') and not r.url.startswith(url) else None)
  p.on('response',lambda r:report['errors'].append(r.status) if r.status>=400 else None)
  p.add_init_script("""window.longest=0
@@ -50,10 +58,11 @@ def start(b,key,mobile=False,base=url):
  result['backing_bytes']=heap['backingStorageSize']
  print(key,result,flush=True)
  if base==url:
-  assert 0<result['thumbnails']<14 and 2000000<result['bytes']<3000000
+  assert result['thumbnails']==1 and 2000000<result['bytes']<3000000
   assert p.evaluate("""performance.getEntriesByType('resource').every(r=>!/(photo-|front-|-(base|surface)-)/.test(r.name))""")
   assert p.locator('#rail [data-scene]').count()==36
-  assert p.locator('#rail img').first.evaluate('i=>i.naturalWidth')==240
+  assert p.locator('#stopThumb').evaluate('i=>i.naturalWidth')==240
+  assert p.locator('#rail img[data-src]').count()==36 and p.is_hidden('#stations')
   p.screenshot(path='audit/online-'+key+'.jpg',quality=92)
  return p
 
@@ -105,6 +114,13 @@ with sync_playwright() as pw:
   report['baseline'].update(gzip_bytes=len(gzip.compress(old.read_bytes(),compresslevel=9)),file_sha256=digest(old.read_bytes()))
  p=start(b,'desktop')
  p.context.grant_permissions(['clipboard-read','clipboard-write'])
+ p.click('#stops')
+ p.wait_for_function("document.querySelector('#rail img').naturalWidth===240")
+ last=p.locator('#rail img').last
+ assert last.get_attribute('src') is None
+ last.scroll_into_view_if_needed()
+ p.wait_for_function("document.querySelector('#rail button:last-child img').naturalWidth===240")
+ p.click('#stations [data-close]')
  p.click('#photo')
  p.wait_for_function("document.getElementById('reference').naturalWidth>600")
  assert p.get_attribute('#reference','src').startswith('assets/photo-')
@@ -139,17 +155,21 @@ with sync_playwright() as pw:
  assert 'NaN' not in p.url and p.inner_text('#name')=='湖畔夏荷',p.url
  before=p.url
  p.click('#parks');p.click('#townTour');p.go_back()
- p.wait_for_function("document.getElementById('parks').textContent.includes('水岸光影')")
+ p.wait_for_function("document.getElementById('tourName').textContent==='水岸光影'")
  assert p.url==before
  checkWalk(p,'desktop')
  p.close()
  p=start(b,'mobile',True)
  assert p.is_visible('#touchHint')
- for name in ['parks','explore','lighting','layers','full','basis','plus','minus']:
-  box=p.locator('#'+name).bounding_box()
-  assert box['width']>=43.9 and box['height']>=43.9,(name,box)
+ def touch_targets(names):
+  for name in names:
+   box=p.locator('#'+name).bounding_box()
+   assert box and box['width']>=43.9 and box['height']>=43.9,(name,box)
+ touch_targets(['parks','explore','lighting','layers','basis','plus','minus','stops','previousStop','play','nextStop'])
  p.evaluate("Object.defineProperty(navigator,'clipboard',{value:undefined})")
- p.tap('#layers');p.tap('#green');p.tap('#layers')
+ p.tap('#layers')
+ touch_targets(['full','share','about','measure','topdown','reset'])
+ p.tap('#green');p.tap('#layers')
  checkWalk(p,'mobile')
  assert p.is_hidden('#touchHint')
  p.close()
@@ -166,7 +186,7 @@ with sync_playwright() as pw:
  p.wait_for_url('**/offline.html?s=1')
  ready(p)
  assert p.inner_text('#name')=='大明湖'
- p.click('#rail [data-scene="5"]')
+ select_scene(p,5)
  assert '#?s=5' in p.url
  p.go_back();p.wait_for_function("document.getElementById('name').textContent==='大明湖'")
  report['offline_history']=True

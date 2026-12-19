@@ -46,7 +46,7 @@
   },
   "mingwall": {
     "height": 6,
-    "triangles": 10788,
+    "triangles": 18780,
     "degenerate": 0
   },
   "stele": {
@@ -95,8 +95,8 @@
     "degenerate": 0
   },
   "shuizhi": {
-    "height": 0.6743301749229431,
-    "triangles": 1068,
+    "height": 0.675000011920929,
+    "triangles": 4192,
     "degenerate": 0
   },
   "tianjing": {
@@ -1055,8 +1055,8 @@
     "degenerate": 0
   },
   "huichi": {
-    "height": 1.6460000276565552,
-    "triangles": 122,
+    "height": 5.150000095367432,
+    "triangles": 13466,
     "degenerate": 0
   },
   "shoukang": {

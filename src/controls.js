@@ -31,16 +31,19 @@ export function controls(ctx){
  const inspect=inspector(ctx,new T.Raycaster())
  const pointer=new Map(),marks=[]
  const nav=navigation(ctx,go)
- const town=[...$('rail').children].map(b=>Number(b.dataset.scene)).filter(i=>i!==5).concat(5)
+ const town=[...$('rail').children].map(b=>Number(b.dataset.scene))
  const initial=readVisit(ctx.places,views)
- let links,custom=false,route=initial.route
+ let trail=[],links,custom=false,route=initial.route
  const itinerary=()=>routes[route]?.stops||town
+ // Keep the lens inside small courtyards while framing narrow well collars.
+ const detailLens=new Set(ctx.places.filter(p=>['太平井','孟家井','太极泉','王庙泉','佐泉','兴隆泉'].includes(p.name)&&p.model).map(p=>p.id))
  const tightCourt=i=>streetView(i)||nearWater(i)||[2,25,37,38,41,45,48,49,55,56,61].includes(i)
  let current=initial.current,p=preset(0)
  let animation,playing=false,nextStop=0,dirty=true,measuring=false,frame=0,down,activeTime=0
  function preset(i){
   const a=views[i].slice(1,7)
   if(innerWidth/innerHeight<.95){
+   if(views[i][0]==='明代城墙遗址')return a
    if(i===25)return [11.5,325,2.15,18.6,17,176]
    if(tightCourt(i))return a
    if(i===24)return [-30.34,50,2.78,22.35,5.5,-7.75]
@@ -57,7 +60,10 @@ export function controls(ctx){
   }
   return a
  }
- const ui=initUI(ctx,{go,route:(key,id)=>go(id??(routes[key]?.stops||town)[0],null,false,null,key),reference:id=>photoAngle(ctx,id,light,activeTime),light:mode=>{light(mode);links?.save()},layers,play,stop,buttons:{
+ const ui=initUI(ctx,{go,route:(key,id)=>go(id??(routes[key]?.stops||town)[0],null,false,null,key),reference:id=>photoAngle(ctx,id,light,activeTime),light:mode=>{light(mode);links?.save()},layers,play,pause,
+  locate:(id,key)=>go(id,null,false,null,key,true),
+  position:()=>({x:(animation?.to||p)[0],z:(animation?.to||p)[1],id:current}),buttons:{
+  previousStop:()=>go(nextView(-1)),nextStop:()=>go(nextView()),returnTour:backtrack,
   home:()=>go(0,null,false,null,''),reset:()=>go(current<0?5:current),
   north:()=>move([...p.slice(0,5),0]),
   topdown:()=>move([p[0],p[1],p[2],p[3],p[4]>80?30:89.97,p[5]]),
@@ -156,18 +162,38 @@ export function controls(ctx){
  function select(i){
   if(i>=0&&route&&!itinerary().includes(i))route=''
   resume=null;current=i;ui.select(i,views[i],route)
+  const back=$('returnTour')
+  back.hidden=!trail.length&&!route&&town.includes(i)
+  back.querySelector('span').textContent=trail.length?'返回':'古城'
+  back.title=trail.length?'返回'+(views[trail.at(-1).current]?.[0]||'上一视角'):'返回古城巡游'
+ }
+ function backtrack(){
+  if(!trail.length)return go(0,null,false,null,'')
+  links?.save()
+  const old=trail.pop()
+  measure(false);route=old.route;select(old.current)
+  custom=old.custom
+  move(old.pose,950,false,false)
+  if(wellAt(current)?.detailView.slice(0,5).every((v,i)=>Math.abs(v-old.pose[i])<.001))ui.wellDetail()
+  links?.save(true)
+ }
+ // A dialog opened in flight should describe the same view as its camera.
+ function pause(){
+  if(animation){p=animation.to.slice();dirty=true;draw()}
+  stop()
  }
  function stop(){
   animation=null
   $('details').hidden=true
   if(playing){playing=false;ui.playing(false)}
  }
- const nextView=()=>{
-  const tour=itinerary()
-  return tour[(tour.indexOf(current)+1)%tour.length]
+ const nextView=(direction=1)=>{
+  const tour=itinerary(),at=tour.indexOf(current)
+  if(at<0)return direction>0?tour[0]:tour.at(-1)
+  return tour[(at+direction+tour.length)%tour.length]
  }
  function play(){
-  if(playing){stop();return}
+  if(playing){pause();return}
   measure(false)
   playing=true;ui.playing(true)
   go(nextView(),null,true)
@@ -185,14 +211,20 @@ export function controls(ctx){
   else animation={from:p.slice(),to,start,ms,lift:Math.min(670,length*.52)}
   nextStop=start+ms+5400
  }
- function go(i,other,auto=false,name,newRoute=route){
+ function go(i,other,auto=false,name,newRoute=route,fromSearch=false){
   if(i===-1&&name){
    const row=ctx.places.find(r=>r.name===name)
    if(row)i=row.id
   }
   if(measuring)measure(false)
   if(!auto&&custom)links?.save()
-  route=wellAt(i)?'wells':newRoute;select(i)
+  const targetRoute=wellAt(i)?'wells':newRoute&&i>=0&&!routes[newRoute].stops.includes(i)?'':newRoute
+  if(!fromSearch&&!targetRoute&&town.includes(i))trail=[]
+  else if(i!==current&&i>=0&&(fromSearch||targetRoute!==route||!targetRoute&&!town.includes(i))){
+   trail.push({route,current,pose:(animation?.to||p).slice(),custom})
+   if(trail.length>8)trail.shift()
+  }
+  route=targetRoute;select(i)
   custom=i<0
   move(i<0?other:preset(i),auto?2600:1400,auto,false)
   links?.save(!auto)
@@ -263,7 +295,7 @@ export function controls(ctx){
  },{passive:false})
  canvas.onpointerdown=e=>{
   if(walk.active)return
-  stop();canvas.setPointerCapture(e.pointerId)
+  pause();canvas.setPointerCapture(e.pointerId)
   down={x:e.clientX,y:e.clientY}
   pointer.set(e.pointerId,down)
   if(pointer.size>1)down=null
@@ -272,8 +304,8 @@ export function controls(ctx){
   const a=pointer.get(e.pointerId)
   if(!a)return
   const old=[...pointer.values()],b={x:e.clientX,y:e.clientY}
-  pointer.set(e.pointerId,b)
-  if(down&&dist(down,b)>4)down=null
+  if(down&&dist(down,b)<=4)return
+  pointer.set(e.pointerId,b);down=null
   if(pointer.size===2){
    const now=[...pointer.values()]
    const c=center(...old),d=center(...now)
@@ -348,6 +380,8 @@ export function controls(ctx){
   let fov=42
   if(walk.active)fov=portrait?82:64
   else if(streetView(current))fov=portrait?70:52
+  else if(detailLens.has(current))fov=portrait?37:24
+  else if(portrait&&views[current]?.[0]==='明代城墙遗址')fov=62
   else if(portrait&&current===8)fov=70
   else if(portrait&&(current===62||current===9))fov=64
   else if(wellAt(current)){
@@ -402,6 +436,7 @@ export function controls(ctx){
   for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close()
   if(walk.active)walk.leave()
   measure(false);pointer.clear();down=null
+  trail=Array.isArray(history.state?.trail)?history.state.trail.slice(-8):[]
   route=key;select(id)
   custom=!!pose;p=pose?restrict(pose):preset(id)
   if(pose&&wellAt(id)?.detailView.slice(0,5).every((v,i)=>Math.abs(v-p[i])<.001))ui.wellDetail()
@@ -420,7 +455,7 @@ export function controls(ctx){
  resize()
  apply(initial,history.state?.returnTo)
  if(!bare){
-  links=journal(ctx,()=>({walk,route,current,camera:custom?animation?.to||p:null,time:activeTime,wind:currentWind,still,prior,
+  links=journal(ctx,()=>({trail,walk,route,current,camera:custom?animation?.to||p:null,time:activeTime,wind:currentWind,still,prior,
    returnTo:walk.active?prior.returnTo:null}),back=>apply(readVisit(ctx.places,views),back))
   $('share').onclick=$('walkShare').onclick=()=>{ui.close();links.copy()}
   touchGuide()

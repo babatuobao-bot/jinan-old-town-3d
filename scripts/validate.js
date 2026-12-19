@@ -81,14 +81,34 @@ writeFileSync('audit/core.json',JSON.stringify(stats,null,2))
 // Reuse the production batches and the picking ranges, including roof trim.
 // Heights refer to the rendered maximum above the common ground plane.
 import {buildingBatches} from '../src/architecture.js'
-const {walls,roof,trim,segments,custom}=buildingBatches(city)
+const {walls,roof,trim,segments,custom,counts:facades}=buildingBatches(city)
 const count=city.buildings.length
 const tops=new Float64Array(count).fill(-Infinity), bottoms=new Float64Array(count).fill(Infinity)
-let triangles=0
+const landscapeSample=readFileSync('data/horizon.bin')
+assert.equal(landscapeSample.length,401*401*Int16Array.BYTES_PER_ELEMENT)
+assert.equal(new Set(city.vernacular).size,city.vernacular.length)
+for(const i of city.vernacular){
+ const [,h,type,src,,name,district]=city.buildings[i]
+ assert(type===1&&h<=9&&src!=='sheet'&&!name&&!district&&!city.roofs[i])
+}
+const assigned=new Set(city.fronts.map(([i])=>i))
+for(const [i,j] of city.doorways){
+ assert(city.vernacular.includes(i)&&!assigned.has(i))
+ assigned.add(i)
+ const r=city.buildings[i][0][0],k=(j+2)%r.length
+ assert(Math.hypot(r[j]-r[k],r[j+1]-r[k+1])>=3.5)
+}
+assert(facades.gables>0&&facades.gables<=city.vernacular.length)
+let triangles=0,degenerate=0
 for(const [k,batch] of [...walls,roof,trim].entries()){
  const geo=batch.mesh().geometry
  for(const attr of Object.values(geo.attributes))assert(attr.array.every(Number.isFinite))
  const xyz=geo.attributes.position
+ const A=new T.Vector3(),B=new T.Vector3(),C=new T.Vector3()
+ for(let j=0;j<xyz.count;j+=3){
+  A.fromBufferAttribute(xyz,j);B.fromBufferAttribute(xyz,j+1);C.fromBufferAttribute(xyz,j+2)
+  if(B.sub(A).cross(C.sub(A)).lengthSq()<1e-18)degenerate++
+ }
  let start=0
  for(const [,end,i] of segments.filter(s=>s[0]===k)){
   assert(Number.isInteger(end)&&end>=start&&end*3<=xyz.count)
@@ -101,11 +121,12 @@ for(const [k,batch] of [...walls,roof,trim].entries()){
  assert.equal(start*3,xyz.count)
  triangles+=start
 }
+assert.equal(degenerate,0)
 assert.equal(custom.length,7)
 const maxError=Math.max(...city.buildings.map((b,i)=>custom.includes(i)?0:Math.abs(tops[i]-b[1])))
 assert(maxError<.00002)
 assert(bottoms.every((v,i)=>custom.includes(i)?v===Infinity:v===0))
-const check={scope:'including background',buildings:count,custom:custom.map(i=>city.buildings[i][5]),triangles,maxHeightError_m:maxError,grounded:bottoms.filter(v=>v===0).length}
+const check={scope:'including background',buildings:count,custom:custom.map(i=>city.buildings[i][5]),triangles,degenerate,doorways:city.doorways.length,vernacular:city.vernacular.length,facades,maxHeightError_m:maxError,grounded:bottoms.filter(v=>v===0).length}
 console.log(check)
 writeFileSync('audit/roof-heights.json',JSON.stringify(check,null,2))
 
@@ -113,7 +134,7 @@ writeFileSync('audit/roof-heights.json',JSON.stringify(check,null,2))
 import {indexPlaces} from '../src/catalogue.js'
 import {streetscape} from '../src/paving.js'
 import {Timber} from '../src/landmarks.js'
-import {elevations} from '../src/lanes.js'
+import {elevations,doorBay} from '../src/lanes.js'
 import {nightMarket} from '../src/bazaar.js'
 const points=indexPlaces(city)
 assert.equal(points.length,605)
@@ -156,6 +177,16 @@ for(const place of points){
  if(place.model)review.modeled++
 }
 assert.equal(review.modeled,Object.keys(city.landmarks).length)
+// Cast five eye-level rays out from each doorway. Include the dedicated
+// street meshes which are absent from the map footprint clearance test.
+const approaches=city.doorways.flatMap(([i,j])=>{
+ const p=city.buildings[i][0][0],k=(j+2)%p.length
+ const [x,z,a]=doorBay(p,j)
+ assert(Math.min(Math.hypot(x-p[j],z-p[j+1]),Math.hypot(x-p[k],z-p[k+1]))>1.23)
+ const c=Math.cos(a),s=Math.sin(a)
+ return [-1,-.5,0,.5,1].map(u=>[i,new T.Raycaster(new T.Vector3(x+c*u,1.4,z-s*u),new T.Vector3(s,0,c),.001,2)])
+})
+review.doorwaySightLines=approaches.length
 for(const [name,make] of Object.entries({...ensembles,market:nightMarket,square:streetscape})){
  const part=new Timber()
  make(part,city)
@@ -175,7 +206,12 @@ for(const [name,make] of Object.entries({...ensembles,market:nightMarket,square:
  results[name]={triangles:part.index.length/3,degenerate:zeros}
  if(results===review.streetGeometry){
   const group=({market:'bazaar',square:'boulevard'})[name]||name
-  checkFinish(group,part.build(group).children[0].geometry)
+  const mesh=part.build(group).children[0]
+  checkFinish(group,mesh.geometry)
+  mesh.position.y=name.endsWith('Walk')?.02:0
+  mesh.material.side=T.DoubleSide
+  mesh.updateMatrixWorld()
+  for(const [id,ray] of approaches)assert.equal(ray.intersectObject(mesh).length,0,'Door '+id+' intersects '+name)
  }
 }
 const specs=JSON.parse(readFileSync('data/materials/credits.json')).specs

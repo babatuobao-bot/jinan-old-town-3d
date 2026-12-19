@@ -35,3 +35,39 @@ lowrise = union_all([Polygon(loop) for loop in furong+jiangjun])
 assert lowrise.is_valid
 # Reported values from individual descriptions, not measured survey points.
 historic_heights={'明伦堂':10.54, '题壁堂':10.0}
+
+def street_doors(city,footprints,lake):
+ """Infer a single door bay only if it can open onto a mapped street.
+ Skip existing storefronts. Keep this separate from recorded entrances.
+ """
+ from shapely import LineString, STRtree
+ from math import hypot
+ streets=STRtree([LineString(zip(r[::2],r[1::2])) for _,width,_,r,_ in city['roads'] if width<10])
+ blocks=STRtree(footprints)
+ existing={i for i,_,_ in city['fronts']}
+ for i in city['vernacular']:
+  if i in existing:continue
+  poly,h,*_=city['buildings'][i]
+  if h<4:continue
+  r=poly[0]
+  best=None
+  for j in range(0,len(r),2):
+   k=(j+2)%len(r)
+   x,z=r[j],r[j+1]
+   u,v=r[k]-x,r[k+1]-z
+   size=hypot(u,v)
+   if size<3.5:continue
+   edge=LineString([(x,z),(x+u,z+v)])
+   centre=edge.interpolate(.5,normalized=True)
+   for n in streets.query(centre,predicate='dwithin',distance=14):
+    path=streets.geometries[n]
+    point=path.interpolate(path.project(centre))
+    ray=LineString([centre,point])
+    if ray.length<1.7 or ray.intersects(lake):continue
+    if abs(u*(point.x-centre.x)+v*(point.y-centre.y))>size*ray.length*.45:continue
+    corridor=LineString([ray.interpolate(.24),point]).buffer(.8,cap_style='flat')
+    hits=blocks.query(corridor,predicate='intersects')
+    if any(id!=i for id in hits) or footprints[i].intersects(ray.interpolate(.38)):continue
+    option=(ray.length-min(size,12)*.25,j)
+    if best is None or option<best:best=option
+  if best is not None:yield [i,best[1]]

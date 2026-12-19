@@ -2,6 +2,7 @@
 from pathlib import Path
 import json,time,re
 from playwright.sync_api import sync_playwright
+from viewer_ui import expand_places,select_scene
 entry=Path('dist/offline.html').resolve().as_uri()
 report=dict(views=[],errors=[],network=[])
 def snap(page,n):
@@ -35,10 +36,10 @@ with sync_playwright() as pw:
  p.keyboard.press('Escape')
  assert p.is_hidden('#details')
  for i in range(36):
-  click(f'[data-scene="{i}"]');wait(300)
+  select_scene(p,i);wait(300)
   title=p.inner_text('#name')
   print(i,title,flush=True)
-  assert title==p.inner_text(f'[data-scene="{i}"]')
+  assert title==p.text_content(f'#rail [data-scene="{i}"] span')
   report['views'].append(title)
   if i in (6,7):
    snap(p,'dacheng' if i==6 else 'wangfu')
@@ -61,17 +62,24 @@ with sync_playwright() as pw:
    assert not p.is_visible('#photo')
    if i==5:snap(p,'all')
  click('#explore')
- n=p.locator('#places button').count()
- assert n==len(json.load(open('data/scene.json'))['places'])
- report['catalogue']=n
+ nearby=p.locator('#places small').all_inner_texts()
+ assert len(nearby)==8 and all(s.endswith('米') or s.endswith('公里') for s in nearby),nearby
+ assert p.is_hidden('#filterBox') and p.is_hidden('#loadMore')
  snap(p,'catalogue')
+ click('#findTabs [data-list="recent"]')
+ assert p.locator('#places strong').first.inner_text()==report['views'][-1]
+ click('#findTabs [data-list="all"]')
+ city=json.loads(Path('data/scene.json').read_text())
+ report['catalogue']=expand_places(p,len(city['places']))
+ assert sorted(p.locator('#places strong').all_inner_texts())==sorted(r[0] for r in city['places'])
  totals=json.load(open('audit/places.json'))
+ click('#filtersToggle')
  p.check('#verified')
- assert p.locator('#places button').count()==totals['with_photo_references']
+ expand_places(p,totals['with_photo_references'])
  p.uncheck('#verified')
  for method,count in totals['methods'].items():
   p.select_option('#work',method)
-  assert p.locator('#places button').count()==count
+  expand_places(p,count)
  p.select_option('#work','')
  p.fill('#query','玉带桥')
  p.press('#query','Enter');wait(250)
@@ -83,24 +91,27 @@ with sync_playwright() as pw:
  p.keyboard.press('Escape')
  click('#explore')
  report['filters_and_references']=True
+ click('#filtersToggle')
  p.locator('#categories button',has_text='地标').click()
- assert p.locator('#places button').count()==len(json.load(open('data/scene.json'))['landmarks'])
+ expand_places(p,len(city['landmarks']))
  p.locator('#categories button',has_text='商圈').click()
+ expand_places(p,totals['categories']['商圈'])
  assert p.locator('[data-place="金家大院"]').count()==1
  p.locator('#categories button',has_text='全部').click()
+ assert p.get_attribute('#categories button:first-child','aria-pressed')=='true'
  for query,title in [('起风桥','起凤桥'),('金家大院','金宅外廊'),('浙闽会馆','浙闽会馆南门'),('舜帝庙','舜帝庙南门'),('大戏台','舜庙戏台'),('秋风鱼酒','三坡顶展厅'),('趵突泉','趵突泉'),('恒隆','恒隆广场'),('百花洲','百花洲'),('琵琶泉','琵琶泉')]:
   p.fill('#query',query)
   p.press('#query','Enter');wait(160)
   assert p.inner_text('#name')==title,(title,p.inner_text('#name'))
   if query in ('金家大院','浙闽会馆','舜帝庙','大戏台','秋风鱼酒'):
-   assert p.is_visible('#routeProgress') and p.inner_text('#parks')=='宽厚里'
-   assert p.inner_text('#rail [aria-current="true"]')==title
+   assert p.is_visible('#routeProgress') and p.inner_text('#tourName')=='宽厚里'
+   assert p.text_content('#rail [aria-current="true"] span')==title
   p.keyboard.press('/')
  p.keyboard.press('Escape')
  # Searching for 琵琶泉 selects its route. Return home to test the city rail.
  assert p.is_visible('#routeProgress')
  click('#home')
- click('[data-scene="5"]');wait(250)
+ select_scene(p,5);wait(250)
  click('#layers')
  for name in ['green','building','labels','springs']:
   old=p.is_checked('#'+name)
@@ -116,7 +127,8 @@ with sync_playwright() as pw:
  click('#sourceKey')
  assert p.is_hidden('#sourceKey') and not p.is_checked('#sourceLayer')
  report['source_layer']=True
- click('#measure')
+ click('#layers');click('#measure')
+ assert p.is_hidden('#choices')
  p.mouse.click(685,414);p.mouse.click(778,414);wait(150)
  t=p.inner_text('#toast')
  print('measure',t,flush=True)
@@ -134,23 +146,26 @@ with sync_playwright() as pw:
   click('#lighting');click('[data-time="'+str(mode)+'"]')
   wait(220)
   if mode:snap(p,['day','dusk','night'][mode])
+ assert p.is_hidden('#overview')
+ click('#layers');click('#mapToggle');click('#layers')
+ assert p.is_visible('#overview')
  click('#plus');wait(240)
  z1=p.inner_text('#coords')
  click('#minus');wait(240)
  z2=p.inner_text('#coords')
  assert z1!=z2
- click('#topdown');wait(100)
+ click('#layers');click('#topdown');wait(100)
  p.mouse.move(600,450)
  p.mouse.down();p.mouse.move(700,555,steps=6);p.mouse.up()
  wait(100)
  assert p.get_attribute('#needle','transform')!='rotate(0 30 30)'
  click('#north');wait(180)
  assert abs(float(p.get_attribute('#needle','transform').split('(')[1].split()[0])%360)<.01
- click('#reset');wait(120)
+ click('#layers');click('#reset');wait(120)
  click('#mini')
  wait(160)
  assert p.inner_text('#name')=='自由漫游'
- click('#about');assert p.is_visible('#guide')
+ click('#layers');click('#about');assert p.is_visible('#guide')
  with p.expect_download() as dl: click('#download')
  data=json.loads(dl.value.path().read_text())
  assert data==json.loads(Path('data/scene.json').read_text())
@@ -158,13 +173,12 @@ with sync_playwright() as pw:
  assert json.loads(outline.value.path().read_text())==json.loads(Path('data/old-town.geojson').read_text())
  report['outline_download']=True
  p.keyboard.press('Escape')
- if p.is_visible('#full'):
-  click('#full');wait(300)
-  report['fullscreen']=p.evaluate('!!document.fullscreenElement')
-  assert p.is_visible('#leave') and p.is_hidden('header')
-  click('#leave');wait(300)
-  assert p.is_visible('header')
-  report['focus_mode']=True
+ click('#layers');click('#full');wait(300)
+ report['fullscreen']=p.evaluate('!!document.fullscreenElement')
+ assert p.is_visible('#leave') and p.is_hidden('header')
+ click('#leave');wait(300)
+ assert p.is_visible('header')
+ report['focus_mode']=True
  p.emulate_media(reduced_motion='no-preference')
  click('#home');wait(1600)
  click('#play');wait(2800)
@@ -187,7 +201,7 @@ with sync_playwright() as pw:
  p.tap('#photo');p.wait_for_timeout(200);snap(p,'mobile-photo')
  p.tap('#compare [data-close]')
  for i in [4,5,6,7,8,10,12,13,26,32,33,34,35,0]:
-  p.tap(f'[data-scene="{i}"]');p.wait_for_timeout(180)
+  select_scene(p,i,touch=True);p.wait_for_timeout(180)
   assert p.inner_text('#name')==report['views'][i]
   if i==5:snap(p,'mobile-full')
   if i in (6,7,8,10,12,13,26,32,33,34,35):snap(p,'mobile-'+str(i))

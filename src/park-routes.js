@@ -71,74 +71,98 @@ parkViews.push(
  ['湖畔夏荷',116,-429,.92,4.41,1,103,'大明湖 · 历下亭岛西南',''],
  ['曲桥荷影',-870.14,530.99,.74,3.06,12,-91,'五龙潭公园 · 荷花池','']
 )
-routes.water={name:'水岸光影',image:waterside,stops:[waterside,63,0,24,25,8,waterside+1,46,62,11]}
+routes.water={name:'水岸光影',sub:'荷塘、柳岸与涌泉',image:waterside,stops:[waterside,63,0,24,25,8,waterside+1,46,62,11]}
 const firstWell=36+parkViews.length
 const wells=Object.values(yards)
 for(const {label,address,period,view} of wells)parkViews.push([label,...view,address.split(' · ')[0]+' · '+period,''])
-routes.wells={name:'泉巷寻踪',image:firstWell,stops:wells.map((_,j)=>firstWell+j)}
+routes.wells={name:'泉巷寻踪',sub:'从百花洲到泺苑的十六口泉井',image:firstWell,stops:wells.map((_,j)=>firstWell+j)}
 export const wellAt=i=>wells[i-firstWell]
 export const nearWater=i=>i>=waterside&&i<36+parkViews.length
 export const streetView=i=>i>=streetStart&&i<waterside
 export const parkFor=i=>Object.keys(routes).find(k=>routes[k].stops.includes(i))
 
+// The same canonical stop order drives the picker, arrow buttons, playback
+// and share links. A collapsed picker should not load the whole album.
 export function parkSelector(files,events){
  const $=id=>document.getElementById(id)
- const menu=$('routes'),rail=$('rail'),all=[...rail.children]
- // Detached route buttons must never start a speculative image request.
+ const menu=$('routes'),rail=$('rail'),picker=$('stations')
+ const all=[...rail.children],scenes=new Map(all.map(b=>[+b.dataset.scene,b]))
  const observer=files.core?new IntersectionObserver(entries=>{
   for(const {isIntersecting,target} of entries)if(isIntersecting){
    target.src=target.dataset.src
    observer.unobserve(target)
   }
- },{root:rail,rootMargin:'0px 140px'}):null
- if(observer)for(const item of all)observer.observe(item.querySelector('img'))
- const scenes=new Map(all.map(b=>[Number(b.dataset.scene),b]))
+ },{root:rail,rootMargin:'120px 0px'}):null
  for(const [j,[title]] of parkViews.entries()){
   const id=j+36,btn=document.createElement('button'),img=new Image(),label=document.createElement('span')
   img.alt=''
-  if(observer){img.dataset.src=files.parkThumbs[j];observer.observe(img)}
-  else img.src='data:image/jpeg;base64,'+files.parkThumbs[j]
-  btn.dataset.scene=id;label.textContent=title;btn.append(img,label)
-  btn.onclick=()=>events.go(id);scenes.set(id,btn)
+  img.dataset.src=files.core?files.parkThumbs[j]:'data:image/jpeg;base64,'+files.parkThumbs[j]
+  if(!observer)img.src=img.dataset.src
+  btn.dataset.scene=id;label.textContent=title;btn.append(img,label);scenes.set(id,btn)
  }
- for(const [key,{name,stops,image,sub}] of Object.entries(routes)){
-  if(key==='water'||key==='wells'){
-   $(key+'Banner').onclick=()=>{menu.close();events.route(key)}
-   continue
-  }
+ for(const [i,btn] of scenes){
+  if(observer)observer.observe(btn.querySelector('img'))
+  btn.onclick=()=>{picker.close();events.go(i)}
+ }
+ const image=i=>{
+  const img=scenes.get(i).querySelector('img')
+  return img.dataset.src||img.getAttribute('src')
+ }
+ const covers=[[$('townTour'),1],[$('walkBanner'),routes.furong.image]]
+ for(const [key,{name,stops,image:cover,sub,street}] of Object.entries(routes)){
   const btn=document.createElement('button')
   btn.dataset.park=key
-  if(routes[key].street)btn.dataset.street=key
-  btn.innerHTML='<img alt=""><strong>'+name+'</strong><small>'+sub+'</small><b>'+stops.length+' 景</b>'
-  const thumb=scenes.get(image).querySelector('img')
-  if(observer)btn.querySelector('img').dataset.src=thumb.dataset.src
-  else btn.querySelector('img').src=thumb.src
+  if(street)btn.dataset.street=key
+  const featured=key==='water'||key==='wells'
+  if(featured)btn.id=key+'Banner'
+  btn.dataset.groupCard=featured?'featured':street?'streets':'parks'
+  btn.innerHTML='<img alt=""><span><strong>'+name+'</strong><small>'+sub+'</small></span><b>'+stops.length+' 站</b>'
   btn.onclick=()=>{menu.close();events.route(key)}
-  $(routes[key].street?'streetList':'routeList').append(btn)
+  $('routeList').append(btn)
+  covers.push([btn,cover])
  }
- $('parks').onclick=()=>{
-  events.stop();events.close();menu.showModal()
-  for(const img of menu.querySelectorAll('img[data-src]')){
-   img.src=img.dataset.src
-   delete img.dataset.src
+ const tabs=[...$('routeTabs').children]
+ function group(key){
+  for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab.dataset.group===key))
+  for(const [b,cover] of covers){
+   b.hidden=b.dataset.groupCard!==key
+   if(!b.hidden&&!b.firstElementChild.src)b.firstElementChild.src=image(cover)
   }
-  menu.scrollTop=0
-  menu.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
+  $('routeList').scrollTop=0
+ }
+ for(const tab of tabs)tab.onclick=()=>group(tab.dataset.group)
+ $('parks').onclick=()=>{
+  events.pause();events.close();group('featured');menu.showModal()
  }
  $('townTour').onclick=()=>{menu.close();events.route('')}
+ $('panorama').onclick=()=>{menu.close();events.go(5,null,false,null,'')}
+ $('toSearch').onclick=()=>{menu.close();$('explore').click()}
+ $('toRoutes').onclick=()=>{$('guidebook').close();$('parks').click()}
+ $('changeRoute').onclick=()=>{picker.close();$('parks').click()}
+ $('stops').onclick=()=>{
+  events.pause();events.close();picker.showModal()
+  const selected=rail.querySelector('[aria-current=true]')||rail.firstElementChild
+  rail.scrollTop=selected.offsetTop-(rail.clientHeight-selected.offsetHeight)/2
+  selected.focus({preventScroll:true})
+ }
  let active
  return (key,i)=>{
   const route=routes[key]
   if(active!==key){
    active=key
    rail.replaceChildren(...(route?route.stops.map(n=>scenes.get(n)):all))
-   rail.scrollLeft=0;rail.dispatchEvent(new Event('scroll'))
-   for(const b of menu.querySelectorAll('[data-park]'))b.setAttribute('aria-pressed',String(b.dataset.park===key))
+   for(const [b] of covers)b.setAttribute('aria-pressed',String(b.dataset.park?b.dataset.park===key:b===$('townTour')&&!route))
    $('parks').classList.toggle('active',!!route)
-   $('parks').querySelector('span').textContent=route?.name||'分区导览'
   }
-  const step=route?.stops.indexOf(i)??-1
-  $('routeProgress').hidden=step<0
-  if(step>=0)$('routeProgress').textContent=(step+1)+' / '+route.stops.length
+  const list=route?.stops||all.map(b=>+b.dataset.scene)
+  const step=list.indexOf(i)
+  const tour=route?.name||'古城巡游'
+  $('tourName').textContent=tour
+  $('stationTitle').textContent=tour+' · '+list.length+' 站'
+  $('stops').setAttribute('aria-label',tour+'，查看全部 '+list.length+' 站')
+  $('routeProgress').textContent=step<0?'查看站点':(step+1)+' / '+list.length
+  $('stopThumb').src=image(list[Math.max(0,step)])
+  $('stopThumb').hidden=false
+  for(const btn of rail.children)btn.setAttribute('aria-current',String(+btn.dataset.scene===i))
  }
 }

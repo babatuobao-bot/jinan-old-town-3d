@@ -65,9 +65,15 @@ for layer,spec in zip(assets['materials']['layers'],library['specs']):
  assert layer['role']==spec['role'] and layer['metres']==spec['metres']
  for kind in ('base','surface'):
   assert base64.b64decode(layer[kind])==Path('data/materials',spec['role']+'-'+kind+'.webp').read_bytes()
-for report in ('well-review','street-review','water-review','furong-pass','furong-review'):
+assert online['desktop']['thumbnails']==online['mobile']['thumbnails']==1
+roof=json.loads(Path('audit/roof-heights.json').read_text())
+assert roof['degenerate']==0 and 0<roof['facades']['gables']<=roof['vernacular']
+for report in ('explore-review','well-review','street-review','water-review','furong-pass','furong-review'):
  result=json.loads(Path('audit',report+'.json').read_text())
  assert result['file_sha256']==digest and not result['errors'],report
+ if report=='explore-review':
+  assert result['restore'] and result['history'] and result['inFlight']
+  assert {(320,568),(375,812),(812,375),(1280,800)}.issubset(map(tuple,result['layouts']))
  if report=='well-review':
   wells=json.loads(Path('audit/itineraries.json').read_text())['routes']['wells']
   assert result['touch'] and result['restored'] and result['aliases']

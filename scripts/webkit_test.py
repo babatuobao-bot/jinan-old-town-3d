@@ -1,5 +1,6 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from viewer_ui import select_scene
 import json
 issues=[]
 with sync_playwright() as pw:
@@ -14,19 +15,20 @@ with sync_playwright() as pw:
  assert not p.locator('#loading').count()
  p.screenshot(path='audit/webkit.jpg',quality=91)
  p.click('#lighting');p.click('[data-time="1"]')
- p.click('[data-scene="4"]');p.wait_for_timeout(1750)
+ select_scene(p,4);p.wait_for_timeout(1750)
  p.click('#photo')
  p.wait_for_function("()=>document.querySelector('#reference').naturalWidth>0")
  assert p.inner_text('#name')=='解放阁'
  p.click('#compare [data-close]')
- p.click('#parks');p.click('[data-park="moat"]')
+ p.click('#parks');p.click('#routeTabs [data-group="parks"]');p.click('[data-park="moat"]')
  p.wait_for_timeout(1730)
  assert p.inner_text('#name')=='黑虎泉'
- p.click('#rail [data-scene="58"]')
+ select_scene(p,58)
  p.wait_for_timeout(1570)
  assert p.inner_text('#name')=='五莲轩'
  for route,expected in [('quancheng','恒隆北广场'),('kuanhou','宽厚里东坊'),('furong','芙蓉街'),('qushui','柳下茶座'),('baihua','百花洲茶舫')]:
   p.click('#parks')
+  p.click('#routeTabs [data-group="streets"]')
   p.click(f'[data-street="{route}"]')
   p.wait_for_timeout(1600)
   assert p.inner_text('#name')==expected,(route,p.inner_text('#name'))
@@ -40,7 +42,7 @@ with sync_playwright() as pw:
  p.click('#lighting');p.click('[data-wind="2"]');p.uncheck('#motion')
  assert p.get_attribute('[data-wind="2"]','aria-pressed')=='true'
  p.click('[data-time="2"]')
- p.click('#rail [data-scene="110"]');p.wait_for_timeout(1650)
+ select_scene(p,110);p.wait_for_timeout(1650)
  assert p.inner_text('#name')=='曲桥荷影'
  assert p.locator('#city').evaluate('c=>!c.getContext("webgl2").isContextLost()')
  p.click('#parks');p.click('#walkBanner')

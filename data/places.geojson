@@ -257,7 +257,7 @@
           "https://sd.dzwww.com/sdnews/201703/t20170319_15668161.htm"
         ],
         "references": [],
-        "limitations": "按 2017 年围栏后可见的约 15 米墙段重建，条石基、混色青砖和绿化隔离带参照报道。两端按地图墙线延伸，未表现地下遗存。",
+        "limitations": "按 2017 年围栏后可见的约 15 米墙段重建，条石基、混色青砖、砖缝树根与绿化隔离带参照报道，位置与细节推定。两端按地图墙线延伸，未表现地下遗存。",
         "frame": 10,
         "shiftMetres": 0.67
       },
@@ -5624,13 +5624,15 @@
         "method": "独立模型",
         "original": "node/5693158976",
         "photoReferences": [
-          "https://www.sohu.com/a/290783261_100280025"
+          "https://news.e23.cn/jnnews/2026-07-29/2026072900207.html",
+          "https://news.e23.cn/jnnews/2026-07-22/2026072200300.html"
         ],
         "references": [
           "https://www.openstreetmap.org/node/5693158976",
+          "https://news.e23.cn/jnnews/2026-07-29/2026072900294.html",
           "https://shandong-chorography.org/database/b1/section/4/article/202/"
         ],
-        "limitations": "坤顺桥以南的石砌方井，临水竖泉名石碑。平面尺寸参照1983年或1997年泉池调查记录。高度推定，未核实当前水位。",
+        "limitations": "山水沟西岸，景石在泉碑和出水口旁围成十多平方米的泉池。南侧木栈道通往四角亭。参照 2026 年 7 月山水沟改造试开放时的实拍，在原出水点保留河面，补绘青绿竖书泉碑、景石、南侧木栈道和四角亭。泉池约十多平方米。石块布局、泉碑朝向、栈道走向及长度、亭高、水位、涌势和植栽位置均为估算。",
         "frame": 212,
         "shiftMetres": 0.0
       },

@@ -13,31 +13,26 @@ button.glass:hover,.glass button:hover,.glass button[aria-pressed=true],button[a
 #city{touch-action:none;cursor:grab;filter:contrast(1.055) saturate(.97)}
 #city:active{cursor:grabbing}
 #shade,#line,#pins{pointer-events:none}
-#shade{background:linear-gradient(180deg,rgba(7,26,36,.44),transparent 22%,transparent 52%,rgba(6,20,22,.22) 67%,rgba(4,15,18,.84) 100%)}
+#shade{background:linear-gradient(180deg,rgba(7,26,36,.44),transparent 22%,transparent 63%,rgba(6,20,22,.22) 76%,rgba(4,15,18,.84) 100%)}
 #loading{z-index:11;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:radial-gradient(ellipse at 55% 35%,#354e52,#122025);letter-spacing:4px;font-size:13px;text-align:center}
 #loading strong{font:700 36px var(--serif);letter-spacing:8px}
-header,nav,.pair,.kicker,.headline,.destinations,#rail,footer,#hint,.dialogTitle,#readout{display:flex;align-items:center}
+header,nav,.kicker,.headline,.destinations,#rail,footer,#hint,.dialogTitle,#readout{display:flex;align-items:center}
 header{position:fixed;top:clamp(24px,4vh,48px);left:var(--edge);right:var(--edge);justify-content:space-between;pointer-events:none;z-index:5}
 header>*{pointer-events:auto}
 #home{gap:14px;text-shadow:0 2px 15px #132e4085;font:700 28px/1 var(--serif);letter-spacing:5px;text-align:left}
 .seal{width:47px;height:47px;color:#ffefd4;filter:drop-shadow(0 4px 7px #4d2b121c)}
 #home small{display:block;font:500 10px/1 Arial,sans-serif;letter-spacing:2.15px;margin-top:9px}
-nav{gap:10px}
-nav>button,nav .pair{height:44px}
+nav>button{height:44px}
 nav>button{padding:0 16px;font-weight:500}
 #lighting .lucide:first-child{color:var(--gold)}
 #lighting .lucide:last-child{width:15px;opacity:.8}
-.pair button,.tools button{width:44px;height:44px;border-radius:11px;position:relative}
-.pair button+button:before,.tools button+button:before{content:'';position:absolute;background:#ffffff30}
-.pair button+button:before{left:0;height:19px;width:1px}
+.tools button{width:44px;height:44px;border-radius:11px;position:relative}
+.tools button+button:before{content:'';position:absolute;background:#ffffff30}
 .tools button+button:before{top:0;width:20px;height:1px}
 .menu{position:absolute;top:calc(100% + 11px);padding:7px;min-width:132px;background:#142227df}
-#times{right:187px;min-width:196px;max-height:calc(100dvh - 102px);overflow:auto}
 #winds{display:flex;gap:3px;padding:8px 0 3px;border-top:1px solid #ffffff26;margin-top:5px}
 #winds button{font-size:13px;justify-content:center;padding:9px}
 #winds [aria-pressed=true]{background:#ffdc9926;color:var(--gold)}
-#choices{right:96px;min-width:202px;max-height:calc(100dvh - 102px);overflow:auto}
-#choices #share{border-top:1px solid #ffffff26;border-radius:0 0 8px 8px;color:var(--gold);margin-top:5px;min-height:44px}
 #touchHint{top:calc(78px + env(safe-area-inset-top));left:50%;right:auto;transform:translateX(-50%);width:max-content;pointer-events:none;background:#102328bf;color:#fff;border:1px solid #fff2;border-radius:24px;font-size:13px;letter-spacing:.5px;padding:7px 15px;box-shadow:0 2px 10px #001c2033}
 body:has(.menu:not([hidden]),#toast:not([hidden]),#sourceKey:not([hidden])) #touchHint{display:none}
 .menu button,.menu label{display:flex;align-items:center;gap:11px;border-radius:8px;width:100%;padding:10px 11px;cursor:pointer;justify-content:flex-start}
@@ -57,27 +52,12 @@ aside{position:fixed;right:var(--edge);top:44%;transform:translateY(-50%);displa
 main{position:fixed;bottom:54px;left:var(--edge);pointer-events:none}
 main button,#rail{pointer-events:auto}
 .caption{text-shadow:0 2px 16px #0007}
-.headline{gap:21px;margin:10px 0 26px}
 .kicker{gap:7px;letter-spacing:2px;font-size:14px;font-weight:500}
 .kicker .lucide{color:var(--gold);width:17px}
 h1{font:700 clamp(44px,4vw,66px)/1.17 var(--serif);letter-spacing:.078em;margin:0}
 :is(#photo,#wellLook){padding:8px 14px;gap:7px;letter-spacing:.6px;border-radius:22px;font-size:13px;box-shadow:inset 0 0 0 1px #ffffff6b;background-color:#192c2e66}
 :is(#photo,#wellLook):hover{background:#192c2ed9}
 :is(#photo,#wellLook) svg{width:16px;height:16px}
-#rail{gap:13px;padding:4px;margin:-4px}
-#rail button{position:relative;width:clamp(78px,8.1vw,164px);aspect-ratio:1.61;overflow:hidden;border-radius:10px;box-shadow:0 3px 13px #0002;isolation:isolate}
-#rail button:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff45;border-radius:inherit;background:linear-gradient(transparent,#04151399)}
-#rail img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-#rail button:hover img{transform:scale(1.12)}
-#rail button[aria-current=true]{outline:2px solid var(--gold);outline-offset:2px}
-#rail button[aria-current=true]:before{content:'';position:absolute;width:6px;height:6px;background:var(--gold);border-radius:50%;z-index:2;top:10px;right:10px;box-shadow:0 0 0 3px #0002}
-#rail span{font-size:14px;letter-spacing:1px;position:absolute;bottom:8px;left:11px;font-weight:550;z-index:2;text-shadow:0 1px 4px #000c}
-#play{margin-left:26px;flex-direction:column;gap:5px}
-#play span{border:1px solid #fff8;background:#192b3266;border-radius:50%;width:42px;height:42px;display:grid;place-items:center}
-#play:hover span,#play[aria-pressed=true] span{background:#fff;color:#263331}
-#play svg{width:15px;fill:currentColor}
-#play small{font-size:12px;letter-spacing:1px}
-#overview{position:fixed;right:var(--edge);bottom:50px;width:clamp(145px,12vw,212px)}
 #mini{cursor:crosshair;width:100%;height:auto;display:block;border:1px solid #ffffff63;box-shadow:0 5px 16px #0003}
 #readout{margin-top:8px;font:11px/1.4 Arial;justify-content:space-between;gap:5px;text-shadow:0 1px 4px #000}
 #scale{display:block;text-align:center;white-space:nowrap;position:relative}
@@ -112,24 +92,17 @@ figcaption{position:absolute;top:9px;left:9px;padding:5px 12px;border-radius:20p
 #credit{font-size:12px;padding:0 24px}
 body.clean :is(header,footer,main,aside,#shade,#overview,#pins){display:none}
 @media(max-height:740px){#overview{width:130px}#readout{display:none}.headline{margin:6px 0 16px}aside{gap:8px}}
-@media(max-width:1140px){#overview{display:none}#rail button{width:9.7vw}#rail{gap:10px}#rail span{font-size:13px;bottom:6px;left:8px}#play{margin-left:19px}}
 @media(max-width:760px),(max-height:540px){
  :root{--edge:max(env(safe-area-inset-left),env(safe-area-inset-right),clamp(4px,calc((100vw - 312px)/2),15px))}
  header{top:calc(12px + env(safe-area-inset-top))}
  #home{white-space:nowrap;min-width:44px;min-height:44px;font-size:18px;gap:6px;letter-spacing:1px}
  .seal{width:34px;height:34px}
- nav{gap:5px}
- #home small,nav button span,#lighting svg:last-child,#hint,#overview{display:none}
+ #home small,#lighting svg:last-child,#hint{display:none}
  nav>button,.pair button{width:44px;padding:0}
  #choices,#times{top:calc(100% + 8px);max-height:calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overscroll-behavior:contain}
- #choices{right:0}#times{right:80px}
  aside{right:max(10px,var(--edge));gap:8px;top:clamp(218px,41%,calc(100% - 355px - env(safe-area-inset-bottom)))}
  #north{width:44px;height:44px}
  .glass{border-radius:12px}
- #rail{flex:1;min-width:0;overflow-x:auto;padding:7px 7px 7px 4px;scrollbar-width:none;scroll-snap-type:x proximity;gap:12px}
- #rail button{flex:0 0 92px;scroll-snap-align:center}
- #play{margin-left:10px}
- #play span{width:37px;height:37px}
  .kicker{font-size:12px}
  .headline{gap:8px;margin:2px 0 10px}
  :is(#photo,#wellLook){font-size:12px;padding:7px 10px;letter-spacing:0}
@@ -147,14 +120,8 @@ body.clean :is(header,footer,main,aside,#shade,#overview,#pins){display:none}
  .tools{display:flex}.tools button+button:before{left:0;top:auto;width:1px;height:19px}
 }
 @media(max-height:540px) and (min-width:520px){
- main{display:flex;align-items:center;gap:12px}
- .headline{margin:0}h1{font-size:26px}.kicker,:is(#photo,#wellLook){display:none}
  #comparison{flex-direction:row}
  #comparison img{max-height:53dvh}
- #name,#name.long{max-width:32vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .destinations{flex:1;min-width:0}
- #rail{width:auto}
- #rail button{flex-basis:78px}
 }
 #details{position:fixed;z-index:3;display:flex;flex-direction:column;align-items:start;text-align:left;padding:15px 28px 16px 17px;gap:5px;max-width:min(268px,80vw);background:#142326eb}
 #details strong{font-size:16px;letter-spacing:1px}
@@ -175,129 +142,19 @@ body.immersive :is(header,footer,main,aside,#shade,#overview,#pins){display:none
 #sourceKey span:nth-of-type(3):before{background:#f3a857}
 #sourceKey span:nth-of-type(4):before{background:#cfabb9}
 body.immersive #sourceKey{display:none}
-#guidebook[open]{display:flex;flex-direction:column;height:min(720px,84dvh);width:min(540px,94vw);background:#17272bed;backdrop-filter:blur(26px);overflow:hidden}
-#guidebook .dialogTitle{background:none}
-#total{margin:0 auto 0 14px;color:var(--gold);font:14px system-ui}
-.find{display:flex;align-items:center;gap:10px;margin:0 24px 14px;padding:0 15px;height:48px;flex:none;border-radius:11px;background:#0d191ce0;border:1px solid #ffffff2e}
-.find:focus-within{border-color:#f1cb8c96}
-#query{background:none;outline:none;border:0;flex:1;color:white;line-height:1.6;font-family:inherit;font-size:16px}
-#categories{display:flex;gap:5px;padding:2px 24px 14px;flex:none;overflow-x:auto;scrollbar-width:none}
-#categories button{border-radius:17px;flex:1 0 39px;background:#ffffff0e;min-height:31px;font-size:13px}
-#categories button[aria-pressed=true]{color:#1f3436;background:var(--gold)}
-#categories button:hover{box-shadow:inset 0 0 0 1px #fbd99b99}
-#places{overflow-y:auto;overscroll-behavior:contain;padding:0 18px;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
-#places button{display:flex;gap:12px;width:100%;padding:13px 8px;text-align:left;border-top:1px solid #ffffff10;justify-content:flex-start}
-#places button:hover,#places button:focus-visible{background:#fff1;outline:none;border-radius:8px}
-#places span{background:#b8eeeb15;color:#bdd6ce;flex:none;border-radius:5px;padding:3px 6px;font-size:12px}
-#places strong{font-size:16px;font-weight:500}
-#places small{margin-left:auto;color:#a5b5b7;white-space:nowrap}
-#places .model small{color:var(--gold)}
-.indexNote,#empty{padding:15px 24px;font-size:12px;color:#ccd3d4bf}
-.indexNote{border-top:1px solid #ffffff18;margin-top:auto}
-#rail{position:relative;overflow-x:auto;scrollbar-width:none}
-#rail button{flex-shrink:0}
-#rail span{white-space:nowrap}
-.turn{background:#1323298c;border:1px solid #fff3;border-radius:50%;width:32px;height:32px;margin:0 14px}
-.turn:hover{color:var(--gold)}
-.turn:disabled{opacity:.4;cursor:default}
-#back{margin-left:0}
-#play{margin-left:2px}
-#name.long{font-size:clamp(18px,3vw,38px);max-width:63vw}
-@media(min-width:761px) and (min-height:541px){
- #rail{width:min(58vw,1120px);gap:12px}
- #rail button{width:calc((100% - 60px)/6)}
- #rail span{left:9px;font-size:clamp(12px,1vw,16px)}
- #rail button:after{background:linear-gradient(#030e1000 15%,#041515bc 100%)}
-}
-@media(min-width:761px) and (max-width:1140px) and (min-height:541px){
- #rail{width:72vw}
- #rail button{width:calc((100% - 48px)/5)}
-}
-@media(max-width:760px),(max-height:540px){
- .turn{display:none}
- #play{margin-left:10px}
- #rail span{font-size:12px;left:6px}
- :is(#photo,#wellLook){flex:none}
- h1{font-size:clamp(24px,7vw,34px)}
- #guidebook .find{margin:0 14px 12px}
- #categories{padding:0 12px 12px;gap:3px}
- #places{padding:0 10px}
- #categories button{flex-basis:44px;font-size:12px}
- #places strong{font-size:14px}
- #places small{font-size:12px}
-}
 .focusPoint{position:fixed;transform:translate(-50%,-50%);width:20px;height:20px;box-shadow:0 0 0 9px #fecc7645,0 1px 6px #132626aa;border-radius:50%;border:2px solid white;background:#df843a66}
 .focusPoint:after{content:'';position:absolute;left:5px;top:5px;width:6px;height:6px;background:white;border-radius:50%}
 #coverage{position:fixed;inset:0;pointer-events:none;fill:#0b2029a8;stroke:#ffdc8d;stroke-width:1.4;stroke-linejoin:round}
 #perimeter{filter:drop-shadow(0 1px 3px #172416b3)}
-.overview .caption,body.clean #coverage,body.immersive #coverage{display:none}
+body.clean #coverage,body.immersive #coverage{display:none}
 .overview #shade{background:linear-gradient(#081f2990,transparent 14%,transparent 75%,#05151dda)}
-#basis{font-size:12px;letter-spacing:.5px;gap:5px;margin-left:5px;padding:4px 11px;border:1px solid #fff5;border-radius:18px;background:#1020247d;text-shadow:none}
 #wellLook[aria-pressed=true]{background:#254a48;color:#ffe9bd}
 #wellStory{font-size:17px;line-height:1.9;font-family:Songti SC,STSong,serif;color:#ffebc6;padding:0 0 0 15px;border-left:2px solid #dec28f}
-#basis:hover{background:#172923}
 #basis .lucide{width:14px;height:14px}
-.filters{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 25px 12px;color:#e2e9e5;font-size:13px}
-.filters select{font:inherit;color:inherit;padding:6px 10px;border-radius:8px;background:#273b3f;border:1px solid #fff2}
-.filters label{display:flex;align-items:center;gap:5px;cursor:pointer}
-.filters input{accent-color:var(--gold);width:16px;height:16px}
 #method{font-size:13px;color:#a6cec0;letter-spacing:1px}
 #citations{display:flex;gap:12px;flex-wrap:wrap;padding-block:5px}
 #evidence .fine{font-size:12px;opacity:.72;margin-top:16px}
 #evidence .dialogTitle{gap:9px}#evidence .dialogTitle button{flex:none}
-#guidebook .filters{flex:none}
-@media(max-width:640px){
- #basis{padding:4px 9px;gap:3px;margin-left:1px;border-radius:22px}
- .filters{padding:0 15px 9px;font-size:12px}
- .kicker{letter-spacing:1px}
- #places button{gap:7px}
-}
-
-/* The active park shares the city rail, including keyboard focus and scroll. */
-#parks.active,#parks .lucide,#routeProgress{color:var(--gold)}
-#routeProgress{font-size:12px;letter-spacing:1px;font-variant-numeric:tabular-nums}
-#routes{width:min(94%,866px);max-height:90dvh;scroll-padding-top:74px}
-#routes h3{margin:4px 24px 5px;color:var(--gold);font-weight:500;font-size:13px;letter-spacing:2px}
-#routes h3:not(:first-of-type){margin-top:17px}
-@media (min-width:761px){
- #streetList{grid-template-columns:repeat(6,1fr)}
- #streetList button{grid-column:span 2;aspect-ratio:1.93}
- #streetList button:nth-child(-n+2){grid-column:span 3;aspect-ratio:2.76}
- #routeList{grid-template-columns:repeat(4,1fr)}
- #routeList button{aspect-ratio:1.28;padding:11px;gap:2px}
- #routeList small{font-size:11px}
-}
-@media (max-width:760px){
- #routes h3{margin-left:15px}
- #streetList button:first-child{grid-column:span 2;aspect-ratio:3.05}
-}
-.routeGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 24px}
-.routeGrid button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;aspect-ratio:1.64;isolation:isolate;overflow:hidden;border-radius:13px;padding:16px;gap:5px;text-shadow:0 1px 5px #04181599}
-.routeGrid button:after,.routeGrid img{content:'';position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;transition:transform .32s ease}
-.routeGrid button:after{background:linear-gradient(180deg,#10252d0d 16%,#0d1e24ee 100%)}
-.routeGrid button:is(:hover,:focus-visible) img{transform:scale(1.06)}
-.routeGrid button[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:1px}
-.routeGrid strong{font:700 24px var(--serif);letter-spacing:3px}
-.routeGrid small{font-size:13px;font-weight:400}
-.routeGrid b{position:absolute;top:11px;right:11px;padding:4px 8px;background:#10282bc4;letter-spacing:1px;font-size:12px;font-weight:500;border-radius:22px}
-#townTour{margin:11px auto 16px;display:flex;height:36px;color:var(--gold);font-size:14px}
-@media (max-width:880px) and (min-width:761px){nav>button{padding:0 10px}#parks span{display:none}}
-@media (max-width:540px){
- .routeGrid{padding:4px 14px;gap:9px}
- .routeGrid button{aspect-ratio:1/1.14;padding:11px;gap:4px}
- .routeGrid small{font-size:12px}
- .routeGrid strong{font-size:20px}
- #routeProgress{letter-spacing:0}
-}
-/* On the narrowest phones, group the icons instead of shrinking targets. */
-@media(max-width:438px){
- #home span{display:none}
- nav{gap:3px}
-}
-@media(max-width:358px){
- nav{gap:0;background:#132028bf;border-radius:12px;box-shadow:inset 0 0 0 1px #fff2}
- nav .glass{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
- nav button[aria-expanded=true]{background-color:#0003;color:var(--gold)}
  #compare h2{font-size:14px}
 }
 @media(pointer:coarse) and (min-width:761px) and (min-height:541px){
@@ -306,7 +163,6 @@ body.immersive #sourceKey{display:none}
  #home small,#readout,footer,#routeList small{font-size:12px}
  #home small{letter-spacing:1.25px}
  nav>button{min-width:44px}
- .turn{width:44px;height:44px;margin-inline:6px}
 }
 @media(pointer:coarse),(max-width:760px),(max-height:540px){
  .menu button,.menu label,#basis,:is(#photo,#wellLook),#townTour,#categories button,.filters label,.filters select{min-height:44px}
@@ -316,22 +172,10 @@ body.immersive #sourceKey{display:none}
  #places button{min-height:46px}
  #licenses{font-size:12px}
 }
-#rail span{white-space:nowrap;overflow:hidden;max-width:calc(100% - 10px);text-overflow:ellipsis}
 @media(max-width:760px){
  .kicker{max-width:calc(100vw - 2 * var(--edge))}
  .headline h1{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
  #enterWalk{flex:none}
  #district{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
  #routeProgress,#basis,.kicker>svg{flex:none}
-}
-/* Keep room for a scrollable results list on short landscape phones. */
-@media(max-height:540px) and (min-width:520px){
- #guidebook[open]{display:grid;height:94dvh;max-height:94dvh;grid-template-columns:minmax(0,1fr) minmax(240px,1fr);gap:6px;grid-template-rows:auto auto auto minmax(44px,1fr);overflow:auto}
- #guidebook .dialogTitle{grid-column:span 2;background:#17272b;padding:4px 15px}
- #guidebook .find{grid-column:1;grid-row:2;height:44px;margin:0 0 0 12px;min-width:0}
- #guidebook .filters{grid-column:2;grid-row:2;padding:0 12px 0 0;gap:6px;font-size:12px;min-width:0}
- #guidebook .filters select{min-width:0;flex:1}
- #guidebook #categories{grid-column:span 2;padding:0 12px 4px;min-width:0}
- #guidebook #places{grid-column:span 2;min-height:0}
- #guidebook .indexNote{display:none}
 }
