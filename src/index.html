@@ -92,6 +92,7 @@
   <div class="headline">
    <h1 id="name">超然楼</h1>
    <button id="enterWalk" hidden><i data-lucide="footprints"></i>步行</button>
+   <button id="wellLook" class="glass" aria-pressed="false" hidden><i data-lucide="search"></i><span>细看井口</span></button>
    <button id="photo" class="glass"><i data-lucide="image"></i>实景对照</button>
   </div>
  </div>
@@ -197,7 +198,7 @@
 </footer>
 <dialog id="evidence" aria-labelledby="spot">
  <div class="dialogTitle"><h2 id="spot"></h2><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>
- <div class="contents"><span id="method"></span><p id="evidenceText"></p>
+ <div class="contents"><span id="method"></span><p id="wellStory" hidden></p><p id="evidenceText"></p>
  <div id="citations"></div>
  <p class="fine">场景按米建模。实拍参考可能是局部、同院、周边或历史照片。细部和植物含估计。查看外部原始资料需要联网。</p></div>
 </dialog>
@@ -206,6 +207,7 @@
  <div class="specials">
  <button id="waterBanner" data-park="water"><i data-lucide="droplets"></i><b>水岸光影</b><span>荷塘、柳岸与涌泉</span><i data-lucide="chevron-right"></i></button>
  <button id="walkBanner"><i data-lucide="footprints"></i><b>徒步芙蓉街</b><span>南口牌楼 → 关帝庙</span><i data-lucide="chevron-right"></i></button>
+ <button id="wellsBanner" data-park="wells"><i data-lucide="search"></i><b>泉巷寻踪</b><span>百花洲到泺苑 · 16 站</span><i data-lucide="chevron-right"></i></button>
  </div>
  <h3>街巷与商圈</h3>
  <div id="streetList" class="routeGrid"></div>
@@ -226,7 +228,7 @@
  <div class="dialogTitle"><h2>漫游说明</h2><button aria-label="关闭" data-close><i data-lucide="x"></i></button></div>
  <div class="contents">
  <h3>浏览济南古城</h3>
- <p>游览范围覆盖明府城、护城河与大明湖，并纳入趵突泉、五龙潭和泉城广场，约 3.50 平方公里。外围街区与远山仅作背景。选择「徒步芙蓉街」可用键盘或触屏沿主街行走。点击「分区导览」可进入「水岸光影」，也可以选择五条街区和四条园林路线。点击「景点索引」或按 / 键搜索，回车前往首个匹配地点。下方可横向滑动选择视角。带「实景对照」的地点可查看现场照片。</p>
+ <p>游览范围覆盖明府城、护城河与大明湖，并纳入趵突泉、五龙潭和泉城广场，约 3.50 平方公里。外围街区与远山仅作背景。选择「徒步芙蓉街」可用键盘或触屏沿主街行走。点击「分区导览」可进入「水岸光影」和「泉巷寻踪」，也可以选择五条街区和四条园林路线。到泉巷后，点放大镜俯看井口，点「建模依据」读泉名来历与复原说明。点击「景点索引」或按 / 键搜索，回车前往首个匹配地点。下方可横向滑动选择视角。带「实景对照」的地点可查看现场照片。</p>
  <p>点右上角的太阳、落日或月亮，可切换时段、调节风力或暂停水流与风动。打开「雨后街面」可观察石板和路面的积水反光。徒步时也可点水滴图标切换。静风时泉眼仍会出水。系统启用减少动态效果时，水流和风动默认暂停。</p>
  <p>拖动旋转，按右键或 Shift 拖动平移，滚轮缩放，双击地面定位。手机单指旋转，双指平移或缩放。点「图层」中的「复制当前链接」，可分享景点、路线和光照。徒步时点链条图标分享当前位置。方向键移动，空格控制巡游，Esc 退出当前工具。</p>
  <p>点选建筑可查看建模高度与数据来源。打开图层中的「楼高来源」可按来源给普通建筑着色，各颜色均不代表实测精度。点击图例可退出。点击直尺后，依次点选两个位置，显示地平面距离。画面右下方的比例尺取视野中心的水平比例。</p>

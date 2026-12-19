@@ -1,6 +1,6 @@
 # 水岸光影
 
-[进入十站导览](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=water&v=3.6.0) · [升级前后同机位](water-comparison.jpg) · [竖屏操作](water-phone.jpg) · [全部站名](itineraries.json)
+[进入十站导览](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=water&v=3.7.0) · [升级前后同机位](water-comparison.jpg) · [竖屏操作](water-phone.jpg) · [全部站名](itineraries.json)
 
 ![同一网页中的趵突泉、湖畔夏荷、曲水亭街和历下亭岛画舫](water-light.jpg)
 
@@ -21,7 +21,7 @@
 ## 如何复核
 
 - [水面](../src/water.js)沿用 127 个水域多边形。岸距、观察角度、阴影和风力影响明暗与反射。水底砾石、折光亮纹和深浅渐变属程序纹理。水面采用统一的模型标高 0.18 米，没有实测水深、水位及流速。
-- [涌泉、射流和跌水](../src/spring-flow.js)包含 19 个动态网格、39,744 个三角面，配合 26,993 个喷雾点。各股水柱按建模出口和落点生成，流量未标定。可切到[月牙飞瀑](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=wulong&stop=3&v=3.6.0)与[琵琶泉](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=moat&stop=9&v=3.6.0)检查跌水。
+- [涌泉、射流和跌水](../src/spring-flow.js)包含 19 个动态网格、39,744 个三角面，配合 26,993 个喷雾点。各股水柱按建模出口和落点生成，流量未标定。可切到[月牙飞瀑](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=wulong&stop=3&v=3.7.0)与[琵琶泉](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?park=moat&stop=9&v=3.7.0)检查跌水。
 - [树冠](../src/canopy.js)使用六种形态和远近两档几何，另有[垂柳](../src/willow.js)及[水生植物](../src/littoral.js)。六片湖区荷塘、五片五龙潭荷塘与零散岸草共 145,333 个三角面。[几何检查](water-geometry.json)逐面校验，并在含岛洞的水域轮廓中核对 9,277 个水面以下的顶点。这是顶点数，植株没有逐棵测绘。
 - [明暗和高光](../src/street-light.js)利用深度计算接触阴影，按线性亮度处理灯光溢出和高光。路灯光斑根据 1,271 处模型灯位和若干檐下补光估计。时段和风档没有对应的实测天气。镜头移动时更新倒影，停下时以约 0.4 秒的间隔更新镜像，水纹单独动画。树影不会逐帧跟随每片叶子，近距离可能看见枝叶层次切换。
 - [浏览器记录](water-review.json)列出十个视角在三个时段的平均亮度和固定区域的像素变化。风力、动态、暂停、植被开关和实景对照返回均单独检查。同机位对比图左列取自 v3.3.0，右列取自 v3.4.0。两列均用离线网页的日间预设视角，隐藏界面后截取。图像差值有助于发现交互失效，不能用来证明实景精度。

@@ -110,7 +110,9 @@ with sync_playwright() as pw:
  assert p.get_attribute('#reference','src').startswith('assets/photo-')
  p.keyboard.press('Escape')
  p.click('#explore')
- cases={'btq':'趵突泉','DMH':'大明湖','qstj':'曲水亭街','khl':'宽厚里','wlt':'五龙潭','qfq':'起凤桥','起风桥':'起凤桥','baotuquan':'趵突泉'}
+ cases={'btq':'趵突泉','DMH':'大明湖','qstj':'曲水亭街','khl':'宽厚里','wlt':'五龙潭','qfq':'起凤桥','起风桥':'起凤桥','鉴泉':'步月泉','古鉴泉':'古鉴泉','日月井':'日月泉','升仙泉':'昇仙泉','buyuequan':'步月泉','baotuquan':'趵突泉'}
+ p.fill('#query','byq')
+ assert {'白云泉','碧玉泉','步月泉'}.issubset(set(p.locator('#places strong').all_inner_texts()))
  for q,expected in cases.items():
   p.fill('#query',q)
   assert p.locator('#places strong').first.inner_text()==expected,q

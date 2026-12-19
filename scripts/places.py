@@ -63,7 +63,7 @@ def catalogue(osm,local,city,sites,projection):
   cat=dict(jiefang='胜迹',heihu='名泉',baotu='名泉',baishi='名泉',wangfu='名泉',wulong='胜迹',kuanhou='商圈',furong='街巷',qifeng='桥渡',henglong='商圈',guihe='商圈',shimao='商圈',quanbiao='园林',lotus='园林',gallery='园林').get(key)
   old=max((k for k in seen if k[0]==n),key=lambda k:seen[k][-1],default=None)
   cat=cat or (old[1] if old else '胜迹')
-  alias=aliases.get(n,'')
+  alias=aliases.get(n,st.get('alias',''))
   for match in list(seen):
    if match[0]==n:alias+=' '+seen.pop(match)[5]
   h=st.get('height',12)
@@ -75,6 +75,13 @@ def catalogue(osm,local,city,sites,projection):
   if any(k[0]==row[0] and np.hypot(k[1]-row[1],k[2]-row[2])<110 for k in result):continue
   result.append(row[:-1])
  result.sort(key=lambda r:not r[4].startswith('model/'))
+ # Keep the existing screenshot and catalogue indices when a point acquires
+ # a dedicated mesh. The origin of each model remains in the source registry.
+ frames={v['label']:v['frame'] for v in sites.values() if v.get('frame')}
+ promoted={row[0]:row for row in result if row[0] in frames}
+ result=[row for row in result if row[0] not in frames]
+ for name,i in sorted(frames.items(),key=lambda e:e[1]):
+  result.insert(i-1,promoted[name])
  city['places']=result
  features=[]
  for n,x,z,cat,oid,alias,dist,h in result:

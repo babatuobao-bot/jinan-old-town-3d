@@ -7780,23 +7780,24 @@
       "properties": {
         "name": "同元井",
         "category": "名泉",
-        "source": "node/5693105207",
+        "source": "model/yardTong",
         "alias": "",
-        "method": "地图定位",
+        "method": "独立模型",
         "original": "node/5693105207",
         "photoReferences": [],
         "references": [
+          "https://paper.dzwww.com/shrb/content/20120719/ArticelA21003MT.htm",
           "https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html"
         ],
-        "limitations": "命名批复记珍池街 1 号。井口位置紧邻建筑边线，尚未查到可核对的开口形状。",
+        "limitations": "按征名调查所列 0.60 米估作圆形水泥井，另配泵管。水泵型号、井栏高度与院门位置为推定。",
         "frame": 298,
-        "shiftMetres": 0.0
+        "shiftMetres": 1.64
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          117.021578,
-          36.66978334
+          117.02156134,
+          36.66978946
         ]
       }
     },
@@ -7805,23 +7806,26 @@
       "properties": {
         "name": "院后泉",
         "category": "名泉",
-        "source": "node/5693105210",
+        "source": "model/yardWan",
         "alias": "",
-        "method": "地图定位",
+        "method": "独立模型",
         "original": "node/5693105210",
-        "photoReferences": [],
-        "references": [
-          "https://www.jnpub.com/article/detail/25-1.html"
+        "photoReferences": [
+          "https://paper.dzwww.com/shrb/content/20110918/Articel02003MT.htm"
         ],
-        "limitations": "原地图点与资料指向的万家大院相距约 615 米，保留原索引坐标。",
+        "references": [
+          "https://www.jnpub.com/article/detail/25-1.html",
+          "https://news.sina.com.cn/o/2011-08-04/103122933263.shtml"
+        ],
+        "limitations": "按方井约一平方米的报道和修缮照建模。旧地图点与万家大院相距约六百米，改在大院后院北侧推定取景。井心未经实测。",
         "frame": 299,
-        "shiftMetres": 0.0
+        "shiftMetres": 611.07
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          117.01372105,
-          36.67032754
+          117.02050031,
+          36.66962151
         ]
       }
     },
@@ -7830,15 +7834,17 @@
       "properties": {
         "name": "院北泉",
         "category": "名泉",
-        "source": "node/5693105218",
+        "source": "model/yardBei",
         "alias": "",
-        "method": "地图定位",
+        "method": "独立模型",
         "original": "node/5693105218",
         "photoReferences": [],
         "references": [
-          "https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html"
+          "https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html",
+          "https://paper.dzwww.com/shrb/content/20120719/ArticelA21003MT.htm",
+          "https://mp.weixin.qq.com/s?__biz=MjM5OTU5MDIzMg==&mid=2652718691&idx=3&sn=f8eb2aece82df121a07c14d17725d1b8"
         ],
-        "limitations": "命名批复记院后街 16 号。院内具体位置与形状尚需确认。",
+        "limitations": "依命名批复和征名表中的院后街 16 号定位，据表列 0.78 米估作圆井。低台与盖板据寻访记录摘要推定。",
         "frame": 300,
         "shiftMetres": 0.0
       },
@@ -7855,13 +7861,16 @@
       "properties": {
         "name": "清泉",
         "category": "名泉",
-        "source": "node/5693105344",
+        "source": "model/yardClear",
         "alias": "",
-        "method": "地图定位",
+        "method": "独立模型",
         "original": "node/5693105344",
         "photoReferences": [],
-        "references": [],
-        "limitations": "地图已给出位置。当前缺少能把这处泉口与现状外观可靠对应的资料。",
+        "references": [
+          "https://www.jinan.gov.cn/col2046/art/2008/art_2046_251097.html",
+          "https://mp.weixin.qq.com/s?__biz=MzU1OTAwODc4Nw==&mid=2247484782&idx=1&sn=7ac1cc8ad1ebcf0d9134eab5313a80e7"
+        ],
+        "limitations": "门牌据市政府批复。按泉井汇编检索摘要试作砖石圆井，井口尺寸、砖缝、汲水器具及庭院均属推定。",
         "frame": 301,
         "shiftMetres": 0.0
       },
@@ -7905,23 +7914,24 @@
       "properties": {
         "name": "水华泉",
         "category": "名泉",
-        "source": "node/5693105364",
+        "source": "model/yardFloral",
         "alias": "",
-        "method": "地图定位",
+        "method": "独立模型",
         "original": "node/5693105364",
         "photoReferences": [],
         "references": [
-          "https://blog.sina.com.cn/s/blog_49aa26a50102z0uz.html"
+          "https://www.jinan.gov.cn/col2046/art/2008/art_2046_251097.html",
+          "https://mp.weixin.qq.com/s?__biz=MzI5MTc1MzE1MQ==&mid=2247521451&idx=3&sn=f48c5780fa6cf97912014e4ab22cb2e8"
         ],
-        "limitations": "个人记录中的地址与地图位置不一致，同院另有水芝泉。井壁和身份尚不能确认。",
+        "limitations": "按批复定位于芙蓉街 61 号。按寻访记录摘要制作圆形雕花井，纹样、井径、周围植物和院墙均属推定。",
         "frame": 303,
-        "shiftMetres": 0.0
+        "shiftMetres": 3.88
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          117.01674269,
-          36.66705112
+          117.01671808,
+          36.66702228
         ]
       }
     },
@@ -7930,21 +7940,27 @@
       "properties": {
         "name": "永安泉",
         "category": "名泉",
-        "source": "node/5693105385",
+        "source": "model/yardYongan",
         "alias": "",
-        "method": "地图定位",
+        "method": "独立模型",
         "original": "node/5693105385",
-        "photoReferences": [],
-        "references": [],
-        "limitations": "地图点落在现有建筑轮廓内。院墙、井口与建筑间的相对位置待核。",
+        "photoReferences": [
+          "https://sjb.qlwb.com.cn/qlwb/content/20130802/ArticelC09003FM.htm",
+          "https://www.meipian.cn/1vx8gefu"
+        ],
+        "references": [
+          "https://www.jinan.gov.cn/col23073/art/2024/art_23073_4989656.html",
+          "https://sd.sina.com.cn/news/m/2013-08-02/150535902.html"
+        ],
+        "limitations": "按泉乐坊商铺、折角池、斜题名石、木板路和观赏鱼建模。水源与流量不作实测表述，池形、店面及尺度为推估。",
         "frame": 304,
-        "shiftMetres": 0.0
+        "shiftMetres": 6.21
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          117.02191331,
-          36.66820328
+          117.02198266,
+          36.66820688
         ]
       }
     },
@@ -7953,21 +7969,26 @@
       "properties": {
         "name": "县东泉",
         "category": "名泉",
-        "source": "node/5693105386",
+        "source": "model/yardCounty",
         "alias": "",
-        "method": "地图定位",
+        "method": "独立模型",
         "original": "node/5693105386",
-        "photoReferences": [],
-        "references": [],
-        "limitations": "地图点落在现有建筑轮廓内。院墙、井口与建筑间的相对位置待核。",
+        "photoReferences": [
+          "https://paper.dzwww.com/qlwb/data/20090803/html/40/content_2.html"
+        ],
+        "references": [
+          "https://jnwater.jinan.gov.cn/col/col13112/art/2026/art_fd69341010c3485ca3f1ee3cd888e1c1.html",
+          "https://paper.dzwww.com/qlwb/data/20090901/html/55/content_1.html"
+        ],
+        "limitations": "依县东巷老宅报道做圆形整石井、绳桶、红砖及青石浮雕墙。桶的悬挂高度、兽纹和墙面残缺为推估，不模拟实测水深。",
         "frame": 305,
-        "shiftMetres": 0.0
+        "shiftMetres": 2.42
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          117.02417442,
-          36.66763107
+          117.0241856,
+          36.66761125
         ]
       }
     },
@@ -7976,13 +7997,18 @@
       "properties": {
         "name": "昇仙泉",
         "category": "名泉",
-        "source": "node/5693158928",
-        "alias": "",
-        "method": "地图定位",
+        "source": "model/yardAscent",
+        "alias": "升仙泉",
+        "method": "独立模型",
         "original": "node/5693158928",
-        "photoReferences": [],
-        "references": [],
-        "limitations": "地图已给出位置。当前缺少能把这处泉口与现状外观可靠对应的资料。",
+        "photoReferences": [
+          "https://www.meipian.cn/4lpitrla"
+        ],
+        "references": [
+          "https://jnwater.jinan.gov.cn/col/col13112/art/2026/art_fd69341010c3485ca3f1ee3cd888e1c1.html",
+          "https://www.toutiao.com/article/7662301386276635136/"
+        ],
+        "limitations": "池口参考寻访记检索摘要取 0.73 × 0.43 米。壁脚嵌石和木盖参考另一篇标为 42 号的老照片，与名录 44 号有异，照片归属待核。",
         "frame": 306,
         "shiftMetres": 0.0
       },
@@ -7999,23 +8025,25 @@
       "properties": {
         "name": "日月泉",
         "category": "名泉",
-        "source": "node/5693158955",
-        "alias": "Riyue Spring (Sun&Moon Spring)",
-        "method": "地图定位",
+        "source": "model/yardEclipse",
+        "alias": "日月井 日月同泉 Riyue Spring (Sun&Moon Spring)",
+        "method": "独立模型",
         "original": "node/5693158955",
-        "photoReferences": [],
-        "references": [
-          "https://shandong-chorography.org/database/b1/section/4/article/111/"
+        "photoReferences": [
+          "https://www.meipian.cn/4ijfx5c2"
         ],
-        "limitations": "不能将平阴云翠山的同名泉资料套用于此处。此处井形待核。",
+        "references": [
+          "https://news.sina.cn/sa/2006-09-29/detail-ikknscsk1005196.d.html"
+        ],
+        "limitations": "据开街报道和题为「日月同泉」的实拍试作双孔青石板。地图名与日月井的对应待核，未认定为独立天然泉眼，与平阴县同名泉无关。",
         "frame": 307,
-        "shiftMetres": 0.0
+        "shiftMetres": 0.63
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          117.00962818,
-          36.66181943
+          117.00963489,
+          36.66182123
         ]
       }
     },
@@ -8024,16 +8052,18 @@
       "properties": {
         "name": "朱砂泉",
         "category": "名泉",
-        "source": "node/5711295049",
+        "source": "model/yardCinnabar",
         "alias": "",
-        "method": "地图定位",
+        "method": "独立模型",
         "original": "node/5711295049",
         "photoReferences": [],
         "references": [
-          "https://www.jinan.gov.cn/col252/art/2018/art_252_2060278.html",
-          "https://shandong-chorography.org/database/b1/section/4/article/33/"
+          "http://www.lixia.gov.cn/col/col36815/art/2026/art_597076df0a5a4ba0868fd864076fa822.html",
+          "https://shandong-chorography.org/database/c11/section/1/article/10/",
+          "https://shandong-chorography.org/database/b1/section/4/article/33/",
+          "https://sd.dzwww.com/sdnews/201706/t20170621_16066480.htm"
         ],
-        "limitations": "地方志记被水泥覆盖，旧志和名录所列门牌有出入，尚未确认地表遗迹。",
+        "limitations": "旧志记录块石长方池 1.70 × 0.65 米，深 1.30 米。井池按旧平面和修缮说明示意，青石栏与不锈钢网按两泉合并工程说明推定，新尺寸未经实测。",
         "frame": 308,
         "shiftMetres": 0.0
       },
@@ -8050,13 +8080,19 @@
       "properties": {
         "name": "银珠泉",
         "category": "名泉",
-        "source": "node/5711295052",
+        "source": "model/yardSilver",
         "alias": "",
-        "method": "地图定位",
+        "method": "独立模型",
         "original": "node/5711295052",
-        "photoReferences": [],
-        "references": [],
-        "limitations": "地图点落在现有建筑轮廓内。院墙、井口与建筑间的相对位置待核。",
+        "photoReferences": [
+          "https://dzrb.dzng.com/general/0/NEWS3895961NMKOBQMGBIRSX"
+        ],
+        "references": [
+          "https://www.jinan.gov.cn/col2046/art/2008/art_2046_251097.html",
+          "https://sd.dzwww.com/sdnews/201609/t20160906_14874631.htm",
+          "https://mp.weixin.qq.com/s?__biz=MzU1OTAwODc4Nw==&mid=2247484782&idx=1&sn=7ac1cc8ad1ebcf0d9134eab5313a80e7"
+        ],
+        "limitations": "报道记有小井和锅盖。实拍仅核对门头，汇编摘要提示石砌圆井。在合并楼块内留出院心，提梁、器物与院形为推定。",
         "frame": 309,
         "shiftMetres": 0.0
       },
@@ -8073,21 +8109,24 @@
       "properties": {
         "name": "源泉",
         "category": "名泉",
-        "source": "node/5711295053",
+        "source": "model/yardSource",
         "alias": "",
-        "method": "地图定位",
+        "method": "独立模型",
         "original": "node/5711295053",
         "photoReferences": [],
-        "references": [],
-        "limitations": "地图已给出位置。当前缺少能把这处泉口与现状外观可靠对应的资料。",
+        "references": [
+          "https://www.jinan.gov.cn/col2046/art/2008/art_2046_251097.html",
+          "https://mp.weixin.qq.com/s?__biz=MzU1OTAwODc4Nw==&mid=2247484782&idx=1&sn=7ac1cc8ad1ebcf0d9134eab5313a80e7"
+        ],
+        "limitations": "按批复和汇编摘要中西更道街 20 号的同址记录推作砖石圆井，泉名转录有差异，井形待核。未核实修缮现状，井径、砌法与院内器物为示意。",
         "frame": 310,
-        "shiftMetres": 0.0
+        "shiftMetres": 2.67
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          117.01857662,
-          36.6661154
+          117.01854754,
+          36.6661208
         ]
       }
     },
@@ -8096,21 +8135,23 @@
       "properties": {
         "name": "金波泉",
         "category": "名泉",
-        "source": "node/5711295054",
+        "source": "model/yardGold",
         "alias": "",
-        "method": "地图定位",
+        "method": "独立模型",
         "original": "node/5711295054",
         "photoReferences": [],
-        "references": [],
-        "limitations": "地图点落在现有建筑轮廓内。院墙、井口与建筑间的相对位置待核。",
+        "references": [
+          "https://www.jinan.gov.cn/col2046/art/2008/art_2046_251097.html"
+        ],
+        "limitations": "门牌与名称见 2007 年批复。没有可靠的井口近照，低石井栏、盖板、黄铜提环与庭院为同街类型示意，不能据此认定实物。",
         "frame": 311,
-        "shiftMetres": 0.0
+        "shiftMetres": 2.8
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
           117.01841778,
-          36.66634564
+          36.66637087
         ]
       }
     },
@@ -8211,21 +8252,26 @@
       "properties": {
         "name": "让水泉",
         "category": "名泉",
-        "source": "node/5720640938",
+        "source": "model/yardRang",
         "alias": "",
-        "method": "地图定位",
+        "method": "独立模型",
         "original": "node/5720640938",
-        "photoReferences": [],
-        "references": [],
-        "limitations": "地图已给出位置。当前缺少能把这处泉口与现状外观可靠对应的资料。",
+        "photoReferences": [
+          "https://www.meipian.cn/2jxc3qhy"
+        ],
+        "references": [
+          "https://epaper.qlwb.com.cn/qlwb/content/20180809/ArticelB10003FM.htm",
+          "https://www.sdxc.gov.cn/waplm/wapxw/202209/t20220921_10841832.htm"
+        ],
+        "limitations": "以百花洲现场照片为据，重建分瓣井圈、池岸叠石、盆松、灰瓦和菱形题额。井圈直径、池形与盆栽位置为估计。",
         "frame": 316,
-        "shiftMetres": 0.0
+        "shiftMetres": 4.02
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          117.01959167,
-          36.6708695
+          117.01955139,
+          36.67088572
         ]
       }
     },
@@ -8234,24 +8280,27 @@
       "properties": {
         "name": "步月泉",
         "category": "名泉",
-        "source": "node/5728589218",
-        "alias": "",
-        "method": "地图定位",
+        "source": "model/yardMoon",
+        "alias": "鉴泉",
+        "method": "独立模型",
         "original": "node/5728589218",
-        "photoReferences": [],
-        "references": [
-          "https://www.jinan.gov.cn/col252/art/2018/art_252_2060278.html",
-          "https://tour.dzwww.com/shandong/ztly/200808/t20080824_3882774.htm"
+        "photoReferences": [
+          "https://news.e23.cn/jnnews/2026-11-19/2026B1900070.html",
+          "https://news.e23.cn/jnnews/2026-11-21/2026B2100001.html"
         ],
-        "limitations": "名录又称鉴泉。早期记载已填埋，碑石位置与现状待核。",
+        "references": [
+          "http://www.lixia.gov.cn/col/col36815/art/2026/art_597076df0a5a4ba0868fd864076fa822.html",
+          "https://news.e23.cn/jnnews/2021-09-20/2021092000037.html"
+        ],
+        "limitations": "按修缮报道与现场照片重建八角基座、上收井栏、莲花饰面、题名景墙与长凳。文字节录重排，井位结合珍池与建筑间距推估。",
         "frame": 317,
-        "shiftMetres": 0.0
+        "shiftMetres": 8.32
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          117.02175876,
-          36.66950659
+          117.02167599,
+          36.66954084
         ]
       }
     },
@@ -8260,21 +8309,26 @@
       "properties": {
         "name": "青萝泉",
         "category": "名泉",
-        "source": "node/5768644587",
+        "source": "model/yardQingluo",
         "alias": "",
-        "method": "地图定位",
+        "method": "独立模型",
         "original": "node/5768644587",
-        "photoReferences": [],
-        "references": [],
-        "limitations": "地图已给出位置。当前缺少能把这处泉口与现状外观可靠对应的资料。",
+        "photoReferences": [
+          "https://www.meipian.cn/1xs5zo2s"
+        ],
+        "references": [
+          "https://epaper.qlwb.com.cn/qlwb/content/20180809/ArticelB10003FM.htm",
+          "https://news.iqilu.com/shandong/shandonggedi/20180517/3919766.shtml"
+        ],
+        "limitations": "参照院景照片制作曲墙、鱼鳞漏窗、三块石牌、八棱圆孔石井和卵石拼花。泉口与盆石尺寸按照片比例估计。",
         "frame": 318,
-        "shiftMetres": 0.0
+        "shiftMetres": 1.41
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          117.01914857,
-          36.67097998
+          117.01913738,
+          36.67098899
         ]
       }
     },
@@ -8288,8 +8342,10 @@
         "method": "地图定位",
         "original": "node/5909738171",
         "photoReferences": [],
-        "references": [],
-        "limitations": "地图点落在现有建筑轮廓内。院墙、井口与建筑间的相对位置待核。",
+        "references": [
+          "https://shandong-chorography.org/database/b1/section/4/article/38/"
+        ],
+        "limitations": "原地图点落在建筑轮廓内。现有文献提及附近的凤翥池，尚未证实两者关系，保留原名及位置待核。",
         "frame": 319,
         "shiftMetres": 0.0
       },

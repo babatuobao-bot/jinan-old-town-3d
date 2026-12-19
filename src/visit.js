@@ -12,7 +12,11 @@ export function readVisit(places,views){
  const key=walk?'furong':q.get('street')||q.get('park')
  const route=Object.hasOwn(routes,key)?key:''
  const stops=routes[route]?.stops
- const row=name&&places.find(p=>p.name===name&&p.origin===q.get('ref'))||places.find(p=>p.name===name)
+ let row=name&&places.find(p=>p.name===name&&p.origin===q.get('ref'))||places.find(p=>p.name===name)
+ if(name&&!row){
+  const matches=places.filter(p=>p.otherNames.includes(name))
+  if(matches.length===1)row=matches[0]
+ }
  const id=parkViews.findIndex(v=>v[0]===name)
  const bounded=(k,max)=>Math.max(0,Math.min(max,parseInt(q.get(k),10)||0))
  const stop=stops?stops[Math.max(0,bounded('stop',stops.length)-1)]:bounded('s',views.length-1)

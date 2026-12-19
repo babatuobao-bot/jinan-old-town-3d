@@ -256,19 +256,9 @@ def fieldwork(city,osm,local,sites,blocks,lake,land,parts,polygons):
    obj.update(related='王府池子',sources=['https://m.sohu.com/a/962106049_121218495','https://shandong-chorography.org/database/b1/section/4/article/32/','https://www.jinan.gov.cn/col252/art/2018/art_252_2060278.html'])
    asset(obj,'共用场景','名录和地图点在东北，地方志及寻访记录指向西北。取景用西侧水面涌泡示意，距地图点约 24 米，未确认水下位置。')
    continue
-  register='https://www.jinan.gov.cn/col25691/art/2018/art_25691_2304306.html'
-  inventory='https://www.jinan.gov.cn/col252/art/2018/art_252_2060278.html'
-  evidence={
-   '同元井':('命名批复记珍池街 1 号。井口位置紧邻建筑边线，尚未查到可核对的开口形状。',[register]),
-   '院北泉':('命名批复记院后街 16 号。院内具体位置与形状尚需确认。',[register]),
-   '院后泉':('原地图点与资料指向的万家大院相距约 615 米，保留原索引坐标。',['https://www.jnpub.com/article/detail/25-1.html']),
-   '水华泉':('个人记录中的地址与地图位置不一致，同院另有水芝泉。井壁和身份尚不能确认。',['https://blog.sina.com.cn/s/blog_49aa26a50102z0uz.html']),
-   '步月泉':('名录又称鉴泉。早期记载已填埋，碑石位置与现状待核。',[inventory,'https://tour.dzwww.com/shandong/ztly/200808/t20080824_3882774.htm']),
-   '朱砂泉':('地方志记被水泥覆盖，旧志和名录所列门牌有出入，尚未确认地表遗迹。',[inventory,'https://shandong-chorography.org/database/b1/section/4/article/33/']),
-   '日月泉':('不能将平阴云翠山的同名泉资料套用于此处。此处井形待核。',['https://shandong-chorography.org/database/b1/section/4/article/111/'])
-  }
-  if n in evidence:
-   note,obj['sources']=evidence[n]
+  if n=='凤肃泉':
+   note='原地图点落在建筑轮廓内。现有文献提及附近的凤翥池，尚未证实两者关系，保留原名及位置待核。'
+   obj['sources']=['https://shandong-chorography.org/database/b1/section/4/article/38/']
   elif len(tree.query(pt,predicate='intersects')):note='地图点落在现有建筑轮廓内。院墙、井口与建筑间的相对位置待核。'
   elif land.contains(pt):note='地图点落在已有地标建模范围内，缺乏独立泉口位置和形制证据。'
   else:note='地图已给出位置。当前缺少能把这处泉口与现状外观可靠对应的资料。'

@@ -121,12 +121,31 @@
       "龙潭观鱼",
       "黑虎泉兽首",
       "白石泉"
+    ],
+    "wells": [
+      "青萝泉",
+      "让水泉",
+      "院后泉",
+      "同元井",
+      "步月泉",
+      "院北泉",
+      "永安泉",
+      "县东泉",
+      "清泉",
+      "朱砂泉",
+      "水华泉",
+      "金波泉",
+      "源泉",
+      "银珠泉",
+      "昇仙泉",
+      "日月泉"
     ]
   },
-  "distinct_cameras": 111,
+  "distinct_cameras": 127,
   "street_stops": 48,
   "water_stops": 10,
+  "well_stops": 16,
   "park_stops": 44,
-  "fish_triangles": 5760,
-  "school_vertices": 12480
+  "fish_triangles": 5952,
+  "school_vertices": 12896
 }

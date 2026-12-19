@@ -6,7 +6,9 @@ import {views} from './navigation.js'
 const $=id=>document.getElementById(id)
 const normalize=n=>n.toLowerCase().replace(/[\s·（）()，、。]/g,'').replaceAll('起风','起凤').replace('恒隆购物中心','恒隆广场').replaceAll('ü','v')
 function keywords(name,alt='',title=''){
- return {match:normalize(name+' '+alt+' '+title),primary:sounds(name),aliases:sounds(alt,title)}
+ const otherNames=alt.trim().split(/\s+/).filter(Boolean)
+ return {match:normalize(name+' '+alt+' '+title),primary:sounds(name),aliases:sounds(alt,title),
+  otherNames,exact:otherNames.map(normalize)}
 }
 
 // Keep the extended viewpoints separate from the 36-stop guided tour.
@@ -87,7 +89,9 @@ export function catalogue(data,events){
    const primary=soundScore(r.primary,q),alias=soundScore(r.aliases,q)
    if(!r.match.includes(q)&&!primary&&!alias)return false
    const main=rank(r.name)
-   const base=Math.max(main,r.id<36?rank(views[r.id][0]):0,primary,.78*alias)
+   // A full alternative name (鉴泉) outranks a substring (古鉴泉),
+   // while the current official name remains the strongest match.
+   const base=Math.max(main,r.id<36?rank(views[r.id][0]):0,primary,.78*alias,r.exact.includes(q)?151:0)
    scores.set(r,base+(r.img?20:0)+(r.model?8:0)+(r.record.photos?.length?4:0)+((main===200||primary===174)&&r.id<36?10:0))
    return true
   }).sort((a,b)=>scores.get(b)-scores.get(a)||a.id-b.id)

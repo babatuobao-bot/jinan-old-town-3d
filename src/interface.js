@@ -1,5 +1,5 @@
 import {streetEvidence} from './street-evidence.js'
-import {parkSelector,parkFor,routes} from './park-routes.js'
+import {parkSelector,parkFor,routes,wellAt} from './park-routes.js'
 import {catalogue} from './catalogue.js'
 import {sites} from './sites.js'
 import {createIcons, Link, Footprints,ArrowLeft,Store,ChevronUp,CircleHelp,Search, Route, ChevronLeft, ChevronRight, Sun, Sunset, Moon, Image, MapPin, ChevronDown, Layers, Info, Maximize, Minimize, Plus, Minus, Box, LocateFixed, Ruler, Trees, Building2, Droplets, Play, Pause, Mouse, X} from 'lucide'
@@ -103,12 +103,21 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
   icon(player.querySelector('span'),value?'pause':'play')
   const text=value?'暂停巡游':'自动巡游'
   player.title=text;player.setAttribute('aria-label',text);player.querySelector('small').textContent=text
+ },wellDetail(){
+  $('wellLook').setAttribute('aria-pressed','true')
+  $('wellLook').querySelector('span').textContent='返回原景'
  },select(i,view,route){
   showRoute(route,i)
   $('enterWalk').hidden=i<0||route!=='furong'&&i!==18&&parkFor(i)!=='furong'
   const rows=places.filter(p=>p.id===i)
   const row=i===26?places.find(p=>p.name==='宽厚里'):rows.find(p=>p.name===view?.[0])||rows.find(p=>p.model)||rows[0]
   const park=route==='water'&&i>=0?'water':parkFor(i),walk=routes[park]?.record
+  const yard=wellAt(i)
+  $('wellLook').hidden=!yard
+  if(yard){
+   $('wellLook').setAttribute('aria-pressed','false')
+   $('wellLook').querySelector('span').textContent=yard.key==='yardYongan'?'细看泉池':'细看井口'
+  }
   const source=walk&&streetEvidence[view?.[0]]
   $('basis').hidden=!row&&!park
   $('basis').onclick=()=>{
@@ -117,14 +126,16 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
    const {record:r,name,category}=row||{record:{kind:'共用场景',detail:walk?'沿街立面按实拍与街道走向重建。部分店招沿用照片拍摄时的样貌，铺位、开间、绿化与陈设含估算。':'见园内建模记录。建筑外观据公开影像和文字资料推定，尺寸、花木和陈设未经现场测绘。'},name:view[0],category:view[7].split(' · ')[0]}
    const links=$('citations')
    $('spot').textContent=source||park==='water'?view[0]:name
-   $('method').textContent=category+'　·　'+r.kind
+   $('wellStory').hidden=!yard
+   $('wellStory').textContent=yard?.story||''
+   $('method').textContent=yard?yard.address+' · '+yard.period:category+'　·　'+r.kind
    $('evidenceText').textContent=park==='water'?'水色、倒影、泉涌形态与岸边植被参照公开实景影像制作。水深、流量、光照和植株位置均未经实测。':(source?.[1]||r.detail)+(r.offset?' 模型锚点与原索引相差约 '+r.offset+' 米。':'')
    links.replaceChildren()
    const add=(text,url)=>{
     if(!/^https?:\/\//.test(url))return
     const a=document.createElement('a')
     const site=new URL(url).hostname.replace(/^www\./,'')
-    const label=({'commons.wikimedia.org':'维基共享资源','jinan.gov.cn':'济南市政府','openstreetmap.org':'开放街图','jinan.dzwww.com':'大众网济南','news.e23.cn':'舜网','github.com':'GitHub','jn.gov.cn':'济南市政府'})[site]||site
+    const label=({'commons.wikimedia.org':'维基共享资源','jinan.gov.cn':'济南市政府','openstreetmap.org':'开放街图','jinan.dzwww.com':'大众网济南','news.e23.cn':'舜网','lixia.gov.cn':'历下区政府','meipian.cn':'美篇','paper.dzwww.com':'大众报业','shandong-chorography.org':'山东省情资料库','jnwater.jinan.gov.cn':'济南市水务局','mp.weixin.qq.com':'微信公众号','news.sina.cn':'新浪新闻','sd.dzwww.com':'大众网','dzrb.dzng.com':'大众日报','github.com':'GitHub','jn.gov.cn':'济南市政府'})[site]||site
     a.href=url;a.textContent=text+' · '+label+'　↗';a.target='_blank';a.rel='noopener noreferrer'
     links.append(a)
    }
@@ -133,7 +144,7 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
    for(const [j,url] of (r.sources||[]).entries())if(!walk||!url.endsWith(walk+'-walk.md'))add('资料 '+(j+1),url)
    if(r.original&&!r.original.startsWith('model/'))add('OpenStreetMap','https://www.openstreetmap.org/'+r.original)
    if(walk)add('街区实拍与建模记录','https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/'+walk+'-walk.md')
-   else if(park)add(park==='water'?'水岸实景与渲染说明':'园内建模记录','https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/'+park+'-park.md')
+   else if(park)add(park==='water'?'水岸实景与渲染说明':yard?'泉井图录与建模记录':'园内建模记录','https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/'+park+'-park.md')
    if(!links.children.length)add('项目核对记录','https://github.com/babatuobao-bot/jinan-old-town-3d/tree/main/audit')
    $('evidence').showModal()
   }

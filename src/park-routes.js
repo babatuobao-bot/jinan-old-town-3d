@@ -4,6 +4,7 @@ import {qushuiViews,baihuaViews} from './waterfront-views.js'
 import {furongViews} from './furong-views.js'
 // The first 36 camera numbers belong to the city-wide tour. Keep them stable
 // for existing links and the independent comparison photographs.
+import {yards} from './spring-book.js'
 export const parkViews=[
  ['李清照纪念堂',-718.517,978.17,2.85,13.9,7,-5,'趵突泉公园 · 柳絮泉北',''],
  ['漱玉堂',-718.14,954.13,2.84,16.52,6.4,1,'趵突泉公园 · 李清照纪念堂',''],
@@ -71,6 +72,11 @@ parkViews.push(
  ['曲桥荷影',-870.14,530.99,.74,3.06,12,-91,'五龙潭公园 · 荷花池','']
 )
 routes.water={name:'水岸光影',image:waterside,stops:[waterside,63,0,24,25,8,waterside+1,46,62,11]}
+const firstWell=36+parkViews.length
+const wells=Object.values(yards)
+for(const {label,address,period,view} of wells)parkViews.push([label,...view,address.split(' · ')[0]+' · '+period,''])
+routes.wells={name:'泉巷寻踪',image:firstWell,stops:wells.map((_,j)=>firstWell+j)}
+export const wellAt=i=>wells[i-firstWell]
 export const nearWater=i=>i>=waterside&&i<36+parkViews.length
 export const streetView=i=>i>=streetStart&&i<waterside
 export const parkFor=i=>Object.keys(routes).find(k=>routes[k].stops.includes(i))
@@ -96,8 +102,8 @@ export function parkSelector(files,events){
   btn.onclick=()=>events.go(id);scenes.set(id,btn)
  }
  for(const [key,{name,stops,image,sub}] of Object.entries(routes)){
-  if(key==='water'){
-   $('waterBanner').onclick=()=>{menu.close();events.route(key)}
+  if(key==='water'||key==='wells'){
+   $(key+'Banner').onclick=()=>{menu.close();events.route(key)}
    continue
   }
   const btn=document.createElement('button')

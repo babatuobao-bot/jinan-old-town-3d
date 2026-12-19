@@ -152,7 +152,7 @@ for(const place of points){
  }
  assert([x,z,y,r,pitch,theta].every(Number.isFinite))
  assert(inside(x,z),place.name)
- assert(streetView(place.id)?validStreetPose(y,r,pitch):r>=5&&pitch>0&&pitch<=90,place.name)
+ assert(streetView(place.id)||nearWater(place.id)?validStreetPose(y,r,pitch):r>=5&&pitch>0&&pitch<=90,place.name)
  if(place.model)review.modeled++
 }
 assert.equal(review.modeled,Object.keys(city.landmarks).length)
@@ -188,7 +188,7 @@ assert(surfaces.boulevard.granite>0)
 writeFileSync('audit/street-surfaces.json',JSON.stringify(surfaces,null,2)+'\n')
 writeFileSync('audit/scene-checks.json',JSON.stringify(review,null,2)+'\n')
 
-import {routes,parkViews,streetView,nearWater} from '../src/park-routes.js'
+import {routes,parkViews,streetView,nearWater,wellAt} from '../src/park-routes.js'
 import {streetEvidence} from '../src/street-evidence.js'
 import {moatFish} from '../src/shoal.js'
 const supplement=new Set()
@@ -201,6 +201,18 @@ for(const [key,{name,stops,image}] of Object.entries(routes)){
   const [n,x,z,y,d,pitch,b]=views[i]
   assert(inside(x,z)&&[y,d,pitch,b].every(Number.isFinite)&&(streetView(i)||nearWater(i)?validStreetPose(y,d,pitch):pitch>=5&&d>=5),n)
   if(nearWater(i))assert.deepEqual(restrict([x,z,y,d,pitch,b],true),[x,z,y,d,pitch,b],n)
+  if(key==='wells'){
+   const yard=wellAt(i),row=city.places[yard.frame-1]
+   assert.equal(n,yard.label)
+   assert.equal(row[0],n)
+   assert.equal(row[4],'model/'+yard.key)
+   assert.equal(points[yard.frame-1].id,i)
+   assert(yard.sources.length>0&&yard.story.length>18&&yard.description.length>18,n)
+   const [X,Z,Y,R,P,A]=yard.detailView
+   assert(inside(X,Z)&&validStreetPose(Y,R,P)&&Number.isFinite(A),n)
+   assert.deepEqual(restrict(yard.detailView.slice(),true),yard.detailView,n)
+   assert(Math.abs(P-pitch)>9,n)
+  }
   if(streetView(i)){
    const ref=streetEvidence[n]
    assert(ref&&new URL(ref[0]).protocol==='https:'&&ref[1].length>16,n)
@@ -223,7 +235,8 @@ assert(school.index.every(i=>i<school.vertices.length/3))
 const routesAudit={routes:Object.fromEntries(Object.entries(routes).map(([k,r])=>[k,r.stops.map(i=>views[i][0])])),
  distinct_cameras:36+parkViews.length,street_stops:Object.values(routes).filter(r=>r.street).reduce((n,r)=>n+r.stops.length,0),
  water_stops:routes.water.stops.length,
- park_stops:Object.values(routes).filter(r=>!r.street&&r!==routes.water).reduce((n,r)=>n+r.stops.length,0),
+ well_stops:routes.wells.stops.length,
+ park_stops:Object.values(routes).filter(r=>!r.street&&r!==routes.water&&r!==routes.wells).reduce((n,r)=>n+r.stops.length,0),
  fish_triangles:school.index.length/3,school_vertices:school.motion.length/4}
 writeFileSync('audit/itineraries.json',JSON.stringify(routesAudit,null,2)+'\n')
 

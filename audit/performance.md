@@ -1,6 +1,21 @@
-# 首屏与步行性能 · v3.6.0
+# 首屏与步行性能
 
-[在线漫游](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?v=3.6.0) · [芙蓉街南段](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?walk=furong&d=42&v=3.6.0) · [线上版测试](online-review.json) · [逐帧计数](walk-culling.json) · [连续步行测试](street-benchmark.json)
+## v3.7.0 · 泉巷寻踪复测
+
+[默认入口](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?v=3.7.0) · [首屏和交互](online-review.json) · [干湿两组提交量](walk-culling.json) · [泉巷视角检查](well-review.json)
+
+本地 HTTP 服务提供线上版，Chrome 使用全新上下文。下表统计默认超然楼首屏，含可见缩略图，不含请求头与额外的服务器压缩。两种视口仍低于 3 MB。直接打开泉巷等近地视角时，浏览器会按需升级石板、木作等表面材质，下载量高于默认入口。
+
+| 视口 | 响应体字节 | 请求数 | 最长主线程任务 |
+| --- | ---: | ---: | ---: |
+| 1280 × 800 | 2,837,322 | 18 | 387 ms |
+| 375 × 812 模拟手机 | 2,811,012 | 15 | 262 ms |
+
+在相同的八个芙蓉街位置复测，干燥路面的每帧三角面中位数由 526,228 增至 537,695，雨后由 1,029,225 增至 1,038,265。新版干燥与雨后的绘制调用中位数分别为 54 和 98.5。基线为 v3.6.0 离线文件。数值反映这组视角下的 GPU 提交量，未在实体手机或国内移动网络测量帧率与加载时间。
+
+## v3.6.0 存档
+
+[在线漫游](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?v=3.6.0) · [芙蓉街南段](https://babatuobao-bot.github.io/jinan-old-town-3d/dist/?walk=furong&d=42&v=3.6.0) · [线上版测试](online-review-3.6.json) · [逐帧计数](walk-culling-3.6.json) · [连续步行测试](street-benchmark.json)
 
 ![桌面默认入口](online-desktop.jpg)
 

@@ -1,0 +1,74 @@
+{
+  "file_sha256": "4cd7bb578292bad63a8220c7a4eabf22aca83d6ce08290ff76c23dae249cce31",
+  "stations": {
+    "青萝泉": {
+      "references": 3,
+      "detail_change": 31.532
+    },
+    "让水泉": {
+      "references": 3,
+      "detail_change": 54.566
+    },
+    "院后泉": {
+      "references": 3,
+      "detail_change": 50.456
+    },
+    "同元井": {
+      "references": 2,
+      "detail_change": 16.602
+    },
+    "步月泉": {
+      "references": 4,
+      "detail_change": 33.67
+    },
+    "院北泉": {
+      "references": 3,
+      "detail_change": 39.117
+    },
+    "永安泉": {
+      "references": 4,
+      "detail_change": 22.539
+    },
+    "县东泉": {
+      "references": 3,
+      "detail_change": 27.571
+    },
+    "清泉": {
+      "references": 2,
+      "detail_change": 44.459
+    },
+    "朱砂泉": {
+      "references": 4,
+      "detail_change": 42.755
+    },
+    "水华泉": {
+      "references": 2,
+      "detail_change": 43.401
+    },
+    "金波泉": {
+      "references": 1,
+      "detail_change": 24.345
+    },
+    "源泉": {
+      "references": 2,
+      "detail_change": 27.557
+    },
+    "银珠泉": {
+      "references": 4,
+      "detail_change": 30.261
+    },
+    "昇仙泉": {
+      "references": 3,
+      "detail_change": 18.264
+    },
+    "日月泉": {
+      "references": 2,
+      "detail_change": 31.956
+    }
+  },
+  "errors": [],
+  "touch": true,
+  "aliases": true,
+  "restored": true,
+  "chrome": "159.0.8154.110"
+}

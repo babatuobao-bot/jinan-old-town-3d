@@ -2,6 +2,8 @@
 .specials button{display:flex;background:linear-gradient(115deg,#24483f,#203c39);padding:13px 18px;border-radius:12px;color:#ffdfa7;border:1px solid #fed99738;justify-content:start;gap:12px}
 .specials span{color:#dae6df;margin-left:auto;font-size:13px}
 .specials button:hover{background:#395743}
+#wellsBanner{grid-column:1/-1;color:#ffdfad;background:linear-gradient(115deg,#60462f,#363e33);border-color:#dab88352}
+#wellsBanner:hover,#wellsBanner[aria-pressed=true]{background:#755035;border-color:#ffdfa7}
 #waterBanner{background:linear-gradient(115deg,#1b5556,#1b4046);color:#a6e9dd;border-color:#9be1e250}
 #waterBanner:hover,#waterBanner[aria-pressed=true]{background:#236165;border-color:#a6e9dd}
 #enterWalk,#walkAuto{background:#ffdfa6;color:#2b2921;box-shadow:0 3px 15px #25170026}

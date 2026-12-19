@@ -27,6 +27,21 @@ for key,entry in sites.items():
  p=s.affinity.translate(s.affinity.rotate(s.Polygon(entry['water']),-entry['angle'],origin=(0,0),use_radians=True),entry['x'],entry['z'])
  ratios[key]=p.intersection(water_area).area/p.area
  assert ratios[key]>.96,(key,ratios[key])
+# Test actual sight lines in the regenerated city. Clear apertures in the
+# source footprint count as free space. Also check the independent close-up.
+clearances=[]
+for key,entry in sites.items():
+ if not key.startswith('yard'):continue
+ for mode in ('view','detailView'):
+  x,z,y,r,pitch,theta=entry[mode]
+  arm=r*np.cos(np.radians(pitch))
+  dx,dz=arm*np.sin(np.radians(theta)),arm*np.cos(np.radians(theta))
+  ray=s.LineString([(x,z),(x+dx,z+dz)])
+  gap=float(np.min(s.distance(ray,buildings)))
+  assert gap>.12,(key,mode,gap)
+  clearances.append(gap)
+check['well_sight_lines']=len(clearances)
+check['minimum_well_clearance_m']=round(min(clearances),3)
 check['custom_basins']=len(ratios)
 check['minimum_basin_coverage']=round(min(ratios.values()),6)
 paths=np.array([poly(p) for p in d['parkPaths']])

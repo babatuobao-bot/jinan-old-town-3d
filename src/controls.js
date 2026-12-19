@@ -4,7 +4,7 @@ import {readFinishes} from './street-finish.js'
 import {walking} from './furong-foot.js'
 import {local,south} from './furong-axis.js'
 import {streetLight} from './street-light.js'
-import {routes,streetView,nearWater} from './park-routes.js'
+import {routes,streetView,nearWater,wellAt} from './park-routes.js'
 import {indexPlaces} from './catalogue.js'
 import * as T from 'three'
 import {photoAngle} from "./comparison.js"
@@ -116,6 +116,15 @@ export function controls(ctx){
   $('sourceLayer').checked=false;layers()
   walk.enter(dist,align);resize();links?.save(true)
  }
+ $('wellLook').onclick=()=>{
+  const yard=wellAt(current)
+  if(!yard)return
+  const button=$('wellLook'),close=button.getAttribute('aria-pressed')==='true'
+  if(close){go(current);return}
+  if(measuring)measure(false)
+  ui.wellDetail()
+  move(yard.detailView.slice(),690)
+ }
  $('enterWalk').onclick=()=>resume?.nearest===current?stroll(resume.d):stroll(station(current),current!==18)
  $('walkBanner').onclick=()=>{$('routes').close();stroll(south)}
  function light(mode){
@@ -183,7 +192,7 @@ export function controls(ctx){
   }
   if(measuring)measure(false)
   if(!auto&&custom)links?.save()
-  route=newRoute;select(i)
+  route=wellAt(i)?'wells':newRoute;select(i)
   custom=i<0
   move(i<0?other:preset(i),auto?2600:1400,auto,false)
   links?.save(!auto)
@@ -341,6 +350,11 @@ export function controls(ctx){
   else if(streetView(current))fov=portrait?70:52
   else if(portrait&&current===8)fov=70
   else if(portrait&&(current===62||current===9))fov=64
+  else if(wellAt(current)){
+   // Widen the lens on a narrow screen without crossing the courtyard wall.
+   const span=['yardEclipse','yardCinnabar','yardWan'].includes(wellAt(current).key)?.404:.335
+   fov=clamp(2*Math.atan(span/camera.aspect)/RAD,47,87)
+  }
   else if(portrait&&tightCourt(current))fov=55
   camera.fov=fov
   camera.near=walk.active?.075:Math.max(.12,r*.013);camera.updateProjectionMatrix();camera.lookAt(target);camera.updateMatrixWorld()
@@ -368,7 +382,7 @@ export function controls(ctx){
    restrict(p)
    if(t===1)animation=null
    dirty=true
-  }else if(playing&&!reduce.matches&&!streetView(current)){
+  }else if(playing&&!reduce.matches&&!streetView(current)&&!wellAt(current)){
    p[5]+=Math.min(60,time-frame)*.0017;dirty=true
   }
   const moving=motion.checked&&!bare&&!document.hidden&&!document.querySelector('dialog[open]')
@@ -390,6 +404,7 @@ export function controls(ctx){
   measure(false);pointer.clear();down=null
   route=key;select(id)
   custom=!!pose;p=pose?restrict(pose):preset(id)
+  if(pose&&wellAt(id)?.detailView.slice(0,5).every((v,i)=>Math.abs(v-p[i])<.001))ui.wellDetail()
   still=q.has('still')
   motion.checked=!bare&&!reduce.matches&&!still
   breeze(['0','1','2'].includes(q.get('wind'))?+q.get('wind'):1)

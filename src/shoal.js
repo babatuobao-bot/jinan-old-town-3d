@@ -2,9 +2,16 @@
 // A shared vertex shader swims each through a short circular arc, so the pool
 // camera and the reflection pass can both use the same mesh.
 import * as T from 'three'
+import {yards} from './spring-book.js'
 import {fish} from './wulong-park.js'
 
 export function moatFish(g){
+ // Stay between the timber walk and the east edge of Yong'an pool.
+ const site=yards.yardYongan
+ for(let i=0;i<8;i++){
+  const x=site.x+.562+.453*Math.cos(2.4*i)
+  fish(g,x,site.z-1.563+i*.225,2.31*i,.202+.025*Math.sin(4*i),i+1)
+ }
  for(const [x,z,w,d,n] of [[663.73,876.24,1.73,1.18,21],[578.98,870.23,1.32,1.73,13],
                             [783.50,847.69,2.28,.95,11]]){
   for(let i=0;i<n;i++){

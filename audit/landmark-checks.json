@@ -1458,5 +1458,85 @@
     "height": 8.199999809265137,
     "triangles": 3592,
     "degenerate": 0
+  },
+  "yardQingluo": {
+    "height": 1.7293641567230225,
+    "triangles": 10876,
+    "degenerate": 0
+  },
+  "yardRang": {
+    "height": 2.0577588081359863,
+    "triangles": 11435,
+    "degenerate": 0
+  },
+  "yardWan": {
+    "height": 2.9246983528137207,
+    "triangles": 15318,
+    "degenerate": 0
+  },
+  "yardMoon": {
+    "height": 3.9119999408721924,
+    "triangles": 5042,
+    "degenerate": 0
+  },
+  "yardTong": {
+    "height": 2.587758779525757,
+    "triangles": 3968,
+    "degenerate": 0
+  },
+  "yardBei": {
+    "height": 2.5537588596343994,
+    "triangles": 9694,
+    "degenerate": 0
+  },
+  "yardCounty": {
+    "height": 2.4277589321136475,
+    "triangles": 3248,
+    "degenerate": 0
+  },
+  "yardYongan": {
+    "height": 4.25,
+    "triangles": 9716,
+    "degenerate": 0
+  },
+  "yardClear": {
+    "height": 2.5537588596343994,
+    "triangles": 7794,
+    "degenerate": 0
+  },
+  "yardCinnabar": {
+    "height": 2.5577588081359863,
+    "triangles": 5886,
+    "degenerate": 0
+  },
+  "yardFloral": {
+    "height": 2.647758722305298,
+    "triangles": 8310,
+    "degenerate": 0
+  },
+  "yardSource": {
+    "height": 2.6847589015960693,
+    "triangles": 4868,
+    "degenerate": 0
+  },
+  "yardGold": {
+    "height": 2.3737587928771973,
+    "triangles": 5636,
+    "degenerate": 0
+  },
+  "yardSilver": {
+    "height": 2.777758836746216,
+    "triangles": 5384,
+    "degenerate": 0
+  },
+  "yardEclipse": {
+    "height": 2.634816884994507,
+    "triangles": 4980,
+    "degenerate": 0
+  },
+  "yardAscent": {
+    "height": 2.6077587604522705,
+    "triangles": 5416,
+    "degenerate": 0
   }
 }

@@ -33,8 +33,10 @@ function furongWalk(g,city){
  furongGround(g,city)
 }
 export const ensembles={furongMarkerWalk,waterfrontWalk,kuanhouWalk,quanchengWalk,furongWalk,baotuPark,wulongPark,lakePark}
+import {springYards} from './spring-yards.js'
+import {springAtlas} from './spring-atlas.js'
 const parkMaps={furongMarkerWalk:markerAtlas,waterfrontWalk:waterfrontAtlas,kuanhouWalk:kuanhouWalkAtlas,quanchengWalk:quanchengWalkAtlas,furongWalk:furongAtlas,baotuPark:baotuParkAtlas,wulongPark:wulongParkAtlas,lakePark:lakeParkAtlas}
-export const sites={...moatSites,...stones,...wells,...lotusLight,...memorials,...courts,...houses,...retail,...gardens,...fountains,...bridges,...canal,...pearl,...pavilions,...plaza,...west,...east,...malls,...streets}
+export const sites={...moatSites,...stones,...wells,...lotusLight,...memorials,...courts,...houses,...retail,...gardens,...fountains,...bridges,...canal,...pearl,...pavilions,...plaza,...west,...east,...malls,...streets,...springYards}
 const cache=new Map()
 
 function paint(source,night,kind){
@@ -80,9 +82,9 @@ function paint(source,night,kind){
  return t
 }
 export function siteMaps(name,day,night){
- const kind=parkMaps[name]?name:moatSites[name]?'moat':name==='bazaar'?'bazaar':wells[name]?'well':lotusLight[name]?'yuhe':stones[name]?'stone':memorials[name]?'memorial':retail[name]?'retail':gardens[name]||courts[name]?'garden':fountains[name]?'spring':pearl[name]?'pearl':plaza[name]?'plaza':west[name]?'west':east[name]?'east':malls[name]?'mall':name==='furong'?'arch':streets[name]||name==='fronts'?'street':''
+ const kind=springYards[name]?'yard':parkMaps[name]?name:moatSites[name]?'moat':name==='bazaar'?'bazaar':wells[name]?'well':lotusLight[name]?'yuhe':stones[name]?'stone':memorials[name]?'memorial':retail[name]?'retail':gardens[name]||courts[name]?'garden':fountains[name]?'spring':pearl[name]?'pearl':plaza[name]?'plaza':west[name]?'west':east[name]?'east':malls[name]?'mall':name==='furong'?'arch':streets[name]||name==='fronts'?'street':''
  if(!kind||!day)return [day,night]
- const atlas=parkMaps[kind]||{moat:moatAtlas,yuhe:yuheAtlas,well:wellAtlas,bazaar:marketAtlas,stone:inscriptionAtlas,memorial:memorialsAtlas,west:westAtlas,garden:gardensAtlas,spring:fountainAtlas}[kind]
+ const atlas=parkMaps[kind]||{yard:springAtlas,moat:moatAtlas,yuhe:yuheAtlas,well:wellAtlas,bazaar:marketAtlas,stone:inscriptionAtlas,memorial:memorialsAtlas,west:westAtlas,garden:gardensAtlas,spring:fountainAtlas}[kind]
  if(!cache.has(kind))cache.set(kind,[day,night].map((src,i)=>atlas?atlas(src,!!i):paint(src,!!i,kind)))
  return cache.get(kind)
 }

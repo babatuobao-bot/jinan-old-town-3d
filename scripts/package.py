@@ -65,9 +65,14 @@ for layer,spec in zip(assets['materials']['layers'],library['specs']):
  assert layer['role']==spec['role'] and layer['metres']==spec['metres']
  for kind in ('base','surface'):
   assert base64.b64decode(layer[kind])==Path('data/materials',spec['role']+'-'+kind+'.webp').read_bytes()
-for report in ('street-review','water-review','furong-pass','furong-review'):
+for report in ('well-review','street-review','water-review','furong-pass','furong-review'):
  result=json.loads(Path('audit',report+'.json').read_text())
  assert result['file_sha256']==digest and not result['errors'],report
+ if report=='well-review':
+  wells=json.loads(Path('audit/itineraries.json').read_text())['routes']['wells']
+  assert result['touch'] and result['restored'] and result['aliases']
+  assert list(result['stations'])==wells
+  assert all(s['references']>=1 and s['detail_change']>2 for s in result['stations'].values())
  if report=='street-review':
   assert result['touch'] and result['wet_changes']>=42
   assert set(result['frames'])==set(json.loads(Path('audit/street-sources.json').read_text()))

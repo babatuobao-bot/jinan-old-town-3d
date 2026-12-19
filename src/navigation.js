@@ -93,6 +93,7 @@ export function navigation({city,camera,boundary,places},go){
   const row=places.find(r=>r.name===plain)
   if(plain==='天镜泉')add(x< -800?'天镜泉（五龙潭）':'天镜泉（孙府）',x,z,1,x< -800?-1:row.id,true)
   else if(plain==='孟家井')add(z>100?'孟家井（位置待核）':'孟家井（孟家胡同）',x,z,1,z>100?-1:row.id,true)
+  else if(row?.origin.startsWith('model/yard'))add(name,views[row.id][1],views[row.id][2],1,row.id,true)
   else add(name,x,z,1,row?.id??-1,true)
  }
  const focus=document.createElement('div')
