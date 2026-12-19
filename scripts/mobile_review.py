@@ -59,7 +59,8 @@ def phone(script=''):
  return p
 
 def city(p,title=gate):
- p.wait_for_function("document.body.dataset.quality==='mobile'&&!document.querySelector('#loading')")
+ # A WebKit navigation committed on the network can still lack a body.
+ p.wait_for_function("document.body?.dataset.quality==='mobile'&&!document.querySelector('#loading')")
  p.wait_for_function("n=>document.getElementById('name').textContent===n",arg=title)
  assert p.evaluate("""()=>{
   const canvas=document.getElementById('city'),gl=canvas.getContext('webgl2')
