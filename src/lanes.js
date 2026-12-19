@@ -176,6 +176,20 @@ function door(g,p,j,i){
 }
 export function elevations(city){
  const g=new Timber()
+ for(const [x,z,u,v] of city.yardScreens){
+  const w=hypot(u-x,v-z),height=w<3.2?1.74:1.98
+  g.local((x+u)/2,(z+v)/2,-Math.atan2(v-z,u-x),()=>{
+   g.surface('stone',()=>g.box(0,.205,0,w,.41,.31,0x887e70,2))
+   g.surface('brick',()=>g.box(0,(height+.41)/2,0,w,height-.41,.285,0x988c79,2))
+   g.box(0,height+.061,0,w,.122,.377,0x63605b)
+   g.box(0,height+.18,0,w,.116,.54,0x464649,1,w,.15)
+   g.box(0,height+.25,0,w,.056,.108,0x5b5c5c)
+   for(let j=1;j<Math.ceil(w/3.8);j++){
+    const a=w*j/Math.ceil(w/3.8)-w/2
+    g.box(a,height*.5,0,.38,height,.39,0xaaa091,2)
+   }
+  })
+ }
  for(const [index,j,style] of city.fronts){
   const [poly,height]=city.buildings[index],p=poly[0],k=(j+2)%p.length
   if(hasWaterfrontFront(p,j))continue

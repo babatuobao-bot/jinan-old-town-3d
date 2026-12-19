@@ -40,13 +40,15 @@ def street_doors(city,footprints,lake):
  """Infer a single door bay only if it can open onto a mapped street.
  Skip existing storefronts. Keep this separate from recorded entrances.
  """
- from shapely import LineString, STRtree
+ from shapely import LineString, STRtree, Point
  from math import hypot
  streets=STRtree([LineString(zip(r[::2],r[1::2])) for _,width,_,r,_ in city['roads'] if width<10])
  blocks=STRtree(footprints)
  existing={i for i,_,_ in city['fronts']}
  for i in city['vernacular']:
   if i in existing:continue
+  # Faces the dedicated shop wall across a gap behind Furong Street.
+  if footprints[i].contains(Point(-134,345.5)):continue
   poly,h,*_=city['buildings'][i]
   if h<4:continue
   r=poly[0]

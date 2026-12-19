@@ -68,9 +68,12 @@ for layer,spec in zip(assets['materials']['layers'],library['specs']):
 assert online['desktop']['thumbnails']==online['mobile']['thumbnails']==1
 roof=json.loads(Path('audit/roof-heights.json').read_text())
 assert roof['degenerate']==0 and 0<roof['facades']['gables']<=roof['vernacular']
-for report in ('explore-review','well-review','street-review','water-review','furong-pass','furong-review'):
+for report in ('chart-review','explore-review','well-review','street-review','water-review','furong-pass','furong-review'):
  result=json.loads(Path('audit',report+'.json').read_text())
  assert result['file_sha256']==digest and not result['errors'],report
+ if report=='chart-review':
+  assert len(result['layouts'])==5 and result['pinch'] and result['keyboard']
+  assert len(result['gates'])==4
  if report=='explore-review':
   assert result['restore'] and result['history'] and result['inFlight']
   assert {(320,568),(375,812),(812,375),(1280,800)}.issubset(map(tuple,result['layouts']))

@@ -137,7 +137,8 @@ import {Timber} from '../src/landmarks.js'
 import {elevations,doorBay} from '../src/lanes.js'
 import {nightMarket} from '../src/bazaar.js'
 const points=indexPlaces(city)
-assert.equal(points.length,605)
+assert.equal(points.length,607)
+assert.deepEqual(points.slice(605).map(p=>p.name),['西城根街44号门楼','鞭指巷35号门楼'])
 assert.equal(city.features.length,points.length)
 const f=elevations(city).children[0].geometry
 checkFinish('fronts',f)

@@ -3,6 +3,7 @@ import {streetEvidence} from './street-evidence.js'
 import {parkViews,parkFor,streetView} from './park-routes.js'
 import {sites} from './sites.js'
 import {views} from './navigation.js'
+import {visitorMap} from './visitor-map.js'
 const $=id=>document.getElementById(id)
 const normalize=n=>n.toLowerCase().replace(/[\s·（）()，、。]/g,'').replaceAll('起风','起凤').replace('恒隆购物中心','恒隆广场').replaceAll('ü','v')
 function keywords(name,alt='',title=''){
@@ -53,7 +54,7 @@ export function indexPlaces(city){
  return data
 }
 
-export function catalogue(data,events){
+export function catalogue(data,events,city){
  const menu=$('guidebook'),field=$('query'),results=$('places')
  const filterBy=$('work'),photos=$('verified')
  for(const level of ['独立模型','轮廓建模','街巷建模','水岸园林','共用场景','地图定位']){
@@ -73,7 +74,8 @@ export function catalogue(data,events){
  }
  const choose=row=>{
   menu.close()
-  const route=row.route||row.id>=36&&parkFor(row.id)
+  const here=events.position()
+  const route=row.route??(here.stops.includes(row.id)?here.route:row.id>=36&&parkFor(row.id))
   events.locate(row.id,route||'')
  }
  // The old place register is stable. Include supplemental close-ups only
@@ -87,6 +89,13 @@ export function catalogue(data,events){
  for(let id=0;id<36+parkViews.length;id++)if(!byId.has(id))byId.set(id,{
   id,name:views[id][0],category:'导览',type:'巡游视角',record:{}
  })
+ const map=visitorMap(city,events.position,choose)
+ $('cityMap').onclick=()=>map($('routes'),data,'古城游览图')
+ $('resultsMap').onclick=()=>map(menu,shown,'地点分布')
+ $('stopsMap').onclick=()=>{
+  const {route,stops}=events.position()
+  map($('stations'),stops.map((id,i)=>({id,name:views[id][0],route,number:i+1})),$('tourName').textContent)
+ }
  function update(){
   const q=normalize(field.value)
   // Score the city tour's short display title too. A search for 恒隆 should
@@ -125,6 +134,7 @@ export function catalogue(data,events){
   $('total').textContent=reach==='near'?'距画面中心 · 直线距离':reach==='recent'?'本次漫游':'找到 '+shown.length+' 处'
   $('empty').textContent=reach==='recent'?'浏览过的地点会出现在这里':'没有匹配的地点，换个关键词或重置筛选。'
   $('empty').hidden=!!shown.length
+  $('resultsMap').disabled=!shown.length
   results.replaceChildren()
   scroll.scrollTop=0
   limit=0
@@ -177,7 +187,9 @@ export function catalogue(data,events){
  $('clearFilters').onclick=()=>{filterBy.value='';photos.checked=false;filter('全部')}
  $('explore').onclick=()=>{
   events.pause();events.close();list('near')
-  menu.showModal();field.focus()
+  menu.showModal()
+  if(matchMedia('(pointer:fine)').matches)field.focus()
+  else tabs[0].focus({preventScroll:true})
  }
  filterBy.onchange=photos.onchange=field.oninput=update
  field.onkeydown=e=>{

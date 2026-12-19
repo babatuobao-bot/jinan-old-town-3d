@@ -10,6 +10,15 @@ def poly(p):
 buildings=np.array([poly(v[0]) for v in d['buildings']])
 waters=np.array([poly(v) for v in d['water']])
 trees=s.points(np.array(d['trees'])[:,:2])
+roads=[s.LineString(np.reshape(p,(-1,2))) for _,_,_,p,_ in d['roads']]
+road_tree=s.STRtree(roads)
+screens=[s.LineString(np.reshape(p,(-1,2))) for p in d['yardScreens']]
+for wall in screens:
+ assert s.distance(trees,wall).min()>1.6
+ assert s.distance(waters,wall).min()>.45
+ assert max(s.length(s.intersection(buildings,wall)))<.03
+ for j in road_tree.query(wall,predicate='dwithin',distance=22):
+  assert wall.distance(roads[j])>d['roads'][j][1]/2+.6
 h=np.array([v[1] for v in d['buildings']])
 check={'scope':'including background'}
 for name,group in [('buildings',buildings),('water',waters)]:
@@ -91,6 +100,16 @@ tr=Transformer.from_crs('EPSG:4326',f'+proj=aeqd +lon_0={lon} +lat_0={lat} +datu
 def project(geom):
  return s.transform(geom,lambda xy:np.stack(tr.transform(*xy.T),axis=1)*[1,-1])
 ring=s.Polygon(np.reshape(d['navigationRing'],(-1,2)))
+footway_conflicts=[]
+for i,g in enumerate(buildings):
+ if d['buildings'][i][3] not in ('overture','cmab') or not ring.contains(g.centroid):continue
+ for j in road_tree.query(g,predicate='intersects'):
+  _,w,bridge,_,key=d['roads'][j]
+  if w<=2 and not bridge and g.buffer(-.12).intersection(roads[j]).length>.1:
+   footway_conflicts.append((i,key))
+assert not footway_conflicts,footway_conflicts
+check['secondary_narrow_path_conflicts']=len(footway_conflicts)
+check['screen_length_m']=round(sum(e.length for e in screens),2)
 assert ring.is_valid and not ring.interiors
 diff=s.hausdorff_distance(ring.boundary,project(graphic).boundary)
 assert diff<.001

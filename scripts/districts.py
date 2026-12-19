@@ -192,6 +192,8 @@ def fieldwork(city,osm,local,sites,blocks,lake,land,parts,polygons):
      for sign in [side,-side]:
       R=(r+(.41 if minor else .95))*sign
       at=s.Point(a.x+math.sin(angle)*R,a.y+math.cos(angle)*R)
+      # Keep the approach to the new street gate free of a generated lamp.
+      if n=='鞭指巷' and at.distance(s.Point(-444.93,435.97))<1:continue
       if clear(at,.64) and ring.contains(at):
        light.append([*anchor(at),round(angle,4),1 if minor else 0])
        break

@@ -189,15 +189,14 @@ for g,h,c,name,src in build:
  x,z=center.coords[0]
  old=(-435<x<240 and -205<z<495) or (-150<x<690 and 490<z<815)
  trad=natural.contains(center) or (old and g.area<450 and c not in ('apartments','commercial','hotel')) or bool(name and re.search('亭$|寺$|文庙|祠$|殿$|阁$|汇波楼',name))
- if ht=='type' and src=='osm' and g.contains(Point(-124,543)):
-  # The broad unlabelled extrusion behind the shops had inherited the
-  # 21 m commercial default. Use a low roof profile along the lane.
-  h=8.6;ht='district';trad=True
  if ht=='cmab' and trad and (g.area<110 and h>11 or g.area<270 and h>18):
   h=None;skips['small height outlier']+=1
  if not h:
   h=(6 if g.area>100 else 4.8) if trad else (17 if c=='apartments' else 7 if g.area<210 else 12 if g.area<720 else 21)
   ht='type'
+ if ht=='type' and src=='osm' and g.contains(Point(-124,543)):
+  # This unlabelled footprint behind the shops had inherited the 21 m default.
+  h=8.6;ht='district';trad=True
  if src=='sheet':trad=True
  if (ht in ('type','cmab') and c=='apartments' and dormitory is not None
      and dormitory.contains(center)):
@@ -239,6 +238,10 @@ for g,h,c,name,src in build:
  accepted.append(g)
  city['buildings'].append([poly(g),round(h,2),style,src,ht,name or '',district])
  counts[src+' polygons']+=1;counts[ht+' heights']+=1
+from courtyards import rebuild,hall_steps
+yards,large_trees=rebuild(city,accepted,poly,parts,land,scene_water,hall_steps(sites['pearlhall']),build)
+counts=Counter(v[3]+' polygons' for v in city['buildings'])
+counts.update(v[4]+' heights' for v in city['buildings'])
 print(counts,skips,flush=True)
 # Tree positions from canopy maxima, masked against open lanes, buildings, and water.
 chm=np.asarray(Image.open('data/imagery-canopy.png')).astype(float)
@@ -262,6 +265,13 @@ for i in np.argsort(-field[iy,ix]):
  if k in used:continue
  used.add(k)
  city['trees'].append([round(x,1),round(z,1),int(chm[iy[i],ix[i]])])
+blocks_index=s.STRtree(accepted)
+for _,x,z,h in large_trees:
+ assert not blocks_index.query(Point(x,z),predicate='dwithin',distance=.88).size
+ assert min(math.hypot(x-X,z-Z) for X,Z,_ in city['trees'])>4.5
+ city['trees'].append([x,z,h])
+yards['trees']=len(large_trees)
+Path('audit/courtyards.json').write_text(json.dumps(yards,indent=2)+'\n')
 print('trees',len(city['trees']))
 report=dict(counts=counts,omissions=skips,area_water_m2=round(lake.area),trees=len(city['trees']),roads=len(city['roads']),osm_date=osm['timestamp'])
 from places import catalogue,roofs

@@ -1538,5 +1538,15 @@
     "height": 2.6077587604522705,
     "triangles": 5416,
     "degenerate": 0
+  },
+  "gate44": {
+    "height": 4.71999979019165,
+    "triangles": 5099,
+    "degenerate": 0
+  },
+  "gate35": {
+    "height": 5.739999771118164,
+    "triangles": 4527,
+    "degenerate": 0
   }
 }

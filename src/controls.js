@@ -37,13 +37,14 @@ export function controls(ctx){
  const itinerary=()=>routes[route]?.stops||town
  // Keep the lens inside small courtyards while framing narrow well collars.
  const detailLens=new Set(ctx.places.filter(p=>['太平井','孟家井','太极泉','王庙泉','佐泉','兴隆泉'].includes(p.name)&&p.model).map(p=>p.id))
+ const gates=new Set(ctx.places.filter(p=>p.origin==='model/gate35'||p.origin==='model/gate44').map(p=>p.id))
  const tightCourt=i=>streetView(i)||nearWater(i)||[2,25,37,38,41,45,48,49,55,56,61].includes(i)
  let current=initial.current,p=preset(0)
  let animation,playing=false,nextStop=0,dirty=true,measuring=false,frame=0,down,activeTime=0
  function preset(i){
   const a=views[i].slice(1,7)
   if(innerWidth/innerHeight<.95){
-   if(views[i][0]==='明代城墙遗址')return a
+   if(views[i][0]==='明代城墙遗址'||gates.has(i))return a
    if(i===25)return [11.5,325,2.15,18.6,17,176]
    if(tightCourt(i))return a
    if(i===24)return [-30.34,50,2.78,22.35,5.5,-7.75]
@@ -62,7 +63,10 @@ export function controls(ctx){
  }
  const ui=initUI(ctx,{go,route:(key,id)=>go(id??(routes[key]?.stops||town)[0],null,false,null,key),reference:id=>photoAngle(ctx,id,light,activeTime),light:mode=>{light(mode);links?.save()},layers,play,pause,
   locate:(id,key)=>go(id,null,false,null,key,true),
-  position:()=>({x:(animation?.to||p)[0],z:(animation?.to||p)[1],id:current}),buttons:{
+  position:()=>{
+   const [x,z,,,,bearing]=animation?.to||p
+   return {x,z,bearing,id:current,route,stops:itinerary()}
+  },buttons:{
   previousStop:()=>go(nextView(-1)),nextStop:()=>go(nextView()),returnTour:backtrack,
   home:()=>go(0,null,false,null,''),reset:()=>go(current<0?5:current),
   north:()=>move([...p.slice(0,5),0]),
@@ -380,6 +384,7 @@ export function controls(ctx){
   let fov=42
   if(walk.active)fov=portrait?82:64
   else if(streetView(current))fov=portrait?70:52
+  else if(gates.has(current))fov=portrait?clamp(2*Math.atan(.264/camera.aspect)/RAD,61,83):49
   else if(detailLens.has(current))fov=portrait?37:24
   else if(portrait&&views[current]?.[0]==='明代城墙遗址')fov=62
   else if(portrait&&current===8)fov=70

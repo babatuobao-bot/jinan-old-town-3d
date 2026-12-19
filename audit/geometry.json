@@ -18,11 +18,11 @@
   "max_height": 259.0,
   "sources": {
     "sheet": 6,
-    "cmab": 1856,
-    "type": 2883,
+    "cmab": 1853,
+    "type": 2878,
     "osm": 49,
     "estate": 9,
-    "district": 71
+    "district": 189
   },
   "distances_m": {
     "chaoran_jiefang": [
@@ -75,5 +75,7 @@
     "area_m2": 665.789,
     "shore_m": 65.322,
     "overlap_m2": 0.0
-  }
+  },
+  "secondary_narrow_path_conflicts": 0,
+  "screen_length_m": 297.46
 }

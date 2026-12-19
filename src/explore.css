@@ -202,3 +202,52 @@ main{right:var(--edge);display:flex;align-items:flex-end;justify-content:space-b
  .atlas[open]{animation:atlas-in .18s ease-out}
  @keyframes atlas-in{from{opacity:0;transform:translateY(9px)}}
 }
+
+/* The city, current tour and search results share one map. */
+.atlas .dialogTitle .openChart,#chartFit{width:auto;border-radius:12px;min-width:60px;padding:0 11px;gap:5px;font-size:14px;color:var(--teal);background:var(--soft);white-space:nowrap}
+.atlas .dialogTitle .openChart svg{width:17px}
+.atlas button:disabled{opacity:.46;cursor:default}
+#stationTitle,#chartTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chart{width:min(94%,920px);height:min(90dvh,800px);max-height:96dvh}
+#chart::backdrop{background:#11292266;backdrop-filter:none}
+#chartFrame{position:relative;flex:1;min-height:0;isolation:isolate;overflow:hidden;background:#f1eddf;user-select:none;touch-action:none}
+#chartBase,#chartLabels{position:absolute;inset:0;height:100%;width:100%}
+#chartBase{touch-action:none;cursor:grab}
+#chartBase:active{cursor:grabbing}
+#chartLabels{pointer-events:none}
+#chartLabels button{display:block;position:absolute;pointer-events:auto;background:#fffef8ef;color:#174d45;border:1px solid #225f503b;box-shadow:0 2px 5px #12372b23;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:12px;padding:0 5px;font-weight:600;font-size:14px}
+#chartLabels button:hover{background:white;border-color:var(--teal)}
+#chartLabels button[aria-pressed=true]{color:white;background:#a53e20;border-color:#fff7eb;font-weight:650}
+#chartTools{display:flex;flex-direction:column;position:absolute;right:11px;top:50%;transform:translateY(-50%);background:var(--paper);border-radius:14px;box-shadow:0 2px 9px #173b3229}
+#chartKey,#chartCredit{font-size:12px;color:#254a45;background:#fffef9db;position:absolute;border-radius:7px;padding:3px 6px}
+#chartKey{right:9px;top:8px;pointer-events:none}
+#chartKey i{display:inline-block;background:#2569ad;border-radius:50%;width:10px;height:10px;margin-right:6px}
+#chartCredit{bottom:5px;right:8px;text-decoration:none}
+#chartBar{display:flex;align-items:center;gap:10px;flex:none;padding:14px var(--pad)}
+#chartBar button,#chartTools button{min-width:44px;height:44px;border-radius:12px;flex:none}
+#chartBar button:not(#chartGo){background:var(--soft)}
+#chartBar div{min-width:0;flex:1}
+#chartBar strong,#chartBar small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chartBar strong{font:700 22px/1.45 var(--serif)}
+#chartBar small{font-size:13px;color:#496b64;font-variant-numeric:tabular-nums}
+#chartGo{padding:0 18px;color:white;background:var(--teal);font-weight:600}
+#chartGo:hover{background:#123b36}
+@media(max-width:570px),(max-height:540px){
+ #chart{height:94dvh}
+ #chartBar{padding:9px;gap:6px}
+ #chartGo{gap:3px;padding:0 10px}
+ #chartBar strong{font-size:18px}
+ #chartBar small{font-size:12px}
+ .atlas .dialogTitle .openChart{font-size:13px;padding:0 7px}
+}
+@media(max-height:420px){
+ #chartBar{padding:4px 10px}
+ #chartBar strong{font-size:16px}
+ #chartTools{flex-direction:row;right:8px;top:8px;transform:none}
+ #chartKey{display:none}
+}
+@media(max-width:360px){
+ #chartBar{padding:8px 5px;gap:4px}
+ #chartGo svg{display:none}
+ .atlas h2{font-size:18px}
+}

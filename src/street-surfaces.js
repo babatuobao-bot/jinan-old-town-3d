@@ -5,7 +5,7 @@ import {malls} from './malls.js'
 import {retail} from './retail.js'
 export const layers=['paint','wood','brick','plaster','stone','metal','paving','asphalt','blocks','glass','granite']
 const street=new Set(['quanchengWalk','kuanhouWalk','waterfrontWalk','furongWalk','furongMarkerWalk',
- 'fronts','bazaar','boulevard','furongquan','furong','kuanhou','qushui','court331','path-stone','path-asphalt'])
+ 'fronts','bazaar','boulevard','furongquan','furong','kuanhou','qushui','court331','gate44','gate35','path-stone','path-asphalt'])
 export const hasFinish=k=>k?.startsWith('yard')||street.has(k)||Object.hasOwn(malls,k)||Object.hasOwn(retail,k)
 
 // Each atlas has its own meanings. Protect the overprinted half-cells on

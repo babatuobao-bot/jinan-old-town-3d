@@ -1,0 +1,50 @@
+{
+  "file_sha256": "790cf9c00c57e81232a44c7e1c9bc0ac1fddba873e97e240f6f6b42bf41f2131",
+  "errors": [],
+  "chrome": "159.0.8154.110",
+  "desktop": {
+    "ready_ms": 2773,
+    "longest_task_ms": 419,
+    "requests": 11,
+    "bytes": 2807426,
+    "thumbnails": 1,
+    "heap_bytes": 27539224,
+    "backing_bytes": 397654034,
+    "detail_bytes": 3172720,
+    "captions_px": [
+      26,
+      26
+    ]
+  },
+  "queries": {
+    "btq": "趵突泉",
+    "DMH": "大明湖",
+    "qstj": "曲水亭街",
+    "khl": "宽厚里",
+    "wlt": "五龙潭",
+    "qfq": "起凤桥",
+    "起风桥": "起凤桥",
+    "鉴泉": "步月泉",
+    "古鉴泉": "古鉴泉",
+    "日月井": "日月泉",
+    "升仙泉": "昇仙泉",
+    "buyuequan": "步月泉",
+    "baotuquan": "趵突泉"
+  },
+  "mobile": {
+    "ready_ms": 2373,
+    "longest_task_ms": 260,
+    "requests": 11,
+    "bytes": 2807426,
+    "thumbnails": 1,
+    "heap_bytes": 27146700,
+    "backing_bytes": 397654031,
+    "detail_bytes": 1234646,
+    "captions_px": [
+      26,
+      26
+    ]
+  },
+  "retry": true,
+  "offline_history": true
+}

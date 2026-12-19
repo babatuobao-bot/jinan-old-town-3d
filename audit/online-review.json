@@ -1,15 +1,15 @@
 {
-  "file_sha256": "790cf9c00c57e81232a44c7e1c9bc0ac1fddba873e97e240f6f6b42bf41f2131",
+  "file_sha256": "b54d170341f18db0bd676a6b5dbe383681e96273d2b6da7bbc1c1c96dc579f80",
   "errors": [],
   "chrome": "159.0.8154.110",
   "desktop": {
-    "ready_ms": 2773,
-    "longest_task_ms": 419,
+    "ready_ms": 2574,
+    "longest_task_ms": 385,
     "requests": 11,
-    "bytes": 2807426,
+    "bytes": 2834089,
     "thumbnails": 1,
-    "heap_bytes": 27539224,
-    "backing_bytes": 397654034,
+    "heap_bytes": 27721740,
+    "backing_bytes": 401375807,
     "detail_bytes": 3172720,
     "captions_px": [
       26,
@@ -32,13 +32,13 @@
     "baotuquan": "趵突泉"
   },
   "mobile": {
-    "ready_ms": 2373,
-    "longest_task_ms": 260,
+    "ready_ms": 2325,
+    "longest_task_ms": 252,
     "requests": 11,
-    "bytes": 2807426,
+    "bytes": 2834089,
     "thumbnails": 1,
-    "heap_bytes": 27146700,
-    "backing_bytes": 397654031,
+    "heap_bytes": 27307180,
+    "backing_bytes": 401375804,
     "detail_bytes": 1234646,
     "captions_px": [
       26,

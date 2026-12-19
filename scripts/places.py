@@ -62,7 +62,7 @@ def catalogue(osm,local,city,sites,projection):
   n={'lotus':'荷花喷泉','kuanhou':'宽厚里','furong':'芙蓉街','quanbiao':'泉标'}.get(key,n)
   cat=dict(jiefang='胜迹',heihu='名泉',baotu='名泉',baishi='名泉',wangfu='名泉',wulong='胜迹',kuanhou='商圈',furong='街巷',qifeng='桥渡',henglong='商圈',guihe='商圈',shimao='商圈',quanbiao='园林',lotus='园林',gallery='园林').get(key)
   old=max((k for k in seen if k[0]==n),key=lambda k:seen[k][-1],default=None)
-  cat=cat or (old[1] if old else '胜迹')
+  cat=cat or (old[1] if old else st.get('category','胜迹'))
   alias=aliases.get(n,st.get('alias',''))
   for match in list(seen):
    if match[0]==n:alias+=' '+seen.pop(match)[5]

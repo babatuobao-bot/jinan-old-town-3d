@@ -1,32 +1,32 @@
 {
-  "total": 605,
+  "total": 607,
   "categories": {
     "胜迹": 113,
-    "人文": 57,
+    "人文": 59,
     "名泉": 144,
     "园林": 66,
     "桥渡": 41,
     "商圈": 57,
     "街巷": 127
   },
-  "models": 308,
+  "models": 310,
   "baseline_models": 38,
   "methods": {
-    "独立模型": 308,
+    "独立模型": 310,
     "共用场景": 55,
     "水岸园林": 39,
     "地图定位": 1,
     "街巷建模": 131,
     "轮廓建模": 71
   },
-  "with_photo_references": 230,
+  "with_photo_references": 232,
   "photo_references_by_method": {
-    "独立模型": 208,
+    "独立模型": 210,
     "水岸园林": 2,
     "共用场景": 5,
     "街巷建模": 15
   },
-  "unique_photo_links": 177,
+  "unique_photo_links": 178,
   "categories_by_method": {
     "胜迹": {
       "独立模型": 63,
@@ -34,7 +34,7 @@
       "共用场景": 19
     },
     "人文": {
-      "独立模型": 38,
+      "独立模型": 40,
       "共用场景": 3,
       "轮廓建模": 15,
       "水岸园林": 1
@@ -69,8 +69,8 @@
   "layers": {
     "lanes": 194,
     "courts": 20,
-    "fronts": 1097,
-    "fixtures": 1271,
+    "fronts": 1144,
+    "fixtures": 1272,
     "shrubs": 499,
     "lotusBeds": 2265,
     "roofs": 96

@@ -24,7 +24,7 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
   }
  }
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('header'))close()})
- const remember=catalogue(places,{...events,close})
+ const remember=catalogue(places,{...events,close},city)
  const showRoute=parkSelector(files,{...events,close})
  const setTime=mode=>{
   close()
@@ -146,7 +146,7 @@ export function initUI({places,city,files,renderer,scene,camera,render},events){
    if(source)add('本视角参考资料',source[0])
    for(const [j,url] of (r.photos||[]).entries())add('实拍参考 '+(j+1)+(r.plate==null?'':' · 原图集序号 '+(r.plate+1)),url)
    for(const [j,url] of (r.sources||[]).entries())if(!walk||!url.endsWith(walk+'-walk.md'))add('资料 '+(j+1),url)
-   if(r.original&&!r.original.startsWith('model/'))add('OpenStreetMap','https://www.openstreetmap.org/'+r.original)
+   if(/^(node|way|relation)\//.test(r.original))add('OpenStreetMap','https://www.openstreetmap.org/'+r.original)
    if(walk)add('街区实拍与建模记录','https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/'+walk+'-walk.md')
    else if(park)add(park==='water'?'水岸实景与渲染说明':yard?'泉井图录与建模记录':'园内建模记录','https://github.com/babatuobao-bot/jinan-old-town-3d/blob/main/audit/'+park+'-park.md')
    if(!links.children.length)add('项目核对记录','https://github.com/babatuobao-bot/jinan-old-town-3d/tree/main/audit')
@@ -171,7 +171,8 @@ export function inspector({city,blocks,landmarks,camera,boundary},ray){
  }
  for(const [id,s] of Object.entries(sites))info[id]=[s.label,Number(s.height.toFixed(2)),s.description]
  const heights={estate:'按小区五至六层估算',district:'按街区建筑尺度估算',reported:'公开报道尺寸',sheet:'据图则鸟瞰图估算',type:'按建筑类型估算',osm:'OSM 高度或楼层换算',cmab:'CMAB 模型估算',overture:'Overture 高度或楼层换算'}
- const sources={sheet:'保护图则推定',osm:'OpenStreetMap',cmab:'CMAB',overture:'Overture'}
+ const sources={sheet:'保护图则推定',osm:'OpenStreetMap',cmab:'CMAB',overture:'Overture',
+  westPlan:'将军庙两期规划图推定',eastPlan:'芙蓉街保护规划图推定',westFit:'将军庙规划图与街坊轮廓推定',eastFit:'芙蓉街规划图与街坊轮廓推定',dual:'Overture 与 CMAB 交集推定'}
  card.onclick=()=>{card.hidden=true}
  return function inspect(x,y){
   card.hidden=true

@@ -1214,5 +1214,6 @@ const records=[
 ]
 export const retail=Object.fromEntries(records.map(r=>{
   const {outlines,title,id,...meta}=r
+  if(id==='pearlhall')meta.stepAxis=outlines[0].slice(0,2)
   return [id,{...meta,angle:0,build:g=>builders[id](g,r,outlines)}]
 }))

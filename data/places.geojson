@@ -14992,6 +14992,60 @@
           36.66195938
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "西城根街44号门楼",
+        "category": "人文",
+        "source": "model/gate44",
+        "alias": "西城根街四十四号 如意门 西城根门楼",
+        "method": "独立模型",
+        "original": "draft/JN-05-001",
+        "photoReferences": [
+          "https://nrp.jinan.gov.cn/col/col43695/art/2026/art_cfaa9dcaaf6e4d0d8b10e907301dda0e.html"
+        ],
+        "references": [
+          "https://nrp.jinan.gov.cn/details/SkVhvPp0ze.html"
+        ],
+        "limitations": "西城根街东侧的民国如意门楼。青石下碱上压三层青砖，黑色板门上方是干槎瓦屋面与钱串纹正脊。按市规划部门第五批保护图则征求意见稿附件 2 第 1–2 页（JN-05-001）拟合，街面至脊约 4.72 米。位置按街区图及路缘校正，门向、邻墙和装饰为推定。",
+        "frame": 606,
+        "shiftMetres": 2.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.01122245,
+          36.66708658
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "鞭指巷35号门楼",
+        "category": "人文",
+        "source": "model/gate35",
+        "alias": "鞭指巷三十五号 如意门 鞭指巷门楼",
+        "method": "独立模型",
+        "original": "draft/JN-05-002",
+        "photoReferences": [
+          "https://nrp.jinan.gov.cn/col/col43695/art/2026/art_cfaa9dcaaf6e4d0d8b10e907301dda0e.html"
+        ],
+        "references": [
+          "https://nrp.jinan.gov.cn/details/SkVhvPp0ze.html"
+        ],
+        "limitations": "鞭指巷西侧的清末如意门楼。两扇黑漆板门，门后露出木构，筒瓦屋面上有三层瓦叠砌的花脊。按市规划部门第五批保护图则征求意见稿附件 2 第 3–4 页（JN-05-002）拟合。街面至脊约 5.74 米，定位、街面高差和左右相邻墙面均有推定。",
+        "frame": 607,
+        "shiftMetres": 1.68
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.01379784,
+          36.66608591
+        ]
+      }
     }
   ]
 }

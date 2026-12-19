@@ -13,6 +13,7 @@ import {gardens,gardensAtlas} from './gardens.js'
 import {fountains,fountainAtlas} from './fountains.js'
 import {houses} from './houses.js'
 import {courts} from './courts.js'
+import {laneGates,gateAtlas} from './lane-gates.js'
 import {memorials,memorialsAtlas} from './memorials.js'
 import {wells,wellAtlas} from './wells.js'
 import {lotusLight,yuheAtlas} from './lotus-light.js'
@@ -36,7 +37,7 @@ export const ensembles={furongMarkerWalk,waterfrontWalk,kuanhouWalk,quanchengWal
 import {springYards} from './spring-yards.js'
 import {springAtlas} from './spring-atlas.js'
 const parkMaps={furongMarkerWalk:markerAtlas,waterfrontWalk:waterfrontAtlas,kuanhouWalk:kuanhouWalkAtlas,quanchengWalk:quanchengWalkAtlas,furongWalk:furongAtlas,baotuPark:baotuParkAtlas,wulongPark:wulongParkAtlas,lakePark:lakeParkAtlas}
-export const sites={...moatSites,...stones,...wells,...lotusLight,...memorials,...courts,...houses,...retail,...gardens,...fountains,...bridges,...canal,...pearl,...pavilions,...plaza,...west,...east,...malls,...streets,...springYards}
+export const sites={...moatSites,...stones,...wells,...lotusLight,...memorials,...courts,...houses,...retail,...gardens,...fountains,...bridges,...canal,...pearl,...pavilions,...plaza,...west,...east,...malls,...streets,...springYards,...laneGates}
 const cache=new Map()
 
 function paint(source,night,kind){
@@ -82,6 +83,10 @@ function paint(source,night,kind){
  return t
 }
 export function siteMaps(name,day,night){
+ if(laneGates[name]&&day){
+  if(!cache.has('gates'))cache.set('gates',[gateAtlas(day,false),gateAtlas(night,true)])
+  return cache.get('gates')
+ }
  const kind=springYards[name]?'yard':parkMaps[name]?name:moatSites[name]?'moat':name==='bazaar'?'bazaar':wells[name]?'well':lotusLight[name]?'yuhe':stones[name]?'stone':memorials[name]?'memorial':retail[name]?'retail':gardens[name]||courts[name]?'garden':fountains[name]?'spring':pearl[name]?'pearl':plaza[name]?'plaza':west[name]?'west':east[name]?'east':malls[name]?'mall':name==='furong'?'arch':streets[name]||name==='fronts'?'street':''
  if(!kind||!day)return [day,night]
  const atlas=parkMaps[kind]||{yard:springAtlas,moat:moatAtlas,yuhe:yuheAtlas,well:wellAtlas,bazaar:marketAtlas,stone:inscriptionAtlas,memorial:memorialsAtlas,west:westAtlas,garden:gardensAtlas,spring:fountainAtlas}[kind]

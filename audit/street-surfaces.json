@@ -597,17 +597,43 @@
     "glass": 0,
     "granite": 0
   },
-  "fronts": {
-    "paint": 60782,
-    "wood": 131892,
-    "brick": 9272,
-    "plaster": 3780,
-    "stone": 24908,
-    "metal": 59908,
-    "paving": 7120,
+  "gate44": {
+    "paint": 1141,
+    "wood": 512,
+    "brick": 1262,
+    "plaster": 24,
+    "stone": 80,
+    "metal": 2068,
+    "paving": 12,
     "asphalt": 0,
     "blocks": 0,
-    "glass": 5722,
+    "glass": 0,
+    "granite": 0
+  },
+  "gate35": {
+    "paint": 485,
+    "wood": 596,
+    "brick": 1262,
+    "plaster": 24,
+    "stone": 80,
+    "metal": 2068,
+    "paving": 12,
+    "asphalt": 0,
+    "blocks": 0,
+    "glass": 0,
+    "granite": 0
+  },
+  "fronts": {
+    "paint": 64352,
+    "wood": 142488,
+    "brick": 10960,
+    "plaster": 4002,
+    "stone": 26428,
+    "metal": 66992,
+    "paving": 7824,
+    "asphalt": 0,
+    "blocks": 0,
+    "glass": 6108,
     "granite": 0
   },
   "furongMarkerWalk": {
